@@ -1,0 +1,57 @@
+From 4b01d8acc3b48f9cb6cba1d6c669e3d1521d452f Mon Sep 17 00:00:00 2001
+From: quant-desk <quant-desk@local>
+Date: Tue, 10 Nov 2026 04:13:39 +0000
+Subject: [PATCH 7/8] docs(phase4/P4-B7): entry criteria and Phase-3-dependent
+ blocker list
+
+---
+ .../phase4/P4_B7_ENTRY_CRITERIA_BLOCKERS.md   | 37 +++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 reports/phase4/P4_B7_ENTRY_CRITERIA_BLOCKERS.md
+
+diff --git a/reports/phase4/P4_B7_ENTRY_CRITERIA_BLOCKERS.md b/reports/phase4/P4_B7_ENTRY_CRITERIA_BLOCKERS.md
+new file mode 100644
+index 0000000..0f7a405
+--- /dev/null
++++ b/reports/phase4/P4_B7_ENTRY_CRITERIA_BLOCKERS.md
+@@ -0,0 +1,37 @@
++# P4-B7 前瞻模拟验证准入条件 与 依赖第三阶段的阻塞项清单
++
++- 工作包：P4-B7　分支：`sprint/phase4-forward-sim-prep`
++
++## 1. 准入条件（全部满足才可启动“正式前瞻模拟运行” P4-RUN）
++
++| # | 条件 | 判定方法 | 当前状态 |
++|---|---|---|---|
++| EC-01 | 第三阶段工程验收结论为 PASS（不是 WEAK） | 工作流 A 报告 + ChatGPT 独立审计 | **未满足**（工作流 A 进行中） |
++| EC-02 | 用户明确批准合入所需代码 | 聊天中的明确批准 | **未满足** |
++| EC-03 | 用户明确批准解除 HOLD 并决定 8 笔历史 pending 的处理 | 经审计的 RELEASED 追加记录 | **未满足**（HOLD 生效） |
++| EC-04 | Builder 能写入订单与成交事件（第三轮登记为需批准的改动） | 用户批准 + 测试 | **未满足**（BLK-03） |
++| EC-05 | 双源核验在两个市场都可用 | P4-B3 §2 每个市场两源均已验证 | **未满足**（加密第二源 NOT_VERIFIED；美股发布延迟 WEAK） |
++| EC-06 | 经济日历来源确定 | 用户决定 | **未满足**（BLK-07） |
++| EC-07 | 冻结策略版本已登记（code_hash、params、试验计数） | experiment_registry | 部分：既有冻结版本存在，但 49 个变体 DSR 均 < 0.95（见第五阶段） |
++| EC-08 | 事件完整性缺口 P4-F2 已修复或被用户书面接受 | 修复 + P4-B6 xfail 转为通过 | **未满足** |
++| EC-09 | 调度器不会对 PARTIALLY_FILLED 订单重复 submit（P4-F1） | 代码审查 + 测试 | **未满足**（尚无前瞻调度器代码） |
++| EC-10 | 演练：隔离环境合成数据连续 ≥ 5 个交易日无一致性失败 | 演练日志 | **未开始** |
++
++## 2. 前瞻样本量（宣称“前瞻验证通过”的最低要求，事先登记）
++
++- 每个冻结策略版本：前瞻完整往返交易 ≥ 30 笔，且前瞻期 ≥ 6 个月；未达到时只能写“样本不足”。
++- 必须同时报告风险匹配的买入持有基准；落后时如实写出。
++- DSR ≥ 0.95 门槛不变；前瞻结果不得回流调参。
++- 说明：30 笔 / 6 个月是本计划提出的**最低**门槛，需用户确认；用户可以提高，不得降低。
++
++## 3. 依赖第三阶段先通过的阻塞项
++
++| 阻塞项 | 对应第三阶段工作包 | 为什么必须先过 |
++|---|---|---|
++| 生产链无时间回拨入口 | P3-A2（P0-A） | 前瞻时间表依赖真实时钟 |
++| 警告/冲突/未验证正确传播到任务注册表和 job_runs | P3-A3（P0-B） | 日报与调度必须看到非 OK |
++| 自由文本价格识别 fail-closed | P3-A4（P1-T） | 日报数字不能被误判为已核验 |
++| HOLD 哈希链完整 | P3-A5（P1-H） | 前瞻运行的启停以 HOLD 为准 |
++| 四口径分开统计、幂等、一致性 | P3-A6（P1-F） | 前瞻报告的委托/成交统计口径 |
++| 42 项修复前测试保留性 | P3-A1 | 防止测试被弱化 |
++| 独立恢复测试 | P3-A8 | 崩溃恢复是前瞻运行的前提 |
+-- 
+2.47.3
+

@@ -1,0 +1,14 @@
+2026-11-10T04:06:05Z
+formal HEAD before: 7c3e4b7f86b3a1ddeea3d8718d5bb06b7f5cd853 master=7c3e4b7f86b3a1ddeea3d8718d5bb06b7f5cd853
+Preparing worktree (new branch 'sprint/phase4-forward-sim-prep')
+HEAD is now at 3a079d7 docs(review3): third-review hardening, test evidence and remaining-risks reports + raw evidence logs
+sprint/phase4-forward-sim-prep -> 3a079d763d615437fdaaafcdf9956a1feaa3f8ef
+Preparing worktree (new branch 'sprint/phase5-strategy-review')
+HEAD is now at 3a079d7 docs(review3): third-review hardening, test evidence and remaining-risks reports + raw evidence logs
+sprint/phase5-strategy-review -> 3a079d763d615437fdaaafcdf9956a1feaa3f8ef
+Preparing worktree (new branch 'sprint/phase6-live-readiness')
+HEAD is now at 3a079d7 docs(review3): third-review hardening, test evidence and remaining-risks reports + raw evidence logs
+sprint/phase6-live-readiness -> 3a079d763d615437fdaaafcdf9956a1feaa3f8ef
+formal HEAD after: 7c3e4b7f86b3a1ddeea3d8718d5bb06b7f5cd853 master=7c3e4b7f86b3a1ddeea3d8718d5bb06b7f5cd853
+review3 branch: 3a079d763d615437fdaaafcdf9956a1feaa3f8ef
+NOTE: git worktree add writes metadata in shared .git (worktrees/*, refs/heads/sprint/phase*); formal HEAD/master/working tree untouched.

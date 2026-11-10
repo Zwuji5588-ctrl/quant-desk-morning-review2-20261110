@@ -1,0 +1,10 @@
+A	reports/phase4/P4_B1_RUNBOOK.md
+A	reports/phase4/P4_B2_EVENT_LEDGER_SPEC.md
+A	reports/phase4/P4_B3_DATA_INTEGRITY.md
+A	reports/phase4/P4_B4_EXCEPTION_MATRIX.md
+A	reports/phase4/P4_B5_REPORT_TEMPLATES.md
+A	reports/phase4/P4_B7_ENTRY_CRITERIA_BLOCKERS.md
+A	reports/phase4/P4_PHASE_REPORT.md
+A	reports/phase4/logs/P4_B6_synthetic_stress_pytest.log
+A	reports/phase4/logs/P4_full_suite_pytest.log
+A	tests/test_phase4_synthetic_stress.py

@@ -1,0 +1,33 @@
+### P4-B6 合成压力测试
+### 命令: /workspace/quant-desk/.venv/bin/python -m pytest -v -p no:cacheprovider tests/test_phase4_synthetic_stress.py
+### 工作目录: /workspace/quant-desk-phase4
+### 环境: PYTHONDONTWRITEBYTECODE=1 
+### 开始(UTC): 2026-11-10T04:12:38.779Z
+### ---- 原始输出（未过滤）----
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/quant-desk/.venv/bin/python
+rootdir: /workspace/quant-desk-phase4
+plugins: platformdirs-4.14.5
+collecting ... collected 15 items
+
+tests/test_phase4_synthetic_stress.py::test_s1_s2_isolation_and_idempotent_replay[11] PASSED [  6%]
+tests/test_phase4_synthetic_stress.py::test_s1_s2_isolation_and_idempotent_replay[23] PASSED [ 13%]
+tests/test_phase4_synthetic_stress.py::test_s1_s2_isolation_and_idempotent_replay[47] PASSED [ 20%]
+tests/test_phase4_synthetic_stress.py::test_s2_same_key_different_content_conflicts PASSED [ 26%]
+tests/test_phase4_synthetic_stress.py::test_s3_tamper_fill_price_detected PASSED [ 33%]
+tests/test_phase4_synthetic_stress.py::test_s3_delete_fill_detected PASSED [ 40%]
+tests/test_phase4_synthetic_stress.py::test_s3_tamper_tip_order_ledger_hash_detected PASSED [ 46%]
+tests/test_phase4_synthetic_stress.py::test_s3_gap_non_tip_order_ledger_hash_tamper_not_detected XFAIL [ 53%]
+tests/test_phase4_synthetic_stress.py::test_s3_account_event_chain_independent_verifier PASSED [ 60%]
+tests/test_phase4_synthetic_stress.py::test_s2c_resubmit_partially_filled_continues_but_bounded PASSED [ 66%]
+tests/test_phase4_synthetic_stress.py::test_s4_crash_after_fill_persist_recovers_without_double_count PASSED [ 73%]
+tests/test_phase4_synthetic_stress.py::test_s5_counterproof_dedupe_disabled_is_detected PASSED [ 80%]
+tests/test_phase4_synthetic_stress.py::test_s6_official_db_path_recognised_and_refused PASSED [ 86%]
+tests/test_phase4_synthetic_stress.py::test_s5b_counterproof_cross_account_economics_is_detected PASSED [ 93%]
+tests/test_phase4_synthetic_stress.py::test_s2d_oversize_fill_rejected_state_unchanged PASSED [100%]
+
+======================== 14 passed, 1 xfailed in 8.71s =========================
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T04:12:47.697Z
+### 时长(秒): 8.92
+### 退出码: 0

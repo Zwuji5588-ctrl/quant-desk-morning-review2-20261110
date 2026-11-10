@@ -1,0 +1,87 @@
+== 目录: /workspace/phase3_6/github_upload/stage/b2  文件数: 80
+== [1] gitleaks dir
+4:53AM INF scanned ~458414 bytes (458.41 KB) in 26.6ms
+4:53AM INF no leaks found
+gitleaks rc=0
+== [2] 路径扫描
+phase3_6_pack_20261110/03_security_scan/secret_scan.txt
+(路径扫描结束)
+== [3] 正则扫描（文件:行号:命中片段，截断120字符）
+/workspace/phase3_6/github_upload/stage/b2/MANIFEST.md:17:nt 分支的 git 历史**。来源分支的本地历史未改写，其更早的提交里仍有 `real_holdings/snapshot.json` 和嵌套归档�
+/workspace/phase3_6/github_upload/stage/b2/phase3_6_pack_20261110/README.md:16:送、不写正式库/账本/订单、不生成 RELEASED、不连接真实账户、不读取任何密钥、费用 $0。�
+/workspace/phase3_6/github_upload/stage/b2/phase3_6_pack_20261110/00_plan/PHASE3_6_MASTER_PLAN.md:75:UNT_PERMISSION_CHECKLIST.md` | 不索取/不保存任何密钥；不假设已有交易授权 |
+/workspace/phase3_6/github_upload/stage/b2/phase3_6_pack_20261110/00_plan/PHASE3_6_MASTER_PLAN.md:153:- 不索取、读取或保存助记词、私钥、API Secret、验证码。
+/workspace/phase3_6/github_upload/stage/b2/phase3_6_pack_20261110/00_plan/PHASE3_6_MASTER_PLAN.md:181: 6 | P6-D3 账户权限清单 | 本次进行 | 无 | 同上 | 不碰任何密钥 | 撰写 |
+/workspace/phase3_6/github_upload/stage/b2/phase3_6_pack_20261110/00_plan/INSTRUCTION_PHASE3_6_20261110.txt:12:6. 不得索取、读取或保存助记词、私钥、API Secret、验证码。
+/workspace/phase3_6/github_upload/stage/b2/phase3_6_pack_20261110/03_security_scan/secret_scan.txt:17:关键词检查：'mnemonic' 仅命中 src/live/real_trade_guard.py 中用于识别
+/workspace/phase3_6/github_upload/stage/b2/phase3_6_pack_20261110/03_security_scan/secret_scan.txt:17:环境变量名的正则（MNEMONIC），不是密钥。包内无 *.sqlite、无 real_holdings。
+/workspace/phase3_6/github_upload/stage/b2/EXCLUSIONS.md:7:rint 分支的 git 历史（所有提交对象） | 本地历史未改写，早期提交含 real_holdings/snapshot.json 与嵌套归档 | 远
+/workspace/phase3_6/github_upload/stage/b2/EXCLUSIONS.md:9:| real_holdings/（目录与 snapshot.json） | 真实账户敏感快照，安全要求禁止 |
+/workspace/phase3_6/github_upload/stage/b2/EXCLUSIONS.md:9: 不在任何包或导出中；bundle 对象扫描确认无 real_holdings 路径的 blob/tree 对象（仅根树条目名引用，内容对�
+/workspace/phase3_6/github_upload/stage/b2/EXCLUSIONS.md:11:| 私钥/助记词/API Secret/验证码/账户凭证 | 禁止；本项目从未获取 | gitleaks + 正则扫描 0 真
+/workspace/phase3_6/github_upload/stage/b2/EXCLUSIONS.md:16:本分支）：正式 desk.sqlite 的 mode=ro 表行计数，含一行 `real_holdings: 5`，**只是行数，无任何持仓内容**；保�
+/workspace/phase3_6/github_upload/stage/b2/EXCLUSIONS.md:17:- 扫描命中的 `助记词/私钥/密钥/验证码/密码/passphrase/api-secret/mnemonic/real_holdings` 均为：禁令文本、runbook
+/workspace/phase3_6/github_upload/stage/b2/EXCLUSIONS.md:17:real_trade_guard.py）、sparse-checkout 排除 real_holdings 的脚本与日志。逐条见 verification/pre_upload_sens
+/workspace/phase3_6/github_upload/stage/b2/EXCLUSIONS.md:18:secret_scan.txt` 的路径名含 secret：是扫描报告本身，不是密钥。
+/workspace/phase3_6/github_upload/stage/b2/plans/phase3-phase6/PHASE3_6_MASTER_PLAN.md:75:UNT_PERMISSION_CHECKLIST.md` | 不索取/不保存任何密钥；不假设已有交易授权 |
+/workspace/phase3_6/github_upload/stage/b2/plans/phase3-phase6/PHASE3_6_MASTER_PLAN.md:153:- 不索取、读取或保存助记词、私钥、API Secret、验证码。
+/workspace/phase3_6/github_upload/stage/b2/plans/phase3-phase6/PHASE3_6_MASTER_PLAN.md:181: 6 | P6-D3 账户权限清单 | 本次进行 | 无 | 同上 | 不碰任何密钥 | 撰写 |
+/workspace/phase3_6/github_upload/stage/b2/plans/phase3-phase6/INSTRUCTION_UPLOAD_PHASE3_6_20261110.txt:11:三、安全：继续使用私有仓库；不上传 real_holdings、正式数据库、SQLite 
+/workspace/phase3_6/github_upload/stage/b2/plans/phase3-phase6/INSTRUCTION_UPLOAD_PHASE3_6_20261110.txt:11:cret、验证码、账户凭证；不上传真实账户敏感快照；不修改正式分支�
+/workspace/phase3_6/github_upload/stage/b2/plans/phase3-phase6/INSTRUCTION_UPLOAD_PHASE3_6_20261110.txt:18:- 不推送 sprint 分支本身的 git 历史（本地历史未改写，仍含 real_holdings/
+/workspace/phase3_6/github_upload/stage/b2/plans/phase3-phase6/INSTRUCTION_PHASE3_6_20261110.txt:12:6. 不得索取、读取或保存助记词、私钥、API Secret、验证码。
+/workspace/phase3_6/github_upload/stage/b2/verification/bundle_object_scans/source_branch_export_phase4__incremental_3a079d7..6ca4125.bundle.txt:21:-- 树对象中出现的条目名含 real_holdings�
+/workspace/phase3_6/github_upload/stage/b2/verification/bundle_object_scans/source_branch_export_phase4__incremental_3a079d7..6ca4125.bundle.txt:22:2e8974b5a7cf4463b25935bf559776146da07ee	real_holding
+/workspace/phase3_6/github_upload/stage/b2/verification/bundle_object_scans/phase3_6_pack_20261110__02_git__phase4_incremental_3a079d7..6ca4125.bundle.txt:21:-- 树对象中出现的条目名含 real_
+/workspace/phase3_6/github_upload/stage/b2/verification/bundle_object_scans/phase3_6_pack_20261110__02_git__phase4_incremental_3a079d7..6ca4125.bundle.txt:22:2e8974b5a7cf4463b25935bf559776146da07ee	re
+/workspace/phase3_6/github_upload/stage/b2/verification/pre_upload_sensitive_scan.txt:10:送、不写正式库/账本/订单、不生成 RELEASED、不连接真实账户、不读取任何密钥、费�
+/workspace/phase3_6/github_upload/stage/b2/verification/pre_upload_sensitive_scan.txt:11:UNT_PERMISSION_CHECKLIST.md` | 不索取/不保存任何密钥；不假设已有交易授权 |
+/workspace/phase3_6/github_upload/stage/b2/verification/pre_upload_sensitive_scan.txt:12:/PHASE3_6_MASTER_PLAN.md:153:- 不索取、读取或保存助记词、私钥、API Secret、验证码。
+/workspace/phase3_6/github_upload/stage/b2/verification/pre_upload_sensitive_scan.txt:13: 6 | P6-D3 账户权限清单 | 本次进行 | 无 | 同上 | 不碰任何密钥 | 撰写 |
+/workspace/phase3_6/github_upload/stage/b2/verification/pre_upload_sensitive_scan.txt:14:N_PHASE3_6_20261110.txt:12:6. 不得索取、读取或保存助记词、私钥、API Secret、验证码。
+/workspace/phase3_6/github_upload/stage/b2/verification/pre_upload_sensitive_scan.txt:15:security_scan/secret_scan.txt:17:关键词检查：'mnemonic' 仅命中 src/live/real_trade_guard.py 中用于�
+/workspace/phase3_6/github_upload/stage/b2/verification/pre_upload_sensitive_scan.txt:16:secret_scan.txt:17:环境变量名的正则（MNEMONIC），不是密钥。包内无 *.sqlite、无 real_holdin
+/workspace/phase3_6/github_upload/stage/b2/verification/pre_upload_sensitive_scan.txt:17:UNT_PERMISSION_CHECKLIST.md` | 不索取/不保存任何密钥；不假设已有交易授权 |
+/workspace/phase3_6/github_upload/stage/b2/verification/pre_upload_sensitive_scan.txt:18:/PHASE3_6_MASTER_PLAN.md:153:- 不索取、读取或保存助记词、私钥、API Secret、验证码。
+/workspace/phase3_6/github_upload/stage/b2/verification/pre_upload_sensitive_scan.txt:19: 6 | P6-D3 账户权限清单 | 本次进行 | 无 | 同上 | 不碰任何密钥 | 撰写 |
+/workspace/phase3_6/github_upload/stage/b2/verification/pre_upload_sensitive_scan.txt:20:SE3_6_20261110.txt:11:三、安全：继续使用私有仓库；不上传 real_holdings、正式数据库、SQL
+/workspace/phase3_6/github_upload/stage/b2/verification/pre_upload_sensitive_scan.txt:21:ON_UPLOAD_PHASE3_6_20261110.txt:11:cret、验证码、账户凭证；不上传真实账户敏感快照；不修
+/workspace/phase3_6/github_upload/stage/b2/verification/pre_upload_sensitive_scan.txt:22:18:- 不推送 sprint 分支本身的 git 历史（本地历史未改写，仍含 real_holdings/
+/workspace/phase3_6/github_upload/stage/b2/verification/pre_upload_sensitive_scan.txt:23:N_PHASE3_6_20261110.txt:12:6. 不得索取、读取或保存助记词、私钥、API Secret、验证码。
+/workspace/phase3_6/github_upload/stage/b2/verification/pre_upload_sensitive_scan.txt:34:passphrase: 命中文件数 0
+/workspace/phase3_6/github_upload/stage/b2/verification/pre_upload_sensitive_scan.txt:36:mnemonic: 命中文件数 1
+/workspace/phase3_6/github_upload/stage/b2/verification/pre_upload_sensitive_scan.txt:37:seed phrase: 命中文件数 0
+/workspace/phase3_6/github_upload/stage/b2/verification/pre_upload_sensitive_scan.txt:38:助记词: 命中文件数 5
+/workspace/phase3_6/github_upload/stage/b2/verification/pre_upload_sensitive_scan.txt:39:私钥: 命中文件数 5
+/workspace/phase3_6/github_upload/stage/b2/verification/pre_upload_sensitive_scan.txt:40:密钥: 命中文件数 4
+/workspace/phase3_6/github_upload/stage/b2/verification/pre_upload_sensitive_scan.txt:41:验证码: 命中文件数 5
+/workspace/phase3_6/github_upload/stage/b2/verification/pre_upload_sensitive_scan.txt:42:密码: 命中文件数 0
+/workspace/phase3_6/github_upload/stage/b2/verification/pre_upload_sensitive_scan.txt:43:口令: 命中文件数 0
+/workspace/phase3_6/github_upload/stage/b2/verification/pre_upload_sensitive_scan.txt:44:真实持仓: 命中文件数 0
+/workspace/phase3_6/github_upload/stage/b2/verification/pre_upload_sensitive_scan.txt:45:身份证: 命中文件数 0
+/workspace/phase3_6/github_upload/stage/b2/verification/pre_upload_sensitive_scan.txt:46:银行卡: 命中文件数 0
+/workspace/phase3_6/github_upload/stage/b2/verification/pre_upload_sensitive_scan.txt:47:real_holdings: 命中文件数 2
+== [4] 正则命中按关键词统计
+PRIVATE KEY: 命中文件数 1
+ghp_: 命中文件数 1
+gho_: 命中文件数 1
+github_pat_: 命中文件数 1
+sk-[A-Za-z0-9]{20,}: 命中文件数 0
+AKIA: 命中文件数 1
+xox: 命中文件数 1
+api[_-]?secret: 命中文件数 1
+secret[_-]?key: 命中文件数 0
+passphrase: 命中文件数 2
+password\s*[=:]: 命中文件数 0
+mnemonic: 命中文件数 3
+seed phrase: 命中文件数 1
+助记词: 命中文件数 7
+私钥: 命中文件数 7
+密钥: 命中文件数 6
+验证码: 命中文件数 7
+密码: 命中文件数 2
+口令: 命中文件数 1
+真实持仓: 命中文件数 1
+身份证: 命中文件数 1
+银行卡: 命中文件数 1
+real_holdings: 命中文件数 7

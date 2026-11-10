@@ -1,0 +1,48 @@
+commit 6ca412546f2981203323d6e367927a91dc122859
+Author: quant-desk <quant-desk@local>
+Date:   2026-11-10T04:27:17Z
+
+docs(phase4): phase report (findings P4-F1..F3, verdicts)
+
+commit 4b01d8acc3b48f9cb6cba1d6c669e3d1521d452f
+Author: quant-desk <quant-desk@local>
+Date:   2026-11-10T04:13:39Z
+
+docs(phase4/P4-B7): entry criteria and Phase-3-dependent blocker list
+
+commit 924f791276c8e29cb2f5111f2c8875c319dc0972
+Author: quant-desk <quant-desk@local>
+Date:   2026-11-10T04:13:39Z
+
+docs(phase4/P4-B5): daily/weekly forward-sim report templates
+
+commit 7ae233d22fa5e1768806c4811e7f97d79a647952
+Author: quant-desk <quant-desk@local>
+Date:   2026-11-10T04:13:39Z
+
+docs(phase4/P4-B4): exception handling matrix (E01-E25) with test evidence pointers
+
+commit f6a8437065cdfe109c1673bd4854b92544a3a588
+Author: quant-desk <quant-desk@local>
+Date:   2026-11-10T04:13:39Z
+
+docs(phase4/P4-B3): daily data-integrity checks and dual-source verification design
+
+commit ff0c4c652314affb6ecf8f4f6733279ce676dc72
+Author: quant-desk <quant-desk@local>
+Date:   2026-11-10T04:13:39Z
+
+docs(phase4/P4-B2): event & ledger field spec with measured schema gap analysis
+
+commit 18618417287c666464e7f06ac983f908ff245eb3
+Author: quant-desk <quant-desk@local>
+Date:   2026-11-10T04:13:39Z
+
+docs(phase4/P4-B1): forward-simulation RUNBOOK draft (US/crypto independent, five timestamps per symbol)
+
+commit 2a653d4d623d77b211b3bbbe56b9d81b51aef686
+Author: quant-desk <quant-desk@local>
+Date:   2026-11-10T04:13:39Z
+
+test(phase4/P4-B6): synthetic stress — account isolation, idempotent replay, event integrity, crash recovery, counter-proofs (temp DBs only); P4-F2 gap as strict xfail
+

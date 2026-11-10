@@ -1,0 +1,8 @@
+/workspace/phase3_6/github_upload/stage/b2/source_branch_export_phase4/incremental_3a079d7..6ca4125.bundle is okay
+The bundle contains this ref:
+6ca412546f2981203323d6e367927a91dc122859 refs/heads/sprint/phase4-forward-sim-prep
+The bundle requires this ref:
+3a079d763d615437fdaaafcdf9956a1feaa3f8ef 
+The bundle uses this hash algorithm: sha1
+list-heads:
+6ca412546f2981203323d6e367927a91dc122859 refs/heads/sprint/phase4-forward-sim-prep

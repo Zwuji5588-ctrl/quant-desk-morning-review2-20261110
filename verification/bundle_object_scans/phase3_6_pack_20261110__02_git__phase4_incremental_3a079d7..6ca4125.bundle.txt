@@ -1,0 +1,22 @@
+== /workspace/phase3_6/github_upload/stage/b2/phase3_6_pack_20261110/02_git/phase4_incremental_3a079d7..6ca4125.bundle
+sha256 c5029bd1f97d705184aeb534da4786e592c6f1695b8f359f6d3e3ebf9640aa8d
+6ca412546f2981203323d6e367927a91dc122859 refs/heads/sprint/phase4-forward-sim-prep
+index-pack(无 fix-thin) 失败：fatal: pack has 17 unresolved deltas —— 改用 --fix-thin 需基点对象，故以来源仓库 rev-list 对象清单作对照
+rev-list --objects base..tip 对象数: 44
+-- blob 路径（rev-list）:
+reports/phase4/P4_B1_RUNBOOK.md
+reports/phase4/P4_B2_EVENT_LEDGER_SPEC.md
+reports/phase4/P4_B3_DATA_INTEGRITY.md
+reports/phase4/P4_B4_EXCEPTION_MATRIX.md
+reports/phase4/P4_B5_REPORT_TEMPLATES.md
+reports/phase4/P4_B7_ENTRY_CRITERIA_BLOCKERS.md
+reports/phase4/P4_PHASE_REPORT.md
+reports/phase4/logs/P4_B6_synthetic_stress_pytest.log
+reports/phase4/logs/P4_full_suite_pytest.log
+tests/test_phase4_synthetic_stress.py
+-- 敏感路径命中: 无
+4:51AM INF scanned ~54805 bytes (54.81 KB) in 13ms
+4:51AM INF no leaks found
+gitleaks rc=0
+-- 树对象中出现的条目名含 real_holdings（仅名称，不含内容）:
+040000 tree d2e8974b5a7cf4463b25935bf559776146da07ee	real_holdings

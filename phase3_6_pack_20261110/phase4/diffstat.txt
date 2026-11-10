@@ -1,0 +1,11 @@
+ reports/phase4/P4_B1_RUNBOOK.md                    |  71 ++++
+ reports/phase4/P4_B2_EVENT_LEDGER_SPEC.md          |  62 +++
+ reports/phase4/P4_B3_DATA_INTEGRITY.md             |  33 ++
+ reports/phase4/P4_B4_EXCEPTION_MATRIX.md           |  33 ++
+ reports/phase4/P4_B5_REPORT_TEMPLATES.md           |  65 ++++
+ reports/phase4/P4_B7_ENTRY_CRITERIA_BLOCKERS.md    |  37 ++
+ reports/phase4/P4_PHASE_REPORT.md                  |  59 +++
+ .../phase4/logs/P4_B6_synthetic_stress_pytest.log  |  33 ++
+ reports/phase4/logs/P4_full_suite_pytest.log       |  31 ++
+ tests/test_phase4_synthetic_stress.py              | 424 +++++++++++++++++++++
+ 10 files changed, 848 insertions(+)
