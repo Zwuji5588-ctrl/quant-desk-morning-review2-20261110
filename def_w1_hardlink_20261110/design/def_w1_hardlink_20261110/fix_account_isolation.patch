@@ -1,0 +1,188 @@
+diff --git a/src/paper/account_isolation.py b/src/paper/account_isolation.py
+index 7611436..92b18f8 100644
+--- a/src/paper/account_isolation.py
++++ b/src/paper/account_isolation.py
+@@ -11,6 +11,7 @@ Ambiguous historical rows abort the migration; nothing is guessed.
+ from __future__ import annotations
+ 
+ import json
++import os
+ import sqlite3
+ from pathlib import Path
+ from typing import Any, Optional
+@@ -69,26 +70,158 @@ def connection_db_path(conn: sqlite3.Connection) -> Optional[Path]:
+     return None
+ 
+ 
++# DEF-W1: identity-based protection of the official desk.sqlite.
++# A path comparison alone (resolve()) is defeated by hardlinks: a second directory entry for the same inode
++# resolves to a different path. Protection therefore compares the *file identity* (st_dev, st_ino) of every file
++# SQLite reports as open on the connection (PRAGMA database_list: main, temp-on-disk and ATTACHed databases)
++# with the identity of the official file and of its -wal / -shm sidecars. Whenever identity cannot be
++# established, the check fails closed (refuses). There is deliberately no switch, parameter or environment
++# variable that allows migrating the official database.
++_SIDECARS = ("-wal", "-shm")
++
++
++def _file_identity(path) -> tuple[int, int]:
++    st = os.stat(path)
++    return (st.st_dev, st.st_ino)
++
++
++def _official_identities() -> dict[str, Optional[tuple[int, int]]]:
++    """Identity of the official main file and its sidecars. ``None`` = does not exist.
++
++    Any error other than "does not exist" means the identity is uncertain -> OfficialDatabaseForbidden.
++    """
++    out: dict[str, Optional[tuple[int, int]]] = {}
++    for suffix in ("",) + _SIDECARS:
++        target = str(OFFICIAL_DESK_DB) + suffix
++        try:
++            out[suffix] = _file_identity(target)
++        except FileNotFoundError:
++            out[suffix] = None
++        except OSError as exc:
++            raise OfficialDatabaseForbidden(
++                f"cannot establish identity of official desk.sqlite{suffix} ({exc!r}); failing closed"
++            ) from exc
++    return out
++
++
++def _same_identity(a: Optional[tuple[int, int]], b: Optional[tuple[int, int]]) -> bool:
++    return a is not None and b is not None and a[0] == b[0] and a[1] == b[1]
++
++
++def _same_official_path(path) -> bool:
++    return Path(path).resolve() == OFFICIAL_DESK_DB.resolve()
++
++
++def _connection_db_files(conn: sqlite3.Connection) -> list[tuple[str, str]]:
++    """(schema name, file) for every on-disk database of the connection. Failure -> fail closed."""
++    try:
++        rows = conn.execute("PRAGMA database_list").fetchall()
++    except Exception as exc:  # noqa: BLE001 - any failure makes the identity uncertain
++        raise OfficialDatabaseForbidden(
++            f"cannot list databases of the connection ({exc!r}); failing closed"
++        ) from exc
++    files = []
++    for r in rows:
++        name, file = r[1], r[2]
++        if file:
++            files.append((str(name), str(file)))
++    return files
++
++
++def _process_holds_official(official: dict[str, Optional[tuple[int, int]]]) -> bool:
++    """TOCTOU mitigation: does this process hold an fd on the official inode (main/-wal/-shm)?
++
++    A connection may have opened the official inode through a path that was renamed/replaced afterwards, in which
++    case ``database_list`` no longer leads to the official file. SQLite keeps the original fd, so scanning
++    /proc/self/fd catches it. On systems without /proc this mitigation is unavailable (documented limitation).
++    """
++    targets = {v for v in official.values() if v is not None}
++    if not targets:
++        return False
++    fd_dir = "/proc/self/fd"
++    try:
++        fds = os.listdir(fd_dir)
++    except OSError:
++        return False
++    for fd in fds:
++        try:
++            ident = _file_identity(f"{fd_dir}/{fd}")
++        except OSError:
++            continue
++        if ident in targets:
++            return True
++    return False
++
++
+ def is_official_desk_db(path: Optional[Path]) -> bool:
++    """True if ``path`` is (an alias of) the official desk.sqlite; fails closed (True) when uncertain."""
+     if path is None:
+         return False
+     try:
+-        resolved = Path(path).resolve()
+-    except OSError:
++        official = _official_identities()
++    except OfficialDatabaseForbidden:
++        return True
++    if official[""] is None:
+         return False
+     try:
+-        if OFFICIAL_DESK_DB.exists() and resolved == OFFICIAL_DESK_DB.resolve():
++        if _same_official_path(path):
+             return True
++    except (OSError, RuntimeError):
++        return True
++    try:
++        ident = _file_identity(path)
++    except FileNotFoundError:
++        return False
+     except OSError:
+-        pass
+-    return False
++        return True
++    return _same_identity(ident, official[""])
+ 
+ 
+ def refuse_official_db(conn: sqlite3.Connection) -> None:
+-    path = connection_db_path(conn)
+-    if is_official_desk_db(path):
++    """Raise OfficialDatabaseForbidden if any database file of ``conn`` is (an alias of) the official desk.sqlite.
++
++    Executes exactly one SQL statement (PRAGMA database_list); everything else is file-system metadata (os.stat).
++    """
++    official = _official_identities()
++    files = _connection_db_files(conn)
++    if official[""] is None:
++        return
++    for name, file in files:
++        try:
++            ident = _file_identity(file)
++        except OSError as exc:
++            raise OfficialDatabaseForbidden(
++                f"cannot establish identity of database {name!r} ({file}): {exc!r}; failing closed"
++            ) from exc
++        try:
++            same_path = _same_official_path(file)
++        except (OSError, RuntimeError) as exc:
++            raise OfficialDatabaseForbidden(
++                f"cannot resolve database {name!r} ({file}): {exc!r}; failing closed"
++            ) from exc
++        if same_path or _same_identity(ident, official[""]):
++            raise OfficialDatabaseForbidden(
++                f"refusing to migrate or mutate official desk.sqlite (database {name!r} = {file})"
++            )
++        for suffix in _SIDECARS:
++            if official[suffix] is None:
++                continue
++            try:
++                side = _file_identity(file + suffix)
++            except FileNotFoundError:
++                continue
++            except OSError as exc:
++                raise OfficialDatabaseForbidden(
++                    f"cannot establish identity of {file}{suffix}: {exc!r}; failing closed"
++                ) from exc
++            if _same_identity(side, official[suffix]):
++                raise OfficialDatabaseForbidden(
++                    f"refusing: {file}{suffix} is the official desk.sqlite{suffix} (database {name!r})"
++                )
++    if _process_holds_official(official):
+         raise OfficialDatabaseForbidden(
+-            f"refusing to migrate or mutate official desk.sqlite ({path})"
++            "refusing: this process holds an open descriptor on the official desk.sqlite (or its sidecars); "
++            "the identity of the connection cannot be proven; failing closed"
+         )
+ 
+ 
+@@ -264,6 +397,8 @@ def migrate_account_isolation(conn: sqlite3.Connection) -> dict[str, Any]:
+         conn.execute("BEGIN IMMEDIATE")
+         started = True
+     try:
++        # DEF-W1: re-check identity while holding the write lock, before the first write (TOCTOU).
++        refuse_official_db(conn)
+         _migrate_accounts_table(conn, result)
+         _migrate_positions_table(conn, result)
+         _migrate_equity_curve(conn, result)

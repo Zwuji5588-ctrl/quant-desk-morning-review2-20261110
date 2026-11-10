@@ -1,0 +1,17 @@
+# DEF-W1 formal read-only after-check  time_utc=2026-11-10T09:36:39Z  (no DB open; sha256 of non-DB files + ls metadata)
+HEAD 7c3e4b7f86b3a1ddeea3d8718d5bb06b7f5cd853 branch master
+20 modified files: ALL OK (20)
+32 ledgers: ALL OK (32)
+registries hold/gate/ER: UNCHANGED
+4a2a2ddb2e388b51a1c4b7e48bfc960053553f66abb58e794f07ce98f3a67c19  reports/phase3k/hold_registry.jsonl
+2f3fcf5c18a24855c20b300ac699633e0b91d25055680cf42a34e4be3c1640f1  reports/phase3j/gate_registry.jsonl
+fe9bb52144be017b277db8f63737dcd4805ddfbccb3c6a9ca7f8ab81078447b0  reports/phase3k/entry_restriction_registry.jsonl
+porcelain: UNCHANGED (96 lines)
+db/ listing (size+mtime, metadata only): UNCHANGED
+total 1464
+drwxr-xr-x  2 box box    4096 2026-11-10 04:27:42.354518274 +0000 .
+drwxr-xr-x 17 box box    4096 2026-11-05 22:40:31.022661460 +0000 ..
+-rw-r--r--  1 box box 1458176 2026-11-10 04:09:05.079650554 +0000 desk.sqlite
+-rw-r--r--  1 box box   32768 2026-11-10 04:36:58.198035022 +0000 desk.sqlite-shm
+-rw-r--r--  1 box box       0 2026-11-10 04:27:42.354518274 +0000 desk.sqlite-wal
+HOLD tail state: HOLD

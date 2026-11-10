@@ -1,0 +1,1 @@
+BLOCKED pid=887164 event=open path='/workspace/quant-desk/db/desk.sqlite' argv=['/workspace/quant-desk/.venv/lib/python3.13/site-packages/pytest/__main__.py', '-rA', '-q']

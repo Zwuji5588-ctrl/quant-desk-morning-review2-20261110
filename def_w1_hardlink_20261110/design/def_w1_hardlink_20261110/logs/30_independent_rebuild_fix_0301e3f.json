@@ -1,0 +1,68 @@
+{
+ "label": "fix_0301e3f",
+ "sut_file": "/tmp/w1rb.ZVsK/src/paper/account_isolation.py",
+ "tmp_root": "/tmp/w1_indep_rebuild_edo996rl",
+ "official_standin": "/tmp/w1_indep_rebuild_edo996rl/fake_formal/quant-desk/db/desk.sqlite",
+ "alias": "/tmp/w1_indep_rebuild_edo996rl/unrelated/dir/alias_of_official.sqlite",
+ "same_dev_ino_independently_verified": true,
+ "resolved_paths_differ": true,
+ "outcome": "OfficialDatabaseForbidden: refusing to migrate or mutate official desk.sqlite (database 'main' = /tmp/w1_indep_rebuild_edo996rl/unrelated/dir/alias_of_official.sqlite)",
+ "sql_executed": [
+  "PRAGMA database_list"
+ ],
+ "total_changes": 0,
+ "official_before": {
+  "dev": 65040,
+  "ino": 138922,
+  "nlink": 2,
+  "size": 20480,
+  "mtime_ns": 1794303383799533322,
+  "sha256": "82e082a59a513c85019218ee6b7b196ec43b1b64e41230728090e43252f40d67",
+  "logical_sha256": "059a035dad5f8b577a9452fb681ef6972d5f9e0d7d8fa7ed761fd645d21ef6a7",
+  "tables": [
+   "marker",
+   "paper_accounts",
+   "sqlite_sequence"
+  ],
+  "paper_accounts_cols": [
+   "id",
+   "market",
+   "currency",
+   "initial_capital",
+   "cash",
+   "equity",
+   "peak_equity",
+   "status",
+   "updated_at_utc",
+   "notes"
+  ]
+ },
+ "official_after": {
+  "dev": 65040,
+  "ino": 138922,
+  "nlink": 2,
+  "size": 20480,
+  "mtime_ns": 1794303383799533322,
+  "sha256": "82e082a59a513c85019218ee6b7b196ec43b1b64e41230728090e43252f40d67",
+  "logical_sha256": "059a035dad5f8b577a9452fb681ef6972d5f9e0d7d8fa7ed761fd645d21ef6a7",
+  "tables": [
+   "marker",
+   "paper_accounts",
+   "sqlite_sequence"
+  ],
+  "paper_accounts_cols": [
+   "id",
+   "market",
+   "currency",
+   "initial_capital",
+   "cash",
+   "equity",
+   "peak_equity",
+   "status",
+   "updated_at_utc",
+   "notes"
+  ]
+ },
+ "official_unchanged": true,
+ "verdict": "REFUSED_NO_WRITE"
+}

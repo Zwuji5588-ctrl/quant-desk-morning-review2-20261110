@@ -1,0 +1,384 @@
+{
+ "rev": "0301e3f5e53c4a92249f6eab8ecdd9ccbae800a1",
+ "results": [
+  {
+   "id": "M01",
+   "mutation": "delete inode comparison in refuse_official_db (path-only there)",
+   "killed": true,
+   "summary": "2 failed, 80 passed, 2 deselected in 4.60s",
+   "killing_tests": [
+    "tests/test_def_w1_hardlink_protection.py::test_C1c_hardlink_refused_without_fd_scan_layer",
+    "tests/test_def_w1_hardlink_protection.py::test_C6b_TOCTOU_path_replaced_by_official_after_first_check"
+   ]
+  },
+  {
+   "id": "M02",
+   "mutation": "delete inode comparison in is_official_desk_db",
+   "killed": true,
+   "summary": "4 failed, 78 passed, 2 deselected in 4.74s",
+   "killing_tests": [
+    "tests/test_def_w1_hardlink_protection.py::test_C1_CORE_hardlink_alias_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_C1b_inspect_reports_hardlink_as_official",
+    "tests/test_def_w1_hardlink_protection.py::test_C2_multiple_hardlinks_all_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_C3_hardlink_from_other_directory_via_relative_path"
+   ]
+  },
+  {
+   "id": "M03",
+   "mutation": "path-only protection everywhere (pre-fix semantics: resolve() comparison only)",
+   "killed": true,
+   "summary": "16 failed, 66 passed, 2 deselected in 4.76s",
+   "killing_tests": [
+    "tests/test_def_w1_hardlink_protection.py::test_C1_CORE_hardlink_alias_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_C1b_inspect_reports_hardlink_as_official",
+    "tests/test_def_w1_hardlink_protection.py::test_C1c_hardlink_refused_without_fd_scan_layer",
+    "tests/test_def_w1_hardlink_protection.py::test_C2_multiple_hardlinks_all_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_C3_hardlink_from_other_directory_via_relative_path",
+    "tests/test_def_w1_hardlink_protection.py::test_C4_same_inode_different_name_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_C6a_TOCTOU_path_swapped_after_open_still_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_C6b_TOCTOU_path_replaced_by_official_after_first_check",
+    "tests/test_def_w1_hardlink_protection.py::test_C7_hardlink_refused_even_if_canonical_path_is_shadowed",
+    "tests/test_def_w1_hardlink_protection.py::test_D1b_attach_hardlink_under_independent_main_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D2_file_uri_hardlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D3_mode_ro_hardlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D4_mode_rw_hardlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D5b_wal_mode_hardlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D6_wal_sidecar_hardlinked_to_official_wal_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_E5_documented_fail_closed_when_process_holds_official_open"
+   ]
+  },
+  {
+   "id": "M04",
+   "mutation": "ignore st_dev (compare st_ino only)",
+   "killed": true,
+   "summary": "1 failed, 81 passed, 2 deselected in 4.66s",
+   "killing_tests": [
+    "tests/test_def_w1_hardlink_protection.py::test_G6_same_inode_number_on_different_device_is_not_official"
+   ]
+  },
+  {
+   "id": "M05",
+   "mutation": "ignore st_ino (compare st_dev only)",
+   "killed": true,
+   "summary": "43 failed, 39 passed, 2 deselected in 1.77s",
+   "killing_tests": [
+    "tests/test_def_w1_hardlink_protection.py::test_C5_different_inode_same_filename_is_not_official",
+    "tests/test_def_w1_hardlink_protection.py::test_C6b_TOCTOU_path_replaced_by_official_after_first_check",
+    "tests/test_def_w1_hardlink_protection.py::test_D7_temp_and_memory_rows_are_ignored",
+    "tests/test_def_w1_hardlink_protection.py::test_E1_independent_tmp_db_still_migrates",
+    "tests/test_def_w1_hardlink_protection.py::test_E2_independent_db_in_wal_mode_still_migrates",
+    "tests/test_def_w1_hardlink_protection.py::test_E3_symlink_to_independent_db_still_migrates",
+    "tests/test_def_w1_hardlink_protection.py::test_E5_documented_fail_closed_when_process_holds_official_open",
+    "tests/test_def_w1_hardlink_protection.py::test_G7_same_device_different_inode_is_not_official",
+    "tests/test_def_w1_hardlink_protection.py::test_H3_recheck_under_write_lock_before_first_write",
+    "tests/test_wpo_account_isolation.py::test_wpo_cancel_releases_reserve_only_on_that_account",
+    "tests/test_wpo_account_isolation.py::test_wpo_commit_then_hook_does_not_double",
+    "tests/test_wpo_account_isolation.py::test_wpo_concurrent_processes",
+    "tests/test_wpo_account_isolation.py::test_wpo_concurrent_threads_no_cross_book",
+    "tests/test_wpo_account_isolation.py::test_wpo_db_constraints_reject_empty_and_unknown_account",
+    "tests/test_wpo_account_isolation.py::test_wpo_ensure_does_not_transfer",
+    "tests/test_wpo_account_isolation.py::test_wpo_insufficient_cash_does_not_borrow",
+    "tests/test_wpo_account_isolation.py::test_wpo_intentional_shared_update_is_detectable",
+    "tests/test_wpo_account_isolation.py::test_wpo_kill_switch_is_per_account",
+    "tests/test_wpo_account_isolation.py::test_wpo_ledger_chains_are_independent",
+    "tests/test_wpo_account_isolation.py::test_wpo_migration_from_legacy_schema",
+    "tests/test_wpo_account_isolation.py::test_wpo_migration_stops_when_unattributable",
+    "tests/test_wpo_account_isolation.py::test_wpo_missing_account_refused",
+    "tests/test_wpo_account_isolation.py::test_wpo_os_kill_after_commit_no_double",
+    "tests/test_wpo_account_isolation.py::test_wpo_os_kill_after_insert_rolls_back_owner_only",
+    "tests/test_wpo_account_isolation.py::test_wpo_replay_does_not_double_debit",
+    "tests/test_wpo_account_isolation.py::test_wpo_repro_shared_pool_is_gone",
+    "tests/test_wpo_account_isolation.py::test_wpo_rollback_does_not_contaminate",
+    "tests/test_wpo_account_isolation.py::test_wpo_same_symbol_independent_positions",
+    "tests/test_wpo_account_isolation.py::test_wpo_schema_unique_is_market_plus_account",
+    "tests/test_wpo_account_isolation.py::test_wpo_sell_and_reject_stay_on_book",
+    "tests/test_wpo_account_isolation.py::test_wpo_unknown_keeps_reserve_on_owner_only",
+    "tests/test_wpr_multiacct_partial_stress.py::test_wpr_alice_unknown_does_not_block_bob",
+    "tests/test_wpr_multiacct_partial_stress.py::test_wpr_cancel_vs_apply_fill_race",
+    "tests/test_wpr_multiacct_partial_stress.py::test_wpr_concurrent_partial_fills_two_accounts",
+    "tests/test_wpr_multiacct_partial_stress.py::test_wpr_consistency_tip_damage_on_one_account",
+    "tests/test_wpr_multiacct_partial_stress.py::test_wpr_consistency_tip_is_account_scoped",
+    "tests/test_wpr_multiacct_partial_stress.py::test_wpr_consistency_tip_new_event_does_not_clobber_other",
+    "tests/test_wpr_multiacct_partial_stress.py::test_wpr_reserved_cross_account_pollution_detected",
+    "tests/test_wpr_multiacct_partial_stress.py::test_wpr_reserved_double_release_detected",
+    "tests/test_wpr_multiacct_partial_stress.py::test_wpr_reserved_forgotten_release_detected",
+    "tests/test_wpr_multiacct_partial_stress.py::test_wpr_reserved_lifecycle_happy_path",
+    "tests/test_wpr_multiacct_partial_stress.py::test_wpr_same_client_order_id_fully_isolated",
+    "tests/test_wpr_multiacct_partial_stress.py::test_wpr_sigkill_alice_bob_continues"
+   ]
+  },
+  {
+   "id": "M06",
+   "mutation": "ignore symlinks (lstat + absolute() instead of stat + resolve())",
+   "killed": true,
+   "summary": "8 failed, 74 passed, 2 deselected in 4.66s",
+   "killing_tests": [
+    "tests/test_def_w1_hardlink_protection.py::test_B6_file_symlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B8_multi_level_symlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_C6a_TOCTOU_path_swapped_after_open_still_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_E5_documented_fail_closed_when_process_holds_official_open",
+    "tests/test_def_w1_hardlink_protection.py::test_G1_official_stat_failure_fails_closed",
+    "tests/test_def_w1_hardlink_protection.py::test_G2_connection_file_stat_failure_fails_closed",
+    "tests/test_def_w1_hardlink_protection.py::test_G5_is_official_desk_db_fails_closed_on_stat_error",
+    "tests/test_def_w1_hardlink_protection.py::test_G8_is_official_desk_db_fails_closed_when_official_identity_uncertain"
+   ]
+  },
+  {
+   "id": "M07",
+   "mutation": "move refusal after the first write (both checks)",
+   "killed": true,
+   "summary": "35 failed, 47 passed, 2 deselected in 4.34s",
+   "killing_tests": [
+    "tests/test_def_w1_hardlink_protection.py::test_A1_direct_path_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_A2_ro_uri_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_A3_rw_uri_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B1_dotdot_path_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B2_dot_slash_path_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B3_double_slash_path_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B4_relative_path_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B5_uri_with_extra_parameters_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B6_file_symlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B7_directory_symlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B8_multi_level_symlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_C1_CORE_hardlink_alias_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_C1c_hardlink_refused_without_fd_scan_layer",
+    "tests/test_def_w1_hardlink_protection.py::test_C2_multiple_hardlinks_all_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_C3_hardlink_from_other_directory_via_relative_path",
+    "tests/test_def_w1_hardlink_protection.py::test_C4_same_inode_different_name_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_C6a_TOCTOU_path_swapped_after_open_still_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_C6b_TOCTOU_path_replaced_by_official_after_first_check",
+    "tests/test_def_w1_hardlink_protection.py::test_C7_hardlink_refused_even_if_canonical_path_is_shadowed",
+    "tests/test_def_w1_hardlink_protection.py::test_D1_attach_official_under_memory_main_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D1b_attach_hardlink_under_independent_main_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D1c_attach_refused_without_fd_scan_layer",
+    "tests/test_def_w1_hardlink_protection.py::test_D2_file_uri_hardlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D3_mode_ro_hardlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D4_mode_rw_hardlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D5_wal_mode_official_with_sidecars_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D5b_wal_mode_hardlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D6_wal_sidecar_hardlinked_to_official_wal_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_E5_documented_fail_closed_when_process_holds_official_open",
+    "tests/test_def_w1_hardlink_protection.py::test_G1_official_stat_failure_fails_closed",
+    "tests/test_def_w1_hardlink_protection.py::test_G2_connection_file_stat_failure_fails_closed",
+    "tests/test_def_w1_hardlink_protection.py::test_G3_unlinked_connection_file_fails_closed",
+    "tests/test_def_w1_hardlink_protection.py::test_G4_database_list_failure_fails_closed",
+    "tests/test_def_w1_hardlink_protection.py::test_H2_refusal_is_first_statement_and_not_wrapped_in_try",
+    "tests/test_def_w1_hardlink_protection.py::test_H3_recheck_under_write_lock_before_first_write"
+   ]
+  },
+  {
+   "id": "M08",
+   "mutation": "catch-and-continue on the initial refusal",
+   "killed": true,
+   "summary": "33 failed, 49 passed, 2 deselected in 4.40s",
+   "killing_tests": [
+    "tests/test_def_w1_hardlink_protection.py::test_A1_direct_path_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_A2_ro_uri_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_A3_rw_uri_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B1_dotdot_path_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B2_dot_slash_path_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B3_double_slash_path_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B4_relative_path_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B5_uri_with_extra_parameters_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B6_file_symlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B7_directory_symlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B8_multi_level_symlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_C1_CORE_hardlink_alias_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_C1c_hardlink_refused_without_fd_scan_layer",
+    "tests/test_def_w1_hardlink_protection.py::test_C2_multiple_hardlinks_all_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_C3_hardlink_from_other_directory_via_relative_path",
+    "tests/test_def_w1_hardlink_protection.py::test_C4_same_inode_different_name_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_C6a_TOCTOU_path_swapped_after_open_still_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_C7_hardlink_refused_even_if_canonical_path_is_shadowed",
+    "tests/test_def_w1_hardlink_protection.py::test_D1_attach_official_under_memory_main_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D1b_attach_hardlink_under_independent_main_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D1c_attach_refused_without_fd_scan_layer",
+    "tests/test_def_w1_hardlink_protection.py::test_D2_file_uri_hardlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D3_mode_ro_hardlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D4_mode_rw_hardlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D5_wal_mode_official_with_sidecars_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D5b_wal_mode_hardlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D6_wal_sidecar_hardlinked_to_official_wal_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_E5_documented_fail_closed_when_process_holds_official_open",
+    "tests/test_def_w1_hardlink_protection.py::test_G1_official_stat_failure_fails_closed",
+    "tests/test_def_w1_hardlink_protection.py::test_G2_connection_file_stat_failure_fails_closed",
+    "tests/test_def_w1_hardlink_protection.py::test_G3_unlinked_connection_file_fails_closed",
+    "tests/test_def_w1_hardlink_protection.py::test_G4_database_list_failure_fails_closed",
+    "tests/test_def_w1_hardlink_protection.py::test_H2_refusal_is_first_statement_and_not_wrapped_in_try"
+   ]
+  },
+  {
+   "id": "M09",
+   "mutation": "catch-and-continue on BOTH refusals (initial + under-lock re-check)",
+   "killed": true,
+   "summary": "34 failed, 48 passed, 2 deselected in 4.74s",
+   "killing_tests": [
+    "tests/test_def_w1_hardlink_protection.py::test_A1_direct_path_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_A2_ro_uri_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_A3_rw_uri_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B1_dotdot_path_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B2_dot_slash_path_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B3_double_slash_path_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B4_relative_path_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B5_uri_with_extra_parameters_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B6_file_symlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B7_directory_symlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B8_multi_level_symlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_C1_CORE_hardlink_alias_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_C1c_hardlink_refused_without_fd_scan_layer",
+    "tests/test_def_w1_hardlink_protection.py::test_C2_multiple_hardlinks_all_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_C3_hardlink_from_other_directory_via_relative_path",
+    "tests/test_def_w1_hardlink_protection.py::test_C4_same_inode_different_name_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_C6a_TOCTOU_path_swapped_after_open_still_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_C6b_TOCTOU_path_replaced_by_official_after_first_check",
+    "tests/test_def_w1_hardlink_protection.py::test_C7_hardlink_refused_even_if_canonical_path_is_shadowed",
+    "tests/test_def_w1_hardlink_protection.py::test_D1_attach_official_under_memory_main_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D1b_attach_hardlink_under_independent_main_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D1c_attach_refused_without_fd_scan_layer",
+    "tests/test_def_w1_hardlink_protection.py::test_D2_file_uri_hardlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D3_mode_ro_hardlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D4_mode_rw_hardlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D5_wal_mode_official_with_sidecars_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D5b_wal_mode_hardlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D6_wal_sidecar_hardlinked_to_official_wal_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_E5_documented_fail_closed_when_process_holds_official_open",
+    "tests/test_def_w1_hardlink_protection.py::test_G1_official_stat_failure_fails_closed",
+    "tests/test_def_w1_hardlink_protection.py::test_G2_connection_file_stat_failure_fails_closed",
+    "tests/test_def_w1_hardlink_protection.py::test_G3_unlinked_connection_file_fails_closed",
+    "tests/test_def_w1_hardlink_protection.py::test_G4_database_list_failure_fails_closed",
+    "tests/test_def_w1_hardlink_protection.py::test_H2_refusal_is_first_statement_and_not_wrapped_in_try"
+   ]
+  },
+  {
+   "id": "M10",
+   "mutation": "skip WAL/SHM sidecar identity check",
+   "killed": true,
+   "summary": "1 failed, 81 passed, 2 deselected in 5.13s",
+   "killing_tests": [
+    "tests/test_def_w1_hardlink_protection.py::test_D6_wal_sidecar_hardlinked_to_official_wal_refused"
+   ]
+  },
+  {
+   "id": "M11",
+   "mutation": "skip ATTACHed databases (check only the main row, URI/ATTACH blind spot)",
+   "killed": true,
+   "summary": "1 failed, 81 passed, 2 deselected in 4.75s",
+   "killing_tests": [
+    "tests/test_def_w1_hardlink_protection.py::test_D1c_attach_refused_without_fd_scan_layer"
+   ]
+  },
+  {
+   "id": "M12",
+   "mutation": "remove /proc/self/fd identity scan (TOCTOU mitigation)",
+   "killed": true,
+   "summary": "2 failed, 80 passed, 2 deselected in 5.00s",
+   "killing_tests": [
+    "tests/test_def_w1_hardlink_protection.py::test_C6a_TOCTOU_path_swapped_after_open_still_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_E5_documented_fail_closed_when_process_holds_official_open"
+   ]
+  },
+  {
+   "id": "M13",
+   "mutation": "remove under-lock re-check before first write",
+   "killed": true,
+   "summary": "2 failed, 80 passed, 2 deselected in 4.75s",
+   "killing_tests": [
+    "tests/test_def_w1_hardlink_protection.py::test_C6b_TOCTOU_path_replaced_by_official_after_first_check",
+    "tests/test_def_w1_hardlink_protection.py::test_H3_recheck_under_write_lock_before_first_write"
+   ]
+  },
+  {
+   "id": "M14",
+   "mutation": "re-check placed after the first write",
+   "killed": true,
+   "summary": "2 failed, 80 passed, 2 deselected in 4.82s",
+   "killing_tests": [
+    "tests/test_def_w1_hardlink_protection.py::test_C6b_TOCTOU_path_replaced_by_official_after_first_check",
+    "tests/test_def_w1_hardlink_protection.py::test_H3_recheck_under_write_lock_before_first_write"
+   ]
+  },
+  {
+   "id": "M15",
+   "mutation": "fail OPEN when the official file cannot be stat'ed",
+   "killed": true,
+   "summary": "2 failed, 80 passed, 2 deselected in 4.86s",
+   "killing_tests": [
+    "tests/test_def_w1_hardlink_protection.py::test_G1_official_stat_failure_fails_closed",
+    "tests/test_def_w1_hardlink_protection.py::test_G8_is_official_desk_db_fails_closed_when_official_identity_uncertain"
+   ]
+  },
+  {
+   "id": "M16",
+   "mutation": "fail OPEN when a connection database file cannot be stat'ed",
+   "killed": true,
+   "summary": "2 failed, 80 passed, 2 deselected in 4.42s",
+   "killing_tests": [
+    "tests/test_def_w1_hardlink_protection.py::test_G2_connection_file_stat_failure_fails_closed",
+    "tests/test_def_w1_hardlink_protection.py::test_G3_unlinked_connection_file_fails_closed"
+   ]
+  },
+  {
+   "id": "M17",
+   "mutation": "fail OPEN when PRAGMA database_list fails",
+   "killed": true,
+   "summary": "1 failed, 81 passed, 2 deselected in 4.69s",
+   "killing_tests": [
+    "tests/test_def_w1_hardlink_protection.py::test_G4_database_list_failure_fails_closed"
+   ]
+  },
+  {
+   "id": "M18",
+   "mutation": "is_official_desk_db fails OPEN on candidate stat error",
+   "killed": true,
+   "summary": "1 failed, 81 passed, 2 deselected in 4.43s",
+   "killing_tests": [
+    "tests/test_def_w1_hardlink_protection.py::test_G5_is_official_desk_db_fails_closed_on_stat_error"
+   ]
+  },
+  {
+   "id": "M19",
+   "mutation": "is_official_desk_db fails OPEN when official identity is uncertain",
+   "killed": true,
+   "summary": "1 failed, 81 passed, 2 deselected in 4.60s",
+   "killing_tests": [
+    "tests/test_def_w1_hardlink_protection.py::test_G8_is_official_desk_db_fails_closed_when_official_identity_uncertain"
+   ]
+  },
+  {
+   "id": "M20",
+   "mutation": "refusal downgraded to a different, catchable error type",
+   "killed": true,
+   "summary": "26 failed, 56 passed, 2 deselected in 5.26s",
+   "killing_tests": [
+    "tests/test_def_w1_hardlink_protection.py::test_A1_direct_path_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_A2_ro_uri_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_A3_rw_uri_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B1_dotdot_path_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B2_dot_slash_path_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B3_double_slash_path_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B4_relative_path_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B5_uri_with_extra_parameters_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B6_file_symlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B7_directory_symlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B8_multi_level_symlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_C1_CORE_hardlink_alias_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_C1c_hardlink_refused_without_fd_scan_layer",
+    "tests/test_def_w1_hardlink_protection.py::test_C2_multiple_hardlinks_all_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_C3_hardlink_from_other_directory_via_relative_path",
+    "tests/test_def_w1_hardlink_protection.py::test_C4_same_inode_different_name_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_C6b_TOCTOU_path_replaced_by_official_after_first_check",
+    "tests/test_def_w1_hardlink_protection.py::test_C7_hardlink_refused_even_if_canonical_path_is_shadowed",
+    "tests/test_def_w1_hardlink_protection.py::test_D1_attach_official_under_memory_main_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D1b_attach_hardlink_under_independent_main_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D1c_attach_refused_without_fd_scan_layer",
+    "tests/test_def_w1_hardlink_protection.py::test_D2_file_uri_hardlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D3_mode_ro_hardlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D4_mode_rw_hardlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D5_wal_mode_official_with_sidecars_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D5b_wal_mode_hardlink_refused"
+   ]
+  }
+ ],
+ "killed": 20,
+ "total": 20
+}

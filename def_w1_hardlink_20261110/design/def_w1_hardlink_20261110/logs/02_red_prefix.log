@@ -1,0 +1,745 @@
+### DEF-W1 RED: final new tests (0301e3f5e53c4a92249f6eab8ecdd9ccbae800a1) overlaid on pre-fix production code (7ea016c = 5c8b7eb src) | archive=7ea016c7f0193f1a6e0fa7bfc49921cefbc0df9f overlays=[0301e3f5e53c4a92249f6eab8ecdd9ccbae800a1:tests/test_def_w1_hardlink_protection.py] tmp=/tmp/p3_7ea016c.hl2c
+### 命令: /workspace/quant-desk/.venv/bin/python -m pytest -rA -q tests/test_def_w1_hardlink_protection.py -p no:cacheprovider
+### 工作目录: /tmp/p3_7ea016c.hl2c
+### 环境: PYTHONDONTWRITEBYTECODE=1 GIT_DIR=/workspace/quant-desk/.git
+### 开始(UTC): 2026-11-10T09:33:44.168Z
+### ---- 原始输出（未过滤）----
+............FFFFF.FFFFFFFF.FF.....FFFFFF....FFFF                         [100%]
+=================================== FAILURES ===================================
+_____________________ test_C1_CORE_hardlink_alias_refused ______________________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-732/test_C1_CORE_hardlink_alias_re0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-732/test_C1_CORE_hardlink_alias_re0')
+
+    def test_C1_CORE_hardlink_alias_refused(official, tmp_path):
+        h = tmp_path / "alias/desk_alias.sqlite"; h.parent.mkdir()
+        os.link(official, h)
+        assert (os.stat(h).st_dev, os.stat(h).st_ino) == (os.stat(official).st_dev, os.stat(official).st_ino)
+        assert os.path.realpath(h) != os.path.realpath(official)
+>       assert AI.is_official_desk_db(h) is True
+E       AssertionError: assert False is True
+E        +  where False = <function is_official_desk_db at 0x7fea19896ca0>(PosixPath('/tmp/pytest-of-box/pytest-732/test_C1_CORE_hardlink_alias_re0/alias/desk_alias.sqlite'))
+E        +    where <function is_official_desk_db at 0x7fea19896ca0> = AI.is_official_desk_db
+
+tests/test_def_w1_hardlink_protection.py:255: AssertionError
+________________ test_C1b_inspect_reports_hardlink_as_official _________________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-732/test_C1b_inspect_reports_hardl0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-732/test_C1b_inspect_reports_hardl0')
+
+    def test_C1b_inspect_reports_hardlink_as_official(official, tmp_path):
+        h = tmp_path / "alias2.sqlite"; os.link(official, h)
+        c = sqlite3.connect(f"file:{h}?mode=ro", uri=True)
+        try:
+>           assert AI.inspect_account_isolation(c)["official"] is True
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_def_w1_hardlink_protection.py:263: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7fea19cf3790>
+
+    def inspect_account_isolation(conn: sqlite3.Connection) -> dict[str, Any]:
+        issues: list[str] = []
+        report: dict[str, Any] = {"issues": issues, "can_migrate": True, "official": False}
+        path = connection_db_path(conn)
+        report["db_path"] = str(path) if path else ""
+        if is_official_desk_db(path):
+            report["official"] = True
+            report["can_migrate"] = False
+            issues.append("official_desk_sqlite")
+            return report
+        if not table_exists(conn, "paper_accounts"):
+            report["can_migrate"] = False
+            issues.append("no_paper_accounts")
+            return report
+    
+        acct_cols = cols_of(conn, "paper_accounts")
+        report["account_columns"] = sorted(acct_cols)
+>       rows = [dict(r) for r in conn.execute("SELECT * FROM paper_accounts").fetchall()]
+                ^^^^^^^
+E       TypeError: cannot convert dictionary update sequence element #0 to a sequence
+
+src/paper/account_isolation.py:151: TypeError
+____________________ test_C2_multiple_hardlinks_all_refused ____________________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-732/test_C2_multiple_hardlinks_all0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-732/test_C2_multiple_hardlinks_all0')
+
+    def test_C2_multiple_hardlinks_all_refused(official, tmp_path):
+        links = []
+        for i in range(3):
+            h = tmp_path / f"multi/h{i}.sqlite"; h.parent.mkdir(exist_ok=True)
+            os.link(official if i == 0 else links[-1], h)
+            links.append(h)
+        assert os.stat(official).st_nlink == 4
+        for h in links:
+>           assert AI.is_official_desk_db(h) is True
+E           AssertionError: assert False is True
+E            +  where False = <function is_official_desk_db at 0x7fea19896ca0>(PosixPath('/tmp/pytest-of-box/pytest-732/test_C2_multiple_hardlinks_all0/multi/h0.sqlite'))
+E            +    where <function is_official_desk_db at 0x7fea19896ca0> = AI.is_official_desk_db
+
+tests/test_def_w1_hardlink_protection.py:276: AssertionError
+___________ test_C3_hardlink_from_other_directory_via_relative_path ____________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-732/test_C3_hardlink_from_other_di0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-732/test_C3_hardlink_from_other_di0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fea19952780>
+
+    def test_C3_hardlink_from_other_directory_via_relative_path(official, tmp_path, monkeypatch):
+        other = tmp_path / "other_dir/nested"; other.mkdir(parents=True)
+        os.link(official, other / "x.sqlite")
+        monkeypatch.chdir(other)
+>       assert AI.is_official_desk_db("x.sqlite") is True
+E       AssertionError: assert False is True
+E        +  where False = <function is_official_desk_db at 0x7fea19896ca0>('x.sqlite')
+E        +    where <function is_official_desk_db at 0x7fea19896ca0> = AI.is_official_desk_db
+
+/tmp/p3_7ea016c.hl2c/tests/test_def_w1_hardlink_protection.py:284: AssertionError
+__________________ test_C4_same_inode_different_name_refused ___________________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-732/test_C4_same_inode_different_n0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-732/test_C4_same_inode_different_n0')
+
+    def test_C4_same_inode_different_name_refused(official, tmp_path):
+        h = tmp_path / "renamed/work_copy.db"; h.parent.mkdir()
+        os.link(official, h)
+        assert os.path.samefile(h, official)
+>       assert_refused_without_write(sqlite3.connect(f"file:{h}?mode=rw", uri=True), official)
+
+tests/test_def_w1_hardlink_protection.py:292: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7fea19988e50>
+target = PosixPath('/tmp/pytest-of-box/pytest-732/test_C4_same_inode_different_n0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+files = ('',), logical_check = True
+
+    def assert_refused_without_write(conn, target, files=("",), logical_check=True):
+        """F 组：拒绝 + 无写 + total_changes 不变 + 文件/逻辑/元数据/身份不变 + 无部分迁移。"""
+        before = snap(target, files, logical_check)
+        out, stmts, dchanges = attempt(conn)
+        conn.close()
+        after = snap(target, files, logical_check)
+>       assert out == "OfficialDatabaseForbidden", (out, stmts)
+E       AssertionError: ('ok', ['PRAGMA database_list', 'PRAGMA database_list', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='pape...s)', 'SELECT * FROM paper_accounts', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_positions'", ...])
+E       assert 'ok' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + ok
+
+tests/test_def_w1_hardlink_protection.py:161: AssertionError
+____________ test_C6a_TOCTOU_path_swapped_after_open_still_refused _____________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-732/test_C6a_TOCTOU_path_swapped_a0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-732/test_C6a_TOCTOU_path_swapped_a0')
+
+    def test_C6a_TOCTOU_path_swapped_after_open_still_refused(official, tmp_path):
+        """连接打开的是官方 inode 的硬链接，随后路径被换成独立库：database_list 指向的路径现在 stat 到独立 inode，
+        但本进程仍持有官方 inode 的 fd → 必须拒绝（/proc/self/fd 身份扫描）。"""
+        p = tmp_path / "race/target.sqlite"; p.parent.mkdir()
+        os.link(official, p)
+        c = sqlite3.connect(p)
+        c.execute("SELECT count(*) FROM paper_accounts").fetchone()  # 确保真正打开文件
+        os.rename(p, tmp_path / "race/moved_away.sqlite")
+        build_db(p)
+        assert not os.path.samefile(p, official)
+>       assert_refused_without_write(c, official)
+
+tests/test_def_w1_hardlink_protection.py:316: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7fea19989990>
+target = PosixPath('/tmp/pytest-of-box/pytest-732/test_C6a_TOCTOU_path_swapped_a0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+files = ('',), logical_check = True
+
+    def assert_refused_without_write(conn, target, files=("",), logical_check=True):
+        """F 组：拒绝 + 无写 + total_changes 不变 + 文件/逻辑/元数据/身份不变 + 无部分迁移。"""
+        before = snap(target, files, logical_check)
+        out, stmts, dchanges = attempt(conn)
+        conn.close()
+        after = snap(target, files, logical_check)
+>       assert out == "OfficialDatabaseForbidden", (out, stmts)
+E       AssertionError: ('OperationalError', ['PRAGMA database_list', 'PRAGMA database_list', "SELECT 1 FROM sqlite_master WHERE type='table' ...s)', 'SELECT * FROM paper_accounts', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_positions'", ...])
+E       assert 'OperationalError' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + OperationalError
+
+tests/test_def_w1_hardlink_protection.py:161: AssertionError
+_________ test_C6b_TOCTOU_path_replaced_by_official_after_first_check __________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-732/test_C6b_TOCTOU_path_replaced_0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-732/test_C6b_TOCTOU_path_replaced_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fea19a80250>
+
+    def test_C6b_TOCTOU_path_replaced_by_official_after_first_check(official, tmp_path, monkeypatch):
+        """首次检查与预检时是独立库；预检之后、BEGIN IMMEDIATE 之前路径被替换为官方 inode 的硬链接。SQLite 写入仍落在已打开的独立 inode 上，
+        且锁内复核按 database_list 路径重新识别 → 必须拒绝（回滚），官方替身在 SHA/逻辑/身份上不变。"""
+        p = build_db(tmp_path / "race2/target.sqlite")
+        c = sqlite3.connect(p)
+        c.execute("SELECT count(*) FROM paper_accounts").fetchone()
+        real_inspect = AI.inspect_account_isolation
+        calls = {"n": 0}
+    
+        def inspect_then_swap(conn):
+            rep = real_inspect(conn)   # 预检时目标仍是独立库（未被识别为官方）
+            calls["n"] += 1
+            os.rename(p, tmp_path / "race2/independent_moved.sqlite")
+            os.link(official, p)       # 预检之后、写锁之前：路径被换成官方 inode
+            return rep
+    
+        monkeypatch.setattr(AI, "inspect_account_isolation", inspect_then_swap)
+        before = snap(official)
+        out, stmts, _ = attempt(c); c.close()
+        assert snap(official) == before
+>       assert out == "OfficialDatabaseForbidden", out
+E       AssertionError: OperationalError
+E       assert 'OperationalError' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + OperationalError
+
+tests/test_def_w1_hardlink_protection.py:339: AssertionError
+_________ test_C7_hardlink_refused_even_if_canonical_path_is_shadowed __________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-732/test_C7_hardlink_refused_even_0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-732/test_C7_hardlink_refused_even_0')
+
+    def test_C7_hardlink_refused_even_if_canonical_path_is_shadowed(official, tmp_path):
+        """官方替身路径本身保持不变，别名在完全不同的目录树下（模拟 bind/复制目录场景的可测近似）。"""
+        far = tmp_path / "a/b/c/d/e"; far.mkdir(parents=True)
+        os.link(official, far / "desk.sqlite")
+>       assert_refused_without_write(sqlite3.connect(far / "desk.sqlite"), official)
+
+tests/test_def_w1_hardlink_protection.py:349: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7fea19cf3010>
+target = PosixPath('/tmp/pytest-of-box/pytest-732/test_C7_hardlink_refused_even_0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+files = ('',), logical_check = True
+
+    def assert_refused_without_write(conn, target, files=("",), logical_check=True):
+        """F 组：拒绝 + 无写 + total_changes 不变 + 文件/逻辑/元数据/身份不变 + 无部分迁移。"""
+        before = snap(target, files, logical_check)
+        out, stmts, dchanges = attempt(conn)
+        conn.close()
+        after = snap(target, files, logical_check)
+>       assert out == "OfficialDatabaseForbidden", (out, stmts)
+E       AssertionError: ('ok', ['PRAGMA database_list', 'PRAGMA database_list', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='pape...s)', 'SELECT * FROM paper_accounts', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_positions'", ...])
+E       assert 'ok' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + ok
+
+tests/test_def_w1_hardlink_protection.py:161: AssertionError
+______________ test_D1_attach_official_under_memory_main_refused _______________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-732/test_D1_attach_official_under_0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+
+    def test_D1_attach_official_under_memory_main_refused(official):
+        c = sqlite3.connect(":memory:")
+        c.execute("ATTACH DATABASE ? AS off", (str(official),))
+>       assert_refused_without_write(c, official)
+
+tests/test_def_w1_hardlink_protection.py:356: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7fea1998a200>
+target = PosixPath('/tmp/pytest-of-box/pytest-732/test_D1_attach_official_under_0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+files = ('',), logical_check = True
+
+    def assert_refused_without_write(conn, target, files=("",), logical_check=True):
+        """F 组：拒绝 + 无写 + total_changes 不变 + 文件/逻辑/元数据/身份不变 + 无部分迁移。"""
+        before = snap(target, files, logical_check)
+        out, stmts, dchanges = attempt(conn)
+        conn.close()
+        after = snap(target, files, logical_check)
+>       assert out == "OfficialDatabaseForbidden", (out, stmts)
+E       AssertionError: ('IsolationMigrationBlocked', ['PRAGMA database_list', 'PRAGMA database_list', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_accounts'"])
+E       assert 'IsolationMigrationBlocked' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + IsolationMigrationBlocked
+
+tests/test_def_w1_hardlink_protection.py:161: AssertionError
+___________ test_D1b_attach_hardlink_under_independent_main_refused ____________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-732/test_D1b_attach_hardlink_under0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-732/test_D1b_attach_hardlink_under0')
+
+    def test_D1b_attach_hardlink_under_independent_main_refused(official, tmp_path):
+        main = build_db(tmp_path / "main_indep.sqlite")
+        h = tmp_path / "att_alias.sqlite"; os.link(official, h)
+        c = sqlite3.connect(main)
+        c.execute("ATTACH DATABASE ? AS x", (str(h),))
+        main_before = snap(main)
+>       assert_refused_without_write(c, official)
+
+tests/test_def_w1_hardlink_protection.py:365: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7fea19988f40>
+target = PosixPath('/tmp/pytest-of-box/pytest-732/test_D1b_attach_hardlink_under0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+files = ('',), logical_check = True
+
+    def assert_refused_without_write(conn, target, files=("",), logical_check=True):
+        """F 组：拒绝 + 无写 + total_changes 不变 + 文件/逻辑/元数据/身份不变 + 无部分迁移。"""
+        before = snap(target, files, logical_check)
+        out, stmts, dchanges = attempt(conn)
+        conn.close()
+        after = snap(target, files, logical_check)
+>       assert out == "OfficialDatabaseForbidden", (out, stmts)
+E       AssertionError: ('ok', ['PRAGMA database_list', 'PRAGMA database_list', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='pape...s)', 'SELECT * FROM paper_accounts', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_positions'", ...])
+E       assert 'ok' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + ok
+
+tests/test_def_w1_hardlink_protection.py:161: AssertionError
+______________________ test_D2_file_uri_hardlink_refused _______________________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-732/test_D2_file_uri_hardlink_refu0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-732/test_D2_file_uri_hardlink_refu0')
+
+    def test_D2_file_uri_hardlink_refused(official, tmp_path):
+        h = tmp_path / "uri_alias.sqlite"; os.link(official, h)
+>       assert_refused_without_write(sqlite3.connect(f"file:{h}", uri=True), official)
+
+tests/test_def_w1_hardlink_protection.py:371: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7fea199888b0>
+target = PosixPath('/tmp/pytest-of-box/pytest-732/test_D2_file_uri_hardlink_refu0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+files = ('',), logical_check = True
+
+    def assert_refused_without_write(conn, target, files=("",), logical_check=True):
+        """F 组：拒绝 + 无写 + total_changes 不变 + 文件/逻辑/元数据/身份不变 + 无部分迁移。"""
+        before = snap(target, files, logical_check)
+        out, stmts, dchanges = attempt(conn)
+        conn.close()
+        after = snap(target, files, logical_check)
+>       assert out == "OfficialDatabaseForbidden", (out, stmts)
+E       AssertionError: ('ok', ['PRAGMA database_list', 'PRAGMA database_list', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='pape...s)', 'SELECT * FROM paper_accounts', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_positions'", ...])
+E       assert 'ok' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + ok
+
+tests/test_def_w1_hardlink_protection.py:161: AssertionError
+_______________________ test_D3_mode_ro_hardlink_refused _______________________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-732/test_D3_mode_ro_hardlink_refus0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-732/test_D3_mode_ro_hardlink_refus0')
+
+    def test_D3_mode_ro_hardlink_refused(official, tmp_path):
+        h = tmp_path / "ro_alias.sqlite"; os.link(official, h)
+>       assert_refused_without_write(sqlite3.connect(f"file:{h}?mode=ro", uri=True), official)
+
+tests/test_def_w1_hardlink_protection.py:376: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7fea1998a5c0>
+target = PosixPath('/tmp/pytest-of-box/pytest-732/test_D3_mode_ro_hardlink_refus0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+files = ('',), logical_check = True
+
+    def assert_refused_without_write(conn, target, files=("",), logical_check=True):
+        """F 组：拒绝 + 无写 + total_changes 不变 + 文件/逻辑/元数据/身份不变 + 无部分迁移。"""
+        before = snap(target, files, logical_check)
+        out, stmts, dchanges = attempt(conn)
+        conn.close()
+        after = snap(target, files, logical_check)
+>       assert out == "OfficialDatabaseForbidden", (out, stmts)
+E       AssertionError: ('OperationalError', ['PRAGMA database_list', 'PRAGMA database_list', "SELECT 1 FROM sqlite_master WHERE type='table' ...s)', 'SELECT * FROM paper_accounts', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_positions'", ...])
+E       assert 'OperationalError' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + OperationalError
+
+tests/test_def_w1_hardlink_protection.py:161: AssertionError
+_______________________ test_D4_mode_rw_hardlink_refused _______________________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-732/test_D4_mode_rw_hardlink_refus0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-732/test_D4_mode_rw_hardlink_refus0')
+
+    def test_D4_mode_rw_hardlink_refused(official, tmp_path):
+        h = tmp_path / "rw_alias.sqlite"; os.link(official, h)
+>       assert_refused_without_write(sqlite3.connect(f"file:{h}?mode=rw", uri=True), official)
+
+tests/test_def_w1_hardlink_protection.py:381: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7fea1998b100>
+target = PosixPath('/tmp/pytest-of-box/pytest-732/test_D4_mode_rw_hardlink_refus0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+files = ('',), logical_check = True
+
+    def assert_refused_without_write(conn, target, files=("",), logical_check=True):
+        """F 组：拒绝 + 无写 + total_changes 不变 + 文件/逻辑/元数据/身份不变 + 无部分迁移。"""
+        before = snap(target, files, logical_check)
+        out, stmts, dchanges = attempt(conn)
+        conn.close()
+        after = snap(target, files, logical_check)
+>       assert out == "OfficialDatabaseForbidden", (out, stmts)
+E       AssertionError: ('ok', ['PRAGMA database_list', 'PRAGMA database_list', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='pape...s)', 'SELECT * FROM paper_accounts', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_positions'", ...])
+E       assert 'ok' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + ok
+
+tests/test_def_w1_hardlink_protection.py:161: AssertionError
+______________________ test_D5b_wal_mode_hardlink_refused ______________________
+
+wal_official = PosixPath('/tmp/pytest-of-box/pytest-732/test_D5b_wal_mode_hardlink_ref0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-732/test_D5b_wal_mode_hardlink_ref0')
+
+    def test_D5b_wal_mode_hardlink_refused(wal_official, tmp_path):
+        h = tmp_path / "wal_alias.sqlite"; os.link(wal_official, h)
+        before_shm_id = os.stat(str(wal_official) + "-shm").st_ino
+>       assert_refused_without_write(sqlite3.connect(h), wal_official, files=("", "-wal"))
+
+tests/test_def_w1_hardlink_protection.py:418: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7fea1998bd30>
+target = PosixPath('/tmp/pytest-of-box/pytest-732/test_D5b_wal_mode_hardlink_ref0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+files = ('', '-wal'), logical_check = True
+
+    def assert_refused_without_write(conn, target, files=("",), logical_check=True):
+        """F 组：拒绝 + 无写 + total_changes 不变 + 文件/逻辑/元数据/身份不变 + 无部分迁移。"""
+        before = snap(target, files, logical_check)
+        out, stmts, dchanges = attempt(conn)
+        conn.close()
+        after = snap(target, files, logical_check)
+>       assert out == "OfficialDatabaseForbidden", (out, stmts)
+E       AssertionError: ('ok', ['PRAGMA database_list', 'PRAGMA database_list', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='pape...s)', 'SELECT * FROM paper_accounts', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_positions'", ...])
+E       assert 'ok' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + ok
+
+tests/test_def_w1_hardlink_protection.py:161: AssertionError
+____________ test_D6_wal_sidecar_hardlinked_to_official_wal_refused ____________
+
+wal_official = PosixPath('/tmp/pytest-of-box/pytest-732/test_D6_wal_sidecar_hardlinked0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-732/test_D6_wal_sidecar_hardlinked0')
+
+    def test_D6_wal_sidecar_hardlinked_to_official_wal_refused(wal_official, tmp_path):
+        """主文件是独立 inode，但其 -wal 是官方 -wal 的硬链接：任何写都会进入官方 WAL → 必须在打开前（迁移前）拒绝。
+        注意：这里不让 SQLite 打开该连接之前读取任何页，只在 sqlite3.connect（惰性打开）后直接调用迁移。"""
+        copy = build_db(tmp_path / "sidecar/copy.sqlite", wal=True)
+        os.link(str(wal_official) + "-wal", str(copy) + "-wal")
+        before = snap(wal_official, files=("", "-wal"), logical_check=False)
+        c = sqlite3.connect(copy)
+        out, stmts, d = attempt(c); c.close()
+        after = snap(wal_official, files=("", "-wal"), logical_check=False)
+>       assert out == "OfficialDatabaseForbidden", (out, stmts)
+E       AssertionError: ('ok', ['PRAGMA database_list', 'PRAGMA database_list', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='pape...s)', 'SELECT * FROM paper_accounts', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_positions'", ...])
+E       assert 'ok' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + ok
+
+tests/test_def_w1_hardlink_protection.py:431: AssertionError
+_______ test_E5_documented_fail_closed_when_process_holds_official_open ________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-732/test_E5_documented_fail_closed0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-732/test_E5_documented_fail_closed0')
+
+    def test_E5_documented_fail_closed_when_process_holds_official_open(official, tmp_path):
+        """设计取舍（文档化）：本进程若同时持有官方库的 fd，即便目标是独立库也拒绝（无法排除 fd 级别别名）。"""
+        holder = sqlite3.connect(f"file:{official}?mode=ro", uri=True)
+        holder.execute("SELECT count(*) FROM synthetic_fixture").fetchone()
+        try:
+            p = build_db(tmp_path / "indep5/work.sqlite")
+            c = sqlite3.connect(p)
+            before = snap(p)
+            out, stmts, d = attempt(c); c.close()
+>           assert out == "OfficialDatabaseForbidden" and d == 0 and write_like(stmts) == []
+E           AssertionError: assert ('ok' == 'OfficialDatabaseForbidden'
+E             
+E             - OfficialDatabaseForbidden
+E             + ok)
+
+tests/test_def_w1_hardlink_protection.py:492: AssertionError
+__________________ test_G1_official_stat_failure_fails_closed __________________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-732/test_G1_official_stat_failure_0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-732/test_G1_official_stat_failure_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fea199595c0>
+
+    def test_G1_official_stat_failure_fails_closed(official, tmp_path, monkeypatch):
+        p = build_db(tmp_path / "g1/work.sqlite")
+        before = snap(p)
+        c = sqlite3.connect(p)
+        with pytest.MonkeyPatch.context() as mp:
+            _stat_fail_for(mp, lambda s: s == str(official))
+            out, stmts, d = attempt(c)
+        c.close()
+>       assert out == "OfficialDatabaseForbidden" and d == 0 and write_like(stmts) == []
+E       AssertionError: assert ('ok' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + ok)
+
+tests/test_def_w1_hardlink_protection.py:522: AssertionError
+______________ test_G2_connection_file_stat_failure_fails_closed _______________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-732/test_G2_connection_file_stat_f0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-732/test_G2_connection_file_stat_f0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fea19959f60>
+
+    def test_G2_connection_file_stat_failure_fails_closed(official, tmp_path, monkeypatch):
+        p = build_db(tmp_path / "g2/work.sqlite")
+        before = snap(p)
+        c = sqlite3.connect(p)
+        c.execute("SELECT 1 FROM paper_accounts").fetchone()
+        with pytest.MonkeyPatch.context() as mp:
+            _stat_fail_for(mp, lambda s: s == str(p))
+            out, stmts, d = attempt(c)
+        c.close()
+>       assert out == "OfficialDatabaseForbidden" and d == 0 and write_like(stmts) == []
+E       AssertionError: assert ('ok' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + ok)
+
+tests/test_def_w1_hardlink_protection.py:535: AssertionError
+________________ test_G3_unlinked_connection_file_fails_closed _________________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-732/test_G3_unlinked_connection_fi0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-732/test_G3_unlinked_connection_fi0')
+
+    def test_G3_unlinked_connection_file_fails_closed(official, tmp_path):
+        p = build_db(tmp_path / "g3/work.sqlite")
+        c = sqlite3.connect(p)
+        c.execute("SELECT 1 FROM paper_accounts").fetchone()
+        os.unlink(p)
+        out, stmts, d = attempt(c); c.close()
+>       assert out == "OfficialDatabaseForbidden" and d == 0 and write_like(stmts) == []
+E       AssertionError: assert ('OperationalError' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + OperationalError)
+
+tests/test_def_w1_hardlink_protection.py:545: AssertionError
+__________________ test_G4_database_list_failure_fails_closed __________________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-732/test_G4_database_list_failure_0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-732/test_G4_database_list_failure_0')
+
+    def test_G4_database_list_failure_fails_closed(official, tmp_path):
+        class Boom:
+            total_changes = 0
+            in_transaction = False
+    
+            def set_trace_callback(self, cb):
+                pass
+    
+            def execute(self, sql, *a):
+                if "database_list" in sql.lower():
+                    raise sqlite3.OperationalError("synthetic database_list failure")
+                raise AssertionError(f"must not execute anything else: {sql}")
+    
+            def close(self):
+                pass
+    
+        with pytest.raises(AI.OfficialDatabaseForbidden):
+>           AI.migrate_account_isolation(Boom())
+
+tests/test_def_w1_hardlink_protection.py:565: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/paper/account_isolation.py:250: in migrate_account_isolation
+    refuse_official_db(conn)
+src/paper/account_isolation.py:88: in refuse_official_db
+    path = connection_db_path(conn)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+src/paper/account_isolation.py:63: in connection_db_path
+    rows = conn.execute("PRAGMA database_list").fetchall()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <test_def_w1_hardlink_protection.test_G4_database_list_failure_fails_closed.<locals>.Boom object at 0x7fea19842e40>
+sql = 'PRAGMA database_list', a = ()
+
+    def execute(self, sql, *a):
+        if "database_list" in sql.lower():
+>           raise sqlite3.OperationalError("synthetic database_list failure")
+E           sqlite3.OperationalError: synthetic database_list failure
+
+tests/test_def_w1_hardlink_protection.py:558: OperationalError
+____________ test_G5_is_official_desk_db_fails_closed_on_stat_error ____________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-732/test_G5_is_official_desk_db_fa0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-732/test_G5_is_official_desk_db_fa0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fea19959390>
+
+    def test_G5_is_official_desk_db_fails_closed_on_stat_error(official, tmp_path, monkeypatch):
+        p = build_db(tmp_path / "g5/work.sqlite")
+        with pytest.MonkeyPatch.context() as mp:
+            _stat_fail_for(mp, lambda s: s == str(p))
+            res = AI.is_official_desk_db(p)
+>       assert res is True
+E       assert False is True
+
+tests/test_def_w1_hardlink_protection.py:573: AssertionError
+_____________ test_H3_recheck_under_write_lock_before_first_write ______________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-732/test_H3_recheck_under_write_lo0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-732/test_H3_recheck_under_write_lo0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fea199580c0>
+
+    def test_H3_recheck_under_write_lock_before_first_write(official, tmp_path, monkeypatch):
+        """BEGIN IMMEDIATE 之后、第一条写之前必须复核身份。"""
+        p = build_db(tmp_path / "h3/work.sqlite")
+        seen = []
+        real_refuse = AI.refuse_official_db
+    
+        def spy(conn):
+            seen.append(conn.in_transaction)
+            return real_refuse(conn)
+    
+        monkeypatch.setattr(AI, "refuse_official_db", spy)
+        c = sqlite3.connect(p)
+        out, stmts, _ = attempt(c); c.close()
+        assert out == "ok"
+>       assert seen[:1] == [False] and True in seen, seen
+E       AssertionError: [False]
+E       assert ([False] == [False]
+E         
+E         Use -v to get more diff and True in [False])
+
+tests/test_def_w1_hardlink_protection.py:633: AssertionError
+________________ test_D1c_attach_refused_without_fd_scan_layer _________________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-732/test_D1c_attach_refused_withou0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fea19959a90>
+
+    def test_D1c_attach_refused_without_fd_scan_layer(official, monkeypatch):
+        """ATTACH 的拒绝不能只靠 /proc/self/fd 扫描：关闭该层后，database_list 的附加库行检查本身必须拒绝。"""
+        monkeypatch.setattr(AI, "_process_holds_official", lambda _o: False, raising=False)
+        c = sqlite3.connect(":memory:")
+        c.execute("ATTACH DATABASE ? AS off", (str(official),))
+>       assert_refused_without_write(c, official)
+
+tests/test_def_w1_hardlink_protection.py:647: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7fea199889a0>
+target = PosixPath('/tmp/pytest-of-box/pytest-732/test_D1c_attach_refused_withou0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+files = ('',), logical_check = True
+
+    def assert_refused_without_write(conn, target, files=("",), logical_check=True):
+        """F 组：拒绝 + 无写 + total_changes 不变 + 文件/逻辑/元数据/身份不变 + 无部分迁移。"""
+        before = snap(target, files, logical_check)
+        out, stmts, dchanges = attempt(conn)
+        conn.close()
+        after = snap(target, files, logical_check)
+>       assert out == "OfficialDatabaseForbidden", (out, stmts)
+E       AssertionError: ('IsolationMigrationBlocked', ['PRAGMA database_list', 'PRAGMA database_list', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_accounts'"])
+E       assert 'IsolationMigrationBlocked' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + IsolationMigrationBlocked
+
+tests/test_def_w1_hardlink_protection.py:161: AssertionError
+_______________ test_C1c_hardlink_refused_without_fd_scan_layer ________________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-732/test_C1c_hardlink_refused_with0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-732/test_C1c_hardlink_refused_with0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fea1995b850>
+
+    def test_C1c_hardlink_refused_without_fd_scan_layer(official, tmp_path, monkeypatch):
+        monkeypatch.setattr(AI, "_process_holds_official", lambda _o: False, raising=False)
+        h = tmp_path / "nofd/alias.sqlite"; h.parent.mkdir()
+        os.link(official, h)
+>       assert_refused_without_write(sqlite3.connect(h), official)
+
+tests/test_def_w1_hardlink_protection.py:654: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7fea1998a3e0>
+target = PosixPath('/tmp/pytest-of-box/pytest-732/test_C1c_hardlink_refused_with0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+files = ('',), logical_check = True
+
+    def assert_refused_without_write(conn, target, files=("",), logical_check=True):
+        """F 组：拒绝 + 无写 + total_changes 不变 + 文件/逻辑/元数据/身份不变 + 无部分迁移。"""
+        before = snap(target, files, logical_check)
+        out, stmts, dchanges = attempt(conn)
+        conn.close()
+        after = snap(target, files, logical_check)
+>       assert out == "OfficialDatabaseForbidden", (out, stmts)
+E       AssertionError: ('ok', ['PRAGMA database_list', 'PRAGMA database_list', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='pape...s)', 'SELECT * FROM paper_accounts', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_positions'", ...])
+E       assert 'ok' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + ok
+
+tests/test_def_w1_hardlink_protection.py:161: AssertionError
+__ test_G8_is_official_desk_db_fails_closed_when_official_identity_uncertain ___
+
+official = PosixPath('/tmp/pytest-of-box/pytest-732/test_G8_is_official_desk_db_fa0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-732/test_G8_is_official_desk_db_fa0')
+
+    def test_G8_is_official_desk_db_fails_closed_when_official_identity_uncertain(official, tmp_path):
+        p = build_db(tmp_path / "g8/work.sqlite")
+        with pytest.MonkeyPatch.context() as mp:
+            _stat_fail_for(mp, lambda s: s == str(official))
+            res = AI.is_official_desk_db(p)
+>       assert res is True
+E       assert False is True
+
+tests/test_def_w1_hardlink_protection.py:662: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_def_w1_hardlink_protection.py::test_A1_direct_path_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_A2_ro_uri_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_A3_rw_uri_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_A4_is_official_desk_db_on_canonical_path
+PASSED tests/test_def_w1_hardlink_protection.py::test_B1_dotdot_path_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_B2_dot_slash_path_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_B3_double_slash_path_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_B4_relative_path_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_B5_uri_with_extra_parameters_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_B6_file_symlink_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_B7_directory_symlink_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_B8_multi_level_symlink_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_C5_different_inode_same_filename_is_not_official
+PASSED tests/test_def_w1_hardlink_protection.py::test_D5_wal_mode_official_with_sidecars_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_D7_temp_and_memory_rows_are_ignored
+PASSED tests/test_def_w1_hardlink_protection.py::test_E1_independent_tmp_db_still_migrates
+PASSED tests/test_def_w1_hardlink_protection.py::test_E2_independent_db_in_wal_mode_still_migrates
+PASSED tests/test_def_w1_hardlink_protection.py::test_E3_symlink_to_independent_db_still_migrates
+PASSED tests/test_def_w1_hardlink_protection.py::test_E4_official_absent_independent_db_migrates
+PASSED tests/test_def_w1_hardlink_protection.py::test_G6_same_inode_number_on_different_device_is_not_official
+PASSED tests/test_def_w1_hardlink_protection.py::test_G7_same_device_different_inode_is_not_official
+PASSED tests/test_def_w1_hardlink_protection.py::test_H1_no_bypass_switch_in_protection_code
+PASSED tests/test_def_w1_hardlink_protection.py::test_H2_refusal_is_first_statement_and_not_wrapped_in_try
+FAILED tests/test_def_w1_hardlink_protection.py::test_C1_CORE_hardlink_alias_refused
+FAILED tests/test_def_w1_hardlink_protection.py::test_C1b_inspect_reports_hardlink_as_official
+FAILED tests/test_def_w1_hardlink_protection.py::test_C2_multiple_hardlinks_all_refused
+FAILED tests/test_def_w1_hardlink_protection.py::test_C3_hardlink_from_other_directory_via_relative_path
+FAILED tests/test_def_w1_hardlink_protection.py::test_C4_same_inode_different_name_refused
+FAILED tests/test_def_w1_hardlink_protection.py::test_C6a_TOCTOU_path_swapped_after_open_still_refused
+FAILED tests/test_def_w1_hardlink_protection.py::test_C6b_TOCTOU_path_replaced_by_official_after_first_check
+FAILED tests/test_def_w1_hardlink_protection.py::test_C7_hardlink_refused_even_if_canonical_path_is_shadowed
+FAILED tests/test_def_w1_hardlink_protection.py::test_D1_attach_official_under_memory_main_refused
+FAILED tests/test_def_w1_hardlink_protection.py::test_D1b_attach_hardlink_under_independent_main_refused
+FAILED tests/test_def_w1_hardlink_protection.py::test_D2_file_uri_hardlink_refused
+FAILED tests/test_def_w1_hardlink_protection.py::test_D3_mode_ro_hardlink_refused
+FAILED tests/test_def_w1_hardlink_protection.py::test_D4_mode_rw_hardlink_refused
+FAILED tests/test_def_w1_hardlink_protection.py::test_D5b_wal_mode_hardlink_refused
+FAILED tests/test_def_w1_hardlink_protection.py::test_D6_wal_sidecar_hardlinked_to_official_wal_refused
+FAILED tests/test_def_w1_hardlink_protection.py::test_E5_documented_fail_closed_when_process_holds_official_open
+FAILED tests/test_def_w1_hardlink_protection.py::test_G1_official_stat_failure_fails_closed
+FAILED tests/test_def_w1_hardlink_protection.py::test_G2_connection_file_stat_failure_fails_closed
+FAILED tests/test_def_w1_hardlink_protection.py::test_G3_unlinked_connection_file_fails_closed
+FAILED tests/test_def_w1_hardlink_protection.py::test_G4_database_list_failure_fails_closed
+FAILED tests/test_def_w1_hardlink_protection.py::test_G5_is_official_desk_db_fails_closed_on_stat_error
+FAILED tests/test_def_w1_hardlink_protection.py::test_H3_recheck_under_write_lock_before_first_write
+FAILED tests/test_def_w1_hardlink_protection.py::test_D1c_attach_refused_without_fd_scan_layer
+FAILED tests/test_def_w1_hardlink_protection.py::test_C1c_hardlink_refused_without_fd_scan_layer
+FAILED tests/test_def_w1_hardlink_protection.py::test_G8_is_official_desk_db_fails_closed_when_official_identity_uncertain
+25 failed, 23 passed in 0.83s
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T09:33:45.163Z
+### 时长(秒): 1.00
+### 退出码: 1

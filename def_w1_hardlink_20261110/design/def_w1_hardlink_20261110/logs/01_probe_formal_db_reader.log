@@ -1,0 +1,52 @@
+### DEF-W1 probe: does test_sanitize_index_does_not_touch_official open the formal desk.sqlite? (audit-hook guard blocks the open BEFORE the syscall) | archive=5c8b7eb7ffa89933491b78105b99556603f33c1e overlays=[] tmp=/tmp/p3_5c8b7eb.ZKyI
+### 命令: /workspace/quant-desk/.venv/bin/python -m pytest -rA -q tests/test_wpo_account_isolation.py tests/test_path_isolation.py -k sanitize_index_does_not_touch_official -p no:cacheprovider
+### 工作目录: /tmp/p3_5c8b7eb.ZKyI
+### 环境: PYTHONDONTWRITEBYTECODE=1 GIT_DIR=/workspace/quant-desk/.git
+### 开始(UTC): 2026-11-10T09:24:15.338Z
+### ---- 原始输出（未过滤）----
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________ test_sanitize_index_does_not_touch_official __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-703/test_sanitize_index_does_not_t0')
+
+    def test_sanitize_index_does_not_touch_official(tmp_path):
+>       before = snapshot_official()
+                 ^^^^^^^^^^^^^^^^^^^
+
+tests/test_path_isolation.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/common/path_isolation.py:185: in snapshot_official
+    "sha256": hashlib.sha256(p.read_bytes()).hexdigest(),
+                             ^^^^^^^^^^^^^^
+/usr/lib/python3.13/pathlib/_abc.py:625: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/pathlib/_local.py:539: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/quant-desk/scripts/qd_ledger_guard.py:61: in _open
+    return _orig["open"](file, mode, *a, **k)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open', args = ('/workspace/quant-desk/db/desk.sqlite', 'r', 524288)
+
+    def _hook(event, args):
+        if event in ("open", "sqlite3.connect", "os.link", "os.rename", "os.remove", "os.truncate", "shutil.copyfile"):
+            paths = args[:2] if event in ("os.link", "os.rename", "shutil.copyfile") else args[:1]
+            for p in paths:
+                if _hit(p):
+                    with open(_LOG, "a") as f:   # log path is outside the formal dir
+                        f.write(f"BLOCKED pid={os.getpid()} event={event} path={p!r} argv={sys.argv[:3]!r}\n")
+>                   raise PermissionError(f"W1 guard: {event} on formal db path blocked: {p!r}")
+E                   PermissionError: W1 guard: open on formal db path blocked: '/workspace/quant-desk/db/desk.sqlite'
+
+../w1_guard/sitecustomize.py:23: PermissionError
+=========================== short test summary info ============================
+FAILED tests/test_path_isolation.py::test_sanitize_index_does_not_touch_official
+1 failed, 32 deselected in 1.24s
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T09:24:16.754Z
+### 时长(秒): 1.42
+### 退出码: 1
