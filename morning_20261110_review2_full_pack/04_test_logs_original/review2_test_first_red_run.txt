@@ -1,0 +1,102 @@
+命令: /workspace/quant-desk/.venv/bin/python -m pytest tests/test_morning1110_review2.py -q -p no:cacheprovider --tb=line  (cwd=/workspace/quant-desk-morning1110)
+时间: 2026-11-10T00:29:49Z（修复代码之前，测试先行）
+FFFFFFFFFFF.EEEEEEEEEEFFFF.F                                             [100%]
+==================================== ERRORS ====================================
+_____ ERROR at setup of test_b00_positive_control_complete_data_consistent _____
+E   AttributeError: <module 'jobs.morning_brief' from '/workspace/quant-desk-morning1110/src/jobs/morning_brief.py'> has no attribute '_now_utc'
+_ ERROR at setup of test_b01_msft_qqq_intraday_labelled_with_fetch_time_never_close _
+E   AttributeError: <module 'jobs.morning_brief' from '/workspace/quant-desk-morning1110/src/jobs/morning_brief.py'> has no attribute '_now_utc'
+__________ ERROR at setup of test_b02_crypto_unclosed_bar_not_a_close __________
+E   AttributeError: <module 'jobs.morning_brief' from '/workspace/quant-desk-morning1110/src/jobs/morning_brief.py'> has no attribute '_now_utc'
+_______ ERROR at setup of test_b03_stale_cache_marked_waiting_not_close ________
+E   AttributeError: <module 'jobs.morning_brief' from '/workspace/quant-desk-morning1110/src/jobs/morning_brief.py'> has no attribute '_now_utc'
+__________ ERROR at setup of test_b04_waiting_data_summary_prominent ___________
+E   AttributeError: <module 'jobs.morning_brief' from '/workspace/quant-desk-morning1110/src/jobs/morning_brief.py'> has no attribute '_now_utc'
+__ ERROR at setup of test_b05_nasdaq_date_mismatch_with_raw_response_is_loud ___
+E   AttributeError: <module 'jobs.morning_brief' from '/workspace/quant-desk-morning1110/src/jobs/morning_brief.py'> has no attribute '_now_utc'
+_________ ERROR at setup of test_b06_nasdaq_raw_hash_mismatch_is_loud __________
+E   AttributeError: <module 'jobs.morning_brief' from '/workspace/quant-desk-morning1110/src/jobs/morning_brief.py'> has no attribute '_now_utc'
+_____ ERROR at setup of test_b07_outcome_mismatch_with_run_record_is_loud ______
+E   AttributeError: <module 'jobs.morning_brief' from '/workspace/quant-desk-morning1110/src/jobs/morning_brief.py'> has no attribute '_now_utc'
+_______________ ERROR at setup of test_b08_hold_mismatch_is_loud _______________
+E   AttributeError: <module 'jobs.morning_brief' from '/workspace/quant-desk-morning1110/src/jobs/morning_brief.py'> has no attribute '_now_utc'
+________ ERROR at setup of test_b09_verifier_crash_is_shown_not_silent _________
+E   AttributeError: <module 'jobs.morning_brief' from '/workspace/quant-desk-morning1110/src/jobs/morning_brief.py'> has no attribute '_now_utc'
+=================================== FAILURES ===================================
+E   TypeError: _volume_anomaly() got an unexpected keyword argument 'now_utc'
+/workspace/quant-desk-morning1110/tests/test_morning1110_review2.py:97: TypeError: _volume_anomaly() got an unexpected keyword argument 'now_utc'
+E   TypeError: _volume_anomaly() got an unexpected keyword argument 'now_utc'
+/workspace/quant-desk-morning1110/tests/test_morning1110_review2.py:111: TypeError: _volume_anomaly() got an unexpected keyword argument 'now_utc'
+E   TypeError: _volume_anomaly() got an unexpected keyword argument 'now_utc'
+/workspace/quant-desk-morning1110/tests/test_morning1110_review2.py:121: TypeError: _volume_anomaly() got an unexpected keyword argument 'now_utc'
+E   TypeError: _volume_anomaly() got an unexpected keyword argument 'now_utc'
+/workspace/quant-desk-morning1110/tests/test_morning1110_review2.py:130: TypeError: _volume_anomaly() got an unexpected keyword argument 'now_utc'
+E   TypeError: _volume_anomaly() got an unexpected keyword argument 'now_utc'
+/workspace/quant-desk-morning1110/tests/test_morning1110_review2.py:139: TypeError: _volume_anomaly() got an unexpected keyword argument 'now_utc'
+E   AttributeError: <module 'jobs.scout' from '/workspace/quant-desk-morning1110/src/jobs/scout.py'> has no attribute '_now_utc'
+/workspace/quant-desk-morning1110/tests/test_morning1110_review2.py:163: AttributeError: <module 'jobs.scout' from '/workspace/quant-desk-morning1110/src/jobs/scout.py'> has no attribute '_now_utc'
+E   AttributeError: module 'nightly_quant_audit' has no attribute 'effective_verdict'
+/workspace/quant-desk-morning1110/tests/test_morning1110_review2.py:187: AttributeError: module 'nightly_quant_audit' has no attribute 'effective_verdict'
+E   AttributeError: module 'nightly_quant_audit' has no attribute 'market_data_status'
+/workspace/quant-desk-morning1110/tests/test_morning1110_review2.py:203: AttributeError: module 'nightly_quant_audit' has no attribute 'market_data_status'
+E   AttributeError: <module 'nightly_quant_audit' from '/workspace/quant-desk-morning1110/scripts/nightly_quant_audit.py'> has no attribute '_now_utc'
+/workspace/quant-desk-morning1110/tests/test_morning1110_review2.py:239: AttributeError: <module 'nightly_quant_audit' from '/workspace/quant-desk-morning1110/scripts/nightly_quant_audit.py'> has no attribute '_now_utc'
+E   AttributeError: <module 'nightly_quant_audit' from '/workspace/quant-desk-morning1110/scripts/nightly_quant_audit.py'> has no attribute '_now_utc'
+/workspace/quant-desk-morning1110/tests/test_morning1110_review2.py:239: AttributeError: <module 'nightly_quant_audit' from '/workspace/quant-desk-morning1110/scripts/nightly_quant_audit.py'> has no attribute '_now_utc'
+E   AttributeError: <module 'nightly_quant_audit' from '/workspace/quant-desk-morning1110/scripts/nightly_quant_audit.py'> has no attribute '_now_utc'
+/workspace/quant-desk-morning1110/tests/test_morning1110_review2.py:239: AttributeError: <module 'nightly_quant_audit' from '/workspace/quant-desk-morning1110/scripts/nightly_quant_audit.py'> has no attribute '_now_utc'
+E   AssertionError: usage: save_brief.py [-h] --run-id RUN_ID --data-date DATA_DATE [--file FILE]
+                           [--root ROOT]
+      save_brief.py: error: unrecognized arguments: --now 2026-11-09T23:13:19Z
+      
+    assert 2 == 0
+     +  where 2 = CompletedProcess(args=['/workspace/quant-desk/.venv/bin/python', '/workspace/quant-desk-morning1110/scripts/save_brief...FILE]\n                     [--root ROOT]\nsave_brief.py: error: unrecognized arguments: --now 2026-11-09T23:13:19Z\n').returncode
+/workspace/quant-desk-morning1110/tests/test_morning1110_review2.py:557: AssertionError: usage: save_brief.py [-h] --run-id RUN_ID --data-date DATA_DATE [--file FILE]
+E   ModuleNotFoundError: No module named 'paper.brief_facts'
+/workspace/quant-desk-morning1110/tests/test_morning1110_review2.py:573: ModuleNotFoundError: No module named 'paper.brief_facts'
+E   AssertionError: usage: save_brief.py [-h] --run-id RUN_ID --data-date DATA_DATE [--file FILE]
+                           [--root ROOT]
+      save_brief.py: error: unrecognized arguments: --now 2026-11-09T23:13:19Z
+      
+    assert 2 == 0
+     +  where 2 = CompletedProcess(args=['/workspace/quant-desk/.venv/bin/python', '/workspace/quant-desk-morning1110/scripts/save_brief...FILE]\n                     [--root ROOT]\nsave_brief.py: error: unrecognized arguments: --now 2026-11-09T23:13:19Z\n').returncode
+/workspace/quant-desk-morning1110/tests/test_morning1110_review2.py:557: AssertionError: usage: save_brief.py [-h] --run-id RUN_ID --data-date DATA_DATE [--file FILE]
+E   ModuleNotFoundError: No module named 'paper.brief_facts'
+/workspace/quant-desk-morning1110/tests/test_morning1110_review2.py:592: ModuleNotFoundError: No module named 'paper.brief_facts'
+E   FileNotFoundError: [Errno 2] No such file or directory: '/workspace/quant-desk-morning1110/src/paper/brief_facts.py'
+/workspace/quant-desk/scripts/qd_ledger_guard.py:61: FileNotFoundError: [Errno 2] No such file or directory: '/workspace/quant-desk-morning1110/src/paper/brief_facts.py'
+=============================== warnings summary ===============================
+tests/test_morning1110_review2.py::test_s04_stale_vs_now_no_normal_market_finding_us
+tests/test_morning1110_review2.py::test_s04_stale_vs_now_no_normal_market_finding_us
+tests/test_morning1110_review2.py::test_s04_stale_vs_now_no_normal_market_finding_us
+tests/test_morning1110_review2.py::test_s04_stale_vs_now_no_normal_market_finding_us
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_morning1110_review2.py::test_s01_waiting_data_with_nonempty_accepted_frame_never_yields_volume_anomaly
+FAILED tests/test_morning1110_review2.py::test_s02_ok_computes_normal_volume_anomaly
+FAILED tests/test_morning1110_review2.py::test_s03_data_error_fails_closed - ...
+FAILED tests/test_morning1110_review2.py::test_s04_stale_vs_now_no_normal_market_finding_us
+FAILED tests/test_morning1110_review2.py::test_s05_missing_metadata_not_released
+FAILED tests/test_morning1110_review2.py::test_s06_scout_main_waiting_data_keeps_quality_finding_raw_and_ledgers_unchanged
+FAILED tests/test_morning1110_review2.py::test_n01_effective_verdict_waiting_blocks_pass_and_retire
+FAILED tests/test_morning1110_review2.py::test_n02_market_status_worst_wins_and_banner
+FAILED tests/test_morning1110_review2.py::test_n03_nightly_main_waiting_data_is_historical_reference_only
+FAILED tests/test_morning1110_review2.py::test_n04_nightly_main_ok_positive_control_keeps_raw_verdicts
+FAILED tests/test_morning1110_review2.py::test_n05_nightly_main_data_error_stops_and_records_error
+FAILED tests/test_morning1110_review2.py::test_b10_save_brief_agent_prose_intraday_as_close_is_flagged
+FAILED tests/test_morning1110_review2.py::test_b11_save_brief_correct_facts_saved_verbatim
+FAILED tests/test_morning1110_review2.py::test_b12_save_brief_without_facts_is_not_verified_banner
+FAILED tests/test_morning1110_review2.py::test_b13_save_brief_wrong_outcome_and_close_claim_from_waiting_symbol
+FAILED tests/test_morning1110_review2.py::test_g02_new_code_never_touches_hold_or_formal_paths
+ERROR tests/test_morning1110_review2.py::test_b00_positive_control_complete_data_consistent
+ERROR tests/test_morning1110_review2.py::test_b01_msft_qqq_intraday_labelled_with_fetch_time_never_close
+ERROR tests/test_morning1110_review2.py::test_b02_crypto_unclosed_bar_not_a_close
+ERROR tests/test_morning1110_review2.py::test_b03_stale_cache_marked_waiting_not_close
+ERROR tests/test_morning1110_review2.py::test_b04_waiting_data_summary_prominent
+ERROR tests/test_morning1110_review2.py::test_b05_nasdaq_date_mismatch_with_raw_response_is_loud
+ERROR tests/test_morning1110_review2.py::test_b06_nasdaq_raw_hash_mismatch_is_loud
+ERROR tests/test_morning1110_review2.py::test_b07_outcome_mismatch_with_run_record_is_loud
+ERROR tests/test_morning1110_review2.py::test_b08_hold_mismatch_is_loud - Att...
+ERROR tests/test_morning1110_review2.py::test_b09_verifier_crash_is_shown_not_silent
+16 failed, 2 passed, 4 warnings, 10 errors in 1.04s

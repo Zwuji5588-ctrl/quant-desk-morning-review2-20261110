@@ -1,0 +1,10 @@
+检查时间(UTC): 2026-11-10T01:45:01Z
+worktree: /workspace/quant-desk-morning1110
+branch: sprint/morning-20261110-data-gates
+HEAD: c194df06db9febd04367423198268ed0d2e8270a
+target_tip: c194df06db9febd04367423198268ed0d2e8270a
+match: YES
+refs/heads/sprint/morning-20261110-data-gates: c194df06db9febd04367423198268ed0d2e8270a
+base(第一轮 tip，非最终版): ba690a5abe7ffdfbe2c5bcef43d024a94a942e0e
+branch base 9a4cb1d: 9a4cb1db8b84df4bbb8f5a5bdd171b50e64e44c7
+ba690a5 是 c194df0 的祖先: YES

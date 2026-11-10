@@ -1,0 +1,50 @@
+=== 用户原始指令（t41u，逐字） ===
+请只读整理并打包本次第二轮修正的完整交付物，供 ChatGPT 独立审计。
+
+目标分支：sprint/morning-20261110-data-gates
+目标 tip：c194df06db9febd04367423198268ed0d2e8270a
+基线：ba690a5
+
+要求：
+
+1. 必须确认当前分支 HEAD 精确等于目标 tip，记录完整提交链、工作树状态和 diffstat。
+2. 打包第二轮全部实际补丁（PATCH 1/4 至 PATCH 4/4），不能用第一轮补丁代替。
+3. 包含三个模块的第二轮完整报告，以及全部测试原始输出：
+    * 325项全量测试；
+    * 30项 WAITING_DATA 专项测试；
+    * 7项 DSR/HOLD 防护测试；
+    * 26个变异测试逐项结果及存活原因。
+4. 包含第二轮测试先行红灯记录、修复后绿灯记录、测试命令、运行时间和退出码。
+5. 包含正式基线只读复核：HEAD、HOLD、32个账本、8笔待成交订单、两个模拟账户、订单和持仓数量；不得写入或修改这些对象。
+6. 对每个打包文件生成 SHA256SUMS，并在打包后重新校验。
+7. ZIP本身也单独计算 SHA256，明确报告 ZIP SHA256 和内部 SHA256SUMS 是两个不同层次的校验。
+8. 确认包内确实包含目标 tip c194df0，不得把第一轮 tip ba690a5 当成第二轮最终版本。
+9. 不运行正式 Builder，不合并，不推送，不修改正式工作区，不修改 HOLD，不创建新开发任务。
+
+输出：
+
+* 第二轮完整 ZIP；
+* ZIP SHA256；
+* 文件清单；
+* 最终 Git tip；
+* SHA256SUMS 校验结果。
+
+完成后停止，等待 ChatGPT 审阅。
+
+=== 上级代理转述的执行摘要（逐字） ===
+New user instruction (t41u): READ-ONLY packaging of the complete round-2 deliverables for ChatGPT independent audit. Save a verbatim copy of this instruction summary into /workspace/morning_20261110_precheck/INSTRUCTION_3_20261110.txt with its sha256.
+
+Target branch sprint/morning-20261110-data-gates, target tip c194df06db9febd04367423198268ed0d2e8270a, base ba690a5. Worktree /workspace/quant-desk-morning1110.
+
+Requirements:
+1. Verify branch HEAD exactly equals target tip (abort and report if not). Record full commit chain ba690a5..c194df0 (git log --format with full hashes), git status --porcelain (worktree state), diffstat ba690a5..c194df0.
+2. Include ALL actual round-2 patches PATCH 1/4..4/4 via `git format-patch ba690a5..c194df0` (ced8829, 43fcf5f, 830e99a, c194df0). Do NOT substitute round-1 patches. Also include a git bundle of ba690a5..c194df0 (or full branch) so tip c194df0 is verifiably contained; verify with `git bundle verify` and list-heads showing c194df0.
+3. Include the 3 round-2 SECOND_REVIEW reports (complete) and ALL raw test outputs: 325 full pytest, 30 WAITING_DATA tests, 7 DSR/HOLD guard tests, 26 mutation results per mutant with survivor reason (R02 equivalent). Use existing raw logs from round 2; if a raw log doesn't exist, re-run the tests now in the worktree (read-only w.r.t. formal; writes only in pack dir/temp) and capture raw output, command, start/end time, duration, exit code — clearly label re-runs as re-runs with timestamps. Do not modify the branch (no commits).
+4. Include round-2 test-first RED record (tests at ced8829 failing before fix) and GREEN record after fix, with commands, run times, exit codes. If original red logs exist include them; otherwise reproduce red by running the tests at ced8829 in a temporary detached worktree (git worktree add /tmp/...; remove afterwards), label as reproduction.
+5. Formal baseline read-only recheck: /workspace/quant-desk HEAD (7c3e4b7), HOLD state, 32 ledger sha256 vs formal_ledgers_sha256.txt, 8 pending orders unchanged, two simulated $10,000 accounts flat, order and position counts — open sqlite in read-only mode (file:...?mode=ro, uri=True). Note desk.sqlite hash changed earlier from collector routine job 37; report honestly. Never write these objects.
+6. Generate SHA256SUMS for every file in the pack; re-verify after zipping by extracting to a temp dir and running sha256sum -c; capture output.
+7. Compute ZIP SHA256 separately; README must explain ZIP SHA256 (outer, whole archive) vs internal SHA256SUMS (per-file) are different verification layers.
+8. Confirm pack contains target tip c194df0 and that ba690a5 is not presented as final.
+9. No formal Builder, no merge, no push, no modifying formal worktree, no HOLD change, no new dev tasks. $0.
+
+Output to /workspace/morning_20261110_review2_full_pack/ zip named morning_20261110_review2_full_pack.zip. Report back: zip path, zip sha256, file list (with sizes), final git tip, SHA256SUMS verification result (N OK / N failed), formal recheck results, and which logs were original vs re-run. Then stop.

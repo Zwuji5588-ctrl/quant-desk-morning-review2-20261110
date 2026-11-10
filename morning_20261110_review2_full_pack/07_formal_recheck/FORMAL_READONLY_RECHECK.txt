@@ -1,0 +1,72 @@
+# 正式基线只读复核（第二轮完整打包）  时间(UTC): 2026-11-10T01:45:41Z
+# 方式：只读命令（git rev-parse / sha256sum / grep / sqlite3 ?mode=ro uri=True）；未写入任何正式对象
+## 1. HEAD
+HEAD=7c3e4b7f86b3a1ddeea3d8718d5bb06b7f5cd853  期望 7c3e4b7…  MATCH
+## 2. HOLD
+4a2a2ddb2e388b51a1c4b7e48bfc960053553f66abb58e794f07ce98f3a67c19  reports/phase3k/hold_registry.jsonl
+基线 sha: 4a2a2ddb2e388b51a1c4b7e48bfc960053553f66abb58e794f07ce98f3a67c19
+行数: 1
+records: [('hold', 'HOLD', 0)]
+RELEASED 记录数: 0
+## 3. 32 个账本 vs formal_ledgers_sha256.txt
+清单行数: 32
+reports/phase3c/challenger_report.json: OK
+reports/phase3c/challengers/fwd_us_mr_z_20_1.5_NVDA_filtA_v1/chain.jsonl: OK
+reports/phase3c/challengers/fwd_us_mr_z_20_1.5_NVDA_filtA_v1/manifest.json: OK
+reports/phase3c/challengers/fwd_us_mr_z_20_1.5_NVDA_filtB_v1/chain.jsonl: OK
+reports/phase3c/challengers/fwd_us_mr_z_20_1.5_NVDA_filtB_v1/manifest.json: OK
+reports/phase3c/challengers/fwd_us_mr_z_20_1.5_NVDA_filtC_v1/chain.jsonl: OK
+reports/phase3c/challengers/fwd_us_mr_z_20_1.5_NVDA_filtC_v1/manifest.json: OK
+reports/phase3d/failstop_tests.json: OK
+reports/phase3d/health.json: OK
+reports/phase3d/phase3d_report.json: OK
+reports/phase3d/provenance/fwd_us_mr_z_20_1.5_NVDA_filtA_risk1_v1.jsonl: OK
+reports/phase3d/provenance/fwd_us_mr_z_20_1.5_NVDA_filtA_v1.jsonl: OK
+reports/phase3d/provenance/fwd_us_mr_z_20_1.5_NVDA_filtB_risk1_v1.jsonl: OK
+reports/phase3d/provenance/fwd_us_mr_z_20_1.5_NVDA_filtB_v1.jsonl: OK
+reports/phase3d/provenance/fwd_us_mr_z_20_1.5_NVDA_filtC_risk1_v1.jsonl: OK
+reports/phase3d/provenance/fwd_us_mr_z_20_1.5_NVDA_filtC_v1.jsonl: OK
+reports/phase3d/provenance/fwd_us_mr_z_20_1.5_NVDA_risk1_v1.jsonl: OK
+reports/phase3d/provenance/fwd_us_mr_z_20_1.5_NVDA_v1.jsonl: OK
+reports/phase3d/provenance/fwd_us_trend_sma_20_50_SPY_risk1_v1.jsonl: OK
+reports/phase3d/provenance/fwd_us_trend_sma_20_50_SPY_v1.jsonl: OK
+reports/phase3d/risk1/fwd_us_mr_z_20_1.5_NVDA_filtA_risk1_v1/chain.jsonl: OK
+reports/phase3d/risk1/fwd_us_mr_z_20_1.5_NVDA_filtA_risk1_v1/manifest.json: OK
+reports/phase3d/risk1/fwd_us_mr_z_20_1.5_NVDA_filtB_risk1_v1/chain.jsonl: OK
+reports/phase3d/risk1/fwd_us_mr_z_20_1.5_NVDA_filtB_risk1_v1/manifest.json: OK
+reports/phase3d/risk1/fwd_us_mr_z_20_1.5_NVDA_filtC_risk1_v1/chain.jsonl: OK
+reports/phase3d/risk1/fwd_us_mr_z_20_1.5_NVDA_filtC_risk1_v1/manifest.json: OK
+reports/phase3d/risk1/fwd_us_mr_z_20_1.5_NVDA_risk1_v1/chain.jsonl: OK
+reports/phase3d/risk1/fwd_us_mr_z_20_1.5_NVDA_risk1_v1/manifest.json: OK
+reports/phase3d/risk1/fwd_us_trend_sma_20_50_SPY_risk1_v1/chain.jsonl: OK
+reports/phase3d/risk1/fwd_us_trend_sma_20_50_SPY_risk1_v1/manifest.json: OK
+strategies/crypto/strategy_db.jsonl: OK
+strategies/us/strategy_db.jsonl: OK
+汇总: OK=32 FAILED=0
+## 4. 8 笔历史 pending
+reports/phase3c/challengers/fwd_us_mr_z_20_1.5_NVDA_filtA_v1/chain.jsonl pending_lines=1
+reports/phase3c/challengers/fwd_us_mr_z_20_1.5_NVDA_filtB_v1/chain.jsonl pending_lines=1
+reports/phase3c/challengers/fwd_us_mr_z_20_1.5_NVDA_filtC_v1/chain.jsonl pending_lines=1
+reports/phase3d/risk1/fwd_us_mr_z_20_1.5_NVDA_filtA_risk1_v1/chain.jsonl pending_lines=1
+reports/phase3d/risk1/fwd_us_mr_z_20_1.5_NVDA_filtB_risk1_v1/chain.jsonl pending_lines=1
+reports/phase3d/risk1/fwd_us_mr_z_20_1.5_NVDA_filtC_risk1_v1/chain.jsonl pending_lines=1
+reports/phase3d/risk1/fwd_us_mr_z_20_1.5_NVDA_risk1_v1/chain.jsonl pending_lines=1
+reports/phase3d/risk1/fwd_us_trend_sma_20_50_SPY_risk1_v1/chain.jsonl pending_lines=1
+合计 8（期望 8）
+## 5. 模拟账户 / 订单 / 持仓（sqlite3 file:db/desk.sqlite?mode=ro, uri=True）
+account (7, 'us', 10000.0, 10000.0, 10000.0, 10000.0, 'active', '2026-11-03T21:08:43+00:00')
+account (8, 'crypto', 10000.0, 10000.0, 10000.0, 10000.0, 'active', '2026-11-03T21:08:43+00:00')
+paper_orders 行数: 0
+paper_positions 行数: 0
+job_runs 最新3条: [(37, 'collectors', '2026-11-10T00:06:25+00:00', 'ok'), (36, 'builder_paper', '2026-11-09T22:42:41+00:00', 'ok'), (35, 'collectors', '2026-11-09T20:06:50+00:00', 'ok')]
+builder_paper 最新: (36, '2026-11-09T22:42:41+00:00', 'ok')
+## 6. desk.sqlite 哈希（如实说明）
+4349b2c7c8b1b31f8ed4da54220fc8c7416e2d6e3c4f501371922c741436b849  db/desk.sqlite
+基线(2026-11-09T23:51:16Z): 867ab049d1a35f49263a7b6bde8d0269fa2ddd96ad69f8bfb85fdbbf5c3c6b4d
+说明：基线后例程 collectors job_runs id 37（2026-11-10T00:06:25Z）写入，sha 变为 4349b2c7…；此后第一轮/第二轮复核及本次均为该值。不是本任务写入；逐字段差异 NOT VERIFIED。
+## 7. ER_v1 防护拦截日志
+2026-11-05 07:52:06.270461140 +0000 881 bytes
+## 8. 正式工作区 git status 与中途快照比对
+40d39
+< ?? findings/findings_20261110T000642+0000.jsonl
+(差异如上；例程产生)

@@ -1,0 +1,132 @@
+morning-20261110 第二轮专项审计修正
+
+ChatGPT 已完成对交付包的独立审阅。
+
+总体评价：根因调查和 CC_v1 核心设计有条件认可，但发现 WAITING_DATA 状态传播存在下游使用风险。完成本次修正前，禁止合入正式基线。
+
+一、工作环境
+
+* 继续使用 sprint/morning-20261110-data-gates。
+* 当前 tip：ba690a5。
+* 先检查工作树和分支状态。
+* 不得覆盖已有报告或原始证据。
+* 不得修改正式分支或正式数据库。
+* 不得推送 GitHub。
+* 不得启动正式 Builder。
+
+二、P1：修复 Scout 对 WAITING_DATA 的处理
+
+当前问题：
+
+filter_closed_bars() 可以返回 WAITING_DATA，同时保留 accepted_frame。
+
+src/jobs/scout.py::_volume_anomaly() 当前只拦截 DATA_ERROR，可能在 WAITING_DATA 时继续计算量能异动。
+
+要求：
+
+1. 只有 verdict == OK 时，才允许产生正常 volume_anomaly。
+2. WAITING_DATA 时不得使用旧数据生成新的量能异动结论。
+3. 必须保留数据质量发现，记录 WAITING_DATA 原因、数据完整截止日期、预期最新日期。
+4. 不得把 WAITING_DATA 降级成 OK。
+5. DATA_ERROR 继续 fail closed。
+6. 不得静默丢弃原始K线。
+
+新增测试：
+
+* WAITING_DATA + accepted_frame 非空：不得生成 volume_anomaly。
+* OK + accepted_frame 非空：正常计算。
+* DATA_ERROR：不得计算。
+* stale_vs_now：不得产生正常市场异动发现。
+* 缺少元数据：不得放行。
+* 原始数据和账本保持不变。
+
+三、P1：明确夜间审计 WAITING_DATA 的语义
+
+当前 nightly_quant_audit.closed_bars() 对 WAITING_DATA 仍返回 accepted_frame。
+
+允许使用已经确认收盘的历史数据做描述性历史计算，但必须明确区分：
+
+* 数据收盘完整且最新：OK。
+* K线自身已收盘，但数据源没有更新到当前应有日期：WAITING_DATA。
+* 数据本身异常：DATA_ERROR。
+
+要求：
+
+1. WAITING_DATA 时，夜间报告必须显著标记数据不完整或已过期。
+2. 不得把 WAITING_DATA 下的策略指标描述为最新完整样本外结果。
+3. 不得据此改变 Champion/Challenger 状态。
+4. 不得产生新的模拟信号、订单或成交。
+5. DATA_ERROR 必须停止相关计算。
+6. DSR 0.95 门槛保持不变。
+
+增加测试，验证 WAITING_DATA 时指标可以保留为历史参考，但不能产生通过结论或策略升级。
+
+四、P1：晨报正式生成路径的闭环核验
+
+当前 brief_consistency.py 能检查结构化 facts，但尚未证明正式晨报生成过程必然使用它。
+
+要求：
+
+1. 检查 morning_brief.py 的完整生成路径。
+2. 所有标记为收盘价的价格必须来自 CC_v1 的 OK 结果。
+3. WAITING_DATA 时，不得将 raw CSV 最后一行直接写成收盘价。
+4. 如果需要展示盘中价格，必须明确标记为盘中数据及抓取时间。
+5. Nasdaq 最新日期必须与本次运行原始响应一致。
+6. 晨报 outcome、fills、HOLD 状态必须与运行记录一致。
+7. 一致性检查失败时，晨报必须明确显示错误，不得静默生成正常报告。
+
+增加真正的晨报生成集成测试，而不只是单独测试 check_brief()。
+
+至少覆盖：
+
+* MSFT/QQQ 盘中价格。
+* 加密未收盘K线。
+* 旧缓存。
+* WAITING_DATA。
+* Nasdaq 日期不一致。
+* outcome 与运行记录不一致。
+* 正常完整数据的正向对照。
+
+五、独立审计
+
+完成后重新运行：
+
+* 新增专项测试。
+* 全量 pytest。
+* WAITING_DATA 状态传播测试。
+* 变异测试。
+* DSR 门槛和正式 HOLD 防护测试。
+
+对每项报告 VALID / WEAK / NOT VERIFIED / BLOCKED。
+
+不要为了测试全部通过而降低数据门禁标准。
+
+六、正式状态约束
+
+绝对禁止：
+
+* 修改正式 HEAD 7c3e4b7。
+* 修改正式 desk.sqlite。
+* 修改 HOLD。
+* 修改32个账本。
+* 修改8笔历史 pending 订单。
+* 修改两个模拟账户。
+* 启动正式 Builder。
+* 真实交易或创建交易权限。
+* 付费。
+* 合入正式代码。
+* 推送 GitHub。
+
+七、交付
+
+输出：
+
+1. MORNING_20261110_SECOND_REVIEW_FIX_REPORT.md
+2. MORNING_20261110_SECOND_REVIEW_TEST_EVIDENCE.md
+3. MORNING_20261110_SECOND_REVIEW_REMAINING_RISKS.md
+4. 新增测试及变异测试结果。
+5. 最终 Git tip 和 SHA256。
+
+完成后停止，等待 ChatGPT 独立审阅。
+
+本任务不授权解除 HOLD，也不授权正式合入。

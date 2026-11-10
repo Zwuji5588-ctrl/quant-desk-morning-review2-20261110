@@ -1,0 +1,1205 @@
+From 43fcf5ffb34a3cfb0367ae5b6f4df094c75207c1 Mon Sep 17 00:00:00 2001
+From: quant-desk <quant-desk@local>
+Date: Tue, 10 Nov 2026 00:35:33 +0000
+Subject: [PATCH 2/4] =?UTF-8?q?fix(morning1110-review2):=20WAITING=5FDATA?=
+ =?UTF-8?q?=20propagation=20=E2=80=94=20scout=20OK-only=20anomalies,=20nig?=
+ =?UTF-8?q?htly=20historical-reference=20semantics,=20brief=20closed-loop?=
+ =?UTF-8?q?=20consistency=20(morning=5Fbrief=20+=20save=5Fbrief),=20real-b?=
+ =?UTF-8?q?rief=20replay?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ .../evidence/review2/real_brief_replay.json   | 231 +++++++++++++++
+ scripts/morning1110_review2_brief_replay.py   |  78 +++++
+ scripts/nightly_quant_audit.py                | 110 +++++--
+ scripts/save_brief.py                         |  35 ++-
+ src/jobs/morning_brief.py                     | 104 ++++++-
+ src/jobs/scout.py                             |  33 ++-
+ src/paper/brief_facts.py                      | 279 ++++++++++++++++++
+ src/paper/morning_data_status.py              |   4 +-
+ tests/test_morning1110_data_gates.py          |   5 +-
+ tests/test_morning1110_review2.py             |  10 +-
+ 10 files changed, 838 insertions(+), 51 deletions(-)
+ create mode 100644 reports/morning_20261110/evidence/review2/real_brief_replay.json
+ create mode 100644 scripts/morning1110_review2_brief_replay.py
+ create mode 100644 src/paper/brief_facts.py
+
+diff --git a/reports/morning_20261110/evidence/review2/real_brief_replay.json b/reports/morning_20261110/evidence/review2/real_brief_replay.json
+new file mode 100644
+index 0000000..9536c10
+--- /dev/null
++++ b/reports/morning_20261110/evidence/review2/real_brief_replay.json
+@@ -0,0 +1,231 @@
++{
++ "purpose": "replay of the real 2026-11-10 brief through brief_facts.verify_brief_text (copies only)",
++ "brief_generated_utc": "2026-11-09T23:13:19.398829+00:00",
++ "run_id": "scheduled-20261109T224241Z-c72ed7",
++ "input_copy_sha256": {
++  "reports/phase3e/runs/scheduled-20261109T224241Z-c72ed7/builder_status.json": "812af6afe6c8c82bc80b0671b31b9dd3c75808c53e28112bee06027d5fe2e1b9",
++  "reports/phase3e/runs/scheduled-20261109T224241Z-c72ed7/continuity_gate/nasdaq_NVDA.json": "1db1759da7fa73bb5765bcd455adb237e83724a74712a7c79ccd8fb8bb666e51",
++  "reports/phase3e/runs/scheduled-20261109T224241Z-c72ed7/continuity_gate/nasdaq_NVDA_meta.json": "c30731fa6f96cd6c2b939745f0837cbfdf3627a7d21c74eb5c1d1f002432db34",
++  "reports/phase3e/runs/scheduled-20261109T224241Z-c72ed7/continuity_gate/nasdaq_NVDA_raw.body": "d3897b42c7846e82843ae99c208eadbd36e9df64900992d3c964d62e7cb86186",
++  "reports/phase3e/runs/scheduled-20261109T224241Z-c72ed7/continuity_gate/nasdaq_SPY.json": "2cc0ea6b1b9aa3f4f43c1aad7c2108540c9d67d078b55a50f8e6dc2717b31b1c",
++  "reports/phase3e/runs/scheduled-20261109T224241Z-c72ed7/continuity_gate/nasdaq_SPY_meta.json": "9b51b95a830eafcae249b0d70f672bf89882057c6367d802718da7980454df53",
++  "reports/phase3e/runs/scheduled-20261109T224241Z-c72ed7/continuity_gate/nasdaq_SPY_raw.body": "bd5df6b778bb11f31c0dbd8d26631585d820876da5d9267ed940929378f2445e",
++  "reports/phase3e/runs/scheduled-20261109T224241Z-c72ed7/continuity_gate.json": "776ddf17540eb2d1c48f76a827e825b95cbd1ba0fb85445ffd3f2b8bce8caf64",
++  "reports/phase3e/runs/scheduled-20261109T224241Z-c72ed7/ledger_records.jsonl": "8510665c2332f5a0e8542ed762569742118531891f0bcdf331fa45cf817639bd",
++  "reports/phase3e/runs/scheduled-20261109T224241Z-c72ed7/post_run_operator_record.json": "9692ca8f845789810eff9d70155511a8774cf7438d48b4c6db084ba35791fdf1",
++  "reports/phase3e/runs/scheduled-20261109T224241Z-c72ed7/refetch.json": "5b5da0e6840a5e459c40f2994a74ca34ba7db1832d68e855f2b4fb70a7f2cd2d",
++  "reports/phase3e/runs/scheduled-20261109T224241Z-c72ed7/run.log": "af8fd9e87a0585aa18f395a2421bf119eae81652ca0c9da9a70f1d1b295c106d",
++  "reports/phase3e/runs/scheduled-20261109T224241Z-c72ed7/run_manifest.json": "7db1c6a9e628db5e600781788d8542e8f710bca201dacd6abde8591a3cebc0ba",
++  "reports/phase3k/hold_registry.jsonl": "4a2a2ddb2e388b51a1c4b7e48bfc960053553f66abb58e794f07ce98f3a67c19",
++  "reports/brief_2026-11-10.md": "325fab8868054084a79a8b8eab293a69516450a471cc65726fe59cb535a45e45",
++  "data/raw/us/NVDA_1d.csv": "7e0e777500aef81a6540c7ff0bed99c007c55b666a461a320199635020313106",
++  "data/raw/us/SPY_1d.csv": "4693f9eb327e86eb0f5f7e32f397bbf8439bd294f8f5fdb6a02bc849c704ff52",
++  "data/raw/us/QQQ_1d.csv": "52f5455dacd0097f159c85c640961046f692971f02c14f4a46c5c110275cb821",
++  "data/raw/us/MSFT_1d.csv": "37877d1c1e0352ea90dd40208d8ccead83588442335073f45ca39a3a25503e8a",
++  "data/raw/crypto/BTC_1d.csv": "9db70810dbd108d5e9191bbb713fcc7bec617a2939484b5c8a02363923f2f139",
++  "data/raw/crypto/ETH_1d.csv": "fc6b5cca8abc8cd8e2b6a2fa27ba76166065e86f8018360efde55f67ed29fbfb",
++  "data/raw/crypto/BNB_1d.csv": "03d1e714e92222f1c9019b5ab63e17df39cbbeb9dd1bb95ada2c64db23edd4f5"
++ },
++ "archives_used": {
++  "us:NVDA": {
++   "archive": "data/raw_archive/us/NVDA/20261109T224242346858Z_builder_7e0e777500ae.csv",
++   "archived_utc": "2026-11-09T22:42:42.346858+00:00"
++  },
++  "us:SPY": {
++   "archive": "data/raw_archive/us/SPY/20261109T224242524559Z_builder_4693f9eb327e.csv",
++   "archived_utc": "2026-11-09T22:42:42.524559+00:00"
++  },
++  "us:QQQ": {
++   "archive": "data/raw_archive/us/QQQ/20261109T200652456950Z_scout_52f5455dacd0.csv",
++   "archived_utc": "2026-11-09T20:06:52.456950+00:00"
++  },
++  "us:MSFT": {
++   "archive": "data/raw_archive/us/MSFT/20261109T200652816217Z_scout_37877d1c1e03.csv",
++   "archived_utc": "2026-11-09T20:06:52.816217+00:00"
++  },
++  "crypto:BTC": {
++   "archive": "data/raw_archive/crypto/BTC/20261109T200655141893Z_scout_9db70810dbd1.csv",
++   "archived_utc": "2026-11-09T20:06:55.141893+00:00"
++  },
++  "crypto:ETH": {
++   "archive": "data/raw_archive/crypto/ETH/20261109T200658160814Z_scout_fc6b5cca8abc.csv",
++   "archived_utc": "2026-11-09T20:06:58.160814+00:00"
++  },
++  "crypto:BNB": {
++   "archive": "data/raw_archive/crypto/BNB/20261109T200700600230Z_scout_03d1e714e922.csv",
++   "archived_utc": "2026-11-09T20:07:00.600230+00:00"
++  }
++ },
++ "statuses": {
++  "NVDA": {
++   "verdict": "OK",
++   "data_complete_through": "2026-11-09",
++   "last_closed_close": 178.6699981689453,
++   "issues": [],
++   "rejected": [],
++   "fetch_basis": "legacy_meta_fetch_time_utc"
++  },
++  "SPY": {
++   "verdict": "OK",
++   "data_complete_through": "2026-11-09",
++   "last_closed_close": 752.6900024414062,
++   "issues": [],
++   "rejected": [],
++   "fetch_basis": "legacy_meta_fetch_time_utc"
++  },
++  "QQQ": {
++   "verdict": "WAITING_DATA",
++   "data_complete_through": "2026-11-06",
++   "last_closed_close": 656.0999755859375,
++   "issues": [
++    "stale_vs_now: data complete through 2026-11-06 but 2026-11-09 should be closed at 2026-11-09T23:13:19.398829+00:00; refetch needed"
++   ],
++   "rejected": [
++    {
++     "date": "2026-11-09",
++     "bar_close_utc": "2026-11-09T21:00:00+00:00",
++     "fetch_started_utc": "2026-11-09T20:06:52.456950+00:00",
++     "fetch_basis": "legacy_meta_fetch_time_utc",
++     "reason": "not_closed_at_fetch",
++     "close": 679.232421875,
++     "volume": 36959419.0
++    }
++   ],
++   "fetch_basis": "legacy_meta_fetch_time_utc"
++  },
++  "MSFT": {
++   "verdict": "WAITING_DATA",
++   "data_complete_through": "2026-11-06",
++   "last_closed_close": 530.6099853515625,
++   "issues": [
++    "stale_vs_now: data complete through 2026-11-06 but 2026-11-09 should be closed at 2026-11-09T23:13:19.398829+00:00; refetch needed"
++   ],
++   "rejected": [
++    {
++     "date": "2026-11-09",
++     "bar_close_utc": "2026-11-09T21:00:00+00:00",
++     "fetch_started_utc": "2026-11-09T20:06:52.816217+00:00",
++     "fetch_basis": "legacy_meta_fetch_time_utc",
++     "reason": "not_closed_at_fetch",
++     "close": 547.3087768554688,
++     "volume": 13316161.0
++    }
++   ],
++   "fetch_basis": "legacy_meta_fetch_time_utc"
++  },
++  "BTC": {
++   "verdict": "OK",
++   "data_complete_through": "2026-11-08",
++   "last_closed_close": 74851.44,
++   "issues": [],
++   "rejected": [
++    {
++     "date": "2026-11-09",
++     "bar_close_utc": "2026-11-10T00:00:00+00:00",
++     "fetch_started_utc": "2026-11-09T20:06:55.141893+00:00",
++     "fetch_basis": "legacy_meta_fetch_time_utc",
++     "reason": "not_closed_at_fetch",
++     "close": 74885.32,
++     "volume": 14383.18859
++    }
++   ],
++   "fetch_basis": "legacy_meta_fetch_time_utc"
++  },
++  "ETH": {
++   "verdict": "OK",
++   "data_complete_through": "2026-11-08",
++   "last_closed_close": 2127.46,
++   "issues": [],
++   "rejected": [
++    {
++     "date": "2026-11-09",
++     "bar_close_utc": "2026-11-10T00:00:00+00:00",
++     "fetch_started_utc": "2026-11-09T20:06:58.160814+00:00",
++     "fetch_basis": "legacy_meta_fetch_time_utc",
++     "reason": "not_closed_at_fetch",
++     "close": 2128.0,
++     "volume": 284333.5445
++    }
++   ],
++   "fetch_basis": "legacy_meta_fetch_time_utc"
++  },
++  "BNB": {
++   "verdict": "OK",
++   "data_complete_through": "2026-11-08",
++   "last_closed_close": 685.21,
++   "issues": [],
++   "rejected": [
++    {
++     "date": "2026-11-09",
++     "bar_close_utc": "2026-11-10T00:00:00+00:00",
++     "fetch_started_utc": "2026-11-09T20:07:00.600230+00:00",
++     "fetch_basis": "legacy_meta_fetch_time_utc",
++     "reason": "not_closed_at_fetch",
++     "close": 688.19,
++     "volume": 96948.766
++    }
++   ],
++   "fetch_basis": "legacy_meta_fetch_time_utc"
++  }
++ },
++ "run_record": {
++  "run_id": "scheduled-20261109T224241Z-c72ed7",
++  "outcome": {
++   "all_10_ledgers": "WAITING_DATA",
++   "fills": 0,
++   "blocked_versions": [
++    "A",
++    "B",
++    "C",
++    "NVDA_base",
++    "SPY_trend"
++   ],
++   "operator_hold_at_run": "HOLD",
++   "operator_hold": "HOLD"
++  },
++  "nasdaq": {
++   "NVDA": {
++    "latest_data_date": "2026-11-06",
++    "meta_latest_data_date": "2026-11-06",
++    "sha256_ok": true,
++    "http_status": 200
++   },
++   "SPY": {
++    "latest_data_date": "2026-11-06",
++    "meta_latest_data_date": "2026-11-06",
++    "sha256_ok": true,
++    "http_status": 200
++   }
++  },
++  "problems": [],
++  "not_verified": []
++ },
++ "result": {
++  "status": "INCONSISTENT",
++  "problems": [
++   "QQQ 2026-11-09: 值 679.23 是抓取时（2026-11-09T20:06:52.456950+00:00）尚未收盘的K线，晨报未标注“盘中”及抓取时间：『- QQQ 679.23（前日 656.10），MSFT 547.31（前日 530.61）。』",
++   "MSFT 2026-11-09: 值 547.31 是抓取时（2026-11-09T20:06:52.816217+00:00）尚未收盘的K线，晨报未标注“盘中”及抓取时间：『- QQQ 679.23（前日 656.10），MSFT 547.31（前日 530.61）。』"
++  ],
++  "not_verified": [
++   "晨报缺少结构化事实块 BRIEF_FACTS_V1：outcome/fills/HOLD/收盘价/Nasdaq 日期无法逐项核对"
++  ],
++  "warnings": [
++   "Nasdaq 日期声明 2026-11-02 与本次运行原始响应最新日期 ['2026-11-06'] 不一致（需人工核对）：『我本地 Nasdaq 文件最后一行是 2026-11-02』",
++   "Nasdaq 日期声明 2026-11-04 与本次运行原始响应最新日期 ['2026-11-06'] 不一致（需人工核对）：『不是解除 HOLD）：Nasdaq 与 yfinance 最新数据日期均为 2026-11-04』"
++  ]
++ },
++ "banner_preview": [
++  "# ⚠️ 晨报一致性检查未通过（INCONSISTENT）",
++  "",
++  "> 本晨报未通过与运行记录 / CC_v1 收盘判定的一致性检查。以下原文保留，但其中的价格、运行结论、成交、HOLD 状态**不得**按已核实使用。",
++  "",
++  "- ❌ QQQ 2026-11-09: 值 679.23 是抓取时（2026-11-09T20:06:52.456950+00:00）尚未收盘的K线，晨报未标注“盘中”及抓取时间：『- QQQ 679.23（前日 656.10），MSFT 547.31（前日 530.61）。』",
++  "- ❌ MSFT 2026-11-09: 值 547.31 是抓取时（2026-11-09T20:06:52.816217+00:00）尚未收盘的K线，晨报未标注“盘中”及抓取时间：『- QQQ 679.23（前日 656.10），MSFT 547.31（前日 530.61）。』",
++  "- ❓ 尚未验证：晨报缺少结构化事实块 BRIEF_FACTS_V1：outcome/fills/HOLD/收盘价/Nasdaq 日期无法逐项核对",
++  "- ⚠️ 需人工核对：Nasdaq 日期声明 2026-11-02 与本次运行原始响应最新日期 ['2026-11-06'] 不一致（需人工核对）：『我本地 Nasdaq 文件最后一行是 2026-11-02』",
++  "- ⚠️ 需人工核对：Nasdaq 日期声明 2026-11-04 与本次运行原始响应最新日期 ['2026-11-06'] 不一致（需人工核对）：『不是解除 HOLD）：Nasdaq 与 yfinance 最新数据日期均为 2026-11-04』",
++  "",
++  "---",
++  ""
++ ]
++}
+\ No newline at end of file
+diff --git a/scripts/morning1110_review2_brief_replay.py b/scripts/morning1110_review2_brief_replay.py
+new file mode 100644
+index 0000000..0821fd7
+--- /dev/null
++++ b/scripts/morning1110_review2_brief_replay.py
+@@ -0,0 +1,78 @@
++#!/usr/bin/env python3
++"""morning-20261110 review 2 — replay the REAL 2026-11-10 brief through the new consistency check.
++
++Read-only on the formal desk: every input is copied to a temp dir first; the check runs on the copies.
++Market state is reconstructed as of the brief's generation time (2026-11-09T23:13:19Z) from the append-only
++raw archive (latest archive <= that time per symbol). The archive write time is used as a LEGACY fetch time
++(15-min uncertainty applies), which is conservative. Output: reports/morning_20261110/evidence/review2/real_brief_replay.json
++"""
++from __future__ import annotations
++
++import hashlib, json, shutil, sys, tempfile
++from datetime import datetime
++from pathlib import Path
++
++BR = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(BR / "src"))
++from paper import brief_facts as BF  # noqa: E402
++
++FORMAL = Path("/workspace/quant-desk")
++RUN = "scheduled-20261109T224241Z-c72ed7"
++BRIEF_T = "2026-11-09T23:13:19.398829+00:00"
++SYMS = {"us": ["NVDA", "SPY", "QQQ", "MSFT"], "crypto": ["BTC", "ETH", "BNB"]}
++
++
++def sha(p: Path) -> str:
++    return hashlib.sha256(p.read_bytes()).hexdigest()
++
++
++def main() -> int:
++    tmp = Path(tempfile.mkdtemp(prefix="review2_replay_"))
++    root = tmp / "desk"
++    manifest = {}
++    def cp(rel_src: str, rel_dst: str | None = None):
++        s = FORMAL / rel_src; d = root / (rel_dst or rel_src); d.parent.mkdir(parents=True, exist_ok=True)
++        if s.is_dir():
++            shutil.copytree(s, d)
++            for f in sorted(d.rglob("*")):
++                if f.is_file():
++                    manifest[str(f.relative_to(root))] = sha(f)
++        else:
++            shutil.copy2(s, d); manifest[rel_dst or rel_src] = sha(d)
++    cp(f"reports/phase3e/runs/{RUN}")
++    cp("reports/phase3k/hold_registry.jsonl")
++    cp("reports/brief_2026-11-10.md")
++    idx = [json.loads(l) for l in (FORMAL / "data/raw_archive/index.jsonl").read_text().splitlines() if l.strip()]
++    at = datetime.fromisoformat(BRIEF_T)
++    used = {}
++    for market, syms in SYMS.items():
++        for s in syms:
++            c = [r for r in idx if r.get("market") == market and r.get("symbol") == s and r.get("archived_utc")
++                 and datetime.fromisoformat(r["archived_utc"]) <= at]
++            r = max(c, key=lambda x: datetime.fromisoformat(x["archived_utc"]))
++            src = r["path"] if not str(r["path"]).startswith("/") else str(Path(r["path"]).relative_to(FORMAL))
++            cp(src, f"data/raw/{market}/{s}_1d.csv")
++            meta = {"fetch_time_utc": datetime.fromisoformat(r["archived_utc"]).isoformat(), "note": "replay: archive time as legacy fetch time"}
++            (root / "data/metadata").mkdir(parents=True, exist_ok=True)
++            (root / "data/metadata" / f"{market}_{s}_1d.json").write_text(json.dumps(meta))
++            used[f"{market}:{s}"] = {"archive": src, "archived_utc": meta["fetch_time_utc"]}
++    st = BF.symbol_statuses(BF.dirs_for_root(root), SYMS, now_utc=at)
++    rr = BF.run_record_from_artifacts(root / f"reports/phase3e/runs/{RUN}", root / "reports/phase3k/hold_registry.jsonl")
++    text = (root / "reports/brief_2026-11-10.md").read_text()
++    marked, res = BF.verify_and_mark(text, run_record=rr, statuses=st)
++    out = {"purpose": "replay of the real 2026-11-10 brief through brief_facts.verify_brief_text (copies only)",
++           "brief_generated_utc": BRIEF_T, "run_id": RUN, "input_copy_sha256": manifest, "archives_used": used,
++           "statuses": {k: {kk: v.get(kk) for kk in ("verdict", "data_complete_through", "last_closed_close", "issues", "rejected", "fetch_basis")}
++                        for k, v in st.items()},
++           "run_record": rr, "result": res, "banner_preview": BF.banner_lines(res)}
++    dst = BR / "reports/morning_20261110/evidence/review2/real_brief_replay.json"
++    dst.parent.mkdir(parents=True, exist_ok=True)
++    dst.write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str))
++    print(json.dumps({"status": res["status"], "n_problems": len(res["problems"]), "n_not_verified": len(res["not_verified"]),
++                      "n_warnings": len(res["warnings"])}, ensure_ascii=False))
++    shutil.rmtree(tmp)
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+diff --git a/scripts/nightly_quant_audit.py b/scripts/nightly_quant_audit.py
+index a71dd87..a163f53 100644
+--- a/scripts/nightly_quant_audit.py
++++ b/scripts/nightly_quant_audit.py
+@@ -99,11 +99,55 @@ def closed_bars(df: pd.DataFrame, market: str, now_utc: datetime, meta: dict | N
+     r = filter_closed_bars(df, market, fetch_started_utc=ft, now_utc=now_utc, basis=basis)
+     if r["verdict"] == "DATA_ERROR":
+         raise RuntimeError(f"closed-bar check DATA_ERROR for {market}: {r['issues']} rejected={r['rejected']}")
+-    info = {k: r[k] for k in ("closure_version", "verdict", "rejected", "issues", "data_complete_through",
+-                              "expected_last_closed", "fetch_started_utc", "fetch_basis")}
++    info = {k: r.get(k) for k in ("closure_version", "verdict", "rejected", "issues", "data_complete_through",
++                                  "expected_last_closed", "expected_last_closed_at_now", "fetch_started_utc", "fetch_basis")}
+     return r["accepted_frame"].copy(), [x["date"] for x in r["rejected"]], info
+ 
+ 
++def _now_utc() -> datetime:
++    return datetime.now(timezone.utc)
++
++
++_STATUS_RANK = {"OK": 0, "WAITING_DATA": 1, "DATA_ERROR": 2}
++
++
++def market_data_status(data_meta: dict) -> dict:
++    """Worst CC_v1 verdict per market (the DSR trial pool spans every symbol of the market, so one stale
++    symbol makes the whole market's results a historical reference only). Unknown verdict => DATA_ERROR."""
++    out: dict[str, str] = {}
++    for k, v in data_meta.items():
++        mk = k.split(":", 1)[0]
++        vd = ((v or {}).get("closure") or {}).get("verdict")
++        vd = vd if vd in _STATUS_RANK else "DATA_ERROR"
++        if _STATUS_RANK[vd] >= _STATUS_RANK.get(out.get(mk, "OK"), 0):
++            out[mk] = vd
++    return out
++
++
++def effective_verdict(raw_verdict: str, data_status: str | None) -> tuple[str, str]:
++    """morning-20261110 review 2. OK => the pre-registered verdict stands. WAITING_DATA => metrics are kept as a
++    HISTORICAL REFERENCE only: no 通过 (no Builder advance), no 淘汰 (no graveyard / status change) — the verdict is
++    held at 待验证 and the raw verdict is recorded. DATA_ERROR / unknown => the audit must not reach this point."""
++    if data_status == "OK":
++        return raw_verdict, ""
++    if data_status == "WAITING_DATA":
++        return "待验证", f"历史参考（数据 WAITING_DATA：不完整或已过期），原结论={raw_verdict}；不改变策略状态"
++    raise RuntimeError(f"effective_verdict called with data_status={data_status!r}; DATA_ERROR must stop the audit")
++
++
++def data_status_banner(data_meta: dict) -> list[str]:
++    bad = {k: v["closure"] for k, v in sorted(data_meta.items()) if (v.get("closure") or {}).get("verdict") != "OK"}
++    if not bad:
++        return []
++    L = ["> ## ⚠️ 数据不完整或已过期（WAITING_DATA）",
++         "> 以下策略指标**仅为历史参考**，不是最新完整样本外结果；本次不产生通过结论、不改变 Champion/Challenger 或策略状态、"
++         "不进入 Builder、不产生任何模拟信号/订单/成交。DSR 门槛 0.95 不变。"]
++    for k, c in bad.items():
++        L.append(f"> - {k}: {c.get('verdict')}；数据完整至 {c.get('data_complete_through')}；"
++                 f"应有 {c.get('expected_last_closed_at_now') or c.get('expected_last_closed')}；{'; '.join(c.get('issues') or [])}")
++    return L + [""]
++
++
+ def atr(df, n=14):
+     pc = df["Close"].shift(1)
+     tr = pd.concat([df["High"] - df["Low"], (df["High"] - pc).abs(), (df["Low"] - pc).abs()], axis=1).max(axis=1)
+@@ -228,7 +272,7 @@ def bh_stats(df, ppy):
+ 
+ def main():
+     read_rules_text(); init_db()
+-    now = datetime.now(timezone.utc).replace(microsecond=0)
++    now = _now_utc().replace(microsecond=0)
+     bj = now.astimezone(ZoneInfo("Asia/Shanghai"))
+     run_tag = bj.strftime("%Y%m%d")
+     cfg = load_config()
+@@ -248,20 +292,30 @@ def main():
+     snap_dir = ROOT / "data" / "snapshots" / run_tag
+     snap_dir.mkdir(parents=True, exist_ok=True)
+     data, data_meta = {}, {}
+-    for market in ("us", "crypto"):
+-        for sym in reg[market]["symbols"]:
+-            raw = load_ohlcv(market, sym, prefer_adj_close=True)
+-            meta = json.loads((ROOT / "data" / "metadata" / f"{market}_{sym}_1d.json").read_text())
+-            df, dropped, closure_info = closed_bars(raw, market, now, meta)
+-            data[(market, sym)] = df
+-            src = ROOT / "data" / "raw" / market / f"{sym}_1d.csv"
+-            dst = snap_dir / f"{market}_{sym}_1d.csv"
+-            shutil.copy2(src, dst)
+-            data_meta[f"{market}:{sym}"] = {
+-                "sha256_raw": file_hash(dst), "rows_used": len(df), "first": str(df.index[0].date()),
+-                "last_closed_bar": str(df.index[-1].date()), "dropped_unclosed_bars": dropped, "closure": closure_info,
+-                "source": meta.get("source"), "fetch_time_utc": meta.get("fetch_time_utc"),
+-                "delayed": meta.get("delayed"), "adjusted": meta.get("adjusted")}
++    try:
++        _loaded = []
++        for market in ("us", "crypto"):
++            for sym in reg[market]["symbols"]:
++                raw = load_ohlcv(market, sym, prefer_adj_close=True)
++                meta = json.loads((ROOT / "data" / "metadata" / f"{market}_{sym}_1d.json").read_text())
++                _loaded.append((market, sym, raw, meta, closed_bars(raw, market, now, meta)))
++    except Exception as e:  # DATA_ERROR (or unreadable input) stops the audit and is recorded, never left 'running'
++        conn.execute("UPDATE job_runs SET finished_at_utc=?, status='error', message=? WHERE id=?",
++                     (datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
++                      f"DATA_ERROR: audit stopped before any computation: {e}"[:2000], run_id))
++        conn.commit(); conn.close()
++        raise RuntimeError(f"DATA_ERROR: {e}") from e
++    for market, sym, raw, meta, (df, dropped, closure_info) in _loaded:
++        data[(market, sym)] = df
++        src = ROOT / "data" / "raw" / market / f"{sym}_1d.csv"
++        dst = snap_dir / f"{market}_{sym}_1d.csv"
++        shutil.copy2(src, dst)
++        data_meta[f"{market}:{sym}"] = {
++            "sha256_raw": file_hash(dst), "rows_used": len(df), "first": str(df.index[0].date()),
++            "last_closed_bar": str(df.index[-1].date()), "dropped_unclosed_bars": dropped, "closure": closure_info,
++            "source": meta.get("source"), "fetch_time_utc": meta.get("fetch_time_utc"),
++            "delayed": meta.get("delayed"), "adjusted": meta.get("adjusted")}
++    mstatus = market_data_status(data_meta)
+     data_version = hashlib.sha256(json.dumps({k: v["sha256_raw"] for k, v in sorted(data_meta.items())}).encode()
+                                   + json.dumps({k: v["last_closed_bar"] for k, v in sorted(data_meta.items())}).encode()).hexdigest()
+ 
+@@ -412,6 +466,8 @@ def main():
+         else:
+             verdict = "待验证"
+         failed = [k for k, ok in gate.items() if not ok]
++        raw_verdict = verdict
++        verdict, verdict_note = effective_verdict(raw_verdict, mstatus.get(market))
+ 
+         spec = {
+             "hypothesis_id": f"{run_tag}-{v['id']}@{sym}", "market": market, "symbol": sym, "family": fam,
+@@ -427,7 +483,9 @@ def main():
+             "holding_period": "波段，数天至数周", "data_needs": f"{market} 日线 OHLCV（{data_meta[f'{market}:{sym}']['source']}，仅已收盘K线）",
+             "costs": ccfg, "failure_conditions": FAILURE[fam],
+         }
+-        r = {"spec": spec, "verdict": verdict, "score_total": total, "scores": scores, "gates": gate, "failed_gates": failed,
++        r = {"spec": spec, "verdict": verdict, "raw_verdict": raw_verdict, "verdict_note": verdict_note,
++             "data_status": mstatus.get(market), "historical_reference_only": mstatus.get(market) != "OK",
++             "score_total": total, "scores": scores, "gates": gate, "failed_gates": failed,
+              "is": summarize(base_is), "oos": base_sum, "bh_is": bh_is, "bh_oos": bh_oos,
+              "stress": {"slippage_x2": summarize(slip2), "fees_x2": summarize(fee2), "delay_2bar": summarize(delay2),
+                         "combined_x2_costs_2bar": summarize(combo), "no_delay_diagnostic": summarize(nodelay)},
+@@ -474,7 +532,9 @@ def main():
+              json.dumps(r["monte_carlo"], default=str), f"DSR={r['multiple_testing']['dsr']:.4f}; n_trials={r['multiple_testing']['n_trials']}; {SCRIPT_VERSION}")).lastrowid
+         rec = {"run": run_tag, "db_hypothesis_id": hid, "db_audit_id": aid, **{k: r[k] for k in ("verdict", "score_total", "scores", "failed_gates")},
+                "spec": sp, "oos": r["oos"], "bh_oos": r["bh_oos"], "dsr": r["multiple_testing"]["dsr"],
+-               "advance_to_builder": r["verdict"] == "通过" and r["score_total"] >= 18}
++               "raw_verdict": r["raw_verdict"], "data_status": r["data_status"],
++               "historical_reference_only": r["historical_reference_only"],
++               "advance_to_builder": r["verdict"] == "通过" and r["score_total"] >= 18 and r["data_status"] == "OK"}
+         with open(sdb[sp["market"]], "a", encoding="utf-8") as f:
+             f.write(json.dumps(rec, ensure_ascii=False, default=str) + "\n")
+         if r["verdict"] == "淘汰":
+@@ -487,9 +547,11 @@ def main():
+     counts = {}
+     for r in results:
+         counts[r["verdict"]] = counts.get(r["verdict"], 0) + 1
+-    advance = [r["spec"]["hypothesis_id"] for r in results if r["verdict"] == "通过" and r["score_total"] >= 18]
++    advance = [r["spec"]["hypothesis_id"] for r in results
++               if r["verdict"] == "通过" and r["score_total"] >= 18 and r["data_status"] == "OK"]
+     summary = {"run_tag_beijing": run_tag, "run_at_utc": nowiso, "run_at_beijing": bj.isoformat(), "script": SCRIPT_VERSION,
+                "git_commit": commit, "code_hash": chash, "data_version": data_version, "data": data_meta,
++               "data_status": mstatus, "historical_reference_only": any(v != "OK" for v in mstatus.values()),
+                "seed": SEED, "gates_pre_registered": GATES, "selection": SELECTION, "n_trials": n_trials,
+                "scout_findings_available": n_findings, "recent_findings": recent_findings,
+                "verdict_counts": counts, "advance_to_builder": advance, "results": results,
+@@ -498,6 +560,7 @@ def main():
+     out.write_text(json.dumps(summary, indent=2, default=str, ensure_ascii=False), encoding="utf-8")
+ 
+     L = [f"# Quant + 风控审计 夜间报告 {run_tag}（北京时间 {bj.strftime('%Y-%m-%d %H:%M')}）", "",
++         *data_status_banner(data_meta),
+          f"- 脚本 `{SCRIPT_VERSION}`，git `{(commit or 'n/a')[:12]}`，代码哈希 `{chash[:12]}`，数据版本 `{data_version[:12]}`，随机种子 {SEED}",
+          f"- Scout 发现条数：{n_findings}（{'无可用 Scout 发现，假设来自预注册核心策略池' if n_findings == 0 else '见 JSON'}）",
+          f"- 试验数（多重检验）：美股 {n_trials['us']}，加密 {n_trials['crypto']}（含 ATR 止损诊断）",
+@@ -507,7 +570,8 @@ def main():
+          "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+     for r in results:
+         o = r["oos"]; b = r["bh_oos"]
+-        L.append(f"| {r['spec']['hypothesis_id']} | {r['verdict']} | {r['score_total']} | {o['sharpe']:.2f} | {o['total_return']:.1%} | {b['total_return']:.1%} | "
++        vcell = r["verdict"] if r["data_status"] == "OK" else f"{r['verdict']}（历史参考·原={r['raw_verdict']}·数据过期）"
++        L.append(f"| {r['spec']['hypothesis_id']} | {vcell} | {r['score_total']} | {o['sharpe']:.2f} | {o['total_return']:.1%} | {b['total_return']:.1%} | "
+                  f"{o['max_drawdown']:.1%} | {b['max_drawdown']:.1%} | {o['round_trips']} | {r['stress']['combined_x2_costs_2bar']['total_return']:.1%} | "
+                  f"{r['multiple_testing']['dsr']:.3f} | {', '.join(r['failed_gates']) or '—'} |")
+     L += ["", "## 消融（规则逐条移除，OOS 夏普）", ""]
+@@ -529,7 +593,7 @@ def main():
+     md.write_text("\n".join(L) + "\n", encoding="utf-8")
+ 
+     conn.execute("UPDATE job_runs SET finished_at_utc=?, status='ok', message=?, details_json=? WHERE id=?",
+-                 (datetime.now(timezone.utc).replace(microsecond=0).isoformat(), f"verdicts={counts}; advance={advance}",
++                 (datetime.now(timezone.utc).replace(microsecond=0).isoformat(), f"data_status={mstatus}; verdicts={counts}; advance={advance}",
+                   json.dumps({"report": str(md), "data_version": data_version, "git": commit}, ensure_ascii=False), run_id))
+     conn.commit(); conn.close()
+ 
+@@ -563,7 +627,7 @@ def main():
+             verdict=r["verdict"],
+             dsr=float(dsr_v) if dsr_v is not None else None,
+             n_trials_pool=int(pool_n) if pool_n is not None else None,
+-            notes=f"nightly_quant_audit; {SCRIPT_VERSION}",
++            notes=f"nightly_quant_audit; {SCRIPT_VERSION}; data_status={r['data_status']}; raw_verdict={r['raw_verdict']}",
+         )
+ 
+     print(json.dumps({"verdict_counts": counts, "advance": advance, "report": str(md)}, ensure_ascii=False))
+diff --git a/scripts/save_brief.py b/scripts/save_brief.py
+index e7e4e70..5e99eb3 100644
+--- a/scripts/save_brief.py
++++ b/scripts/save_brief.py
+@@ -1,16 +1,44 @@
+ #!/usr/bin/env python3
+ """Phase 3i: save a morning brief without ever overwriting. Writes reports/brief_YYYY-MM-DD.md (Beijing date),
+ or _v2/_v3... if taken, then appends {path, sha256, generated_at_bj/utc, run_id, data_date} to reports/brief_registry.jsonl
+-(hash-chained). Usage: save_brief.py --run-id ID --data-date YYYY-MM-DD [--file BRIEF.md | < BRIEF.md] [--root DESK]"""
++(hash-chained). Usage: save_brief.py --run-id ID --data-date YYYY-MM-DD [--file BRIEF.md | < BRIEF.md] [--root DESK] [--now ISO]
++morning-20261110 review 2: before saving, the brief is checked against the run artifacts and CC_v1 closed-bar status
++(src/paper/brief_facts.py). If the check fails, cannot be completed, or crashes, a loud banner is put ON TOP of the
++original text (which is kept verbatim below it) and the registry record carries consistency.status. --now only
++changes the consumer time used for the staleness check (tests); the file name always uses the real clock."""
+ import argparse, hashlib, json, os, sys
+ from datetime import datetime, timezone
+ from pathlib import Path
+ from zoneinfo import ZoneInfo
+ a = argparse.ArgumentParser(); a.add_argument("--run-id", required=True); a.add_argument("--data-date", required=True)
+-a.add_argument("--file"); a.add_argument("--root", default=str(Path(__file__).resolve().parents[1])); A = a.parse_args()
++a.add_argument("--file"); a.add_argument("--root", default=str(Path(__file__).resolve().parents[1])); a.add_argument("--now")
++A = a.parse_args()
+ ROOT = Path(A.root); sys.path.insert(0, str(ROOT / "src")); from paper import failstop as FS
+ body = Path(A.file).read_bytes() if A.file else sys.stdin.buffer.read()
+ if not body.strip(): sys.exit("empty brief; nothing saved")
++
++
++def _consistency(body: bytes) -> tuple[bytes, dict]:
++    try:
++        from paper import brief_facts as BF
++    except Exception as e:  # cannot even load the checker: still loud
++        res = {"status": "NOT_VERIFIED", "problems": [], "warnings": [], "not_verified": [f"一致性检查模块无法加载：{e!r}"]}
++        b = "\n".join(["# ⚠️ 晨报一致性检查未通过（NOT_VERIFIED）", "", f"- ❓ 尚未验证：{res['not_verified'][0]}", "", "---", ""]) + "\n"
++        return b.encode("utf-8") + body, res
++    try:
++        import yaml
++        wl = yaml.safe_load((ROOT / "config" / "watchlist.yaml").read_text())
++        syms = {"us": list(wl["markets"]["us"]["symbols"]), "crypto": list(wl["markets"]["crypto"]["symbols"])}
++        now_v = datetime.fromisoformat(A.now.replace("Z", "+00:00")) if A.now else datetime.now(timezone.utc)
++        st = BF.symbol_statuses(BF.dirs_for_root(ROOT), syms, now_utc=now_v)
++        rr = BF.run_record_from_artifacts(ROOT / "reports" / "phase3e" / "runs" / A.run_id, ROOT / "reports" / "phase3k" / "hold_registry.jsonl")
++    except Exception as e:
++        st, rr = {}, {"run_id": A.run_id, "problems": [], "not_verified": [f"一致性检查输入无法读取：{e!r}"]}
++    text, res = BF.verify_and_mark(body.decode("utf-8", errors="replace"), run_record=rr, statuses=st)
++    return text.encode("utf-8"), res
++
++
++body, consistency = _consistency(body)
+ now = datetime.now(timezone.utc); bj = now.astimezone(ZoneInfo("Asia/Shanghai")); day = bj.strftime("%Y-%m-%d")
+ rep = ROOT / "reports"; i = 1
+ while True:
+@@ -21,6 +49,7 @@ while True:
+         i += 1
+ with os.fdopen(fd, "wb") as f: f.write(body); f.flush(); os.fsync(f.fileno())
+ rec = {"path": str(p.relative_to(ROOT)), "sha256": hashlib.sha256(body).hexdigest(), "bytes": len(body),
+-       "generated_at_bj": bj.isoformat(), "generated_at_utc": now.isoformat(), "run_id": A.run_id, "data_date": A.data_date, "version": i}
++       "generated_at_bj": bj.isoformat(), "generated_at_utc": now.isoformat(), "run_id": A.run_id, "data_date": A.data_date, "version": i,
++       "consistency": consistency}
+ FS.chain_append(rep / "brief_registry.jsonl", rec)
+ print(json.dumps(rec, ensure_ascii=False))
+diff --git a/src/jobs/morning_brief.py b/src/jobs/morning_brief.py
+index 8085ca4..9648d08 100755
+--- a/src/jobs/morning_brief.py
++++ b/src/jobs/morning_brief.py
+@@ -6,7 +6,7 @@ from __future__ import annotations
+ 
+ import json
+ import sys
+-from datetime import datetime
++from datetime import datetime, timezone
+ from pathlib import Path
+ from zoneinfo import ZoneInfo
+ 
+@@ -57,17 +57,80 @@ def refresh_us_bars_if_closed() -> dict:
+     return out
+ 
+ 
+-def _data_status_lines_safe(cfg, conn) -> list[str]:
++def _data_status_lines_safe(cfg, conn, now_utc=None) -> list[str]:
+     """morning-20261110: per-symbol closed-bar status, calendar status, routine gaps. Failure is shown, not hidden."""
+     try:
+         from paper.morning_data_status import data_status_lines
+         jr = [dict(r) for r in conn.execute(
+             "SELECT id, job_name, started_at_utc, finished_at_utc, status, message, details_json FROM job_runs ORDER BY id")]
+-        return data_status_lines(cfg, job_runs=jr)
++        return data_status_lines(cfg, now_utc=now_utc, job_runs=jr)
+     except Exception as e:
+         return ["## 数据门禁状态", "", f"- 数据门禁状态生成失败：{e!r}（尚未验证）", ""]
+ 
+ 
++def _now_utc() -> datetime:
++    return datetime.now(timezone.utc)
++
++
++def _uniform(results: dict | None) -> str | None:
++    vals = sorted(set((results or {}).values()))
++    return vals[0] if len(vals) == 1 else ("MIXED:" + ",".join(vals) if vals else None)
++
++
++def _brief_facts_context(cfg, conn, now_utc: datetime) -> dict:
++    """morning-20261110 review 2: everything the brief states about prices and the latest run comes from here.
++    Prices: CC_v1 per symbol. Run: claims are what job_runs says (what the brief displays); the run record is
++    recomputed from the run directory artifacts + hold registry, so the two can be cross-checked."""
++    from paper import brief_facts as BF
++    from paper.builder_result import load_builder_jobs as _lbj
++    syms = {"us": cfg["markets"]["us"]["symbols"], "crypto": cfg["markets"]["crypto"]["symbols"]}
++    statuses = BF.symbol_statuses({"us": PATHS["data_raw_us"], "crypto": PATHS["data_raw_crypto"], "meta": PATHS["data_metadata"]},
++                                  syms, now_utc=now_utc)
++    hold_path = PATHS["reports"] / "phase3k" / "hold_registry.jsonl"
++    rows = _lbj(conn, limit=1)
++    det = {}
++    if rows:
++        try:
++            det = json.loads(rows[0].get("details_json") or "{}") or {}
++        except Exception:
++            det = {}
++    man = det.get("run_manifest") or {}
++    run_id = det.get("run_id") or man.get("run_id")
++    if run_id:
++        run_record = BF.run_record_from_artifacts(PATHS["reports"] / "phase3e" / "runs" / run_id, hold_path)
++    else:
++        run_record = {"run_id": None, "outcome": {}, "nasdaq": {}, "problems": [],
++                      "not_verified": ["no builder_paper run with run_id in job_runs; run facts cannot be verified"]}
++    nasdaq_latest = {s: v.get("latest_data_date") for s, v in (run_record.get("nasdaq") or {}).items()}
++    facts = BF.facts_from_statuses(
++        statuses, run_id=run_id, outcome=_uniform(man.get("results")),
++        fills=int(det.get("fills", det.get("orders_placed", 0)) or 0) if det else None,
++        hold_state=BF.current_hold_state(hold_path),
++        blocked_versions=((det.get("gated_run") or {}).get("continuity_gate") or {}).get("blocked_versions"),
++        nasdaq_latest=nasdaq_latest)
++    return {"statuses": statuses, "run_record": run_record, "facts": facts}
++
++
++def _brief_facts_lines(ctx: dict) -> list[str]:
++    from paper import brief_facts as BF
++    f, rr = ctx["facts"], ctx["run_record"]
++    L = ["## 价格与运行事实（CC_v1 收盘判定 / 本次运行原始记录）", "",
++         f"- 最新 Builder 运行 {f['run_id']}：outcome={f['outcome']}（运行目录记录 {(rr.get('outcome') or {}).get('all_10_ledgers')}），"
++         f"fills={f['fills']}，HOLD={f['hold_state']}，被挡版本={f['blocked_versions']}"]
++    for sym, v in sorted((rr.get("nasdaq") or {}).items()):
++        L.append(f"- Nasdaq {sym} 最新数据日期（本次运行原始响应）：{v.get('latest_data_date')}"
++                 f"（sha256 校验 {'通过' if v.get('sha256_ok') else '失败'}，HTTP {v.get('http_status')}）")
++    L += BF.price_lines(ctx["statuses"])
++    return L + [""]
++
++
++def _waiting_summary(ctx: dict | None) -> str:
++    if not ctx:
++        return "**数据状态：未知（事实上下文生成失败，见顶部）**"
++    bad = [f"{s['market']}/{k}={s['verdict']}" for k, s in ctx["statuses"].items() if s["verdict"] != "OK"]
++    return ("**⚠️ 数据状态：" + "，".join(bad) + "（非 OK 的价格不是最新收盘）**") if bad else "**数据状态：全部 OK（CC_v1）**"
++
++
+ def main() -> None:
+     ensure_layout()
+     refresh_us = refresh_us_bars_if_closed()
+@@ -75,7 +138,8 @@ def main() -> None:
+     read_rules_text()
+     init_db()
+     cfg = load_config()
+-    now_bj = datetime.now(BJ)
++    now_utc = _now_utc()
++    now_bj = now_utc.astimezone(BJ)
+     day = now_bj.strftime("%Y-%m-%d")
+     conn = get_conn()
+     started = utc_now_iso()
+@@ -116,14 +180,23 @@ def main() -> None:
+         "SELECT created_at_utc, market, symbol, source_a, source_b, substr(description,1,160) d FROM data_conflicts ORDER BY id DESC LIMIT 10"
+     ).fetchall()
+ 
++    try:
++        _ctx = _brief_facts_context(cfg, conn, now_utc)
++        _ctx_err = None
++    except Exception as _ce:  # shown loudly, never hidden
++        _ctx, _ctx_err = None, repr(_ce)
++        log.error("brief facts context failed: %r", _ce)
++
+     lines = [
+         f"# Morning Brief — {day} (Asia/Shanghai)",
+         f"Generated: {now_bj.isoformat()}",
++        _waiting_summary(_ctx),
+         "",
++        *(_brief_facts_lines(_ctx) if _ctx else ["## 价格与运行事实", "", f"- ❌ 事实上下文生成失败：{_ctx_err}（不显示价格）", ""]),
+         *__import__("paper.challenger_section", fromlist=["x"]).halt_banner(),
+         *__import__("paper.run_gate", fromlist=["x"]).acceptance_lines(),
+         *brief_builder_section(conn, latest_capture=builder_cap),
+-        *_data_status_lines_safe(cfg, conn),
++        *_data_status_lines_safe(cfg, conn, now_utc),
+         "Label key: **[real-time]** live feed · **[delayed]** free delayed market data · "
+         "**[historical]** stored series / past results · **[inference]** model judgment / hypothesis",
+         "",
+@@ -251,10 +324,25 @@ def main() -> None:
+ 
+     path = PATHS["reports"] / f"brief_{day}.md"
+     try:
+-        path.write_text("\n".join(lines) + "\n", encoding="utf-8")
++        from paper import brief_facts as BF
++        text = "\n".join(lines) + "\n"
++        if _ctx:
++            text += BF.render_facts_block(_ctx["facts"]) + "\n"
++            rr, st = _ctx["run_record"], _ctx["statuses"]
++        else:
++            rr, st = {"run_id": None, "problems": [], "not_verified": [f"facts context failed: {_ctx_err}"]}, {}
++        text, _res = BF.verify_and_mark(text, run_record=rr, statuses=st)
++        _tl = text.split("\n")
++        _at = 2 + (len(BF.banner_lines(_res)))
++        _tl.insert(_at, f"一致性检查：{_res['status']}")
++        text = "\n".join(_tl)
++        path.write_text(text, encoding="utf-8")
++        _ok = _res["status"] == "CONSISTENT"
+         conn.execute(
+-            "UPDATE job_runs SET finished_at_utc=?, status=?, message=? WHERE id=?",
+-            (utc_now_iso(), "ok", str(path), run_id),
++            "UPDATE job_runs SET finished_at_utc=?, status=?, message=?, details_json=? WHERE id=?",
++            (utc_now_iso(), "ok" if _ok else "error",
++             str(path) if _ok else f"brief consistency {_res['status']}: {path}",
++             json.dumps({"consistency": _res}, ensure_ascii=False), run_id),
+         )
+         conn.commit()
+         log.info("Wrote %s", path)
+diff --git a/src/jobs/scout.py b/src/jobs/scout.py
+index bb225c3..626e8ca 100755
+--- a/src/jobs/scout.py
++++ b/src/jobs/scout.py
+@@ -30,19 +30,33 @@ from collectors.crypto_daily import collect_all as collect_crypto
+ log = job_logger("scout")
+ 
+ 
+-def _volume_anomaly(market: str, symbol: str, path: Path, meta: dict | None = None) -> dict | None:
+-    """morning-20261110: only CLOSED bars (judged at fetch time, CC_v1) may raise a volume anomaly;
+-    a bar still forming at fetch time (e.g. BTC 11-06 vol≈5383) is reported as rejected, not compared."""
++def _now_utc():
++    from datetime import datetime, timezone
++    return datetime.now(timezone.utc)
++
++
++def _volume_anomaly(market: str, symbol: str, path: Path, meta: dict | None = None, *, now_utc=None) -> dict | None:
++    """morning-20261110 (review 2): a NORMAL volume_anomaly is produced only when CC_v1 verdict == OK.
++    Closure is judged at fetch time; staleness is judged against now_utc (defaults to the real clock, never skipped).
++    WAITING_DATA (source delay / stale_vs_now) and DATA_ERROR yield a data_quality finding carrying the reason,
++    data_complete_through and the expected latest closed bar; old bars are never used to claim a new anomaly.
++    The raw CSV is only read, never modified."""
+     from common.candle_closure import fetch_basis_from_meta, filter_closed_bars
+     raw = pd.read_csv(path, parse_dates=["Date"]).set_index("Date").sort_index()
+     ft, basis = fetch_basis_from_meta(meta)
+-    r = filter_closed_bars(raw.drop(columns=["Symbol"], errors="ignore"), market, fetch_started_utc=ft, basis=basis)
+-    if r["verdict"] == "DATA_ERROR" or r["accepted_frame"] is None:
++    now = now_utc or _now_utc()
++    r = filter_closed_bars(raw.drop(columns=["Symbol"], errors="ignore"), market, fetch_started_utc=ft, now_utc=now, basis=basis)
++    if r["verdict"] != "OK" or r["frame"] is None:
+         return {"market": market, "symbol": symbol, "category": "data_quality",
+                 "title": f"{symbol} closed-bar check {r['verdict']}; volume anomaly not evaluated",
+-                "body": json.dumps({"issues": r["issues"], "rejected": r["rejected"]}, default=str),
++                "body": json.dumps({"verdict": r["verdict"], "issues": r["issues"], "rejected": r["rejected"],
++                                    "data_complete_through": r.get("data_complete_through"),
++                                    "expected_last_closed": r.get("expected_last_closed"),
++                                    "expected_last_closed_at_now": r.get("expected_last_closed_at_now"),
++                                    "fetch_started_utc": r.get("fetch_started_utc"), "fetch_basis": basis,
++                                    "evaluated_at_utc": now.isoformat()}, default=str),
+                 "source": str(path), "confidence": "confirmed"}
+-    df = r["accepted_frame"]
++    df = r["frame"]
+     if len(df) < 25:
+         return None
+     recent = float(df["Volume"].iloc[-1])
+@@ -80,12 +94,13 @@ def main() -> None:
+     try:
+         us = collect_us()
+         crypto = collect_crypto()
++        now = _now_utc()  # evaluated after collection: staleness is judged at the time findings are produced
+         for sym, info in us.items():
+             if not info.get("ok"):
+                 continue
+             meta = read_metadata("us", sym, "1d")
+             path = PATHS["data_raw_us"] / f"{sym}_1d.csv"
+-            a = _volume_anomaly("us", sym, path, meta)
++            a = _volume_anomaly("us", sym, path, meta, now_utc=now)
+             if a:
+                 findings.append(a)
+             findings.append(
+@@ -104,7 +119,7 @@ def main() -> None:
+                 continue
+             meta = read_metadata("crypto", sym, "1d")
+             path = PATHS["data_raw_crypto"] / f"{sym}_1d.csv"
+-            a = _volume_anomaly("crypto", sym, path, meta)
++            a = _volume_anomaly("crypto", sym, path, meta, now_utc=now)
+             if a:
+                 findings.append(a)
+             findings.append(
+diff --git a/src/paper/brief_facts.py b/src/paper/brief_facts.py
+new file mode 100644
+index 0000000..5aca9b6
+--- /dev/null
++++ b/src/paper/brief_facts.py
+@@ -0,0 +1,279 @@
++"""Morning-brief facts and closed-loop consistency check (morning-20261110, review 2).
++
++Both formal brief paths go through this module:
++  * src/jobs/morning_brief.py (code-generated brief) renders its price / run section from here and
++    verifies the final text before writing;
++  * scripts/save_brief.py (brief written by the routine agent) verifies the agent's text before saving.
++
++Rules
++  * A price may be labelled a close only when CC_v1 returned OK for that symbol and the value equals the
++    last accepted (closed-at-fetch) bar.
++  * Bars rejected by CC_v1 (still forming at fetch) may only be shown labelled 盘中 with the fetch time.
++  * WAITING_DATA symbols show the last confirmed bar as a historical reference, never as the latest close.
++  * Nasdaq latest dates come from the raw response bodies saved by this run (sha256 re-verified).
++  * outcome / fills / HOLD / blocked versions must match the run artifacts and the hold registry.
++  * Any failure, missing facts or a crash of the check itself puts a loud banner on top of the brief;
++    nothing is silently dropped and the original text is preserved below the banner.
++Read-only: never writes data, ledgers, the HOLD registry or the database.
++"""
++from __future__ import annotations
++
++import hashlib
++import json
++import re
++from datetime import date, datetime, timezone
++from pathlib import Path
++
++import pandas as pd
++
++FACTS_TAG = "BRIEF_FACTS_V1"
++BANNER_PREFIX = "# ⚠️ 晨报一致性检查未通过"
++_FACTS_RE = re.compile(r"<!--\s*" + FACTS_TAG + r"\s*(\{.*?\})\s*-->", re.S)
++_INTRADAY_MARK = "盘中"
++
++
++# ----------------------------------------------------------------------------- data status
++def dirs_for_root(root: Path) -> dict:
++    root = Path(root)
++    return {"us": root / "data" / "raw" / "us", "crypto": root / "data" / "raw" / "crypto", "meta": root / "data" / "metadata"}
++
++
++def symbol_status(dirs: dict, market: str, sym: str, *, now_utc: datetime) -> dict:
++    from common.candle_closure import fetch_basis_from_meta, filter_closed_bars
++    base = {"market": market, "symbol": sym, "verdict": "DATA_ERROR", "issues": [], "rejected": [],
++            "data_complete_through": None, "expected_last_closed": None, "expected_last_closed_at_now": None,
++            "last_closed_close": None, "fetch_started_utc": None, "fetch_basis": None, "raw_last_row": None}
++    try:
++        meta = json.loads((Path(dirs["meta"]) / f"{market}_{sym}_1d.json").read_text())
++        df = pd.read_csv(Path(dirs[market]) / f"{sym}_1d.csv", parse_dates=["Date"]).set_index("Date").sort_index()
++    except Exception as e:
++        return {**base, "issues": [f"unreadable: {e!r}"]}
++    df = df.drop(columns=["Symbol"], errors="ignore")
++    ft, basis = fetch_basis_from_meta(meta)
++    r = filter_closed_bars(df, market, fetch_started_utc=ft, now_utc=now_utc, basis=basis)
++    rejected = []
++    for x in r["rejected"]:
++        try:
++            row = df.loc[pd.Timestamp(x["date"])]
++            if isinstance(row, pd.DataFrame):
++                row = row.iloc[-1]
++            rejected.append({**x, "close": float(row["Close"]), "volume": float(row.get("Volume", float("nan")))})
++        except Exception:
++            rejected.append({**x, "close": None, "volume": None})
++    acc = r["accepted_frame"]
++    last_close = float(acc["Close"].iloc[-1]) if acc is not None and len(acc) else None
++    return {**base, "verdict": r["verdict"], "issues": list(r["issues"]), "rejected": rejected,
++            "data_complete_through": r.get("data_complete_through"), "expected_last_closed": r.get("expected_last_closed"),
++            "expected_last_closed_at_now": r.get("expected_last_closed_at_now"), "last_closed_close": last_close,
++            "fetch_started_utc": r.get("fetch_started_utc"), "fetch_basis": basis,
++            "raw_last_row": str(df.index[-1].date()) if len(df) else None,
++            "raw_last_close": float(df["Close"].iloc[-1]) if len(df) else None}
++
++
++def symbol_statuses(dirs: dict, symbols: dict, *, now_utc: datetime) -> dict:
++    out = {}
++    for market in ("us", "crypto"):
++        for sym in symbols.get(market, []):
++            out[sym] = symbol_status(dirs, market, sym, now_utc=now_utc)
++    return out
++
++
++# ----------------------------------------------------------------------------- run record
++def current_hold_state(hold_registry: Path) -> str | None:
++    try:
++        lines = [l for l in Path(hold_registry).read_text().splitlines() if l.strip()]
++    except FileNotFoundError:
++        return None
++    return json.loads(lines[-1]).get("state") if lines else None
++
++
++def _nasdaq_latest_from_body(body: bytes) -> str | None:
++    d = json.loads(body.decode("utf-8"))
++    rows = (((d.get("data") or {}).get("tradesTable") or {}).get("rows")) or []
++    ds = [datetime.strptime(r["date"], "%m/%d/%Y").date() for r in rows if r.get("date")]
++    return str(max(ds)) if ds else None
++
++
++def run_record_from_artifacts(run_dir: Path, hold_registry: Path) -> dict:
++    """Authoritative run facts, recomputed from machine-written artifacts of the run (not the operator note)."""
++    run_dir = Path(run_dir)
++    rec = {"run_id": run_dir.name, "outcome": {}, "nasdaq": {}, "problems": [], "not_verified": []}
++    if not run_dir.is_dir():
++        rec["not_verified"].append(f"run directory missing: {run_dir}")
++        return rec
++    oc = rec["outcome"]
++    try:
++        man = json.loads((run_dir / "run_manifest.json").read_text())
++        vals = sorted(set((man.get("results") or {}).values()))
++        oc["all_10_ledgers"] = vals[0] if len(vals) == 1 else ("MIXED:" + ",".join(vals) if vals else None)
++        if man.get("run_id") and man["run_id"] != run_dir.name:
++            rec["problems"].append(f"run_manifest run_id {man['run_id']} != run dir {run_dir.name}")
++    except Exception as e:
++        rec["not_verified"].append(f"run_manifest unreadable: {e!r}")
++    fills = 0
++    try:
++        for line in (run_dir / "ledger_records.jsonl").read_text().splitlines():
++            if line.strip():
++                for b in json.loads(line).get("processed_bars") or []:
++                    if isinstance(b, dict) and (b.get("fill") or b.get("fills")):
++                        fills += 1
++        try:
++            fills += int(json.loads((run_dir / "builder_status.json").read_text()).get("orders_placed") or 0)
++        except FileNotFoundError:
++            pass
++        oc["fills"] = fills
++    except Exception as e:
++        rec["not_verified"].append(f"ledger_records unreadable: {e!r}")
++    cg = {}
++    try:
++        cg = json.loads((run_dir / "continuity_gate.json").read_text())
++        oc["blocked_versions"] = cg.get("blocked_versions")
++        oc["operator_hold_at_run"] = cg.get("operator_hold")
++    except Exception as e:
++        rec["not_verified"].append(f"continuity_gate.json unreadable: {e!r}")
++    reg_state = current_hold_state(hold_registry)
++    oc["operator_hold"] = reg_state
++    if reg_state is None:
++        rec["not_verified"].append("hold registry missing/empty")
++    elif "operator_hold_at_run" in oc and oc["operator_hold_at_run"] != reg_state:
++        rec["problems"].append(f"hold: run recorded operator_hold={oc['operator_hold_at_run']} but registry state={reg_state}")
++    for mp in sorted((run_dir / "continuity_gate").glob("nasdaq_*_meta.json")):
++        try:
++            m = json.loads(mp.read_text())
++            sym = m.get("symbol") or mp.name.split("_")[1]
++            body = (mp.parent / m.get("raw_file", f"nasdaq_{sym}_raw.body")).read_bytes()
++            sha_ok = hashlib.sha256(body).hexdigest() == m.get("sha256")
++            latest = _nasdaq_latest_from_body(body)
++            rec["nasdaq"][sym] = {"latest_data_date": latest, "meta_latest_data_date": m.get("latest_data_date"),
++                                  "sha256_ok": sha_ok, "http_status": m.get("http_status")}
++            if not sha_ok:
++                rec["problems"].append(f"Nasdaq {sym}: raw response sha256 mismatch with run metadata (file replaced?)")
++            if m.get("latest_data_date") != latest:
++                rec["problems"].append(f"Nasdaq {sym}: metadata latest {m.get('latest_data_date')} != raw response latest {latest}")
++        except Exception as e:
++            rec["problems"].append(f"Nasdaq {mp.name}: unreadable raw response: {e!r}")
++    return rec
++
++
++# ----------------------------------------------------------------------------- rendering
++def _fmt(v) -> str:
++    return "—" if v is None else f"{v:.2f}"
++
++
++def price_lines(statuses: dict) -> list[str]:
++    L = []
++    for sym, s in statuses.items():
++        m = s["market"]
++        if s["verdict"] == "OK":
++            L.append(f"- {m}/{sym}：收盘 {s['data_complete_through']} = {_fmt(s['last_closed_close'])}"
++                     f"（CC_v1=OK，抓取 {s['fetch_started_utc']}）")
++        elif s["verdict"] == "WAITING_DATA":
++            L.append(f"- ⚠️ {m}/{sym}：WAITING_DATA（{'; '.join(s['issues'])}）；数据完整至 {s['data_complete_through']}，"
++                     f"应有 {s.get('expected_last_closed_at_now') or s.get('expected_last_closed')}；"
++                     f"历史参考值 {s['data_complete_through']} = {_fmt(s['last_closed_close'])}（非最新收盘）")
++        else:
++            L.append(f"- ❌ {m}/{sym}：DATA_ERROR（{'; '.join(s['issues'])}）；不显示价格")
++        for x in s.get("rejected") or []:
++            L.append(f"  - {sym} {x['date']} = {_fmt(x.get('close'))}（{_INTRADAY_MARK}数据/未收盘，抓取时间 "
++                     f"{x['fetch_started_utc']}，非收盘价；原因 {x['reason']}）")
++    return L
++
++
++def facts_from_statuses(statuses: dict, *, run_id, outcome, fills, hold_state, blocked_versions, nasdaq_latest) -> dict:
++    closes = {s: {"date": st["data_complete_through"], "value": round(st["last_closed_close"], 2)}
++              for s, st in statuses.items() if st["verdict"] == "OK" and st["last_closed_close"] is not None}
++    return {"run_id": run_id, "outcome": outcome, "fills": fills, "hold_state": hold_state,
++            "blocked_versions": blocked_versions, "closes": closes, "nasdaq_latest": nasdaq_latest}
++
++
++def render_facts_block(facts: dict) -> str:
++    return f"<!-- {FACTS_TAG} {json.dumps(facts, ensure_ascii=False, sort_keys=True)} -->"
++
++
++def extract_facts_block(text: str) -> dict | None:
++    m = _FACTS_RE.findall(text or "")
++    return json.loads(m[-1]) if m else None
++
++
++# ----------------------------------------------------------------------------- verification
++def _num_variants(v: float) -> set[str]:
++    return {f"{v:.2f}", f"{v:.4f}"}
++
++
++def verify_brief_text(text: str, *, run_record: dict, statuses: dict) -> dict:
++    from paper.brief_consistency import check_brief
++    problems: list[str] = list(run_record.get("problems") or [])
++    not_verified: list[str] = list(run_record.get("not_verified") or [])
++    warnings: list[str] = []
++    facts = extract_facts_block(text)
++    body = _FACTS_RE.sub("", text or "")
++    if facts is None:
++        not_verified.append(f"晨报缺少结构化事实块 {FACTS_TAG}：outcome/fills/HOLD/收盘价/Nasdaq 日期无法逐项核对")
++    else:
++        if facts.get("run_id") != run_record.get("run_id"):
++            problems.append(f"run_id: brief={facts.get('run_id')} run={run_record.get('run_id')}")
++        bars = {s: {"date": st.get("data_complete_through"), "fetch_started_utc": st.get("fetch_started_utc"), "market": st["market"]}
++                for s, st in statuses.items()}
++        for s, c in (facts.get("closes") or {}).items():  # close claims: only from CC_v1 OK + exact last accepted bar
++            st = statuses.get(s)
++            if st is None:
++                problems.append(f"{s}: close claim {c} but symbol has no CC_v1 status")
++                continue
++            bars[s] = {"date": c.get("date"), "fetch_started_utc": st.get("fetch_started_utc"), "market": st["market"]}
++            if st["verdict"] != "OK":
++                problems.append(f"{s}: close {c} claimed but CC_v1 verdict={st['verdict']} (only OK may be called a close)")
++            elif c.get("date") != st["data_complete_through"] or st["last_closed_close"] is None or \
++                    abs(float(c.get("value")) - st["last_closed_close"]) > 0.006:
++                problems.append(f"{s}: close {c} != CC_v1 last closed {st['data_complete_through']}={st['last_closed_close']}")
++        problems += check_brief(facts, run_record, bars)["problems"]
++    # prose scan: any value of a bar rejected at fetch (still forming) must be labelled 盘中 on the same line
++    for s, st in statuses.items():
++        for x in st.get("rejected") or []:
++            if x.get("close") is None:
++                continue
++            vs = _num_variants(float(x["close"]))
++            for line in body.splitlines():
++                if re.search(rf"(?<![A-Za-z]){re.escape(s)}(?![A-Za-z])", line) and any(v in line for v in vs) \
++                        and _INTRADAY_MARK not in line:
++                    problems.append(f"{s} {x['date']}: 值 {x['close']:.2f} 是抓取时（{x['fetch_started_utc']}）尚未收盘的K线，"
++                                    f"晨报未标注“盘中”及抓取时间：『{line.strip()[:120]}』")
++    # prose Nasdaq date claims (heuristic, warnings only)
++    nq = run_record.get("nasdaq") or {}
++    latest = {v.get("latest_data_date") for v in nq.values() if v.get("latest_data_date")}
++    for line in body.splitlines():
++        for clause in re.split(r"[，。；;]", line):
++            if "Nasdaq" in clause and re.search(r"最新|最后|latest|截至", clause):
++                for d in re.findall(r"\d{4}-\d{2}-\d{2}", clause):
++                    if latest and d not in latest:
++                        warnings.append(f"Nasdaq 日期声明 {d} 与本次运行原始响应最新日期 {sorted(latest)} 不一致（需人工核对）：『{clause.strip()[:100]}』")
++    status = "INCONSISTENT" if problems else ("NOT_VERIFIED" if not_verified else "CONSISTENT")
++    return {"status": status, "problems": problems, "not_verified": not_verified, "warnings": warnings}
++
++
++def banner_lines(result: dict) -> list[str]:
++    if result["status"] == "CONSISTENT":
++        w = result.get("warnings") or []
++        return ([f"> ⚠️ 需人工核对：{p}" for p in w] + [""]) if w else []
++    L = [f"{BANNER_PREFIX}（{result['status']}）", "",
++         "> 本晨报未通过与运行记录 / CC_v1 收盘判定的一致性检查。以下原文保留，但其中的价格、运行结论、成交、HOLD 状态"
++         "**不得**按已核实使用。", ""]
++    L += [f"- ❌ {p}" for p in result.get("problems") or []]
++    L += [f"- ❓ 尚未验证：{p}" for p in result.get("not_verified") or []]
++    L += [f"- ⚠️ 需人工核对：{p}" for p in result.get("warnings") or []]
++    return L + ["", "---", ""]
++
++
++def apply_banner(text: str, result: dict) -> str:
++    b = banner_lines(result)
++    return ("\n".join(b) + "\n" + text) if b else text
++
++
++def verify_and_mark(text: str, *, run_record: dict, statuses: dict) -> tuple[str, dict]:
++    """Never raises: a crash of the check itself is reported as NOT_VERIFIED on top of the brief."""
++    try:
++        res = verify_brief_text(text, run_record=run_record, statuses=statuses)
++    except Exception as e:  # noqa: BLE001
++        res = {"status": "NOT_VERIFIED", "problems": [], "warnings": [],
++               "not_verified": [f"一致性检查自身失败：{e!r}"]}
++    return apply_banner(text, res), res
++
+diff --git a/src/paper/morning_data_status.py b/src/paper/morning_data_status.py
+index 260b4d9..046cab0 100644
+--- a/src/paper/morning_data_status.py
++++ b/src/paper/morning_data_status.py
+@@ -44,8 +44,10 @@ def data_status_lines(cfg: dict, *, now_utc: datetime | None = None, job_runs: l
+         for sym in cfg["markets"][market]["symbols"]:
+             s = symbol_status(market, sym, now_utc=now_)
+             rej = [(x["date"], x["reason"]) for x in s.get("rejected", [])]
++            px = (f"收盘价 {s.get('last_closed_close')}" if s["verdict"] == "OK"
++                  else f"历史参考值 {s.get('last_closed_close')}，非最新收盘")  # review2: only CC_v1 OK may be called a close
+             lines.append(f"- {market}/{sym}: {s['verdict']}；已收盘至 {s.get('data_complete_through')}"
+-                         f"（收盘价 {s.get('last_closed_close')}）；原始末行 {s.get('raw_last_row')}；"
++                         f"（{px}）；原始末行 {s.get('raw_last_row')}；"
+                          f"拒绝 {rej or '无'}；依据 {s.get('fetch_basis')} {s.get('fetch_started_utc')}"
+                          + (f"；问题 {s['issues']}" if s.get("issues") else ""))
+     try:
+diff --git a/tests/test_morning1110_data_gates.py b/tests/test_morning1110_data_gates.py
+index 2a9a445..c1f17c4 100644
+--- a/tests/test_morning1110_data_gates.py
++++ b/tests/test_morning1110_data_gates.py
+@@ -722,9 +722,10 @@ def test_w03_scout_volume_anomaly_ignores_unclosed_bar(tmp_path):
+     df.loc[pd.Timestamp("2026-11-06"), "Volume"] = 50000.0  # 正在形成的 K 线（假设量异常）
+     p = tmp_path / "BTC_1d.csv"; df.to_csv(p, index_label="Date")
+     meta = {"extra": {"bars_fetch_started_utc": "2026-11-06T08:06:11+00:00"}}
+-    assert SC._volume_anomaly("crypto", "BTC", p, meta) is None
++    # review2：_volume_anomaly 默认按真实时钟判断过期，这里显式给出与抓取同时的消费时刻
++    assert SC._volume_anomaly("crypto", "BTC", p, meta, now_utc=_utc("2026-11-06T08:10:00Z")) is None
+     closed_meta = {"extra": {"bars_fetch_started_utc": "2026-11-07T00:05:00+00:00"}}
+-    a = SC._volume_anomaly("crypto", "BTC", p, closed_meta)
++    a = SC._volume_anomaly("crypto", "BTC", p, closed_meta, now_utc=_utc("2026-11-07T00:10:00Z"))
+     assert a and a["category"] == "volume_anomaly" and "2026-11-06" in a["title"]
+     bad = SC._volume_anomaly("crypto", "BTC", p, {})
+     assert bad["category"] == "data_quality"
+diff --git a/tests/test_morning1110_review2.py b/tests/test_morning1110_review2.py
+index 5afacac..dd2ef36 100644
+--- a/tests/test_morning1110_review2.py
++++ b/tests/test_morning1110_review2.py
+@@ -207,7 +207,7 @@ def test_n02_market_status_worst_wins_and_banner():
+     assert NQA.data_status_banner({k: v for k, v in dm.items() if k != "us:MSFT"}) == []
+ 
+ 
+-def _nightly_env(tmp_path, monkeypatch, *, now: str, crypto_fetch: str, us_fetch: str):
++def _nightly_env(tmp_path, monkeypatch, *, now: str, crypto_fetch: str, us_fetch: str, cr_last: str = "2026-11-08"):
+     NQA = _nqa()
+     from common import db as DB
+     root = tmp_path / "desk"
+@@ -216,7 +216,7 @@ def _nightly_env(tmp_path, monkeypatch, *, now: str, crypto_fetch: str, us_fetch
+         (root / d).mkdir(parents=True, exist_ok=True)
+     (root / "config" / "strategy_registry.yaml").write_text((ROOT / "config" / "strategy_registry.yaml").read_text())
+     us_days = _xnys("2022-06-01", "2026-11-09")
+-    cr_days = _crypto_days("2023-01-01", "2026-11-08")
++    cr_days = _crypto_days("2023-01-01", cr_last)
+     for i, s in enumerate(("SPY", "QQQ", "MSFT", "NVDA")):
+         _frame(us_days, base=100 + 10 * i, seed=i + 1).to_csv(root / "data/raw/us" / f"{s}_1d.csv", index_label="Date")
+         (root / "data/metadata" / f"us_{s}_1d.json").write_text(json.dumps(_meta(us_fetch)))
+@@ -270,7 +270,7 @@ def test_n03_nightly_main_waiting_data_is_historical_reference_only(tmp_path, mo
+ 
+ 
+ def test_n04_nightly_main_ok_positive_control_keeps_raw_verdicts(tmp_path, monkeypatch):
+-    NQA, root, dbp, reg = _nightly_env(tmp_path, monkeypatch, now="2026-11-10T08:00:00Z",
++    NQA, root, dbp, reg = _nightly_env(tmp_path, monkeypatch, now="2026-11-10T08:00:00Z", cr_last="2026-11-09",
+                                        crypto_fetch="2026-11-10T00:05:00+00:00", us_fetch="2026-11-09T22:42:42+00:00")
+     NQA.main()
+     c = sqlite3.connect(dbp)
+@@ -285,7 +285,7 @@ def test_n04_nightly_main_ok_positive_control_keeps_raw_verdicts(tmp_path, monke
+ 
+ 
+ def test_n05_nightly_main_data_error_stops_and_records_error(tmp_path, monkeypatch):
+-    NQA, root, dbp, reg = _nightly_env(tmp_path, monkeypatch, now="2026-11-10T08:00:00Z",
++    NQA, root, dbp, reg = _nightly_env(tmp_path, monkeypatch, now="2026-11-10T08:00:00Z", cr_last="2026-11-09",
+                                        crypto_fetch="2026-11-10T00:05:00+00:00", us_fetch="2026-11-09T22:42:42+00:00")
+     (root / "data/metadata/crypto_ETH_1d.json").write_text(json.dumps({"source": "x"}))  # 无抓取时间 → DATA_ERROR
+     with pytest.raises(RuntimeError):
+@@ -472,7 +472,7 @@ def test_b03_stale_cache_marked_waiting_not_close(brief_env):
+     _write_market(e.data_root, cr_last="2026-11-06", cr_fetch={s: "2026-11-06T08:06:14+00:00" for s in CR_SYMS})
+     _write_run(e.reports)
+     text, row = e.run()
+-    l = _lines_with(text, "crypto/BTC", "WAITING_DATA")
++    l = [x for x in _lines_with(text, "crypto/BTC", "WAITING_DATA") if x.startswith("- ⚠️ crypto/BTC")]
+     assert l and "数据完整至 2026-11-05" in l[0] and "非最新收盘" in l[0]
+     assert not _lines_with(text, "crypto/BTC", "收盘 2026-11-06")
+     assert [x for x in text.splitlines() if "2026-11-06" in x and "盘中" in x and "crypto/BTC" not in x] or \
+-- 
+2.47.3
+

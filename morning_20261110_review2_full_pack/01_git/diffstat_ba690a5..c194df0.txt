@@ -1,0 +1,24 @@
+ .../MORNING_20261110_SECOND_REVIEW_FIX_REPORT.md   |  97 ++++
+ ...RNING_20261110_SECOND_REVIEW_REMAINING_RISKS.md |  48 ++
+ ...MORNING_20261110_SECOND_REVIEW_TEST_EVIDENCE.md | 118 ++++
+ .../evidence/review2/dsr_hold_guard_tests.txt      |  24 +
+ .../final_formal_state_verification_review2.txt    |  39 ++
+ .../evidence/review2/full_suite_run.txt            |  19 +
+ .../evidence/review2/mutation_round1.txt           |  30 +
+ .../evidence/review2/mutation_round2.txt           |  30 +
+ .../evidence/review2/real_brief_replay.json        | 231 ++++++++
+ .../evidence/review2/review2_new_tests_verbose.txt |  45 ++
+ .../review2/review2_test_first_red_run.txt         | 102 ++++
+ .../review2/waiting_data_propagation_tests.txt     |  44 ++
+ scripts/morning1110_review2_brief_replay.py        |  78 +++
+ scripts/morning1110_review2_mutation.py            |  87 +++
+ scripts/nightly_quant_audit.py                     | 110 +++-
+ scripts/save_brief.py                              |  35 +-
+ src/jobs/morning_brief.py                          | 104 +++-
+ src/jobs/scout.py                                  |  33 +-
+ src/paper/brief_facts.py                           | 279 +++++++++
+ src/paper/morning_data_status.py                   |   4 +-
+ tests/test_morning1110_data_gates.py               |   5 +-
+ tests/test_morning1110_review2.py                  | 623 +++++++++++++++++++++
+ tests/test_morning1110_review2_mutation_gaps.py    |  36 ++
+ 23 files changed, 2175 insertions(+), 46 deletions(-)

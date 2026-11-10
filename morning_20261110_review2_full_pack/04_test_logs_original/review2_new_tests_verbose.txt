@@ -1,0 +1,45 @@
+命令: /workspace/quant-desk/.venv/bin/python -m pytest tests/test_morning1110_review2.py tests/test_morning1110_review2_mutation_gaps.py -v -p no:cacheprovider  (cwd=/workspace/quant-desk-morning1110)
+时间: 2026-11-10T00:41:09Z
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/quant-desk/.venv/bin/python
+rootdir: /workspace/quant-desk-morning1110
+plugins: platformdirs-4.14.5
+collecting ... collected 31 items
+
+tests/test_morning1110_review2.py::test_s01_waiting_data_with_nonempty_accepted_frame_never_yields_volume_anomaly PASSED [  3%]
+tests/test_morning1110_review2.py::test_s02_ok_computes_normal_volume_anomaly PASSED [  6%]
+tests/test_morning1110_review2.py::test_s03_data_error_fails_closed PASSED [  9%]
+tests/test_morning1110_review2.py::test_s04_stale_vs_now_no_normal_market_finding_us PASSED [ 12%]
+tests/test_morning1110_review2.py::test_s05_missing_metadata_not_released PASSED [ 16%]
+tests/test_morning1110_review2.py::test_s06_scout_main_waiting_data_keeps_quality_finding_raw_and_ledgers_unchanged PASSED [ 19%]
+tests/test_morning1110_review2.py::test_n01_effective_verdict_waiting_blocks_pass_and_retire PASSED [ 22%]
+tests/test_morning1110_review2.py::test_n02_market_status_worst_wins_and_banner PASSED [ 25%]
+tests/test_morning1110_review2.py::test_n03_nightly_main_waiting_data_is_historical_reference_only PASSED [ 29%]
+tests/test_morning1110_review2.py::test_n04_nightly_main_ok_positive_control_keeps_raw_verdicts PASSED [ 32%]
+tests/test_morning1110_review2.py::test_n05_nightly_main_data_error_stops_and_records_error PASSED [ 35%]
+tests/test_morning1110_review2.py::test_n06_dsr_gate_unchanged PASSED    [ 38%]
+tests/test_morning1110_review2.py::test_b00_positive_control_complete_data_consistent PASSED [ 41%]
+tests/test_morning1110_review2.py::test_b01_msft_qqq_intraday_labelled_with_fetch_time_never_close PASSED [ 45%]
+tests/test_morning1110_review2.py::test_b02_crypto_unclosed_bar_not_a_close PASSED [ 48%]
+tests/test_morning1110_review2.py::test_b03_stale_cache_marked_waiting_not_close PASSED [ 51%]
+tests/test_morning1110_review2.py::test_b04_waiting_data_summary_prominent PASSED [ 54%]
+tests/test_morning1110_review2.py::test_b05_nasdaq_date_mismatch_with_raw_response_is_loud PASSED [ 58%]
+tests/test_morning1110_review2.py::test_b06_nasdaq_raw_hash_mismatch_is_loud PASSED [ 61%]
+tests/test_morning1110_review2.py::test_b07_outcome_mismatch_with_run_record_is_loud PASSED [ 64%]
+tests/test_morning1110_review2.py::test_b08_hold_mismatch_is_loud PASSED [ 67%]
+tests/test_morning1110_review2.py::test_b09_verifier_crash_is_shown_not_silent PASSED [ 70%]
+tests/test_morning1110_review2.py::test_b10_save_brief_agent_prose_intraday_as_close_is_flagged PASSED [ 74%]
+tests/test_morning1110_review2.py::test_b11_save_brief_correct_facts_saved_verbatim PASSED [ 77%]
+tests/test_morning1110_review2.py::test_b12_save_brief_without_facts_is_not_verified_banner PASSED [ 80%]
+tests/test_morning1110_review2.py::test_b13_save_brief_wrong_outcome_and_close_claim_from_waiting_symbol PASSED [ 83%]
+tests/test_morning1110_review2.py::test_g01_registered_gate_files_unchanged_from_baseline PASSED [ 87%]
+tests/test_morning1110_review2.py::test_g02_new_code_never_touches_hold_or_formal_paths PASSED [ 90%]
+tests/test_morning1110_review2_mutation_gaps.py::test_m01_nasdaq_body_line_uses_raw_response_not_metadata PASSED [ 93%]
+tests/test_morning1110_review2_mutation_gaps.py::test_m02_data_status_section_never_calls_waiting_value_a_close PASSED [ 96%]
+tests/test_morning1110_review2_mutation_gaps.py::test_m03_data_status_section_uses_brief_time_not_wall_clock PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/test_morning1110_review2.py: 12 warnings
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 31 passed, 12 warnings in 15.44s =======================

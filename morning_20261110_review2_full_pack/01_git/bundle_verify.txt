@@ -1,0 +1,19 @@
+== sprint_morning-20261110-data-gates_ba690a5..c194df0.bundle
+$ git bundle verify
+/workspace/morning_20261110_review2_full_pack/content/01_git/sprint_morning-20261110-data-gates_ba690a5..c194df0.bundle is okay
+The bundle contains this ref:
+c194df06db9febd04367423198268ed0d2e8270a refs/heads/sprint/morning-20261110-data-gates
+The bundle requires this ref:
+ba690a5abe7ffdfbe2c5bcef43d024a94a942e0e 
+The bundle uses this hash algorithm: sha1
+$ git bundle list-heads
+c194df06db9febd04367423198268ed0d2e8270a refs/heads/sprint/morning-20261110-data-gates
+== sprint_morning-20261110-data-gates_full.bundle
+$ git bundle verify
+/workspace/morning_20261110_review2_full_pack/content/01_git/sprint_morning-20261110-data-gates_full.bundle is okay
+The bundle contains this ref:
+c194df06db9febd04367423198268ed0d2e8270a refs/heads/sprint/morning-20261110-data-gates
+The bundle records a complete history.
+The bundle uses this hash algorithm: sha1
+$ git bundle list-heads
+c194df06db9febd04367423198268ed0d2e8270a refs/heads/sprint/morning-20261110-data-gates

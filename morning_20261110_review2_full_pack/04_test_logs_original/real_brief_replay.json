@@ -1,0 +1,231 @@
+{
+ "purpose": "replay of the real 2026-11-10 brief through brief_facts.verify_brief_text (copies only)",
+ "brief_generated_utc": "2026-11-09T23:13:19.398829+00:00",
+ "run_id": "scheduled-20261109T224241Z-c72ed7",
+ "input_copy_sha256": {
+  "reports/phase3e/runs/scheduled-20261109T224241Z-c72ed7/builder_status.json": "812af6afe6c8c82bc80b0671b31b9dd3c75808c53e28112bee06027d5fe2e1b9",
+  "reports/phase3e/runs/scheduled-20261109T224241Z-c72ed7/continuity_gate/nasdaq_NVDA.json": "1db1759da7fa73bb5765bcd455adb237e83724a74712a7c79ccd8fb8bb666e51",
+  "reports/phase3e/runs/scheduled-20261109T224241Z-c72ed7/continuity_gate/nasdaq_NVDA_meta.json": "c30731fa6f96cd6c2b939745f0837cbfdf3627a7d21c74eb5c1d1f002432db34",
+  "reports/phase3e/runs/scheduled-20261109T224241Z-c72ed7/continuity_gate/nasdaq_NVDA_raw.body": "d3897b42c7846e82843ae99c208eadbd36e9df64900992d3c964d62e7cb86186",
+  "reports/phase3e/runs/scheduled-20261109T224241Z-c72ed7/continuity_gate/nasdaq_SPY.json": "2cc0ea6b1b9aa3f4f43c1aad7c2108540c9d67d078b55a50f8e6dc2717b31b1c",
+  "reports/phase3e/runs/scheduled-20261109T224241Z-c72ed7/continuity_gate/nasdaq_SPY_meta.json": "9b51b95a830eafcae249b0d70f672bf89882057c6367d802718da7980454df53",
+  "reports/phase3e/runs/scheduled-20261109T224241Z-c72ed7/continuity_gate/nasdaq_SPY_raw.body": "bd5df6b778bb11f31c0dbd8d26631585d820876da5d9267ed940929378f2445e",
+  "reports/phase3e/runs/scheduled-20261109T224241Z-c72ed7/continuity_gate.json": "776ddf17540eb2d1c48f76a827e825b95cbd1ba0fb85445ffd3f2b8bce8caf64",
+  "reports/phase3e/runs/scheduled-20261109T224241Z-c72ed7/ledger_records.jsonl": "8510665c2332f5a0e8542ed762569742118531891f0bcdf331fa45cf817639bd",
+  "reports/phase3e/runs/scheduled-20261109T224241Z-c72ed7/post_run_operator_record.json": "9692ca8f845789810eff9d70155511a8774cf7438d48b4c6db084ba35791fdf1",
+  "reports/phase3e/runs/scheduled-20261109T224241Z-c72ed7/refetch.json": "5b5da0e6840a5e459c40f2994a74ca34ba7db1832d68e855f2b4fb70a7f2cd2d",
+  "reports/phase3e/runs/scheduled-20261109T224241Z-c72ed7/run.log": "af8fd9e87a0585aa18f395a2421bf119eae81652ca0c9da9a70f1d1b295c106d",
+  "reports/phase3e/runs/scheduled-20261109T224241Z-c72ed7/run_manifest.json": "7db1c6a9e628db5e600781788d8542e8f710bca201dacd6abde8591a3cebc0ba",
+  "reports/phase3k/hold_registry.jsonl": "4a2a2ddb2e388b51a1c4b7e48bfc960053553f66abb58e794f07ce98f3a67c19",
+  "reports/brief_2026-11-10.md": "325fab8868054084a79a8b8eab293a69516450a471cc65726fe59cb535a45e45",
+  "data/raw/us/NVDA_1d.csv": "7e0e777500aef81a6540c7ff0bed99c007c55b666a461a320199635020313106",
+  "data/raw/us/SPY_1d.csv": "4693f9eb327e86eb0f5f7e32f397bbf8439bd294f8f5fdb6a02bc849c704ff52",
+  "data/raw/us/QQQ_1d.csv": "52f5455dacd0097f159c85c640961046f692971f02c14f4a46c5c110275cb821",
+  "data/raw/us/MSFT_1d.csv": "37877d1c1e0352ea90dd40208d8ccead83588442335073f45ca39a3a25503e8a",
+  "data/raw/crypto/BTC_1d.csv": "9db70810dbd108d5e9191bbb713fcc7bec617a2939484b5c8a02363923f2f139",
+  "data/raw/crypto/ETH_1d.csv": "fc6b5cca8abc8cd8e2b6a2fa27ba76166065e86f8018360efde55f67ed29fbfb",
+  "data/raw/crypto/BNB_1d.csv": "03d1e714e92222f1c9019b5ab63e17df39cbbeb9dd1bb95ada2c64db23edd4f5"
+ },
+ "archives_used": {
+  "us:NVDA": {
+   "archive": "data/raw_archive/us/NVDA/20261109T224242346858Z_builder_7e0e777500ae.csv",
+   "archived_utc": "2026-11-09T22:42:42.346858+00:00"
+  },
+  "us:SPY": {
+   "archive": "data/raw_archive/us/SPY/20261109T224242524559Z_builder_4693f9eb327e.csv",
+   "archived_utc": "2026-11-09T22:42:42.524559+00:00"
+  },
+  "us:QQQ": {
+   "archive": "data/raw_archive/us/QQQ/20261109T200652456950Z_scout_52f5455dacd0.csv",
+   "archived_utc": "2026-11-09T20:06:52.456950+00:00"
+  },
+  "us:MSFT": {
+   "archive": "data/raw_archive/us/MSFT/20261109T200652816217Z_scout_37877d1c1e03.csv",
+   "archived_utc": "2026-11-09T20:06:52.816217+00:00"
+  },
+  "crypto:BTC": {
+   "archive": "data/raw_archive/crypto/BTC/20261109T200655141893Z_scout_9db70810dbd1.csv",
+   "archived_utc": "2026-11-09T20:06:55.141893+00:00"
+  },
+  "crypto:ETH": {
+   "archive": "data/raw_archive/crypto/ETH/20261109T200658160814Z_scout_fc6b5cca8abc.csv",
+   "archived_utc": "2026-11-09T20:06:58.160814+00:00"
+  },
+  "crypto:BNB": {
+   "archive": "data/raw_archive/crypto/BNB/20261109T200700600230Z_scout_03d1e714e922.csv",
+   "archived_utc": "2026-11-09T20:07:00.600230+00:00"
+  }
+ },
+ "statuses": {
+  "NVDA": {
+   "verdict": "OK",
+   "data_complete_through": "2026-11-09",
+   "last_closed_close": 178.6699981689453,
+   "issues": [],
+   "rejected": [],
+   "fetch_basis": "legacy_meta_fetch_time_utc"
+  },
+  "SPY": {
+   "verdict": "OK",
+   "data_complete_through": "2026-11-09",
+   "last_closed_close": 752.6900024414062,
+   "issues": [],
+   "rejected": [],
+   "fetch_basis": "legacy_meta_fetch_time_utc"
+  },
+  "QQQ": {
+   "verdict": "WAITING_DATA",
+   "data_complete_through": "2026-11-06",
+   "last_closed_close": 656.0999755859375,
+   "issues": [
+    "stale_vs_now: data complete through 2026-11-06 but 2026-11-09 should be closed at 2026-11-09T23:13:19.398829+00:00; refetch needed"
+   ],
+   "rejected": [
+    {
+     "date": "2026-11-09",
+     "bar_close_utc": "2026-11-09T21:00:00+00:00",
+     "fetch_started_utc": "2026-11-09T20:06:52.456950+00:00",
+     "fetch_basis": "legacy_meta_fetch_time_utc",
+     "reason": "not_closed_at_fetch",
+     "close": 679.232421875,
+     "volume": 36959419.0
+    }
+   ],
+   "fetch_basis": "legacy_meta_fetch_time_utc"
+  },
+  "MSFT": {
+   "verdict": "WAITING_DATA",
+   "data_complete_through": "2026-11-06",
+   "last_closed_close": 530.6099853515625,
+   "issues": [
+    "stale_vs_now: data complete through 2026-11-06 but 2026-11-09 should be closed at 2026-11-09T23:13:19.398829+00:00; refetch needed"
+   ],
+   "rejected": [
+    {
+     "date": "2026-11-09",
+     "bar_close_utc": "2026-11-09T21:00:00+00:00",
+     "fetch_started_utc": "2026-11-09T20:06:52.816217+00:00",
+     "fetch_basis": "legacy_meta_fetch_time_utc",
+     "reason": "not_closed_at_fetch",
+     "close": 547.3087768554688,
+     "volume": 13316161.0
+    }
+   ],
+   "fetch_basis": "legacy_meta_fetch_time_utc"
+  },
+  "BTC": {
+   "verdict": "OK",
+   "data_complete_through": "2026-11-08",
+   "last_closed_close": 74851.44,
+   "issues": [],
+   "rejected": [
+    {
+     "date": "2026-11-09",
+     "bar_close_utc": "2026-11-10T00:00:00+00:00",
+     "fetch_started_utc": "2026-11-09T20:06:55.141893+00:00",
+     "fetch_basis": "legacy_meta_fetch_time_utc",
+     "reason": "not_closed_at_fetch",
+     "close": 74885.32,
+     "volume": 14383.18859
+    }
+   ],
+   "fetch_basis": "legacy_meta_fetch_time_utc"
+  },
+  "ETH": {
+   "verdict": "OK",
+   "data_complete_through": "2026-11-08",
+   "last_closed_close": 2127.46,
+   "issues": [],
+   "rejected": [
+    {
+     "date": "2026-11-09",
+     "bar_close_utc": "2026-11-10T00:00:00+00:00",
+     "fetch_started_utc": "2026-11-09T20:06:58.160814+00:00",
+     "fetch_basis": "legacy_meta_fetch_time_utc",
+     "reason": "not_closed_at_fetch",
+     "close": 2128.0,
+     "volume": 284333.5445
+    }
+   ],
+   "fetch_basis": "legacy_meta_fetch_time_utc"
+  },
+  "BNB": {
+   "verdict": "OK",
+   "data_complete_through": "2026-11-08",
+   "last_closed_close": 685.21,
+   "issues": [],
+   "rejected": [
+    {
+     "date": "2026-11-09",
+     "bar_close_utc": "2026-11-10T00:00:00+00:00",
+     "fetch_started_utc": "2026-11-09T20:07:00.600230+00:00",
+     "fetch_basis": "legacy_meta_fetch_time_utc",
+     "reason": "not_closed_at_fetch",
+     "close": 688.19,
+     "volume": 96948.766
+    }
+   ],
+   "fetch_basis": "legacy_meta_fetch_time_utc"
+  }
+ },
+ "run_record": {
+  "run_id": "scheduled-20261109T224241Z-c72ed7",
+  "outcome": {
+   "all_10_ledgers": "WAITING_DATA",
+   "fills": 0,
+   "blocked_versions": [
+    "A",
+    "B",
+    "C",
+    "NVDA_base",
+    "SPY_trend"
+   ],
+   "operator_hold_at_run": "HOLD",
+   "operator_hold": "HOLD"
+  },
+  "nasdaq": {
+   "NVDA": {
+    "latest_data_date": "2026-11-06",
+    "meta_latest_data_date": "2026-11-06",
+    "sha256_ok": true,
+    "http_status": 200
+   },
+   "SPY": {
+    "latest_data_date": "2026-11-06",
+    "meta_latest_data_date": "2026-11-06",
+    "sha256_ok": true,
+    "http_status": 200
+   }
+  },
+  "problems": [],
+  "not_verified": []
+ },
+ "result": {
+  "status": "INCONSISTENT",
+  "problems": [
+   "QQQ 2026-11-09: 值 679.23 是抓取时（2026-11-09T20:06:52.456950+00:00）尚未收盘的K线，晨报未标注“盘中”及抓取时间：『- QQQ 679.23（前日 656.10），MSFT 547.31（前日 530.61）。』",
+   "MSFT 2026-11-09: 值 547.31 是抓取时（2026-11-09T20:06:52.816217+00:00）尚未收盘的K线，晨报未标注“盘中”及抓取时间：『- QQQ 679.23（前日 656.10），MSFT 547.31（前日 530.61）。』"
+  ],
+  "not_verified": [
+   "晨报缺少结构化事实块 BRIEF_FACTS_V1：outcome/fills/HOLD/收盘价/Nasdaq 日期无法逐项核对"
+  ],
+  "warnings": [
+   "Nasdaq 日期声明 2026-11-02 与本次运行原始响应最新日期 ['2026-11-06'] 不一致（需人工核对）：『我本地 Nasdaq 文件最后一行是 2026-11-02』",
+   "Nasdaq 日期声明 2026-11-04 与本次运行原始响应最新日期 ['2026-11-06'] 不一致（需人工核对）：『不是解除 HOLD）：Nasdaq 与 yfinance 最新数据日期均为 2026-11-04』"
+  ]
+ },
+ "banner_preview": [
+  "# ⚠️ 晨报一致性检查未通过（INCONSISTENT）",
+  "",
+  "> 本晨报未通过与运行记录 / CC_v1 收盘判定的一致性检查。以下原文保留，但其中的价格、运行结论、成交、HOLD 状态**不得**按已核实使用。",
+  "",
+  "- ❌ QQQ 2026-11-09: 值 679.23 是抓取时（2026-11-09T20:06:52.456950+00:00）尚未收盘的K线，晨报未标注“盘中”及抓取时间：『- QQQ 679.23（前日 656.10），MSFT 547.31（前日 530.61）。』",
+  "- ❌ MSFT 2026-11-09: 值 547.31 是抓取时（2026-11-09T20:06:52.816217+00:00）尚未收盘的K线，晨报未标注“盘中”及抓取时间：『- QQQ 679.23（前日 656.10），MSFT 547.31（前日 530.61）。』",
+  "- ❓ 尚未验证：晨报缺少结构化事实块 BRIEF_FACTS_V1：outcome/fills/HOLD/收盘价/Nasdaq 日期无法逐项核对",
+  "- ⚠️ 需人工核对：Nasdaq 日期声明 2026-11-02 与本次运行原始响应最新日期 ['2026-11-06'] 不一致（需人工核对）：『我本地 Nasdaq 文件最后一行是 2026-11-02』",
+  "- ⚠️ 需人工核对：Nasdaq 日期声明 2026-11-04 与本次运行原始响应最新日期 ['2026-11-06'] 不一致（需人工核对）：『不是解除 HOLD）：Nasdaq 与 yfinance 最新数据日期均为 2026-11-04』",
+  "",
+  "---",
+  ""
+ ]
+}

@@ -1,0 +1,774 @@
+### REPRODUCTION 红灯：ced8829（仅测试、无修复）；目录=git archive ced8829 解压到 /tmp/review2_ced8829_346529（只读使用 GIT_DIR=/workspace/quant-desk/.git 供 g01 的 git show）
+### 命令: /workspace/quant-desk/.venv/bin/python -m pytest tests/test_morning1110_review2.py -v -p no:cacheprovider
+### 工作目录: /tmp/review2_ced8829_346529
+### 环境: PYTHONDONTWRITEBYTECODE=1 GIT_DIR=/workspace/quant-desk/.git
+### 开始(UTC): 2026-11-10T01:46:19.644Z
+### ---- 原始输出（未过滤）----
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/quant-desk/.venv/bin/python
+rootdir: /tmp/review2_ced8829_346529
+plugins: platformdirs-4.14.5
+collecting ... collected 28 items
+
+tests/test_morning1110_review2.py::test_s01_waiting_data_with_nonempty_accepted_frame_never_yields_volume_anomaly FAILED [  3%]
+tests/test_morning1110_review2.py::test_s02_ok_computes_normal_volume_anomaly FAILED [  7%]
+tests/test_morning1110_review2.py::test_s03_data_error_fails_closed FAILED [ 10%]
+tests/test_morning1110_review2.py::test_s04_stale_vs_now_no_normal_market_finding_us FAILED [ 14%]
+tests/test_morning1110_review2.py::test_s05_missing_metadata_not_released FAILED [ 17%]
+tests/test_morning1110_review2.py::test_s06_scout_main_waiting_data_keeps_quality_finding_raw_and_ledgers_unchanged FAILED [ 21%]
+tests/test_morning1110_review2.py::test_n01_effective_verdict_waiting_blocks_pass_and_retire FAILED [ 25%]
+tests/test_morning1110_review2.py::test_n02_market_status_worst_wins_and_banner FAILED [ 28%]
+tests/test_morning1110_review2.py::test_n03_nightly_main_waiting_data_is_historical_reference_only FAILED [ 32%]
+tests/test_morning1110_review2.py::test_n04_nightly_main_ok_positive_control_keeps_raw_verdicts FAILED [ 35%]
+tests/test_morning1110_review2.py::test_n05_nightly_main_data_error_stops_and_records_error FAILED [ 39%]
+tests/test_morning1110_review2.py::test_n06_dsr_gate_unchanged PASSED    [ 42%]
+tests/test_morning1110_review2.py::test_b00_positive_control_complete_data_consistent ERROR [ 46%]
+tests/test_morning1110_review2.py::test_b01_msft_qqq_intraday_labelled_with_fetch_time_never_close ERROR [ 50%]
+tests/test_morning1110_review2.py::test_b02_crypto_unclosed_bar_not_a_close ERROR [ 53%]
+tests/test_morning1110_review2.py::test_b03_stale_cache_marked_waiting_not_close ERROR [ 57%]
+tests/test_morning1110_review2.py::test_b04_waiting_data_summary_prominent ERROR [ 60%]
+tests/test_morning1110_review2.py::test_b05_nasdaq_date_mismatch_with_raw_response_is_loud ERROR [ 64%]
+tests/test_morning1110_review2.py::test_b06_nasdaq_raw_hash_mismatch_is_loud ERROR [ 67%]
+tests/test_morning1110_review2.py::test_b07_outcome_mismatch_with_run_record_is_loud ERROR [ 71%]
+tests/test_morning1110_review2.py::test_b08_hold_mismatch_is_loud ERROR  [ 75%]
+tests/test_morning1110_review2.py::test_b09_verifier_crash_is_shown_not_silent ERROR [ 78%]
+tests/test_morning1110_review2.py::test_b10_save_brief_agent_prose_intraday_as_close_is_flagged FAILED [ 82%]
+tests/test_morning1110_review2.py::test_b11_save_brief_correct_facts_saved_verbatim FAILED [ 85%]
+tests/test_morning1110_review2.py::test_b12_save_brief_without_facts_is_not_verified_banner FAILED [ 89%]
+tests/test_morning1110_review2.py::test_b13_save_brief_wrong_outcome_and_close_claim_from_waiting_symbol FAILED [ 92%]
+tests/test_morning1110_review2.py::test_g01_registered_gate_files_unchanged_from_baseline PASSED [ 96%]
+tests/test_morning1110_review2.py::test_g02_new_code_never_touches_hold_or_formal_paths FAILED [100%]
+
+==================================== ERRORS ====================================
+_____ ERROR at setup of test_b00_positive_control_complete_data_consistent _____
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-207/test_b00_positive_control_comp0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ff62f86c9e0>
+
+    @pytest.fixture
+    def brief_env(tmp_path, monkeypatch):
+        from jobs import morning_brief as MB
+        from common import db as DB
+        from common.paths import PATHS
+        import paper.challenger_section as CS
+        import paper.run_gate as RG
+        data_root = tmp_path / "data"
+        reports = tmp_path / "reports"; reports.mkdir()
+        for k, sub in (("data_raw_us", "raw/us"), ("data_raw_crypto", "raw/crypto"), ("data_metadata", "metadata"),
+                       ("data_raw_calendar", "raw/calendar")):
+            monkeypatch.setitem(PATHS, k, data_root / sub)
+        monkeypatch.setitem(PATHS, "reports", reports)
+        dbp = tmp_path / "desk.sqlite"; DB.init_db(dbp)
+        monkeypatch.setattr(MB, "get_conn", lambda: DB.get_conn(dbp))
+        monkeypatch.setattr(MB, "init_db", lambda: None)
+        monkeypatch.setattr(MB, "ensure_layout", lambda: None)
+        monkeypatch.setattr(MB, "read_rules_text", lambda: "")
+        monkeypatch.setattr(MB, "refresh_us_bars_if_closed", lambda: {"attempted": False})
+        monkeypatch.setattr(MB, "forward_status", lambda: {"frozen_versions": [], "chain": {}})
+        monkeypatch.setattr(MB, "verify_chain", lambda: {"ok": True})
+>       monkeypatch.setattr(MB, "_now_utc", lambda: _utc(NOW_BRIEF))
+E       AttributeError: <module 'jobs.morning_brief' from '/tmp/review2_ced8829_346529/src/jobs/morning_brief.py'> has no attribute '_now_utc'
+
+tests/test_morning1110_review2.py:406: AttributeError
+_ ERROR at setup of test_b01_msft_qqq_intraday_labelled_with_fetch_time_never_close _
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-207/test_b01_msft_qqq_intraday_lab0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ff62fa38a50>
+
+    @pytest.fixture
+    def brief_env(tmp_path, monkeypatch):
+        from jobs import morning_brief as MB
+        from common import db as DB
+        from common.paths import PATHS
+        import paper.challenger_section as CS
+        import paper.run_gate as RG
+        data_root = tmp_path / "data"
+        reports = tmp_path / "reports"; reports.mkdir()
+        for k, sub in (("data_raw_us", "raw/us"), ("data_raw_crypto", "raw/crypto"), ("data_metadata", "metadata"),
+                       ("data_raw_calendar", "raw/calendar")):
+            monkeypatch.setitem(PATHS, k, data_root / sub)
+        monkeypatch.setitem(PATHS, "reports", reports)
+        dbp = tmp_path / "desk.sqlite"; DB.init_db(dbp)
+        monkeypatch.setattr(MB, "get_conn", lambda: DB.get_conn(dbp))
+        monkeypatch.setattr(MB, "init_db", lambda: None)
+        monkeypatch.setattr(MB, "ensure_layout", lambda: None)
+        monkeypatch.setattr(MB, "read_rules_text", lambda: "")
+        monkeypatch.setattr(MB, "refresh_us_bars_if_closed", lambda: {"attempted": False})
+        monkeypatch.setattr(MB, "forward_status", lambda: {"frozen_versions": [], "chain": {}})
+        monkeypatch.setattr(MB, "verify_chain", lambda: {"ok": True})
+>       monkeypatch.setattr(MB, "_now_utc", lambda: _utc(NOW_BRIEF))
+E       AttributeError: <module 'jobs.morning_brief' from '/tmp/review2_ced8829_346529/src/jobs/morning_brief.py'> has no attribute '_now_utc'
+
+tests/test_morning1110_review2.py:406: AttributeError
+__________ ERROR at setup of test_b02_crypto_unclosed_bar_not_a_close __________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-207/test_b02_crypto_unclosed_bar_n0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ff62f972f50>
+
+    @pytest.fixture
+    def brief_env(tmp_path, monkeypatch):
+        from jobs import morning_brief as MB
+        from common import db as DB
+        from common.paths import PATHS
+        import paper.challenger_section as CS
+        import paper.run_gate as RG
+        data_root = tmp_path / "data"
+        reports = tmp_path / "reports"; reports.mkdir()
+        for k, sub in (("data_raw_us", "raw/us"), ("data_raw_crypto", "raw/crypto"), ("data_metadata", "metadata"),
+                       ("data_raw_calendar", "raw/calendar")):
+            monkeypatch.setitem(PATHS, k, data_root / sub)
+        monkeypatch.setitem(PATHS, "reports", reports)
+        dbp = tmp_path / "desk.sqlite"; DB.init_db(dbp)
+        monkeypatch.setattr(MB, "get_conn", lambda: DB.get_conn(dbp))
+        monkeypatch.setattr(MB, "init_db", lambda: None)
+        monkeypatch.setattr(MB, "ensure_layout", lambda: None)
+        monkeypatch.setattr(MB, "read_rules_text", lambda: "")
+        monkeypatch.setattr(MB, "refresh_us_bars_if_closed", lambda: {"attempted": False})
+        monkeypatch.setattr(MB, "forward_status", lambda: {"frozen_versions": [], "chain": {}})
+        monkeypatch.setattr(MB, "verify_chain", lambda: {"ok": True})
+>       monkeypatch.setattr(MB, "_now_utc", lambda: _utc(NOW_BRIEF))
+E       AttributeError: <module 'jobs.morning_brief' from '/tmp/review2_ced8829_346529/src/jobs/morning_brief.py'> has no attribute '_now_utc'
+
+tests/test_morning1110_review2.py:406: AttributeError
+_______ ERROR at setup of test_b03_stale_cache_marked_waiting_not_close ________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-207/test_b03_stale_cache_marked_wa0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ff62f9e3110>
+
+    @pytest.fixture
+    def brief_env(tmp_path, monkeypatch):
+        from jobs import morning_brief as MB
+        from common import db as DB
+        from common.paths import PATHS
+        import paper.challenger_section as CS
+        import paper.run_gate as RG
+        data_root = tmp_path / "data"
+        reports = tmp_path / "reports"; reports.mkdir()
+        for k, sub in (("data_raw_us", "raw/us"), ("data_raw_crypto", "raw/crypto"), ("data_metadata", "metadata"),
+                       ("data_raw_calendar", "raw/calendar")):
+            monkeypatch.setitem(PATHS, k, data_root / sub)
+        monkeypatch.setitem(PATHS, "reports", reports)
+        dbp = tmp_path / "desk.sqlite"; DB.init_db(dbp)
+        monkeypatch.setattr(MB, "get_conn", lambda: DB.get_conn(dbp))
+        monkeypatch.setattr(MB, "init_db", lambda: None)
+        monkeypatch.setattr(MB, "ensure_layout", lambda: None)
+        monkeypatch.setattr(MB, "read_rules_text", lambda: "")
+        monkeypatch.setattr(MB, "refresh_us_bars_if_closed", lambda: {"attempted": False})
+        monkeypatch.setattr(MB, "forward_status", lambda: {"frozen_versions": [], "chain": {}})
+        monkeypatch.setattr(MB, "verify_chain", lambda: {"ok": True})
+>       monkeypatch.setattr(MB, "_now_utc", lambda: _utc(NOW_BRIEF))
+E       AttributeError: <module 'jobs.morning_brief' from '/tmp/review2_ced8829_346529/src/jobs/morning_brief.py'> has no attribute '_now_utc'
+
+tests/test_morning1110_review2.py:406: AttributeError
+__________ ERROR at setup of test_b04_waiting_data_summary_prominent ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-207/test_b04_waiting_data_summary_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ff62f9e2210>
+
+    @pytest.fixture
+    def brief_env(tmp_path, monkeypatch):
+        from jobs import morning_brief as MB
+        from common import db as DB
+        from common.paths import PATHS
+        import paper.challenger_section as CS
+        import paper.run_gate as RG
+        data_root = tmp_path / "data"
+        reports = tmp_path / "reports"; reports.mkdir()
+        for k, sub in (("data_raw_us", "raw/us"), ("data_raw_crypto", "raw/crypto"), ("data_metadata", "metadata"),
+                       ("data_raw_calendar", "raw/calendar")):
+            monkeypatch.setitem(PATHS, k, data_root / sub)
+        monkeypatch.setitem(PATHS, "reports", reports)
+        dbp = tmp_path / "desk.sqlite"; DB.init_db(dbp)
+        monkeypatch.setattr(MB, "get_conn", lambda: DB.get_conn(dbp))
+        monkeypatch.setattr(MB, "init_db", lambda: None)
+        monkeypatch.setattr(MB, "ensure_layout", lambda: None)
+        monkeypatch.setattr(MB, "read_rules_text", lambda: "")
+        monkeypatch.setattr(MB, "refresh_us_bars_if_closed", lambda: {"attempted": False})
+        monkeypatch.setattr(MB, "forward_status", lambda: {"frozen_versions": [], "chain": {}})
+        monkeypatch.setattr(MB, "verify_chain", lambda: {"ok": True})
+>       monkeypatch.setattr(MB, "_now_utc", lambda: _utc(NOW_BRIEF))
+E       AttributeError: <module 'jobs.morning_brief' from '/tmp/review2_ced8829_346529/src/jobs/morning_brief.py'> has no attribute '_now_utc'
+
+tests/test_morning1110_review2.py:406: AttributeError
+__ ERROR at setup of test_b05_nasdaq_date_mismatch_with_raw_response_is_loud ___
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-207/test_b05_nasdaq_date_mismatch_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ff62f8649f0>
+
+    @pytest.fixture
+    def brief_env(tmp_path, monkeypatch):
+        from jobs import morning_brief as MB
+        from common import db as DB
+        from common.paths import PATHS
+        import paper.challenger_section as CS
+        import paper.run_gate as RG
+        data_root = tmp_path / "data"
+        reports = tmp_path / "reports"; reports.mkdir()
+        for k, sub in (("data_raw_us", "raw/us"), ("data_raw_crypto", "raw/crypto"), ("data_metadata", "metadata"),
+                       ("data_raw_calendar", "raw/calendar")):
+            monkeypatch.setitem(PATHS, k, data_root / sub)
+        monkeypatch.setitem(PATHS, "reports", reports)
+        dbp = tmp_path / "desk.sqlite"; DB.init_db(dbp)
+        monkeypatch.setattr(MB, "get_conn", lambda: DB.get_conn(dbp))
+        monkeypatch.setattr(MB, "init_db", lambda: None)
+        monkeypatch.setattr(MB, "ensure_layout", lambda: None)
+        monkeypatch.setattr(MB, "read_rules_text", lambda: "")
+        monkeypatch.setattr(MB, "refresh_us_bars_if_closed", lambda: {"attempted": False})
+        monkeypatch.setattr(MB, "forward_status", lambda: {"frozen_versions": [], "chain": {}})
+        monkeypatch.setattr(MB, "verify_chain", lambda: {"ok": True})
+>       monkeypatch.setattr(MB, "_now_utc", lambda: _utc(NOW_BRIEF))
+E       AttributeError: <module 'jobs.morning_brief' from '/tmp/review2_ced8829_346529/src/jobs/morning_brief.py'> has no attribute '_now_utc'
+
+tests/test_morning1110_review2.py:406: AttributeError
+_________ ERROR at setup of test_b06_nasdaq_raw_hash_mismatch_is_loud __________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-207/test_b06_nasdaq_raw_hash_misma0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ff62f8643d0>
+
+    @pytest.fixture
+    def brief_env(tmp_path, monkeypatch):
+        from jobs import morning_brief as MB
+        from common import db as DB
+        from common.paths import PATHS
+        import paper.challenger_section as CS
+        import paper.run_gate as RG
+        data_root = tmp_path / "data"
+        reports = tmp_path / "reports"; reports.mkdir()
+        for k, sub in (("data_raw_us", "raw/us"), ("data_raw_crypto", "raw/crypto"), ("data_metadata", "metadata"),
+                       ("data_raw_calendar", "raw/calendar")):
+            monkeypatch.setitem(PATHS, k, data_root / sub)
+        monkeypatch.setitem(PATHS, "reports", reports)
+        dbp = tmp_path / "desk.sqlite"; DB.init_db(dbp)
+        monkeypatch.setattr(MB, "get_conn", lambda: DB.get_conn(dbp))
+        monkeypatch.setattr(MB, "init_db", lambda: None)
+        monkeypatch.setattr(MB, "ensure_layout", lambda: None)
+        monkeypatch.setattr(MB, "read_rules_text", lambda: "")
+        monkeypatch.setattr(MB, "refresh_us_bars_if_closed", lambda: {"attempted": False})
+        monkeypatch.setattr(MB, "forward_status", lambda: {"frozen_versions": [], "chain": {}})
+        monkeypatch.setattr(MB, "verify_chain", lambda: {"ok": True})
+>       monkeypatch.setattr(MB, "_now_utc", lambda: _utc(NOW_BRIEF))
+E       AttributeError: <module 'jobs.morning_brief' from '/tmp/review2_ced8829_346529/src/jobs/morning_brief.py'> has no attribute '_now_utc'
+
+tests/test_morning1110_review2.py:406: AttributeError
+_____ ERROR at setup of test_b07_outcome_mismatch_with_run_record_is_loud ______
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-207/test_b07_outcome_mismatch_with0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ff62fae7860>
+
+    @pytest.fixture
+    def brief_env(tmp_path, monkeypatch):
+        from jobs import morning_brief as MB
+        from common import db as DB
+        from common.paths import PATHS
+        import paper.challenger_section as CS
+        import paper.run_gate as RG
+        data_root = tmp_path / "data"
+        reports = tmp_path / "reports"; reports.mkdir()
+        for k, sub in (("data_raw_us", "raw/us"), ("data_raw_crypto", "raw/crypto"), ("data_metadata", "metadata"),
+                       ("data_raw_calendar", "raw/calendar")):
+            monkeypatch.setitem(PATHS, k, data_root / sub)
+        monkeypatch.setitem(PATHS, "reports", reports)
+        dbp = tmp_path / "desk.sqlite"; DB.init_db(dbp)
+        monkeypatch.setattr(MB, "get_conn", lambda: DB.get_conn(dbp))
+        monkeypatch.setattr(MB, "init_db", lambda: None)
+        monkeypatch.setattr(MB, "ensure_layout", lambda: None)
+        monkeypatch.setattr(MB, "read_rules_text", lambda: "")
+        monkeypatch.setattr(MB, "refresh_us_bars_if_closed", lambda: {"attempted": False})
+        monkeypatch.setattr(MB, "forward_status", lambda: {"frozen_versions": [], "chain": {}})
+        monkeypatch.setattr(MB, "verify_chain", lambda: {"ok": True})
+>       monkeypatch.setattr(MB, "_now_utc", lambda: _utc(NOW_BRIEF))
+E       AttributeError: <module 'jobs.morning_brief' from '/tmp/review2_ced8829_346529/src/jobs/morning_brief.py'> has no attribute '_now_utc'
+
+tests/test_morning1110_review2.py:406: AttributeError
+_______________ ERROR at setup of test_b08_hold_mismatch_is_loud _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-207/test_b08_hold_mismatch_is_loud0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ff62f8a1c10>
+
+    @pytest.fixture
+    def brief_env(tmp_path, monkeypatch):
+        from jobs import morning_brief as MB
+        from common import db as DB
+        from common.paths import PATHS
+        import paper.challenger_section as CS
+        import paper.run_gate as RG
+        data_root = tmp_path / "data"
+        reports = tmp_path / "reports"; reports.mkdir()
+        for k, sub in (("data_raw_us", "raw/us"), ("data_raw_crypto", "raw/crypto"), ("data_metadata", "metadata"),
+                       ("data_raw_calendar", "raw/calendar")):
+            monkeypatch.setitem(PATHS, k, data_root / sub)
+        monkeypatch.setitem(PATHS, "reports", reports)
+        dbp = tmp_path / "desk.sqlite"; DB.init_db(dbp)
+        monkeypatch.setattr(MB, "get_conn", lambda: DB.get_conn(dbp))
+        monkeypatch.setattr(MB, "init_db", lambda: None)
+        monkeypatch.setattr(MB, "ensure_layout", lambda: None)
+        monkeypatch.setattr(MB, "read_rules_text", lambda: "")
+        monkeypatch.setattr(MB, "refresh_us_bars_if_closed", lambda: {"attempted": False})
+        monkeypatch.setattr(MB, "forward_status", lambda: {"frozen_versions": [], "chain": {}})
+        monkeypatch.setattr(MB, "verify_chain", lambda: {"ok": True})
+>       monkeypatch.setattr(MB, "_now_utc", lambda: _utc(NOW_BRIEF))
+E       AttributeError: <module 'jobs.morning_brief' from '/tmp/review2_ced8829_346529/src/jobs/morning_brief.py'> has no attribute '_now_utc'
+
+tests/test_morning1110_review2.py:406: AttributeError
+________ ERROR at setup of test_b09_verifier_crash_is_shown_not_silent _________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-207/test_b09_verifier_crash_is_sho0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ff62f8a1e50>
+
+    @pytest.fixture
+    def brief_env(tmp_path, monkeypatch):
+        from jobs import morning_brief as MB
+        from common import db as DB
+        from common.paths import PATHS
+        import paper.challenger_section as CS
+        import paper.run_gate as RG
+        data_root = tmp_path / "data"
+        reports = tmp_path / "reports"; reports.mkdir()
+        for k, sub in (("data_raw_us", "raw/us"), ("data_raw_crypto", "raw/crypto"), ("data_metadata", "metadata"),
+                       ("data_raw_calendar", "raw/calendar")):
+            monkeypatch.setitem(PATHS, k, data_root / sub)
+        monkeypatch.setitem(PATHS, "reports", reports)
+        dbp = tmp_path / "desk.sqlite"; DB.init_db(dbp)
+        monkeypatch.setattr(MB, "get_conn", lambda: DB.get_conn(dbp))
+        monkeypatch.setattr(MB, "init_db", lambda: None)
+        monkeypatch.setattr(MB, "ensure_layout", lambda: None)
+        monkeypatch.setattr(MB, "read_rules_text", lambda: "")
+        monkeypatch.setattr(MB, "refresh_us_bars_if_closed", lambda: {"attempted": False})
+        monkeypatch.setattr(MB, "forward_status", lambda: {"frozen_versions": [], "chain": {}})
+        monkeypatch.setattr(MB, "verify_chain", lambda: {"ok": True})
+>       monkeypatch.setattr(MB, "_now_utc", lambda: _utc(NOW_BRIEF))
+E       AttributeError: <module 'jobs.morning_brief' from '/tmp/review2_ced8829_346529/src/jobs/morning_brief.py'> has no attribute '_now_utc'
+
+tests/test_morning1110_review2.py:406: AttributeError
+=================================== FAILURES ===================================
+_ test_s01_waiting_data_with_nonempty_accepted_frame_never_yields_volume_anomaly _
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-207/test_s01_waiting_data_with_non0')
+
+    def test_s01_waiting_data_with_nonempty_accepted_frame_never_yields_volume_anomaly(tmp_path):
+        from jobs import scout as SC
+        from common.candle_closure import fetch_basis_from_meta, filter_closed_bars
+        days = _crypto_days("2026-10-01", "2026-11-06")
+        p = _scout_csv(tmp_path, days, last_vol=90000.0)  # 11-06 已收盘（抓取于 11-07），量 9x —— 若被使用会触发异动
+        meta = _meta("2026-11-07T00:05:00+00:00")
+        now = _utc("2026-11-09T19:00:49Z")  # 11-07/11-08 本应收盘但未抓取 → stale_vs_now → WAITING_DATA
+        raw = pd.read_csv(p, parse_dates=["Date"]).set_index("Date").drop(columns=["Symbol"])
+        ft, basis = fetch_basis_from_meta(meta)
+        r = filter_closed_bars(raw, "crypto", fetch_started_utc=ft, now_utc=now, basis=basis)
+        assert r["verdict"] == "WAITING_DATA" and r["accepted_frame"] is not None and len(r["accepted_frame"]) == len(days)
+>       a = SC._volume_anomaly("crypto", "BTC", p, meta, now_utc=now)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _volume_anomaly() got an unexpected keyword argument 'now_utc'
+
+tests/test_morning1110_review2.py:97: TypeError
+__________________ test_s02_ok_computes_normal_volume_anomaly __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-207/test_s02_ok_computes_normal_vo0')
+
+    def test_s02_ok_computes_normal_volume_anomaly(tmp_path):
+        from jobs import scout as SC
+        days = _crypto_days("2026-10-01", "2026-11-08")
+        p = _scout_csv(tmp_path, days, last_vol=90000.0)
+>       a = SC._volume_anomaly("crypto", "BTC", p, _meta("2026-11-09T00:05:00+00:00"), now_utc=_utc("2026-11-09T08:00:00Z"))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _volume_anomaly() got an unexpected keyword argument 'now_utc'
+
+tests/test_morning1110_review2.py:111: TypeError
+_______________________ test_s03_data_error_fails_closed _______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-207/test_s03_data_error_fails_clos0')
+
+    def test_s03_data_error_fails_closed(tmp_path):
+        from jobs import scout as SC
+        days = _crypto_days("2026-10-01", "2026-11-08")
+        f = _frame(days, base=75000, vol=10000.0, last_vol=90000.0, sym="BTC")
+        f = pd.concat([f, f.iloc[[-3]]]).sort_index()  # 重复日期 → DATA_ERROR
+        p = tmp_path / "BTC_1d.csv"; f.to_csv(p, index_label="Date")
+>       a = SC._volume_anomaly("crypto", "BTC", p, _meta("2026-11-09T00:05:00+00:00"), now_utc=_utc("2026-11-09T08:00:00Z"))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _volume_anomaly() got an unexpected keyword argument 'now_utc'
+
+tests/test_morning1110_review2.py:121: TypeError
+______________ test_s04_stale_vs_now_no_normal_market_finding_us _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-207/test_s04_stale_vs_now_no_norma0')
+
+    def test_s04_stale_vs_now_no_normal_market_finding_us(tmp_path):
+        from jobs import scout as SC
+        days = _xnys("2026-09-01", "2026-11-06")
+        p = tmp_path / "MSFT_1d.csv"
+        _frame(days, vol=1e6, last_vol=9e6).to_csv(p, index_label="Date")
+>       a = SC._volume_anomaly("us", "MSFT", p, _meta("2026-11-06T22:00:00+00:00"), now_utc=_utc("2026-11-10T00:30:00Z"))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: _volume_anomaly() got an unexpected keyword argument 'now_utc'
+
+tests/test_morning1110_review2.py:130: TypeError
+____________________ test_s05_missing_metadata_not_released ____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-207/test_s05_missing_metadata_not_0')
+
+    def test_s05_missing_metadata_not_released(tmp_path):
+        from jobs import scout as SC
+        days = _crypto_days("2026-10-01", "2026-11-08")
+        p = _scout_csv(tmp_path, days, last_vol=90000.0)
+        for meta in (None, {}, {"fetch_time_utc": "2026-11-09 00:05:00"}):  # 缺失 / 空 / 无时区
+>           a = SC._volume_anomaly("crypto", "BTC", p, meta, now_utc=_utc("2026-11-09T08:00:00Z"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: _volume_anomaly() got an unexpected keyword argument 'now_utc'
+
+tests/test_morning1110_review2.py:139: TypeError
+_ test_s06_scout_main_waiting_data_keeps_quality_finding_raw_and_ledgers_unchanged _
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-207/test_s06_scout_main_waiting_da0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ff62fca7100>
+
+    def test_s06_scout_main_waiting_data_keeps_quality_finding_raw_and_ledgers_unchanged(tmp_path, monkeypatch):
+        from jobs import scout as SC
+        from common import db as DB
+        from common.paths import PATHS
+        for k in ("data_raw_us", "data_raw_crypto", "data_metadata", "findings"):
+            d = tmp_path / k; d.mkdir(); monkeypatch.setitem(PATHS, k, d)
+        ledger = tmp_path / "ledger_chain.jsonl"; ledger.write_text('{"seq":0}\n')
+        # BTC: closed through 11-06 but stale at now; ETH: OK and anomalous
+        _frame(_crypto_days("2026-10-01", "2026-11-06"), base=75000, vol=1e4, last_vol=9e4, sym="BTC").to_csv(PATHS["data_raw_crypto"] / "BTC_1d.csv", index_label="Date")
+        _frame(_crypto_days("2026-10-01", "2026-11-08"), base=2000, vol=1e4, last_vol=9e4, sym="ETH").to_csv(PATHS["data_raw_crypto"] / "ETH_1d.csv", index_label="Date")
+        (PATHS["data_metadata"] / "crypto_BTC_1d.json").write_text(json.dumps(_meta("2026-11-07T00:05:00+00:00")))
+        (PATHS["data_metadata"] / "crypto_ETH_1d.json").write_text(json.dumps(_meta("2026-11-09T00:05:00+00:00")))
+        before = {p.name: _sha(p) for p in list(PATHS["data_raw_crypto"].iterdir()) + [ledger]}
+        dbp = tmp_path / "desk.sqlite"; DB.init_db(dbp)
+        monkeypatch.setattr(SC, "get_conn", lambda: DB.get_conn(dbp))
+        monkeypatch.setattr(SC, "init_db", lambda: None)
+        monkeypatch.setattr(SC, "ensure_layout", lambda: None)
+        monkeypatch.setattr(SC, "read_rules_text", lambda: "")
+        monkeypatch.setattr(SC, "collect_us", lambda: {})
+        monkeypatch.setattr(SC, "collect_crypto", lambda: {"BTC": {"ok": True}, "ETH": {"ok": True}})
+>       monkeypatch.setattr(SC, "_now_utc", lambda: _utc("2026-11-09T08:00:00Z"))
+E       AttributeError: <module 'jobs.scout' from '/tmp/review2_ced8829_346529/src/jobs/scout.py'> has no attribute '_now_utc'
+
+tests/test_morning1110_review2.py:163: AttributeError
+__________ test_n01_effective_verdict_waiting_blocks_pass_and_retire ___________
+
+    def test_n01_effective_verdict_waiting_blocks_pass_and_retire():
+        NQA = _nqa()
+        for raw in ("通过", "淘汰", "待验证"):
+>           v, note = NQA.effective_verdict(raw, "WAITING_DATA")
+                      ^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'nightly_quant_audit' has no attribute 'effective_verdict'
+
+tests/test_morning1110_review2.py:187: AttributeError
+_________________ test_n02_market_status_worst_wins_and_banner _________________
+
+    def test_n02_market_status_worst_wins_and_banner():
+        NQA = _nqa()
+        dm = {"us:SPY": {"closure": {"verdict": "OK", "data_complete_through": "2026-11-09", "expected_last_closed": "2026-11-09", "issues": []}},
+              "us:MSFT": {"closure": {"verdict": "WAITING_DATA", "data_complete_through": "2026-11-06", "expected_last_closed": "2026-11-06",
+                                      "expected_last_closed_at_now": "2026-11-09", "issues": ["stale_vs_now: x"]}},
+              "crypto:BTC": {"closure": {"verdict": "OK", "data_complete_through": "2026-11-08", "expected_last_closed": "2026-11-08", "issues": []}}}
+>       st = NQA.market_data_status(dm)
+             ^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'nightly_quant_audit' has no attribute 'market_data_status'
+
+tests/test_morning1110_review2.py:203: AttributeError
+_______ test_n03_nightly_main_waiting_data_is_historical_reference_only ________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-207/test_n03_nightly_main_waiting_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ff62f9ca780>
+
+    def test_n03_nightly_main_waiting_data_is_historical_reference_only(tmp_path, monkeypatch):
+        # 所有 K 线在抓取时已收盘，但到运行时已过期（11-06 抓取后中断 3 天的真实形态）
+>       NQA, root, dbp, reg = _nightly_env(tmp_path, monkeypatch, now="2026-11-12T19:00:49Z",
+                                           crypto_fetch="2026-11-09T00:05:00+00:00", us_fetch="2026-11-09T22:42:42+00:00")
+
+tests/test_morning1110_review2.py:245: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-207/test_n03_nightly_main_waiting_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ff62f9ca780>
+now = '2026-11-12T19:00:49Z', crypto_fetch = '2026-11-09T00:05:00+00:00'
+us_fetch = '2026-11-09T22:42:42+00:00'
+
+    def _nightly_env(tmp_path, monkeypatch, *, now: str, crypto_fetch: str, us_fetch: str):
+        NQA = _nqa()
+        from common import db as DB
+        root = tmp_path / "desk"
+        for d in ("config", "data/raw/us", "data/raw/crypto", "data/metadata", "reports/quant_nightly",
+                  "strategies/us", "strategies/crypto", "strategies/graveyard"):
+            (root / d).mkdir(parents=True, exist_ok=True)
+        (root / "config" / "strategy_registry.yaml").write_text((ROOT / "config" / "strategy_registry.yaml").read_text())
+        us_days = _xnys("2022-06-01", "2026-11-09")
+        cr_days = _crypto_days("2023-01-01", "2026-11-08")
+        for i, s in enumerate(("SPY", "QQQ", "MSFT", "NVDA")):
+            _frame(us_days, base=100 + 10 * i, seed=i + 1).to_csv(root / "data/raw/us" / f"{s}_1d.csv", index_label="Date")
+            (root / "data/metadata" / f"us_{s}_1d.json").write_text(json.dumps(_meta(us_fetch)))
+        for i, s in enumerate(("BTC", "ETH", "BNB")):
+            _frame(cr_days, base=1000 + 100 * i, seed=10 + i).to_csv(root / "data/raw/crypto" / f"{s}_1d.csv", index_label="Date")
+            (root / "data/metadata" / f"crypto_{s}_1d.json").write_text(json.dumps(_meta(crypto_fetch)))
+        dbp = tmp_path / "desk.sqlite"; DB.init_db(dbp)
+        monkeypatch.setattr(NQA, "ROOT", root)
+        monkeypatch.setattr(NQA, "get_conn", lambda: DB.get_conn(dbp))
+        monkeypatch.setattr(NQA, "init_db", lambda: None)
+        monkeypatch.setattr(NQA, "read_rules_text", lambda: "")
+        monkeypatch.setattr(NQA, "git_commit", lambda: "synthetic")
+        monkeypatch.setattr(NQA, "code_hash", lambda: "c" * 64)
+        monkeypatch.setattr(NQA, "ensure_registry", lambda: None)
+        reg = []
+        monkeypatch.setattr(NQA, "register_experiment", lambda **k: reg.append(k))
+        monkeypatch.setattr(NQA, "MC_RUNS", 30)
+        monkeypatch.setattr(NQA, "load_ohlcv", lambda m, s, prefer_adj_close=True:
+                            pd.read_csv(root / "data/raw" / m / f"{s}_1d.csv", parse_dates=["Date"]).set_index("Date").sort_index())
+>       monkeypatch.setattr(NQA, "_now_utc", lambda: _utc(now))
+E       AttributeError: <module 'nightly_quant_audit' from '/tmp/review2_ced8829_346529/scripts/nightly_quant_audit.py'> has no attribute '_now_utc'
+
+tests/test_morning1110_review2.py:239: AttributeError
+_________ test_n04_nightly_main_ok_positive_control_keeps_raw_verdicts _________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-207/test_n04_nightly_main_ok_posit0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ff62f8b4710>
+
+    def test_n04_nightly_main_ok_positive_control_keeps_raw_verdicts(tmp_path, monkeypatch):
+>       NQA, root, dbp, reg = _nightly_env(tmp_path, monkeypatch, now="2026-11-10T08:00:00Z",
+                                           crypto_fetch="2026-11-10T00:05:00+00:00", us_fetch="2026-11-09T22:42:42+00:00")
+
+tests/test_morning1110_review2.py:273: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-207/test_n04_nightly_main_ok_posit0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ff62f8b4710>
+now = '2026-11-10T08:00:00Z', crypto_fetch = '2026-11-10T00:05:00+00:00'
+us_fetch = '2026-11-09T22:42:42+00:00'
+
+    def _nightly_env(tmp_path, monkeypatch, *, now: str, crypto_fetch: str, us_fetch: str):
+        NQA = _nqa()
+        from common import db as DB
+        root = tmp_path / "desk"
+        for d in ("config", "data/raw/us", "data/raw/crypto", "data/metadata", "reports/quant_nightly",
+                  "strategies/us", "strategies/crypto", "strategies/graveyard"):
+            (root / d).mkdir(parents=True, exist_ok=True)
+        (root / "config" / "strategy_registry.yaml").write_text((ROOT / "config" / "strategy_registry.yaml").read_text())
+        us_days = _xnys("2022-06-01", "2026-11-09")
+        cr_days = _crypto_days("2023-01-01", "2026-11-08")
+        for i, s in enumerate(("SPY", "QQQ", "MSFT", "NVDA")):
+            _frame(us_days, base=100 + 10 * i, seed=i + 1).to_csv(root / "data/raw/us" / f"{s}_1d.csv", index_label="Date")
+            (root / "data/metadata" / f"us_{s}_1d.json").write_text(json.dumps(_meta(us_fetch)))
+        for i, s in enumerate(("BTC", "ETH", "BNB")):
+            _frame(cr_days, base=1000 + 100 * i, seed=10 + i).to_csv(root / "data/raw/crypto" / f"{s}_1d.csv", index_label="Date")
+            (root / "data/metadata" / f"crypto_{s}_1d.json").write_text(json.dumps(_meta(crypto_fetch)))
+        dbp = tmp_path / "desk.sqlite"; DB.init_db(dbp)
+        monkeypatch.setattr(NQA, "ROOT", root)
+        monkeypatch.setattr(NQA, "get_conn", lambda: DB.get_conn(dbp))
+        monkeypatch.setattr(NQA, "init_db", lambda: None)
+        monkeypatch.setattr(NQA, "read_rules_text", lambda: "")
+        monkeypatch.setattr(NQA, "git_commit", lambda: "synthetic")
+        monkeypatch.setattr(NQA, "code_hash", lambda: "c" * 64)
+        monkeypatch.setattr(NQA, "ensure_registry", lambda: None)
+        reg = []
+        monkeypatch.setattr(NQA, "register_experiment", lambda **k: reg.append(k))
+        monkeypatch.setattr(NQA, "MC_RUNS", 30)
+        monkeypatch.setattr(NQA, "load_ohlcv", lambda m, s, prefer_adj_close=True:
+                            pd.read_csv(root / "data/raw" / m / f"{s}_1d.csv", parse_dates=["Date"]).set_index("Date").sort_index())
+>       monkeypatch.setattr(NQA, "_now_utc", lambda: _utc(now))
+E       AttributeError: <module 'nightly_quant_audit' from '/tmp/review2_ced8829_346529/scripts/nightly_quant_audit.py'> has no attribute '_now_utc'
+
+tests/test_morning1110_review2.py:239: AttributeError
+___________ test_n05_nightly_main_data_error_stops_and_records_error ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-207/test_n05_nightly_main_data_err0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ff62f86c6b0>
+
+    def test_n05_nightly_main_data_error_stops_and_records_error(tmp_path, monkeypatch):
+>       NQA, root, dbp, reg = _nightly_env(tmp_path, monkeypatch, now="2026-11-10T08:00:00Z",
+                                           crypto_fetch="2026-11-10T00:05:00+00:00", us_fetch="2026-11-09T22:42:42+00:00")
+
+tests/test_morning1110_review2.py:288: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-207/test_n05_nightly_main_data_err0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ff62f86c6b0>
+now = '2026-11-10T08:00:00Z', crypto_fetch = '2026-11-10T00:05:00+00:00'
+us_fetch = '2026-11-09T22:42:42+00:00'
+
+    def _nightly_env(tmp_path, monkeypatch, *, now: str, crypto_fetch: str, us_fetch: str):
+        NQA = _nqa()
+        from common import db as DB
+        root = tmp_path / "desk"
+        for d in ("config", "data/raw/us", "data/raw/crypto", "data/metadata", "reports/quant_nightly",
+                  "strategies/us", "strategies/crypto", "strategies/graveyard"):
+            (root / d).mkdir(parents=True, exist_ok=True)
+        (root / "config" / "strategy_registry.yaml").write_text((ROOT / "config" / "strategy_registry.yaml").read_text())
+        us_days = _xnys("2022-06-01", "2026-11-09")
+        cr_days = _crypto_days("2023-01-01", "2026-11-08")
+        for i, s in enumerate(("SPY", "QQQ", "MSFT", "NVDA")):
+            _frame(us_days, base=100 + 10 * i, seed=i + 1).to_csv(root / "data/raw/us" / f"{s}_1d.csv", index_label="Date")
+            (root / "data/metadata" / f"us_{s}_1d.json").write_text(json.dumps(_meta(us_fetch)))
+        for i, s in enumerate(("BTC", "ETH", "BNB")):
+            _frame(cr_days, base=1000 + 100 * i, seed=10 + i).to_csv(root / "data/raw/crypto" / f"{s}_1d.csv", index_label="Date")
+            (root / "data/metadata" / f"crypto_{s}_1d.json").write_text(json.dumps(_meta(crypto_fetch)))
+        dbp = tmp_path / "desk.sqlite"; DB.init_db(dbp)
+        monkeypatch.setattr(NQA, "ROOT", root)
+        monkeypatch.setattr(NQA, "get_conn", lambda: DB.get_conn(dbp))
+        monkeypatch.setattr(NQA, "init_db", lambda: None)
+        monkeypatch.setattr(NQA, "read_rules_text", lambda: "")
+        monkeypatch.setattr(NQA, "git_commit", lambda: "synthetic")
+        monkeypatch.setattr(NQA, "code_hash", lambda: "c" * 64)
+        monkeypatch.setattr(NQA, "ensure_registry", lambda: None)
+        reg = []
+        monkeypatch.setattr(NQA, "register_experiment", lambda **k: reg.append(k))
+        monkeypatch.setattr(NQA, "MC_RUNS", 30)
+        monkeypatch.setattr(NQA, "load_ohlcv", lambda m, s, prefer_adj_close=True:
+                            pd.read_csv(root / "data/raw" / m / f"{s}_1d.csv", parse_dates=["Date"]).set_index("Date").sort_index())
+>       monkeypatch.setattr(NQA, "_now_utc", lambda: _utc(now))
+E       AttributeError: <module 'nightly_quant_audit' from '/tmp/review2_ced8829_346529/scripts/nightly_quant_audit.py'> has no attribute '_now_utc'
+
+tests/test_morning1110_review2.py:239: AttributeError
+_________ test_b10_save_brief_agent_prose_intraday_as_close_is_flagged _________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-207/test_b10_save_brief_agent_pros0')
+
+    def test_b10_save_brief_agent_prose_intraday_as_close_is_flagged(tmp_path):
+        root = _save_root(tmp_path)
+        body = "# 研究晨报\n- SPY 收 752.69（前日 735.29），NVDA 178.67。\n- QQQ 679.23（前日 656.10），MSFT 547.31（前日 530.61）。\n"
+>       rec, saved = _save(root, body, tmp_path)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_morning1110_review2.py:565: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/tmp/pytest-of-box/pytest-207/test_b10_save_brief_agent_pros0/desk')
+body = '# 研究晨报\n- SPY 收 752.69（前日 735.29），NVDA 178.67。\n- QQQ 679.23（前日 656.10），MSFT 547.31（前日 530.61）。\n'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-207/test_b10_save_brief_agent_pros0')
+
+    def _save(root, body: str, tmp_path):
+        f = tmp_path / "in.md"; f.write_text(body)
+        p = subprocess.run([sys.executable, str(ROOT / "scripts" / "save_brief.py"), "--root", str(root), "--run-id", RUN_ID,
+                            "--data-date", "2026-11-09", "--file", str(f), "--now", NOW_BRIEF],
+                           capture_output=True, text=True)
+>       assert p.returncode == 0, p.stderr
+E       AssertionError: usage: save_brief.py [-h] --run-id RUN_ID --data-date DATA_DATE [--file FILE]
+E                              [--root ROOT]
+E         save_brief.py: error: unrecognized arguments: --now 2026-11-09T23:13:19Z
+E         
+E       assert 2 == 0
+E        +  where 2 = CompletedProcess(args=['/workspace/quant-desk/.venv/bin/python', '/tmp/review2_ced8829_346529/scripts/save_brief.py', '--root', '/tmp/pytest-of-box/pytest-207/test_b10_save_brief_agent_pros0/desk', '--run-id', 'scheduled-20261109T224241Z-c72ed7', '--data-date', '2026-11-09', '--file', '/tmp/pytest-of-box/pytest-207/test_b10_save_brief_agent_pros0/in.md', '--now', '2026-11-09T23:13:19Z'], returncode=2, stdout='', stderr='usage: save_brief.py [-h] --run-id RUN_ID --data-date DATA_DATE [--file FILE]\n                     [--root ROOT]\nsave_brief.py: error: unrecognized arguments: --now 2026-11-09T23:13:19Z\n').returncode
+
+tests/test_morning1110_review2.py:557: AssertionError
+_______________ test_b11_save_brief_correct_facts_saved_verbatim _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-207/test_b11_save_brief_correct_fa0')
+
+    def test_b11_save_brief_correct_facts_saved_verbatim(tmp_path):
+>       import paper.brief_facts as BF
+E       ModuleNotFoundError: No module named 'paper.brief_facts'
+
+tests/test_morning1110_review2.py:573: ModuleNotFoundError
+___________ test_b12_save_brief_without_facts_is_not_verified_banner ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-207/test_b12_save_brief_without_fa0')
+
+    def test_b12_save_brief_without_facts_is_not_verified_banner(tmp_path):
+        root = _save_root(tmp_path)
+>       rec, saved = _save(root, "# 研究晨报\n- 无价格。\n", tmp_path)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_morning1110_review2.py:587: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/tmp/pytest-of-box/pytest-207/test_b12_save_brief_without_fa0/desk')
+body = '# 研究晨报\n- 无价格。\n'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-207/test_b12_save_brief_without_fa0')
+
+    def _save(root, body: str, tmp_path):
+        f = tmp_path / "in.md"; f.write_text(body)
+        p = subprocess.run([sys.executable, str(ROOT / "scripts" / "save_brief.py"), "--root", str(root), "--run-id", RUN_ID,
+                            "--data-date", "2026-11-09", "--file", str(f), "--now", NOW_BRIEF],
+                           capture_output=True, text=True)
+>       assert p.returncode == 0, p.stderr
+E       AssertionError: usage: save_brief.py [-h] --run-id RUN_ID --data-date DATA_DATE [--file FILE]
+E                              [--root ROOT]
+E         save_brief.py: error: unrecognized arguments: --now 2026-11-09T23:13:19Z
+E         
+E       assert 2 == 0
+E        +  where 2 = CompletedProcess(args=['/workspace/quant-desk/.venv/bin/python', '/tmp/review2_ced8829_346529/scripts/save_brief.py', '--root', '/tmp/pytest-of-box/pytest-207/test_b12_save_brief_without_fa0/desk', '--run-id', 'scheduled-20261109T224241Z-c72ed7', '--data-date', '2026-11-09', '--file', '/tmp/pytest-of-box/pytest-207/test_b12_save_brief_without_fa0/in.md', '--now', '2026-11-09T23:13:19Z'], returncode=2, stdout='', stderr='usage: save_brief.py [-h] --run-id RUN_ID --data-date DATA_DATE [--file FILE]\n                     [--root ROOT]\nsave_brief.py: error: unrecognized arguments: --now 2026-11-09T23:13:19Z\n').returncode
+
+tests/test_morning1110_review2.py:557: AssertionError
+____ test_b13_save_brief_wrong_outcome_and_close_claim_from_waiting_symbol _____
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-207/test_b13_save_brief_wrong_outc0')
+
+    def test_b13_save_brief_wrong_outcome_and_close_claim_from_waiting_symbol(tmp_path):
+>       import paper.brief_facts as BF
+E       ModuleNotFoundError: No module named 'paper.brief_facts'
+
+tests/test_morning1110_review2.py:592: ModuleNotFoundError
+_____________ test_g02_new_code_never_touches_hold_or_formal_paths _____________
+
+    def test_g02_new_code_never_touches_hold_or_formal_paths():
+        for f in ("src/paper/brief_facts.py", "src/jobs/scout.py", "scripts/nightly_quant_audit.py", "src/jobs/morning_brief.py",
+                  "scripts/save_brief.py"):
+>           s = (ROOT / f).read_text()
+                ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_morning1110_review2.py:619: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.13/pathlib/_local.py:548: in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/pathlib/_abc.py:632: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/pathlib/_local.py:539: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+file = PosixPath('/tmp/review2_ced8829_346529/src/paper/brief_facts.py')
+mode = 'r', a = (-1, 'locale', None, None), k = {}
+
+    def _open(file, mode="r", *a, **k):
+        if not isinstance(file, int) and _w_mode(mode): _deny(file, f"open({mode})")
+>       return _orig["open"](file, mode, *a, **k)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/review2_ced8829_346529/src/paper/brief_facts.py'
+
+/workspace/quant-desk/scripts/qd_ledger_guard.py:61: FileNotFoundError
+=============================== warnings summary ===============================
+tests/test_morning1110_review2.py::test_s04_stale_vs_now_no_normal_market_finding_us
+tests/test_morning1110_review2.py::test_s04_stale_vs_now_no_normal_market_finding_us
+tests/test_morning1110_review2.py::test_s04_stale_vs_now_no_normal_market_finding_us
+tests/test_morning1110_review2.py::test_s04_stale_vs_now_no_normal_market_finding_us
+  /workspace/quant-desk/.venv/lib/python3.13/site-packages/pandas/core/series.py:848: Pandas4Warning: Series.values returning an ndarray that drops timezone information for DatetimeTZDtype is deprecated. In a future version, this will return the underlying DatetimeArray instead. Use 'Series.dt.tz_convert(None).to_numpy()' to get a NumPy array of UTC values, or 'Series.array' to get the ExtensionArray.
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#whatsnew-310-deprecations-values for more details.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_morning1110_review2.py::test_s01_waiting_data_with_nonempty_accepted_frame_never_yields_volume_anomaly
+FAILED tests/test_morning1110_review2.py::test_s02_ok_computes_normal_volume_anomaly
+FAILED tests/test_morning1110_review2.py::test_s03_data_error_fails_closed - ...
+FAILED tests/test_morning1110_review2.py::test_s04_stale_vs_now_no_normal_market_finding_us
+FAILED tests/test_morning1110_review2.py::test_s05_missing_metadata_not_released
+FAILED tests/test_morning1110_review2.py::test_s06_scout_main_waiting_data_keeps_quality_finding_raw_and_ledgers_unchanged
+FAILED tests/test_morning1110_review2.py::test_n01_effective_verdict_waiting_blocks_pass_and_retire
+FAILED tests/test_morning1110_review2.py::test_n02_market_status_worst_wins_and_banner
+FAILED tests/test_morning1110_review2.py::test_n03_nightly_main_waiting_data_is_historical_reference_only
+FAILED tests/test_morning1110_review2.py::test_n04_nightly_main_ok_positive_control_keeps_raw_verdicts
+FAILED tests/test_morning1110_review2.py::test_n05_nightly_main_data_error_stops_and_records_error
+FAILED tests/test_morning1110_review2.py::test_b10_save_brief_agent_prose_intraday_as_close_is_flagged
+FAILED tests/test_morning1110_review2.py::test_b11_save_brief_correct_facts_saved_verbatim
+FAILED tests/test_morning1110_review2.py::test_b12_save_brief_without_facts_is_not_verified_banner
+FAILED tests/test_morning1110_review2.py::test_b13_save_brief_wrong_outcome_and_close_claim_from_waiting_symbol
+FAILED tests/test_morning1110_review2.py::test_g02_new_code_never_touches_hold_or_formal_paths
+ERROR tests/test_morning1110_review2.py::test_b00_positive_control_complete_data_consistent
+ERROR tests/test_morning1110_review2.py::test_b01_msft_qqq_intraday_labelled_with_fetch_time_never_close
+ERROR tests/test_morning1110_review2.py::test_b02_crypto_unclosed_bar_not_a_close
+ERROR tests/test_morning1110_review2.py::test_b03_stale_cache_marked_waiting_not_close
+ERROR tests/test_morning1110_review2.py::test_b04_waiting_data_summary_prominent
+ERROR tests/test_morning1110_review2.py::test_b05_nasdaq_date_mismatch_with_raw_response_is_loud
+ERROR tests/test_morning1110_review2.py::test_b06_nasdaq_raw_hash_mismatch_is_loud
+ERROR tests/test_morning1110_review2.py::test_b07_outcome_mismatch_with_run_record_is_loud
+ERROR tests/test_morning1110_review2.py::test_b08_hold_mismatch_is_loud - Att...
+ERROR tests/test_morning1110_review2.py::test_b09_verifier_crash_is_shown_not_silent
+============= 16 failed, 2 passed, 4 warnings, 10 errors in 1.32s ==============
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T01:46:21.209Z
+### 时长(秒): 1.56
+### 退出码: 1

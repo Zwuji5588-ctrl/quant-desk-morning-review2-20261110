@@ -1,0 +1,9 @@
+c194df06db9febd04367423198268ed0d2e8270a docs(morning1110-review2): 3 second-review reports (zh), test/mutation/replay evidence, formal-state verification
+830e99ac05659ebbe297711e5f49e2b8b249515b test(morning1110-review2): close mutation survivors R15/R25/R26; mutation runner + round-1 results
+43fcf5ffb34a3cfb0367ae5b6f4df094c75207c1 fix(morning1110-review2): WAITING_DATA propagation — scout OK-only anomalies, nightly historical-reference semantics, brief closed-loop consistency (morning_brief + save_brief), real-brief replay
+ced8829be951b9ba64549ae4422911122affad10 test(morning1110-review2): test-first P1 WAITING_DATA propagation (scout/nightly/brief) — red
+ba690a5abe7ffdfbe2c5bcef43d024a94a942e0e morning1110: archive reconstruction evidence, 6 reports (zh), final formal verification
+65167388f1a0cabaaeb8c75e2f7c57a6e2c87c8e fix(morning1110): CC_v1 flags data stale relative to consumer time (stale_vs_now); refresh evidence
+75bd09211caf99f19238268243552d4a0357d3f2 feat(morning1110): read-only evidence collector, routine audit artifact kinds, Nasdaq publish window bounds; evidence + mutation results
+63da57d1268e2d31512ad695c5d9087fe78bc7ad fix(morning1110): CC_v1 fetch-time candle closure, data-gate status, routine gap audit, calendar status, brief consistency; wire into collectors/nightly/scout/brief
+31325b8376bfa9ad24f91ba5bd8b1138613cf313 test(morning1110): test-first data-gate cases (red: modules missing)

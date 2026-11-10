@@ -1,0 +1,39 @@
+# 第二轮最终正式状态复核（只读） 时间: 2026-11-10T00:43:28Z
+## HEAD
+7c3e4b7f86b3a1ddeea3d8718d5bb06b7f5cd853
+## hold_registry
+4a2a2ddb2e388b51a1c4b7e48bfc960053553f66abb58e794f07ce98f3a67c19  reports/phase3k/hold_registry.jsonl
+1
+state= HOLD seq= 0 type= hold
+## 32 个账本 sha256sum -c
+LEDGERS_OK
+32
+## 补充账本 sha256sum -c
+sha256sum: WARNING: 1 line is improperly formatted
+SUPP_OK
+## pending（chain.jsonl 中含 "pending" 的行）
+reports/phase3c/challengers/fwd_us_mr_z_20_1.5_NVDA_filtA_v1/chain.jsonl 1
+reports/phase3c/challengers/fwd_us_mr_z_20_1.5_NVDA_filtB_v1/chain.jsonl 1
+reports/phase3c/challengers/fwd_us_mr_z_20_1.5_NVDA_filtC_v1/chain.jsonl 1
+reports/phase3d/risk1/fwd_us_mr_z_20_1.5_NVDA_filtA_risk1_v1/chain.jsonl 1
+reports/phase3d/risk1/fwd_us_mr_z_20_1.5_NVDA_filtB_risk1_v1/chain.jsonl 1
+reports/phase3d/risk1/fwd_us_mr_z_20_1.5_NVDA_filtC_risk1_v1/chain.jsonl 1
+reports/phase3d/risk1/fwd_us_mr_z_20_1.5_NVDA_risk1_v1/chain.jsonl 1
+reports/phase3d/risk1/fwd_us_trend_sma_20_50_SPY_risk1_v1/chain.jsonl 1
+合计 8
+## 账户/订单/持仓（?mode=ro）
+[('us', 10000.0, 10000.0), ('crypto', 10000.0, 10000.0)]
+paper_orders 0
+paper_positions 0
+job_runs 最近: [(37, 'collectors', '2026-11-10T00:06:25+00:00', 'ok'), (36, 'builder_paper', '2026-11-09T22:42:41+00:00', 'ok'), (35, 'collectors', '2026-11-09T20:06:50+00:00', 'ok')]
+## desk.sqlite
+4349b2c7c8b1b31f8ed4da54220fc8c7416e2d6e3c4f501371922c741436b849  db/desk.sqlite
+第一轮基线 867ab049…；第一轮复核时 4349b2c7…（例程 job 37）
+## guard_blocks（本任务期间有无拦截记录）
+-rw-r--r-- 1 box box 881 Nov  5 07:52 reports/phase3k/guard_blocks.jsonl
+wd_us_mr_z_20_1.5_NVDA_filtA_risk1_v1/chain.jsonl", "argv": ["-c"], "pid": 127840, "main": null}
+{"ts_utc": "2026-11-05T05:16:21+00:00", "guard": "ER_v1", "op": "open(a)", "path": "/workspace/quant-desk/reports/phase3/forward_ledger/forward_chain.jsonl", "argv": ["-c"], "pid": 175848, "main": null}
+
+## git status 与中途快照比对
+40d39
+< ?? findings/findings_20261110T000642+0000.jsonl

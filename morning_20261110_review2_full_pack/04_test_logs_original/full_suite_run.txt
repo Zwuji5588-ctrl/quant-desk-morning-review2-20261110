@@ -1,0 +1,19 @@
+命令: /workspace/quant-desk/.venv/bin/python -m pytest tests -q --tb=line -p no:cacheprovider  (cwd=/workspace/quant-desk-morning1110)
+时间: 2026-11-10T00:41:24Z
+........................................................................ [ 22%]
+........................................................................ [ 44%]
+........................................................................ [ 66%]
+........................................................................ [ 88%]
+.....................................                                    [100%]
+=============================== warnings summary ===============================
+tests/test_morning1110_data_gates.py::test_u01_msft_intraday_bar_fetched_1506_et_rejected
+tests/test_morning1110_data_gates.py::test_u01_msft_intraday_bar_fetched_1506_et_rejected
+tests/test_morning1110_data_gates.py::test_u01_msft_intraday_bar_fetched_1506_et_rejected
+tests/test_morning1110_data_gates.py::test_u01_msft_intraday_bar_fetched_1506_et_rejected
+tests/test_morning1110_review2.py::test_s04_stale_vs_now_no_normal_market_finding_us
+tests/test_morning1110_review2.py::test_s04_stale_vs_now_no_normal_market_finding_us
+tests/test_morning1110_review2.py::test_s04_stale_vs_now_no_normal_market_finding_us
+tests/test_morning1110_review2.py::test_s04_stale_vs_now_no_normal_market_finding_us
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+325 passed, 8 warnings in 30.14s
