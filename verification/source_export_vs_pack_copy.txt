@@ -1,0 +1,9 @@
+## sprint/phase5-strategy-review @ 2d4c19d5dd8895a3173df8a23b713db695516e1f
+git archive 导出: phase5/source_branch_export/files  vs 包内副本: phase3_6_pack_20261110/phase5/files
+相同 24；不同 0；仅在导出中 0；仅在包内副本 0
+
+
+## sprint/phase6-live-readiness @ 14b86f61a379ce206af84d82b2e2f6b445cbd230
+git archive 导出: phase6/source_branch_export/files  vs 包内副本: phase3_6_pack_20261110/phase6/files
+相同 13；不同 0；仅在导出中 0；仅在包内副本 0
+

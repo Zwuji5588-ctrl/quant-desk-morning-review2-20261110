@@ -1,0 +1,535 @@
+{
+ "note": "描述性风险分析；组合为“全部已登记变体等权”的朴素组合，不是选出来的组合，不作为任何“通过”依据。",
+ "markets": {
+  "us": {
+   "n_variants": 28,
+   "oos_start": "2024-03-08",
+   "oos_end": "2026-11-03",
+   "oos_n": 667,
+   "pairwise_corr": {
+    "n_pairs_valid": 351,
+    "n_pairs_nan_constant_series": 27,
+    "constant_return_series": [
+     "us:us_volspike_2.5x_hold3:NVDA"
+    ],
+    "mean": 0.27103008039606685,
+    "median": 0.19048854345844227,
+    "max": 0.9621564774170419,
+    "min": -0.01679417310885619,
+    "share_gt_0.7": 0.06552706552706553
+   },
+   "equal_weight_all_variants": {
+    "total_return": 0.22794453386736202,
+    "ann_vol": 0.08739714420400972,
+    "sharpe": 0.9311900639420745,
+    "max_dd": -0.07480988021472834,
+    "worst_day": -0.02498716497521667,
+    "worst_day_date": "2024-08-05"
+   },
+   "equal_weight_buy_hold_symbols": {
+    "total_return": 0.7332977919250152,
+    "ann_vol": 0.2355972870698773,
+    "sharpe": 0.9993957776031372,
+    "max_dd": -0.2352348362018254,
+    "worst_day": -0.05858372876721957,
+    "worst_day_date": "2025-01-27"
+   },
+   "avg_time_in_market_per_symbol": {
+    "SPY": 0.3752409509530949,
+    "QQQ": 0.36131934032983504,
+    "MSFT": 0.2940672520882416,
+    "NVDA": 0.32105375883486825
+   },
+   "simultaneous_long_share_max": 0.6785714285714286,
+   "simultaneous_long_share_mean": 0.3379203255515099,
+   "single_variant": {
+    "us:us_trend_sma_20_50:SPY": {
+     "total_return": 0.27442845436671726,
+     "ann_vol": 0.10984162583224097,
+     "sharpe": 0.8891966349503784,
+     "max_dd": -0.09234699581949735,
+     "worst_day": -0.029803175618800082,
+     "worst_day_date": "2024-12-18",
+     "time_in_market": 0.8035982008995503
+    },
+    "us:us_trend_sma_20_50:QQQ": {
+     "total_return": 0.21531844092392638,
+     "ann_vol": 0.1542422242738806,
+     "sharpe": 0.555029565173007,
+     "max_dd": -0.13438441663912892,
+     "worst_day": -0.048001039294224834,
+     "worst_day_date": "2026-06-05",
+     "time_in_market": 0.7316341829085458
+    },
+    "us:us_trend_sma_20_50:MSFT": {
+     "total_return": -0.03316882386171571,
+     "ann_vol": 0.15479345516276422,
+     "sharpe": -0.004960559928244383,
+     "max_dd": -0.23189056777450723,
+     "worst_day": -0.0417137471770781,
+     "worst_day_date": "2026-06-02",
+     "time_in_market": 0.5247376311844077
+    },
+    "us:us_trend_sma_20_50:NVDA": {
+     "total_return": 0.37025376146329747,
+     "ann_vol": 0.3463941649930734,
+     "sharpe": 0.5168322721806913,
+     "max_dd": -0.32156863428675564,
+     "worst_day": -0.14252117910992668,
+     "worst_day_date": "2024-08-05",
+     "time_in_market": 0.616191904047976
+    },
+    "us:us_trend_sma_50_200:SPY": {
+     "total_return": 0.2987885815751474,
+     "ann_vol": 0.1500858439059246,
+     "sharpe": 0.7327022053283034,
+     "max_dd": -0.18755229084676617,
+     "worst_day": -0.05854293514288278,
+     "worst_day_date": "2025-04-04",
+     "time_in_market": 0.9250374812593704
+    },
+    "us:us_trend_sma_50_200:QQQ": {
+     "total_return": 0.35380465991931587,
+     "ann_vol": 0.2041555517515809,
+     "sharpe": 0.6621802661240307,
+     "max_dd": -0.22768298832635037,
+     "worst_day": -0.06210876652789554,
+     "worst_day_date": "2025-04-04",
+     "time_in_market": 0.9280359820089955
+    },
+    "us:us_trend_sma_50_200:MSFT": {
+     "total_return": -0.08201323624149248,
+     "ann_vol": 0.16336754858459507,
+     "sharpe": -0.11589577533003693,
+     "max_dd": -0.2546968970352661,
+     "worst_day": -0.06180903636906898,
+     "worst_day_date": "2025-01-30",
+     "time_in_market": 0.6536731634182908
+    },
+    "us:us_trend_sma_50_200:NVDA": {
+     "total_return": 0.770004527929596,
+     "ann_vol": 0.4307707827066492,
+     "sharpe": 0.7174167535547296,
+     "max_dd": -0.2840793901495251,
+     "worst_day": -0.16968167121379163,
+     "worst_day_date": "2025-01-27",
+     "time_in_market": 0.896551724137931
+    },
+    "us:us_mr_z_20_1.5:SPY": {
+     "total_return": 0.17963471877846504,
+     "ann_vol": 0.10976211263168947,
+     "sharpe": 0.6224337166858271,
+     "max_dd": -0.08879969199723192,
+     "worst_day": -0.04381896476163283,
+     "worst_day_date": "2025-04-10",
+     "time_in_market": 0.19940029985007496
+    },
+    "us:us_mr_z_20_1.5:QQQ": {
+     "total_return": 0.21699186109307322,
+     "ann_vol": 0.14003858376131764,
+     "sharpe": 0.5985407932007905,
+     "max_dd": -0.09581910665987048,
+     "worst_day": -0.042532146194026677,
+     "worst_day_date": "2025-04-10",
+     "time_in_market": 0.2143928035982009
+    },
+    "us:us_mr_z_20_1.5:MSFT": {
+     "total_return": 0.10955932745543939,
+     "ann_vol": 0.15525602871798014,
+     "sharpe": 0.3298580330652097,
+     "max_dd": -0.15410808613428373,
+     "worst_day": -0.04954245008532898,
+     "worst_day_date": "2026-02-05",
+     "time_in_market": 0.2893553223388306
+    },
+    "us:us_mr_z_20_1.5:NVDA": {
+     "total_return": 0.9209510304049049,
+     "ann_vol": 0.27568007136043216,
+     "sharpe": 1.0293843506359504,
+     "max_dd": -0.19936862464408767,
+     "worst_day": -0.10004571478761792,
+     "worst_day_date": "2024-04-19",
+     "time_in_market": 0.22788605697151423
+    },
+    "us:us_mr_z_20_2.0:SPY": {
+     "total_return": 0.19333537540684165,
+     "ann_vol": 0.1055032662169651,
+     "sharpe": 0.684575088696902,
+     "max_dd": -0.08084969947962872,
+     "worst_day": -0.04381896476163283,
+     "worst_day_date": "2025-04-10",
+     "time_in_market": 0.15442278860569716
+    },
+    "us:us_mr_z_20_2.0:QQQ": {
+     "total_return": 0.02025415582350898,
+     "ann_vol": 0.13037424377274295,
+     "sharpe": 0.12188190876671756,
+     "max_dd": -0.0855838924900102,
+     "worst_day": -0.042532146194026677,
+     "worst_day_date": "2025-04-10",
+     "time_in_market": 0.17091454272863568
+    },
+    "us:us_mr_z_20_2.0:MSFT": {
+     "total_return": 0.09238009362646338,
+     "ann_vol": 0.1318175353975302,
+     "sharpe": 0.3183132176431472,
+     "max_dd": -0.15486738831699054,
+     "worst_day": -0.04954245008532909,
+     "worst_day_date": "2026-02-05",
+     "time_in_market": 0.20839580209895053
+    },
+    "us:us_mr_z_20_2.0:NVDA": {
+     "total_return": 0.7744936095380581,
+     "ann_vol": 0.23791409454877632,
+     "sharpe": 1.0255721631288843,
+     "max_dd": -0.15475979476834356,
+     "worst_day": -0.07043641700035008,
+     "worst_day_date": "2024-07-30",
+     "time_in_market": 0.14842578710644677
+    },
+    "us:us_volspike_2x_hold5:SPY": {
+     "total_return": -0.013516771033432073,
+     "ann_vol": 0.02422064614979412,
+     "sharpe": -0.20013999351323072,
+     "max_dd": -0.03464156560309972,
+     "worst_day": -0.022227992908980143,
+     "worst_day_date": "2025-04-16",
+     "time_in_market": 0.014992503748125937
+    },
+    "us:us_volspike_2x_hold5:QQQ": {
+     "total_return": 0.011911535449121491,
+     "ann_vol": 0.08859353609607099,
+     "sharpe": 0.09281802195777332,
+     "max_dd": -0.07541177619843298,
+     "worst_day": -0.05124465164717129,
+     "worst_day_date": "2025-04-08",
+     "time_in_market": 0.017991004497751123
+    },
+    "us:us_volspike_2x_hold5:MSFT": {
+     "total_return": 0.02286174860061907,
+     "ann_vol": 0.06831141720155062,
+     "sharpe": 0.15901578324684704,
+     "max_dd": -0.16408678731358717,
+     "worst_day": -0.04171374717707832,
+     "worst_day_date": "2026-06-02",
+     "time_in_market": 0.05997001499250375
+    },
+    "us:us_volspike_2x_hold5:NVDA": {
+     "total_return": 0.1299226319201814,
+     "ann_vol": 0.15116297513966132,
+     "sharpe": 0.37633669489950405,
+     "max_dd": -0.11946470116482799,
+     "worst_day": -0.07313149186312906,
+     "worst_day_date": "2025-04-08",
+     "time_in_market": 0.029985007496251874
+    },
+    "us:us_volspike_2.5x_hold3:SPY": {
+     "total_return": 0.00953626606106317,
+     "ann_vol": 0.008825019288092205,
+     "sharpe": 0.4107184105223705,
+     "max_dd": -0.007164158004807519,
+     "worst_day": -0.007164158004807519,
+     "worst_day_date": "2024-12-27",
+     "time_in_market": 0.004497751124437781
+    },
+    "us:us_volspike_2.5x_hold3:QQQ": {
+     "total_return": 0.013088225021909983,
+     "ann_vol": 0.08447596227352736,
+     "sharpe": 0.09829342289667396,
+     "max_dd": -0.05124465164717129,
+     "worst_day": -0.05124465164717129,
+     "worst_day_date": "2025-04-08",
+     "time_in_market": 0.004497751124437781
+    },
+    "us:us_volspike_2.5x_hold3:MSFT": {
+     "total_return": 0.1292992445761394,
+     "ann_vol": 0.05105793204952285,
+     "sharpe": 0.9249433569584271,
+     "max_dd": -0.03489636669810037,
+     "worst_day": -0.024484797659158675,
+     "worst_day_date": "2026-06-29",
+     "time_in_market": 0.022488755622188907
+    },
+    "us:us_volspike_2.5x_hold3:NVDA": {
+     "total_return": 0.0,
+     "ann_vol": 0.0,
+     "sharpe": null,
+     "max_dd": 0.0,
+     "worst_day": 0.0,
+     "worst_day_date": "2024-03-08",
+     "time_in_market": 0.0
+    },
+    "us:us_volregime_calm_sma2050:SPY": {
+     "total_return": 0.0854450425015012,
+     "ann_vol": 0.0832406626811856,
+     "sharpe": 0.413826897391133,
+     "max_dd": -0.09215851358306837,
+     "worst_day": -0.029803175618800082,
+     "worst_day_date": "2024-12-18",
+     "time_in_market": 0.5247376311844077
+    },
+    "us:us_volregime_calm_sma2050:QQQ": {
+     "total_return": 0.20400095460236733,
+     "ann_vol": 0.11265673327003435,
+     "sharpe": 0.6791787279932382,
+     "max_dd": -0.11280173509836355,
+     "worst_day": -0.048001039294224834,
+     "worst_day_date": "2026-06-05",
+     "time_in_market": 0.4617691154422789
+    },
+    "us:us_volregime_calm_sma2050:MSFT": {
+     "total_return": 0.17713115348580577,
+     "ann_vol": 0.11308140308151979,
+     "sharpe": 0.6013695466266071,
+     "max_dd": -0.09969603561136386,
+     "worst_day": -0.03929690432105459,
+     "worst_day_date": "2026-04-30",
+     "time_in_market": 0.29985007496251875
+    },
+    "us:us_volregime_calm_sma2050:NVDA": {
+     "total_return": 0.6319330668566234,
+     "ann_vol": 0.23056969599842966,
+     "sharpe": 0.917208464761584,
+     "max_dd": -0.1590886945949025,
+     "worst_day": -0.10004571478761781,
+     "worst_day_date": "2024-04-19",
+     "time_in_market": 0.328335832083958
+    }
+   }
+  },
+  "crypto": {
+   "n_variants": 21,
+   "oos_start": "2024-03-10",
+   "oos_end": "2026-11-03",
+   "oos_n": 969,
+   "pairwise_corr": {
+    "n_pairs_valid": 210,
+    "n_pairs_nan_constant_series": 0,
+    "constant_return_series": [],
+    "mean": 0.25112927238664223,
+    "median": 0.20950368557544508,
+    "max": 0.9014575494801595,
+    "min": -0.006949181667047439,
+    "share_gt_0.7": 0.023809523809523808
+   },
+   "equal_weight_all_variants": {
+    "total_return": 0.06920586725471223,
+    "ann_vol": 0.1720914272050302,
+    "sharpe": 0.23233489386198708,
+    "max_dd": -0.2542261617338386,
+    "worst_day": -0.05355183099199524,
+    "worst_day_date": "2026-02-05"
+   },
+   "equal_weight_buy_hold_symbols": {
+    "total_return": 0.03183154593068571,
+    "ann_vol": 0.5041594009548519,
+    "sharpe": 0.2751537090532762,
+    "max_dd": -0.5842548778640262,
+    "worst_day": -0.13913178684354044,
+    "worst_day_date": "2026-02-05"
+   },
+   "avg_time_in_market_per_symbol": {
+    "BTC": 0.30605926581158777,
+    "ETH": 0.2935279374907858,
+    "BNB": 0.3001621701312103
+   },
+   "simultaneous_long_share_max": 0.6666666666666666,
+   "simultaneous_long_share_mean": 0.29991645781119464,
+   "single_variant": {
+    "crypto:crypto_trend_sma_20_50:BTC": {
+     "total_return": 0.20561916447836337,
+     "ann_vol": 0.3263673428839025,
+     "sharpe": 0.3775487572321342,
+     "max_dd": -0.3868629879322699,
+     "worst_day": -0.08390165417862061,
+     "worst_day_date": "2024-03-19",
+     "time_in_market": 0.564499484004128
+    },
+    "crypto:crypto_trend_sma_20_50:ETH": {
+     "total_return": 0.2504832090936049,
+     "ann_vol": 0.42866084492813755,
+     "sharpe": 0.4072700052153598,
+     "max_dd": -0.471778940614198,
+     "worst_day": -0.10277634172806971,
+     "worst_day_date": "2024-03-19",
+     "time_in_market": 0.4757481940144479
+    },
+    "crypto:crypto_trend_sma_20_50:BNB": {
+     "total_return": 0.26488755590685975,
+     "ann_vol": 0.42019360026912983,
+     "sharpe": 0.4181861198986745,
+     "max_dd": -0.48200940751335053,
+     "worst_day": -0.12178276974548918,
+     "worst_day_date": "2025-10-10",
+     "time_in_market": 0.5748194014447885
+    },
+    "crypto:crypto_trend_sma_50_200:BTC": {
+     "total_return": -0.1744290915158303,
+     "ann_vol": 0.35335761161799045,
+     "sharpe": -0.028836573044017898,
+     "max_dd": -0.39654537059233275,
+     "worst_day": -0.08538654927336375,
+     "worst_day_date": "2025-03-03",
+     "time_in_market": 0.5655314757481941
+    },
+    "crypto:crypto_trend_sma_50_200:ETH": {
+     "total_return": -0.5371608616435735,
+     "ann_vol": 0.4537726424192623,
+     "sharpe": -0.4139474525974951,
+     "max_dd": -0.6150271080451988,
+     "worst_day": -0.12325066562273224,
+     "worst_day_date": "2025-10-10",
+     "time_in_market": 0.4674922600619195
+    },
+    "crypto:crypto_trend_sma_50_200:BNB": {
+     "total_return": 0.3268462680224704,
+     "ann_vol": 0.4393326882293814,
+     "sharpe": 0.4601201515316329,
+     "max_dd": -0.3751330066712272,
+     "worst_day": -0.12178276974548918,
+     "worst_day_date": "2025-10-10",
+     "time_in_market": 0.587203302373581
+    },
+    "crypto:crypto_mr_z_20_1.5:BTC": {
+     "total_return": 0.09488335178973384,
+     "ann_vol": 0.288538287849056,
+     "sharpe": 0.2622484897637949,
+     "max_dd": -0.43151486627929736,
+     "worst_day": -0.14017431361060217,
+     "worst_day_date": "2026-02-05",
+     "time_in_market": 0.32610939112487103
+    },
+    "crypto:crypto_mr_z_20_1.5:ETH": {
+     "total_return": -0.36037213401712853,
+     "ann_vol": 0.45779434934035224,
+     "sharpe": -0.13880919736492553,
+     "max_dd": -0.5955715120578844,
+     "worst_day": -0.14962341616005526,
+     "worst_day_date": "2026-02-05",
+     "time_in_market": 0.41382868937048506
+    },
+    "crypto:crypto_mr_z_20_1.5:BNB": {
+     "total_return": -0.07783428265905501,
+     "ann_vol": 0.29219934665127983,
+     "sharpe": 0.04248907869165378,
+     "max_dd": -0.3672315561409908,
+     "worst_day": -0.127597630759964,
+     "worst_day_date": "2026-02-05",
+     "time_in_market": 0.26418988648090813
+    },
+    "crypto:crypto_mr_z_20_2.0:BTC": {
+     "total_return": 0.13117842123697754,
+     "ann_vol": 0.25955282722291667,
+     "sharpe": 0.30818566907847145,
+     "max_dd": -0.38415231360336366,
+     "worst_day": -0.14017431361060206,
+     "worst_day_date": "2026-02-05",
+     "time_in_market": 0.23632610939112486
+    },
+    "crypto:crypto_mr_z_20_2.0:ETH": {
+     "total_return": -0.43823627495793205,
+     "ann_vol": 0.41257677665526266,
+     "sharpe": -0.3198633175651313,
+     "max_dd": -0.5866236391512976,
+     "worst_day": -0.14962341616005526,
+     "worst_day_date": "2026-02-05",
+     "time_in_market": 0.33126934984520123
+    },
+    "crypto:crypto_mr_z_20_2.0:BNB": {
+     "total_return": 0.14604509523490794,
+     "ann_vol": 0.2528288603382745,
+     "sharpe": 0.3305382682935871,
+     "max_dd": -0.2877235736243504,
+     "worst_day": -0.1275976307599639,
+     "worst_day_date": "2026-02-05",
+     "time_in_market": 0.21155830753353974
+    },
+    "crypto:crypto_volspike_2x_hold5:BTC": {
+     "total_return": 0.06513764310918346,
+     "ann_vol": 0.17858941142152887,
+     "sharpe": 0.22192411127344694,
+     "max_dd": -0.23457500200786274,
+     "worst_day": -0.14017431361060206,
+     "worst_day_date": "2026-02-05",
+     "time_in_market": 0.06707946336429309
+    },
+    "crypto:crypto_volspike_2x_hold5:ETH": {
+     "total_return": 0.31189613305665165,
+     "ann_vol": 0.21881070080217518,
+     "sharpe": 0.5768865103541286,
+     "max_dd": -0.2238136245022051,
+     "worst_day": -0.14962341616005526,
+     "worst_day_date": "2026-02-05",
+     "time_in_market": 0.07739938080495357
+    },
+    "crypto:crypto_volspike_2x_hold5:BNB": {
+     "total_return": 0.04023544022777492,
+     "ann_vol": 0.22817103810085773,
+     "sharpe": 0.17826970084098973,
+     "max_dd": -0.23393090313086085,
+     "worst_day": -0.12178276974548918,
+     "worst_day_date": "2025-10-10",
+     "time_in_market": 0.12487100103199174
+    },
+    "crypto:crypto_volspike_3x_hold3:BTC": {
+     "total_return": 0.024457277944007982,
+     "ann_vol": 0.06928211570025379,
+     "sharpe": 0.1651521510309634,
+     "max_dd": -0.06314711847426624,
+     "worst_day": -0.03723346852898812,
+     "worst_day_date": "2025-04-08",
+     "time_in_market": 0.015479876160990712
+    },
+    "crypto:crypto_volspike_3x_hold3:ETH": {
+     "total_return": 0.003871936201439885,
+     "ann_vol": 0.09752269393884938,
+     "sharpe": 0.0640650919208778,
+     "max_dd": -0.15295729654335477,
+     "worst_day": -0.08948024903188023,
+     "worst_day_date": "2025-04-10",
+     "time_in_market": 0.011351909184726523
+    },
+    "crypto:crypto_volspike_3x_hold3:BNB": {
+     "total_return": -0.2688268486938723,
+     "ann_vol": 0.09922641207698245,
+     "sharpe": -1.1357486153610752,
+     "max_dd": -0.27461131381544257,
+     "worst_day": -0.12178276974548918,
+     "worst_day_date": "2025-10-10",
+     "time_in_market": 0.022703818369453045
+    },
+    "crypto:crypto_volregime_calm_sma2050:BTC": {
+     "total_return": 0.08960212496454201,
+     "ann_vol": 0.21954580767717746,
+     "sharpe": 0.25631535624594415,
+     "max_dd": -0.2541924151589787,
+     "worst_day": -0.0558703575319216,
+     "worst_day_date": "2024-12-18",
+     "time_in_market": 0.3673890608875129
+    },
+    "crypto:crypto_volregime_calm_sma2050:ETH": {
+     "total_return": 0.000713176798361026,
+     "ann_vol": 0.29664994126180955,
+     "sharpe": 0.14621718300960726,
+     "max_dd": -0.30030200252465555,
+     "worst_day": -0.07827749996080946,
+     "worst_day_date": "2026-01-20",
+     "time_in_market": 0.2776057791537668
+    },
+    "crypto:crypto_volregime_calm_sma2050:BNB": {
+     "total_return": 0.16795865401048116,
+     "ann_vol": 0.27073358136840453,
+     "sharpe": 0.34976135884391824,
+     "max_dd": -0.3117817943450105,
+     "worst_day": -0.08281560120009224,
+     "worst_day_date": "2025-11-03",
+     "time_in_market": 0.3157894736842105
+    }
+   }
+  }
+ },
+ "cross_market_ew_corr": {
+  "overlap_days": 666,
+  "corr": 0.41095914110200293
+ }
+}

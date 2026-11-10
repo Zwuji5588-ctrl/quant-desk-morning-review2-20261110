@@ -1,0 +1,58 @@
+From a8acaba2fd1cee1de6dbeaa473d821f54bf003a1 Mon Sep 17 00:00:00 2001
+From: quant-desk <quant-desk@local>
+Date: Tue, 10 Nov 2026 04:26:19 +0000
+Subject: [PATCH 4/8] docs(phase6/P6-D3): account & least-privilege permission
+ checklist (Agentic Wallet demo/read-only)
+
+---
+ .../P6_D3_ACCOUNT_PERMISSION_CHECKLIST.md     | 38 +++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 reports/phase6/P6_D3_ACCOUNT_PERMISSION_CHECKLIST.md
+
+diff --git a/reports/phase6/P6_D3_ACCOUNT_PERMISSION_CHECKLIST.md b/reports/phase6/P6_D3_ACCOUNT_PERMISSION_CHECKLIST.md
+new file mode 100644
+index 0000000..bf362ac
+--- /dev/null
++++ b/reports/phase6/P6_D3_ACCOUNT_PERMISSION_CHECKLIST.md
+@@ -0,0 +1,38 @@
++# P6-D3 账户与权限检查清单（准备稿）
++
++- 工作包：P6-D3　分支：`sprint/phase6-live-readiness`
++- 铁律：代理**不索取、不读取、不保存**助记词、私钥、API Secret、验证码、密码。用户也不要把这些发到聊天里。如果需要密钥，只能由用户本人在交易所网站上操作，保存在用户自己的安全位置。
++
++## 1. 当前状态核对（本次只读检查）
++
++| # | 检查项 | 方法 | 结果 |
++|---|---|---|---|
++| C01 | 当前进程环境变量中有无疑似交易所密钥变量**名** | `real_trade_guard.check_env_for_secrets()`（只看名字） | 无（见测试 `test_current_process_env_has_no_exchange_secret_names`） |
++| C02 | 代码中有无交易/账户类交易所端点或带密钥的签名代码 | `real_trade_guard.static_scan(src, scripts)` | 无（见测试 `test_static_scan_repo_has_no_trading_endpoints`） |
++| C03 | 是否存在真实交易适配器 | 代码检查 | 不存在 |
++| C04 | Binance Agentic Wallet | 任务书约束 | 仅 demo/只读研究，未获得任何交易授权 |
++| C05 | 本次是否连接了任何真实账户 | — | 否 |
++
++## 2. API 最小权限设计（将来若需要，由用户执行）
++
++| 阶段 | 需要的权限 | 绝不允许的权限 | 谁创建 | 保存位置 |
++|---|---|---|---|---|
++| L0–L2（研究/模拟） | 无（只用公共行情接口，不需要 Key） | 一切 | — | — |
++| L3（只读对账） | 只读（查询余额/持仓/成交） | 交易、提现、划转、杠杆、合约、子账户管理 | 用户本人 | 用户自己的安全位置；不放进本机仓库、不发到聊天 |
++| L4（极小额实盘） | 现货交易（单独 Key） | 提现、划转、杠杆、合约 | 用户本人，经单独批准 | 同上；设置 IP 白名单 |
++
++附加要求：
++- 每个 Key 只给一个用途；设置 IP 白名单；设置到期日或定期轮换。
++- 提现地址白名单开启且锁定；提现权限永远不开。
++- 发现 Key 泄露：用户立即在交易所删除 Key，并按 P6-D4 应急流程处理。
++
++## 3. 上线前账户检查清单（用户逐项确认后打勾；当前全部未勾）
++
++- [ ] 账户主体与可交易产品已核实（P6-D1 A1）
++- [ ] 杠杆、合约、期权、融资融券、做空均未开通（A2）
++- [ ] 提现权限关闭、提现白名单锁定
++- [ ] 只读 Key 与交易 Key 分开（如需要）
++- [ ] Key 设置 IP 白名单
++- [ ] 资金只存入用户批准的极小金额（L4 才需要）
++- [ ] 2FA 开启（用户自己的设备；代理不接触验证码）
++- [ ] 税务、外汇、合规由用户自行确认（NOT_VERIFIED）
+-- 
+2.47.3
+

@@ -1,0 +1,14 @@
+ reports/phase6/P6_D1_LIVE_READINESS_RUNBOOK.md     |  62 +++++++
+ reports/phase6/P6_D2_RISK_CONTROL_MATRIX.md        |  27 +++
+ .../phase6/P6_D3_ACCOUNT_PERMISSION_CHECKLIST.md   |  38 ++++
+ reports/phase6/P6_D4_EMERGENCY_STOP_RECOVERY.md    |  38 ++++
+ reports/phase6/P6_D6_AUDIT_CHANGE_CONTROL.md       |  38 ++++
+ reports/phase6/P6_D7_PRELAUNCH_ACCEPTANCE.md       |  40 +++++
+ reports/phase6/P6_PHASE_REPORT.md                  |  33 ++++
+ reports/phase6/live_gate_conditions.json           |  11 ++
+ reports/phase6/logs/P6_D5_guard_pytest.log         |  73 ++++++++
+ reports/phase6/logs/P6_full_suite_pytest.log       |  31 ++++
+ src/live/__init__.py                               |   1 +
+ src/live/real_trade_guard.py                       | 193 +++++++++++++++++++++
+ tests/test_phase6_real_trade_guard.py              | 157 +++++++++++++++++
+ 13 files changed, 742 insertions(+)

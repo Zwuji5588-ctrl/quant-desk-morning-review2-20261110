@@ -1,0 +1,825 @@
+From 90ba6adb9b69beced5fdaf574d01862a68b076c8 Mon Sep 17 00:00:00 2001
+From: quant-desk <quant-desk@local>
+Date: Tue, 10 Nov 2026 04:22:18 +0000
+Subject: [PATCH 1/9] feat(phase5): read-only offline review + report renderer
+ (snapshot 20261104, formal data copied to temp, no network, $0)
+
+---
+ reports/phase5/data/RUN_MANIFEST.json         |  80 ++++
+ reports/phase5/logs/P5_render_reports.log     |  11 +
+ .../phase5/logs/P5_run_strategy_review.log    |  87 ++++
+ scripts/phase5_render_reports.py              | 186 ++++++++
+ scripts/phase5_strategy_review.py             | 408 ++++++++++++++++++
+ 5 files changed, 772 insertions(+)
+ create mode 100644 reports/phase5/data/RUN_MANIFEST.json
+ create mode 100644 reports/phase5/logs/P5_render_reports.log
+ create mode 100644 reports/phase5/logs/P5_run_strategy_review.log
+ create mode 100644 scripts/phase5_render_reports.py
+ create mode 100644 scripts/phase5_strategy_review.py
+
+diff --git a/reports/phase5/data/RUN_MANIFEST.json b/reports/phase5/data/RUN_MANIFEST.json
+new file mode 100644
+index 0000000..cdd8121
+--- /dev/null
++++ b/reports/phase5/data/RUN_MANIFEST.json
+@@ -0,0 +1,80 @@
++{
++ "generated_at_utc": "2026-11-10T04:21:01+00:00",
++ "script": "scripts/phase5_strategy_review.py",
++ "script_sha256": "8f989f5bc561a9edf1452442095e27e4637545956c8e355da19c54d7cad2bd58",
++ "formal_inputs_copied_readonly": {
++  "us/SPY": {
++   "formal_path": "/workspace/quant-desk/data/raw/us/SPY_1d.csv",
++   "sha256": "6e326b134557e9ee18b163db9492f925a4d71d449095b6e51e602b473115de70",
++   "bytes": 249703
++  },
++  "us/QQQ": {
++   "formal_path": "/workspace/quant-desk/data/raw/us/QQQ_1d.csv",
++   "sha256": "38df9514f6e3889e1a136be83eba3a65387534314600d22b4058d374a84b43e7",
++   "bytes": 250969
++  },
++  "us/MSFT": {
++   "formal_path": "/workspace/quant-desk/data/raw/us/MSFT_1d.csv",
++   "sha256": "62c7761600a13e8b9919f6ec0c5d27153b9f851b82fb0ec1b1b03539428c791d",
++   "bytes": 252068
++  },
++  "us/NVDA": {
++   "formal_path": "/workspace/quant-desk/data/raw/us/NVDA_1d.csv",
++   "sha256": "8d12fd0d76c529f5091fff182448a836a299f5d6ac997973ce6533575cdb8e0f",
++   "bytes": 259282
++  },
++  "us_nasdaq/SPY": {
++   "formal_path": "/workspace/quant-desk/data/raw/us_nasdaq/SPY_1d.csv",
++   "sha256": "3cbc4c08e01a7ff9b967407aa31e7c7847b47ef4c34153170e064037cb687c30",
++   "bytes": 107007
++  },
++  "us_nasdaq/QQQ": {
++   "formal_path": "/workspace/quant-desk/data/raw/us_nasdaq/QQQ_1d.csv",
++   "sha256": "7929170471ba98e52975a403afb245ca84a3fae136d7e1e66ebc627f7ed77f45",
++   "bytes": 106744
++  },
++  "us_nasdaq/MSFT": {
++   "formal_path": "/workspace/quant-desk/data/raw/us_nasdaq/MSFT_1d.csv",
++   "sha256": "9a271ad8d4741ebd779715705fe991d9302ef1886556a7e2b98e225e7e3aed4e",
++   "bytes": 105981
++  },
++  "us_nasdaq/NVDA": {
++   "formal_path": "/workspace/quant-desk/data/raw/us_nasdaq/NVDA_1d.csv",
++   "sha256": "842500297df23b3f218798aafe89d52def673615443a401c161c8b243d83fa2d",
++   "bytes": 108058
++  },
++  "crypto/BTC": {
++   "formal_path": "/workspace/quant-desk/data/raw/crypto/BTC_1d.csv",
++   "sha256": "01712bc979a0b79522614a4cfefb2a6d90a28151efdad41465283e136a5a5a7d",
++   "bytes": 198777
++  },
++  "crypto/ETH": {
++   "formal_path": "/workspace/quant-desk/data/raw/crypto/ETH_1d.csv",
++   "sha256": "ceda80738b109339431d2e3e1527d7fe61587bc2f523586b5e1e2a8bc620264d",
++   "bytes": 184911
++  },
++  "crypto/BNB": {
++   "formal_path": "/workspace/quant-desk/data/raw/crypto/BNB_1d.csv",
++   "sha256": "352908e8743412f707cd57e5797e2eaaf9d3eb7519bda38870afc893101d2a2a",
++   "bytes": 171392
++  },
++  "crypto_okx/BTC": {
++   "formal_path": "/workspace/quant-desk/data/raw/crypto_okx/BTC_1d.csv",
++   "sha256": "97960706826ebea9069cbe242f94179c6a2676bd8af300204f85e59f698a0376",
++   "bytes": 182534
++  },
++  "crypto_okx/ETH": {
++   "formal_path": "/workspace/quant-desk/data/raw/crypto_okx/ETH_1d.csv",
++   "sha256": "8ad417cf4cadd7ba7cc626c9a94b91d1eb8db24d410f82548600962241004b12",
++   "bytes": 174998
++  },
++  "crypto_okx/BNB": {
++   "formal_path": "/workspace/quant-desk/data/raw/crypto_okx/BNB_1d.csv",
++   "sha256": "46986293f630a611e93fe4a855ff2a7b38c419798978712d00a2482b5cd7bb70",
++   "bytes": 68506
++  }
++ },
++ "temp_dir_deleted": true,
++ "network_used": false,
++ "cost_usd": 0
++}
+\ No newline at end of file
+diff --git a/reports/phase5/logs/P5_render_reports.log b/reports/phase5/logs/P5_render_reports.log
+new file mode 100644
+index 0000000..98ce7d7
+--- /dev/null
++++ b/reports/phase5/logs/P5_render_reports.log
+@@ -0,0 +1,11 @@
++### P5 报告渲染
++### 命令: /workspace/quant-desk/.venv/bin/python scripts/phase5_render_reports.py
++### 工作目录: /workspace/quant-desk-phase5
++### 环境: PYTHONDONTWRITEBYTECODE=1 
++### 开始(UTC): 2026-11-10T04:21:02.036Z
++### ---- 原始输出（未过滤）----
++rendered
++### ---- 结束 ----
++### 结束(UTC): 2026-11-10T04:21:02.076Z
++### 时长(秒): 0.04
++### 退出码: 0
+diff --git a/reports/phase5/logs/P5_run_strategy_review.log b/reports/phase5/logs/P5_run_strategy_review.log
+new file mode 100644
+index 0000000..38e1915
+--- /dev/null
++++ b/reports/phase5/logs/P5_run_strategy_review.log
+@@ -0,0 +1,87 @@
++### P5 离线复核脚本（最终运行）
++### 命令: /workspace/quant-desk/.venv/bin/python scripts/phase5_strategy_review.py
++### 工作目录: /workspace/quant-desk-phase5
++### 环境: PYTHONDONTWRITEBYTECODE=1 
++### 开始(UTC): 2026-11-10T04:20:16.443Z
++### ---- 原始输出（未过滤）----
++/workspace/quant-desk-phase5/scripts/phase5_strategy_review.py:163: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
++  j = a[["Open", "Close"]].join(b[["Open", "Close"]], how="inner", rsuffix="_2")
++/workspace/quant-desk-phase5/scripts/phase5_strategy_review.py:178: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
++  j = a[cols].join(b[cols], rsuffix="_cur", how="inner")
++/workspace/quant-desk-phase5/scripts/phase5_strategy_review.py:163: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
++  j = a[["Open", "Close"]].join(b[["Open", "Close"]], how="inner", rsuffix="_2")
++/workspace/quant-desk-phase5/scripts/phase5_strategy_review.py:178: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
++  j = a[cols].join(b[cols], rsuffix="_cur", how="inner")
++/workspace/quant-desk-phase5/scripts/phase5_strategy_review.py:163: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
++  j = a[["Open", "Close"]].join(b[["Open", "Close"]], how="inner", rsuffix="_2")
++/workspace/quant-desk-phase5/scripts/phase5_strategy_review.py:178: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
++  j = a[cols].join(b[cols], rsuffix="_cur", how="inner")
++/workspace/quant-desk-phase5/scripts/phase5_strategy_review.py:163: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
++  j = a[["Open", "Close"]].join(b[["Open", "Close"]], how="inner", rsuffix="_2")
++/workspace/quant-desk-phase5/scripts/phase5_strategy_review.py:178: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
++  j = a[cols].join(b[cols], rsuffix="_cur", how="inner")
++/workspace/quant-desk-phase5/scripts/phase5_strategy_review.py:163: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
++  j = a[["Open", "Close"]].join(b[["Open", "Close"]], how="inner", rsuffix="_2")
++/workspace/quant-desk-phase5/scripts/phase5_strategy_review.py:178: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
++  j = a[cols].join(b[cols], rsuffix="_cur", how="inner")
++/workspace/quant-desk-phase5/scripts/phase5_strategy_review.py:163: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
++  j = a[["Open", "Close"]].join(b[["Open", "Close"]], how="inner", rsuffix="_2")
++/workspace/quant-desk-phase5/scripts/phase5_strategy_review.py:178: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
++  j = a[cols].join(b[cols], rsuffix="_cur", how="inner")
++/workspace/quant-desk-phase5/scripts/phase5_strategy_review.py:163: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
++  j = a[["Open", "Close"]].join(b[["Open", "Close"]], how="inner", rsuffix="_2")
++/workspace/quant-desk-phase5/scripts/phase5_strategy_review.py:178: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
++  j = a[cols].join(b[cols], rsuffix="_cur", how="inner")
++{
++ "c3_summary": {
++  "oos_sharpe": {
++   "max_absdiff": 0.007702516989047947,
++   "median_absdiff": 0.00023977568137754923,
++   "n_le_0.01": 49,
++   "n": 49
++  },
++  "oos_total_return": {
++   "max_absdiff": 0.006027315605191763,
++   "median_absdiff": 0.00019402922295341796,
++   "n_le_0.01": 49,
++   "n": 49
++  },
++  "bh_oos": {
++   "max_absdiff": 0.00744709295588919,
++   "median_absdiff": 0.00286604140388369,
++   "n_le_0.01": 49,
++   "n": 49
++  },
++  "dsr": {
++   "max_absdiff": 0.007388053398723282,
++   "median_absdiff": 0.0007075450724680632,
++   "n_le_0.01": 49,
++   "n": 49
++  },
++  "trades_match": 49,
++  "repro_dsr_ge_0.95": 0
++ },
++ "calibration": {
++  "us": {
++   "target_oos_n_obs": 667,
++   "matching_end_dates": [
++    "2026-11-03",
++    "2026-11-02"
++   ],
++   "chosen_end": "2026-11-03"
++  },
++  "crypto": {
++   "target_oos_n_obs": 969,
++   "matching_end_dates": [
++    "2026-11-03",
++    "2026-11-02",
++    "2026-11-01"
++   ],
++   "chosen_end": "2026-11-03"
++  }
++ }
++}
++### ---- 结束 ----
++### 结束(UTC): 2026-11-10T04:21:02.030Z
++### 时长(秒): 45.59
++### 退出码: 0
+diff --git a/scripts/phase5_render_reports.py b/scripts/phase5_render_reports.py
+new file mode 100644
+index 0000000..db3e40c
+--- /dev/null
++++ b/scripts/phase5_render_reports.py
+@@ -0,0 +1,186 @@
++#!/usr/bin/env python3
++"""把 reports/phase5/data/*.json 渲染成中文 Markdown 报告。所有数字都从 JSON 产物读取，不手写数字。"""
++from __future__ import annotations
++
++import hashlib
++import json
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[1]
++D = ROOT / "reports" / "phase5" / "data"
++O = ROOT / "reports" / "phase5"
++
++
++def L(n):
++    return json.loads((D / n).read_text())
++
++
++def sha(n):
++    return hashlib.sha256((D / n).read_bytes()).hexdigest()
++
++
++def f(x, nd=3, pct=False):
++    if x is None:
++        return "—"
++    return f"{x*100:.{max(nd-2,1)}f}%" if pct else f"{x:.{nd}f}"
++
++
++def src(*names):
++    return "数据来源：" + "；".join(f"`reports/phase5/data/{n}`（SHA256 `{sha(n)[:16]}…`）" for n in names)
++
++
++ev = L("C2_evidence_table.json")
++rows = ev["rows"]
++c1 = L("C1_data_quality.json")
++c3 = L("C3_reproduction.json")
++c4 = L("C4_risk.json")
++c5 = L("C5_cost_sensitivity.json")
++key = lambda r: f"{r['market']}:{r['variant']}:{r['symbol']}"  # noqa: E731
++c5m = {r["key"]: r for r in c5["rows"]}
++c3m = {r["key"]: r for r in c3["rows"]}
++
++# ------------------------------------------------------------- C2
++lines = ["# P5-C2 策略证据总表（49 个既有变体，全部列出，不删不挑）", "",
++         "- 工作包：P5-C2　分支：`sprint/phase5-strategy-review`",
++         f"- {src('C2_evidence_table.json')}；原始结果 `{ev['source']}`（SHA256 `{ev['source_sha256'][:16]}…`，第二阶段 2026-11-03 运行 `phase2_rescore_dsr_v2`）。",
++         f"- DSR 门槛：**{ev['dsr_gate']}（不变）**。达到门槛的变体数：**{sum(r['dsr_ge_0.95'] for r in rows)} / {len(rows)}**。",
++         f"- OOS 总收益**落后于同标的买入持有**的变体：**{sum(r['lags_buy_hold'] for r in rows)} / {len(rows)}**（下表“跑输BH”列逐个标出，不隐瞒）。",
++         f"- PBO（按市场，CSCV）：美股 {f(rows[0]['pbo_market'] if rows[0]['market']=='us' else None)}，加密 {f(next(r['pbo_market'] for r in rows if r['market']=='crypto'))}。加密 PBO 高说明在样本内挑最好的变体，在样本外大概率排名靠后。",
++         "- 回测收益不是未来收益；以下全部是历史回测（含成本），不是实盘或前瞻结果。", "",
++         "| 市场 | 变体 | 标的 | 第二阶段结论 | OOS夏普 | OOS收益 | 买入持有 | 跑输BH | 最大回撤 | 交易次数 | 往返 | WF稳定 | DSR | 综合成本压力收益 | 延迟2根 | 不利跳空 | top1占比 | 2020疫情(策略/BH) | 2022熊市(策略/BH) | 证据等级 |",
++         "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
++for r in rows:
++    lines.append(f"| {r['market']} | {r['variant']} | {r['symbol']} | {r['verdict_phase2']} | {f(r['oos_sharpe'])} | {f(r['oos_total_return'],3,True)} | {f(r['bh_oos'],3,True)} | {'**是**' if r['lags_buy_hold'] else '否'} | {f(r['oos_max_dd'],3,True)} | {r['oos_trades']} | {r['round_trips']} | {f(r['wf_stability'],2)} | {f(r['dsr'])} | {f(r['combined_cost_ret'],3,True)} | {f(r['delay_2bar_ret'],3,True)} | {f(r['gap_adverse_ret'],3,True)} | {f(r['top1_pnl_share'],2)} | {f(r['covid_2020_ret'],3,True)} / {f(r['covid_2020_bh'],3,True)} | {f(r['bear_2022_ret'],3,True)} / {f(r['bear_2022_bh'],3,True)} | {r['grade']} |")
++(O / "P5_C2_EVIDENCE_TABLE.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
++
++# ------------------------------------------------------------- C6
++from collections import Counter  # noqa: E402
++cnt = Counter(r["grade"] for r in rows)
++lines = ["# P5-C6 每个策略的证据等级与未解决问题", "", "- 工作包：P5-C6　分支：`sprint/phase5-strategy-review`", f"- {src('C2_evidence_table.json')}", "",
++         "## 1. 分级规则（事先写入脚本 `GRADE_RULES`，阈值全部沿用第二阶段 `verdict_from` 的既有阈值，没有新调）", ""]
++for k, v in ev["grade_rules"].items():
++    lines.append(f"- **{k}**：{v}")
++lines += ["", "说明：任务书要求的四类状态为“研究中、证据不足、未通过、可继续观察”。“可继续观察”只表示除 DSR 外没有触发其他警示，**仍未通过**；DSR 全部 < 0.95，且没有任何前瞻证据，因此**没有任何变体可以推荐给第六阶段**。", "",
++          "## 2. 分级结果", "", "| 等级 | 数量 |", "|---|---|"]
++for g in ("通过", "可继续观察", "研究中", "证据不足", "未通过"):
++    lines.append(f"| {g} | {cnt.get(g, 0)} |")
++lines += ["", "## 3. 逐个变体", "", "| 市场 | 变体@标的 | 等级 | 触发原因 | DSR | 跑输买入持有 | 未解决问题 |", "|---|---|---|---|---|---|---|"]
++for r in rows:
++    issues = ["DSR<0.95（门槛不变）", "无前瞻证据"]
++    if r["lags_buy_hold"]:
++        issues.append("OOS 跑输买入持有")
++    k = key(r)
++    be = c5m[k]["breakeven_cost_multiple"]
++    if be is not None and be < 2:
++        issues.append(f"盈亏平衡成本倍数 {be:.2f} < 2")
++    if r["market"] == "crypto" and r["pbo_market"] and r["pbo_market"] > 0.5:
++        issues.append("所在市场 PBO>0.5")
++    lines.append(f"| {r['market']} | {r['variant']}@{r['symbol']} | {r['grade']} | {'；'.join(r['grade_reasons'])} | {f(r['dsr'])} | {'是' if r['lags_buy_hold'] else '否'} | {'；'.join(issues)} |")
++(O / "P5_C6_EVIDENCE_GRADES.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
++
++# ------------------------------------------------------------- C3
++s = c3["summary"]
++lines = ["# P5-C3 49 个变体独立复现对照", "", "- 工作包：P5-C3　分支：`sprint/phase5-strategy-review`", f"- {src('C3_reproduction.json')}",
++         f"- 输入：本分支已提交的快照 `{c3['snapshot']}`；代码路径与 `scripts/phase2_credibility.py` 相同（`run_standard_battery`、`oos_split(0.3)`、`run_long_only_signal_backtest`、`deflated_sharpe`），读取方式逐行复刻 `common.data_io.load_ohlcv`。",
++         f"- 限制：{c3['note']}", "",
++         "## 1. 截断日期校准（只用 OOS 样本长度这一客观条件，不看收益）", "", "| 市场 | 原报告 OOS 样本数 | 满足条件的截止日 | 采用 |", "|---|---|---|---|"]
++for m, v in c3["calibration"].items():
++    lines.append(f"| {m} | {v['target_oos_n_obs']} | {', '.join(v['matching_end_dates'])} | {v['chosen_end']} |")
++lines += ["", "## 2. 汇总", "", "| 指标 | 最大绝对差 | 中位绝对差 | 差 ≤ 0.01 的个数 |", "|---|---|---|---|"]
++for k in ("oos_sharpe", "oos_total_return", "bh_oos", "dsr"):
++    lines.append(f"| {k} | {f(s[k]['max_absdiff'],4)} | {f(s[k]['median_absdiff'],5)} | {s[k]['n_le_0.01']} / {s[k]['n']} |")
++lines += [f"| 交易次数完全一致 | — | — | {s['trades_match']} / 49 |", f"| 复现 DSR ≥ 0.95 | — | — | {s['repro_dsr_ge_0.95']} / 49 |", "",
++          "结论：复现与原报告高度一致（所有指标差 ≤ 0.01，交易次数 49/49 一致），差异来源是快照最后一根 K 线（2026-11-03）与原运行时的数据版本不同（见 P5-C1 DQ-03）。由于原运行的原始 CSV 未保留，**逐字节复现标 NOT_VERIFIED**；数值复现结论为 **WEAK→可接受**（近似复现，不是逐字节复现）。", "",
++          "## 3. 逐项对照", "", "| 变体 | 夏普 复现/原 | 收益 复现/原 | BH 复现/原 | DSR 复现/原 | 交易 复现/原 |", "|---|---|---|---|---|---|"]
++for r in c3["rows"]:
++    lines.append(f"| {r['key']} | {f(r['repro_oos_sharpe'])} / {f(r['orig_oos_sharpe'])} | {f(r['repro_oos_total_return'],4)} / {f(r['orig_oos_total_return'],4)} | {f(r['repro_bh_oos'],4)} / {f(r['orig_bh_oos'],4)} | {f(r['repro_dsr'])} / {f(r['orig_dsr'])} | {r['repro_oos_trades']} / {r['orig_oos_trades']} |")
++(O / "P5_C3_REPRODUCTION.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
++
++# ------------------------------------------------------------- C5
++lines = ["# P5-C5 成本敏感性分析", "", "- 工作包：P5-C5　分支：`sprint/phase5-strategy-review`", f"- {src('C5_cost_sensitivity.json')}", f"- 方法：{c5['note']}",
++         f"- 基准成本（`config/watchlist.yaml`）：美股 {c5['base_costs']['us']}；加密 {c5['base_costs']['crypto']}。", "",
++         "## 1. 美股与加密的结构差异（定性，来自 docs/COST_ASSUMPTIONS.md 与配置）", "",
++         "- 美股：只在交易所开盘时段成交；隔夜跳空风险（压力测试 gap_adverse 已覆盖）；免费数据为延迟数据；滑点假设 5bps。",
++         "- 加密：7×24 交易，周末有 K 线；费用与滑点假设更高（10bps 往返费、8bps 滑点）；本机 Binance 返回 HTTP 451，实际依赖 OKX 公共接口；没有资金费率（现货）。",
++         "- 两市场成本、日历、风险、统计完全独立计算（RULES 硬规则 7）。", "",
++         "## 2. 逐个变体", "", "| 变体 | 交易次数 | 在场时间 | 0× | 0.5× | 1×（基准） | 2× | 3× | 5× | 盈亏平衡倍数 |", "|---|---|---|---|---|---|---|---|---|---|"]
++fragile = []
++for r in c5["rows"]:
++    cs = r["cost_sensitivity"]
++    be = r["breakeven_cost_multiple"]
++    bes = ">20" if r["breakeven_note"] else f(be, 2)
++    if be is not None and be < 2:
++        fragile.append(r["key"])
++    lines.append(f"| {r['key']} | {r['oos_trades']} | {f(r['time_in_market'],2)} | " + " | ".join(f(cs[str(k)]['total_return'], 3, True) for k in c5["cost_multiples"]) + f" | {bes} |")
++lines += ["", f"## 3. 结论", "", f"- 盈亏平衡成本倍数 < 2（成本翻倍即亏损或打平，含基准下已亏损的 0 倍）的变体：**{len(fragile)} / {len(c5['rows'])}**：{', '.join(fragile)}。",
++          "- 交易越频繁（均值回归、加密），对成本越敏感；低频趋势变体对成本不敏感但往返次数极少（见 C6 的“证据不足”）。",
++          "- 实际滑点与费用只能在前瞻模拟中测量（见 P5-C7 假设 H-P5-01）；本表不代表真实成交成本。"]
++(O / "P5_C5_COST_SENSITIVITY.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
++
++# ------------------------------------------------------------- C4
++lines = ["# P5-C4 单策略与组合风险报告（描述性）", "", "- 工作包：P5-C4　分支：`sprint/phase5-strategy-review`", f"- {src('C4_risk.json')}；相关矩阵 `reports/phase5/data/C4_corr_us.csv`、`C4_corr_crypto.csv`。",
++         f"- {c4['note']}", "- 组合只有一种：**全部已登记变体等权**（美股 28 个、加密 21 个）。不按分级或收益挑子组合。", ""]
++for m, v in c4["markets"].items():
++    pc = v["pairwise_corr"]; ew = v["equal_weight_all_variants"]; bh = v["equal_weight_buy_hold_symbols"]
++    lines += [f"## {('美股' if m=='us' else '加密')}（OOS {v['oos_start']} ～ {v['oos_end']}，{v['oos_n']} 根 K 线）", "",
++              f"- 变体两两日收益相关：有效对数 {pc['n_pairs_valid']}，均值 {f(pc['mean'])}，中位 {f(pc['median'])}，最大 {f(pc['max'])}，最小 {f(pc['min'])}，>0.7 的比例 {f(pc['share_gt_0.7'],3,True)}；常数收益序列（无交易）：{pc['constant_return_series'] or '无'}。",
++              "- 相关性说明：同一标的上的同族变体高度相关，有效独立试验数小于名义试验数（与第二阶段 PBO 局限一致）。", "",
++              "| 组合 | 总收益 | 年化波动 | 夏普 | 最大回撤 | 最差单日（日期） |", "|---|---|---|---|---|---|",
++              f"| 全部变体等权 | {f(ew['total_return'],3,True)} | {f(ew['ann_vol'],3,True)} | {f(ew['sharpe'])} | {f(ew['max_dd'],3,True)} | {f(ew['worst_day'],3,True)}（{ew['worst_day_date']}） |",
++              f"| 标的买入持有等权（同期） | {f(bh['total_return'],3,True)} | {f(bh['ann_vol'],3,True)} | {f(bh['sharpe'])} | {f(bh['max_dd'],3,True)} | {f(bh['worst_day'],3,True)}（{bh['worst_day_date']}） |", "",
++              f"- 每个标的的平均在场时间（各变体平均）：" + "，".join(f"{k} {f(x,2)}" for k, x in v["avg_time_in_market_per_symbol"].items()),
++              f"- 同时持仓的变体比例：平均 {f(v['simultaneous_long_share_mean'],2)}，最高 {f(v['simultaneous_long_share_max'],2)}（集中度：高峰时约三分之二的变体同时做多）。", "",
++              "### 单策略风险", "", "| 变体 | 总收益 | 年化波动 | 夏普 | 最大回撤 | 最差单日 | 在场时间 |", "|---|---|---|---|---|---|---|"]
++    for k, sv in v["single_variant"].items():
++        lines.append(f"| {k} | {f(sv['total_return'],3,True)} | {f(sv['ann_vol'],3,True)} | {f(sv['sharpe'])} | {f(sv['max_dd'],3,True)} | {f(sv['worst_day'],3,True)}（{sv['worst_day_date']}） | {f(sv['time_in_market'],2)} |")
++    lines.append("")
++cm = c4["cross_market_ew_corr"]
++lines += ["## 跨市场", "", f"- 两个等权组合按日期对齐（剔除美股非交易日）后的日收益相关：{f(cm['corr'])}（重叠 {cm['overlap_days']} 天）。注意加密周末收益在对齐时被丢弃，此相关只作参考。", "",
++          "## 结论", "",
++          "- 美股：全部变体等权组合的回撤与波动明显低于买入持有，但总收益也明显落后于买入持有（数字见上表）；这是“少在场”的结果，不是超额收益证据。",
++          "- 加密：等权组合的回撤小于买入持有，但同期买入持有本身收益很低，且加密 PBO 高，不能据此说明有效。",
++          "- 任何组合结论都不改变“DSR 全部 < 0.95、无前瞻证据”的事实；组合不作为“通过”依据，也不向第六阶段推荐。"]
++(O / "P5_C4_RISK_REPORT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
++
++# ------------------------------------------------------------- C1
++lines = ["# P5-C1 数据质量问题清单", "", "- 工作包：P5-C1　分支：`sprint/phase5-strategy-review`", f"- {src('C1_data_quality.json', 'RUN_MANIFEST.json')}",
++         "- 正式仓库数据只复制到临时目录后读取（复制时的 SHA256 记在 `C1_data_quality.json` 的 inputs 字段），临时目录用后删除；没有联网、没有写回。", "",
++         "## 1. 各数据源覆盖", "", "| 标的 | 数据源 | 起 | 止 | 行数 | 重复日期 | 空值 | OHLC违规 | 零成交量 | 缺口 | 复权因子跳变>1% |", "|---|---|---|---|---|---|---|---|---|---|---|"]
++for k, v in c1["symbols"].items():
++    for lab in ("snapshot_20261104", "formal_current_primary", "formal_current_second"):
++        r = v.get(lab)
++        if not r:
++            lines.append(f"| {k} | {lab} | 缺失 | | | | | | | | |")
++            continue
++        gap = r.get("gaps_gt_4_calendar_days", r.get("gaps_gt_1_day"))
++        lines.append(f"| {k} | {lab} | {r['first']} | {r['last']} | {r['rows']} | {r['duplicate_dates']} | {r['nan_cells']} | {r['ohlc_violations']} | {r['zero_volume_rows']} | {gap} | {r.get('adj_factor_jumps_gt_1pct', '不适用')} |")
++lines += ["", "（缺口定义：美股相邻交易日间隔 > 4 个自然日；加密相邻日间隔 > 1 天。）", "", "## 2. 双源差异（正式当前主源 vs 第二源，重叠日期）", "",
++          "| 标的 | 重叠行数 | 收盘相对差最大 | 收盘差>0.10%天数 | 开盘相对差最大 | 开盘差>0.10%天数 | 只在主源的日期数 |", "|---|---|---|---|---|---|---|"]
++for k, v in c1["symbols"].items():
++    c, o = v.get("dual_source_close_rel_diff"), v.get("dual_source_open_rel_diff")
++    if c:
++        lines.append(f"| {k} | {c['overlap_rows']} | {f(c['max'],4,True)} | {c['n_gt_0.10pct']} | {f(o['max'],4,True)} | {o['n_gt_0.10pct']} | {v['dates_only_in_primary']} |")
++lines += ["", "### 2b. 收盘差 > 0.10% 的天数逐年分布", "", "| 标的 | 逐年分布 |", "|---|---|"]
++for k, v in c1["symbols"].items():
++    c = v.get("dual_source_close_rel_diff")
++    if c:
++        lines.append(f"| {k} | {c.get('n_gt_0.10pct_by_year')} |")
++lines += ["", "## 3. 快照 20261104 与正式当前数据的差异（历史是否被修订）", "", "| 标的 | 重叠行数 | 收盘最大相对差 | 差异行数(>1e-6) |", "|---|---|---|---|"]
++for k, v in c1["symbols"].items():
++    rv = v.get("revision_close")
++    if rv:
++        lines.append(f"| {k} | {rv['overlap_rows']} | {f(rv['max_rel_diff'],4,True)} | {rv['n_gt_1e-6']} |")
++lines += ["", "## 4. 问题清单", "",
++          "| 编号 | 问题 | 证据 | 影响 | 状态 |", "|---|---|---|---|---|",
++          "| DQ-01 | 第二阶段运行时使用的原始 CSV 未保留（按登记的 combined data_hash 在 /workspace 下逐个文件比对未找到匹配文件） | 本报告 §3、C3 | 无法逐字节复现第二阶段 | NOT_VERIFIED |",
++          "| DQ-02 | 快照 20261104 的最后一行（2026-11-03）与当前数据不同，7 个标的各 1 行（其余行完全一致） | 本报告 §3 | 快照取到的是未定稿/未收盘的最后一根 K 线；只影响 1 根 | 已记录 |",
++          "| DQ-03 | 第二阶段于 2026-11-03 23:52Z 运行；加密 11-03 日 K 线在 11-04 00:00Z 才收盘，若当时数据包含 11-03，则用到了未收盘 K 线 | 运行时间 + CC_v1 规则 | 影响 OOS 中至多 1 根 K 线 | NOT_VERIFIED（原始输入未保留） |",
++          "| DQ-04 | 加密主源（Binance 现货公共数据）与第二源 OKX 的收盘差 > 0.10% 的天数较多，逐年分布见下表 §2b | 本报告 §2 | 双源核验阈值 0.10% 对加密早期历史不适用；前瞻期需单独评估 | 已记录 |",
++          "| DQ-05 | BNB 的 OKX 第二源只从 2022-12-21 开始 | 本报告 §1 | 2018–2022 年 BNB 无第二源 | 已记录 |",
++          "| DQ-06 | 美股第二源 Nasdaq 比主源少最近几个交易日（发布延迟） | 本报告 §2“只在主源的日期数” | 双源核验在最近几天不可用 | 与晨报排查结论一致（WEAK，1 次发布延迟观测） |",
++          "| DQ-07 | 美股价格使用 yfinance 复权价（Adj Close 缩放 OHLC）；复权因子随分红变化，历史会被追溯修改 | data_io.load_ohlcv；docs/ADJ_PRICE_CONFLICT.md | 不同时间抓取的历史收益会有小幅差异 | 已记录 |",
++          "| DQ-08 | 正式数据在本次分析期间被例行采集任务更新（元数据 fetch_time_utc 2026-11-10T04:08Z） | data/metadata/*.json | 本次读取的是复制时刻的版本（SHA256 已记录），不影响快照复现 | 已记录 |",
++          "| DQ-10 | 正式加密主源文件包含当天尚未收盘的 K 线（复制时 last=2026-11-10，UTC 当日未结束） | 本报告 §1 | 必须由 CC_v1 过滤；任何研究脚本直接读原始文件都会混入未收盘 K 线 | 与晨报排查第一轮结论一致 |",
++          "| DQ-09 | 美股“缺失工作日”是含交易所假日的上界，未用交易所日历精确核对 | 本报告 §1 | 无相邻间隔 > 4 天的缺口 | 部分验证 |"]
++(O / "P5_C1_DATA_QUALITY_ISSUES.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
++print("rendered")
+diff --git a/scripts/phase5_strategy_review.py b/scripts/phase5_strategy_review.py
+new file mode 100644
+index 0000000..769d616
+--- /dev/null
++++ b/scripts/phase5_strategy_review.py
+@@ -0,0 +1,408 @@
++#!/usr/bin/env python3
++"""Phase 5（工作流 C）离线策略复核 —— 只读、零成本、不改既有登记和历史结果。
++
++输入（全部只读）：
++  - reports/phase2/credibility_report.json（49 个变体的既有结果，本分支内）
++  - data/snapshots/20261104/*.csv（本分支内已提交的固定快照）
++  - 正式仓库 /workspace/quant-desk/data/raw/{us,us_nasdaq,crypto,crypto_okx}/*.csv
++    —— 先复制到临时目录再读，绝不写回；正式 sqlite 不读。
++输出：reports/phase5/data/*.json|csv（本分支内，新文件，不覆盖任何既有报告）
++
++子步骤：
++  C1 data_quality      覆盖、缺失、OHLC、复权、时区、双源差异、快照与当前数据差异
++  C2 evidence_table    49 行证据总表（来自既有报告字段，不重算）
++  C3 reproduce         固定快照上独立复现 49 个变体（与原报告逐项比对）
++  C4 risk              单策略/组合风险（相关性、回撤、集中度、在场时间）—— 描述性
++  C5 cost_sensitivity  成本倍数情景与盈亏平衡成本倍数
++  C6 grades            按事先写明的规则分级（GRADE_RULES）
++不运行任何新假设；不调整任何参数。
++"""
++from __future__ import annotations
++
++import hashlib
++import json
++import shutil
++import sys
++import tempfile
++from datetime import datetime, timezone
++from pathlib import Path
++
++import numpy as np
++import pandas as pd
++import yaml
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT / "src"))
++
++from backtest.battery import run_standard_battery  # noqa: E402
++from backtest.costs import CostModel  # noqa: E402
++from backtest.engine import oos_split, run_long_only_signal_backtest  # noqa: E402
++from backtest.multiple_testing import deflated_sharpe, per_period_sharpe  # noqa: E402
++from strategies import signals as S  # noqa: E402
++
++FORMAL = Path("/workspace/quant-desk")
++OUT = ROOT / "reports" / "phase5" / "data"
++CRED = ROOT / "reports" / "phase2" / "credibility_report.json"
++SNAP = ROOT / "data" / "snapshots" / "20261104"
++FN = {"trend_sma": S.trend_sma, "mean_reversion_z": S.mean_reversion_z, "volume_anomaly": S.volume_anomaly, "vol_regime": S.vol_regime}
++US = ["SPY", "QQQ", "MSFT", "NVDA"]
++CR = ["BTC", "ETH", "BNB"]
++COST_MULTS = [0.0, 0.5, 1.0, 2.0, 3.0, 5.0]
++DSR_GATE = 0.95  # 不变
++
++# 事先写明的分级规则（阈值全部沿用 scripts/phase2_credibility.py::verdict_from 的既有阈值，不新调）
++GRADE_RULES = {
++    "未通过": "既有 verdict=淘汰；或 OOS 总收益 ≤ 0；或 combined_cost 压力收益 ≤ 0",
++    "证据不足": "非未通过，且（OOS 完整往返 < 8 或 top1 盈利占比 > 0.6）",
++    "研究中": "非以上两类，且存在 delay_2bar 收益 ≤ 0 或 gap_adverse 收益 ≤ -0.05 的稳健性警示",
++    "可继续观察": "非以上三类（唯一未过项是 DSR < 0.95）。仍然不是“通过”。",
++    "通过": "DSR ≥ 0.95 且通过全部门槛且有可靠前瞻证据 —— 本次没有任何变体可能进入此类（无前瞻证据）",
++}
++
++
++def utcnow():
++    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
++
++
++def sha(p: Path) -> str:
++    return hashlib.sha256(p.read_bytes()).hexdigest()
++
++
++def jdump(name, obj):
++    p = OUT / name
++    p.write_text(json.dumps(obj, ensure_ascii=False, indent=1, default=lambda x: None if (isinstance(x, float) and np.isnan(x)) else str(x)), encoding="utf-8")
++    return p
++
++
++def nn(x):
++    try:
++        x = float(x)
++    except (TypeError, ValueError):
++        return None
++    return None if np.isnan(x) or np.isinf(x) else x
++
++
++def load_like_data_io(path: Path, market: str) -> pd.DataFrame:
++    """逐行复刻 src/common/data_io.py::load_ohlcv（prefer_adj_close=True）。"""
++    df = pd.read_csv(path, parse_dates=["Date"]).set_index("Date").sort_index()
++    df = df[~df.index.duplicated(keep="last")]
++    if "Adj Close" in df.columns and market == "us":
++        raw_close = df["Close"].replace(0, pd.NA)
++        factor = df["Adj Close"] / raw_close
++        for c in ("Open", "High", "Low", "Close"):
++            if c in df.columns:
++                df[c] = df[c] * factor
++        df["Close"] = df["Adj Close"]
++    if getattr(df.index, "tz", None) is not None:
++        df.index = df.index.tz_localize(None)
++    return df
++
++
++def copy_formal(tmp: Path) -> dict:
++    man = {}
++    for sub, syms in [("us", US), ("us_nasdaq", US), ("crypto", CR), ("crypto_okx", CR)]:
++        for s in syms:
++            src = FORMAL / "data" / "raw" / sub / f"{s}_1d.csv"
++            if not src.exists():
++                man[f"{sub}/{s}"] = None
++                continue
++            dst = tmp / sub / f"{s}_1d.csv"
++            dst.parent.mkdir(parents=True, exist_ok=True)
++            shutil.copy2(src, dst)
++            man[f"{sub}/{s}"] = {"formal_path": str(src), "sha256": sha(dst), "bytes": dst.stat().st_size}
++    return man
++
++
++# ---------------------------------------------------------------- C1
++def c1_data_quality(tmp: Path, man: dict) -> dict:
++    out = {"generated_at_utc": utcnow(), "inputs": man, "snapshot_dir": str(SNAP.relative_to(ROOT)), "symbols": {}}
++    for market, syms, prim, sec in [("us", US, "us", "us_nasdaq"), ("crypto", CR, "crypto", "crypto_okx")]:
++        for s in syms:
++            rec = {}
++            snap_p = SNAP / f"{market}_{s}_1d.csv"
++            cur_p = tmp / prim / f"{s}_1d.csv"
++            sec_p = tmp / sec / f"{s}_1d.csv"
++            frames = {}
++            for label, p in [("snapshot_20261104", snap_p), ("formal_current_primary", cur_p), ("formal_current_second", sec_p)]:
++                if not p.exists():
++                    rec[label] = None
++                    continue
++                raw = pd.read_csv(p, parse_dates=["Date"])
++                d = raw.set_index("Date").sort_index()
++                frames[label] = d
++                idx = d.index
++                cal_gap = pd.Series(idx[1:] - idx[:-1]).dt.days if len(idx) > 1 else pd.Series(dtype=float)
++                if market == "us":
++                    bdays = pd.bdate_range(idx.min(), idx.max())
++                    missing_bdays = len(set(bdays) - set(idx))  # 含交易所假日；仅作上界
++                    gaps_gt4 = int((cal_gap > 4).sum())
++                else:
++                    days = pd.date_range(idx.min(), idx.max(), freq="D")
++                    missing_bdays = len(set(days) - set(idx))
++                    gaps_gt4 = int((cal_gap > 1).sum())
++                ohlc_bad = int(((d["Low"] > d[["Open", "Close"]].min(axis=1) + 1e-9) | (d["High"] < d[["Open", "Close"]].max(axis=1) - 1e-9)).sum())
++                r = {
++                    "path": str(p if label == "snapshot_20261104" else man.get(f"{prim if 'primary' in label else sec}/{s}", {}).get("formal_path")),
++                    "sha256": sha(p), "rows": int(len(d)), "first": str(idx.min().date()), "last": str(idx.max().date()),
++                    "duplicate_dates": int(idx.duplicated().sum()), "nan_cells": int(d[["Open", "High", "Low", "Close", "Volume"]].isna().sum().sum()) if "Volume" in d else None,
++                    "ohlc_violations": ohlc_bad, "zero_volume_rows": int((d.get("Volume", pd.Series(dtype=float)) == 0).sum()),
++                    ("missing_weekdays_upper_bound" if market == "us" else "missing_calendar_days"): int(missing_bdays),
++                    ("gaps_gt_4_calendar_days" if market == "us" else "gaps_gt_1_day"): gaps_gt4,
++                    "has_adj_close": "Adj Close" in d.columns,
++                    "timezone_note": "America/New_York 交易日（日期无时区）" if market == "us" else "UTC 自然日（K 线开盘时间）",
++                }
++                if "Adj Close" in d.columns:
++                    fac = (d["Adj Close"] / d["Close"]).dropna()
++                    jumps = fac.pct_change().abs()
++                    r["adj_factor_first"] = nn(fac.iloc[0]); r["adj_factor_last"] = nn(fac.iloc[-1])
++                    r["adj_factor_jumps_gt_1pct"] = int((jumps > 0.01).sum())
++                rec[label] = r
++            # 双源差异（重叠日期，收盘价、开盘价相对差）
++            if "formal_current_primary" in frames and "formal_current_second" in frames:
++                a, b = frames["formal_current_primary"], frames["formal_current_second"]
++                j = a[["Open", "Close"]].join(b[["Open", "Close"]], how="inner", rsuffix="_2")
++                for col in ("Open", "Close"):
++                    rel = ((j[col] - j[col + "_2"]).abs() / j[col + "_2"]).dropna()
++                    rec[f"dual_source_{col.lower()}_rel_diff"] = {
++                        "overlap_rows": int(len(rel)), "max": nn(rel.max()), "p99": nn(rel.quantile(0.99)) if len(rel) else None,
++                        "n_gt_0.10pct": int((rel > 0.001).sum()),
++                        "n_gt_0.10pct_by_year": {str(y): int(n) for y, n in rel[rel > 0.001].groupby(rel[rel > 0.001].index.year).size().items()},
++                        "first_overlap": str(j.index.min().date()) if len(j) else None,
++                        "last_overlap": str(j.index.max().date()) if len(j) else None}
++                rec["dates_only_in_primary"] = int(len(set(a.index) - set(b.index)))
++                rec["dates_only_in_second"] = int(len(set(b.index) - set(a.index)))
++            # 快照与当前数据差异（历史是否被修订）
++            if "snapshot_20261104" in frames and "formal_current_primary" in frames:
++                a, b = frames["snapshot_20261104"], frames["formal_current_primary"]
++                cols = ["Close"] + (["Adj Close"] if "Adj Close" in a.columns and "Adj Close" in b.columns else [])
++                j = a[cols].join(b[cols], rsuffix="_cur", how="inner")
++                for col in cols:
++                    rel = ((j[col] - j[col + "_cur"]).abs() / j[col + "_cur"]).dropna()
++                    rec[f"revision_{col.replace(' ', '_').lower()}"] = {"overlap_rows": int(len(rel)), "max_rel_diff": nn(rel.max()), "n_gt_1e-6": int((rel > 1e-6).sum())}
++            out["symbols"][f"{market}:{s}"] = rec
++    return out
++
++
++# ---------------------------------------------------------------- C2
++def c2_evidence(cred: dict) -> list[dict]:
++    pbo = cred["summary"]["pbo"]
++    rows = []
++    for r in cred["results"]:
++        st = r.get("stress") or {}
++        cc = r.get("concentration") or {}
++        cr = r.get("crashes") or {}
++        rows.append({
++            "market": r["market"], "variant": r["id"], "symbol": r["symbol"], "params": r["params"], "verdict_phase2": r["verdict"],
++            "oos_sharpe": nn(r["oos_sharpe"]), "oos_total_return": nn(r["oos_total_return"]), "bh_oos": nn(r["bh_oos"]),
++            "excess_vs_bh": nn(r["oos_total_return"] - r["bh_oos"]) if r.get("bh_oos") is not None else None,
++            "lags_buy_hold": bool(r["oos_total_return"] < r["bh_oos"]),
++            "oos_max_dd": nn(r["oos_max_dd"]), "oos_trades": r["oos_trades"], "round_trips": cc.get("round_trips"),
++            "wf_stability": nn(r["wf_stability"]), "dsr": nn(r["dsr"]["dsr"]), "dsr_n_trials": r["dsr"]["n_trials"], "dsr_n_obs": r["dsr"]["n_obs"],
++            "dsr_ge_0.95": bool(r["dsr"]["dsr"] >= DSR_GATE), "pbo_market": nn(pbo[r["market"]]["pbo"]),
++            "combined_cost_ret": nn(st.get("combined_cost", {}).get("total_return")), "slip_2x_ret": nn(st.get("slip_2x", {}).get("total_return")),
++            "delay_2bar_ret": nn(st.get("delay_2bar", {}).get("total_return")), "gap_adverse_ret": nn(st.get("gap_adverse", {}).get("total_return")),
++            "top1_pnl_share": nn(cc.get("share_pnl_top1")), "longest_losing_streak": cc.get("longest_losing_streak"),
++            "covid_2020_ret": nn(cr.get("covid_2020", {}).get("total_return")), "covid_2020_bh": nn(cr.get("covid_2020", {}).get("buy_hold_return")),
++            "bear_2022_ret": nn(cr.get("bear_2022", {}).get("total_return")), "bear_2022_bh": nn(cr.get("bear_2022", {}).get("buy_hold_return")),
++            "reasons_phase2": r.get("reasons"),
++        })
++    return rows
++
++
++def grade(row: dict) -> tuple[str, list[str]]:
++    why = []
++    if row["verdict_phase2"] == "淘汰":
++        why.append("phase2_verdict=淘汰")
++    if row["oos_total_return"] is not None and row["oos_total_return"] <= 0:
++        why.append("oos_total_return<=0")
++    if row["combined_cost_ret"] is not None and row["combined_cost_ret"] <= 0:
++        why.append("combined_cost_ret<=0")
++    if why:
++        return "未通过", why
++    if (row["round_trips"] or 0) < 8:
++        why.append(f"round_trips={row['round_trips']}<8")
++    if row["top1_pnl_share"] is not None and row["top1_pnl_share"] > 0.6:
++        why.append(f"top1_pnl_share={row['top1_pnl_share']:.2f}>0.6")
++    if why:
++        return "证据不足", why
++    if row["delay_2bar_ret"] is not None and row["delay_2bar_ret"] <= 0:
++        why.append("delay_2bar_ret<=0")
++    if row["gap_adverse_ret"] is not None and row["gap_adverse_ret"] <= -0.05:
++        why.append("gap_adverse_ret<=-0.05")
++    if why:
++        return "研究中", why
++    return "可继续观察", [f"dsr={row['dsr']:.3f}<0.95"]
++
++
++# ---------------------------------------------------------------- C3/C4/C5
++def run_variants(cred: dict, reg: dict, cfg: dict, tmp: Path) -> dict:
++    data = {}
++    for m, syms in (("us", US), ("crypto", CR)):
++        for s in syms:
++            data[(m, s)] = load_like_data_io(SNAP / f"{m}_{s}_1d.csv", m)
++    # 截断日期校准：选择让 OOS 长度与原报告 n_obs 一致的最后日期（客观依据，不看收益）
++    target = {r["market"]: r["dsr"]["n_obs"] for r in cred["results"]}
++    calib = {}
++    for m, syms in (("us", US), ("crypto", CR)):
++        df0 = data[(m, syms[0])]
++        cands = []
++        for k in range(0, 15):
++            end = df0.index[-1 - k]
++            d = df0.loc[:end]
++            _, oos = oos_split(d, 0.3)
++            if len(oos) == target[m]:
++                cands.append(str(end.date()))
++        calib[m] = {"target_oos_n_obs": target[m], "matching_end_dates": cands, "chosen_end": cands[0] if cands else None}
++    results, oos_rets, positions = [], {}, {}
++    ppy = {m: float(reg[m]["periods_per_year"]) for m in ("us", "crypto")}
++    byid = {(r["market"], r["id"], r["symbol"]): r for r in cred["results"]}
++    for m in ("us", "crypto"):
++        for fam, variants in reg[m]["families"].items():
++            for v in variants:
++                for s in reg[m]["symbols"]:
++                    end = calib[m]["chosen_end"]
++                    df = data[(m, s)].loc[:end] if end else data[(m, s)]
++                    base_cost = CostModel(**cfg["markets"][m]["costs"])
++                    fn, params = FN[v["fn"]], dict(v["params"])
++                    sigf = lambda o, _f=fn, _p=params: _f(o, **_p)  # noqa: E731
++                    bat = run_standard_battery(df, sigf, cost=base_cost, periods_per_year=ppy[m], mc_runs=200)
++                    sig = sigf(df).reindex(df.index).fillna(0.0)
++                    _, oos = oos_split(df, 0.3)
++                    osig = sig.reindex(oos.index).fillna(0.0)
++                    base = run_long_only_signal_backtest(oos, osig, cost=base_cost, one_bar_delay=True, periods_per_year=ppy[m])
++                    key = f"{m}:{v['id']}:{s}"
++                    oos_rets[key] = base.returns.fillna(0.0)
++                    positions[key] = osig.shift(1).fillna(0.0)  # 一根延迟后的实际在场
++                    cs = {}
++                    for k in COST_MULTS:
++                        c = CostModel(fee_bps=base_cost.fee_bps * k, spread_bps=base_cost.spread_bps * k, slippage_bps=base_cost.slippage_bps * k)
++                        rr = run_long_only_signal_backtest(oos, osig, cost=c, one_bar_delay=True, periods_per_year=ppy[m])
++                        cs[str(k)] = {"total_return": nn(rr.metrics["total_return"]), "sharpe": nn(rr.metrics["sharpe"])}
++                    # 盈亏平衡成本倍数（二分，上限 20 倍）
++                    def tr(k):
++                        c = CostModel(fee_bps=base_cost.fee_bps * k, spread_bps=base_cost.spread_bps * k, slippage_bps=base_cost.slippage_bps * k)
++                        return run_long_only_signal_backtest(oos, osig, cost=c, one_bar_delay=True, periods_per_year=ppy[m]).metrics["total_return"]
++                    r0 = tr(0.0)
++                    if r0 <= 0:
++                        be = 0.0
++                    elif tr(20.0) > 0:
++                        be = None  # >20x
++                    else:
++                        lo, hi = 0.0, 20.0
++                        for _ in range(30):
++                            mid = (lo + hi) / 2
++                            lo, hi = (mid, hi) if tr(mid) > 0 else (lo, mid)
++                        be = round((lo + hi) / 2, 3)
++                    orig = byid[(m, v["id"], s)]
++                    results.append({
++                        "key": key, "market": m, "variant": v["id"], "symbol": s, "data_end": end, "n_rows": int(len(df)), "oos_n": int(len(oos)),
++                        "repro_oos_sharpe": nn(bat["oos_metrics"]["sharpe"]), "orig_oos_sharpe": nn(orig["oos_sharpe"]),
++                        "repro_oos_total_return": nn(bat["oos_metrics"]["total_return"]), "orig_oos_total_return": nn(orig["oos_total_return"]),
++                        "repro_oos_trades": int(bat["oos_metrics"]["trade_count"]), "orig_oos_trades": int(orig["oos_trades"]),
++                        "repro_bh_oos": nn(bat["buy_hold_oos"]), "orig_bh_oos": nn(orig["bh_oos"]),
++                        "repro_wf_stability": nn(bat["walk_forward"]["stability"]), "orig_wf_stability": nn(orig["wf_stability"]),
++                        "cost_sensitivity": cs, "breakeven_cost_multiple": be, "breakeven_note": ">20x" if be is None else None,
++                        "time_in_market": nn(positions[key].mean()),
++                    })
++    # DSR 复算（同 phase2：按市场的 per-period SR 池）
++    pool = {"us": [], "crypto": []}
++    for r in results:
++        pool[r["market"]].append(per_period_sharpe(oos_rets[r["key"]].values))
++    for r in results:
++        d = deflated_sharpe(oos_rets[r["key"]].values, pool[r["market"]], n_trials=len(pool[r["market"]]))
++        r["repro_dsr"] = nn(d["dsr"]); r["orig_dsr"] = nn(byid[(r["market"], r["variant"], r["symbol"])]["dsr"]["dsr"])
++        for f in ("oos_sharpe", "oos_total_return", "bh_oos", "dsr"):
++            a, b = r[f"repro_{f}"], r[f"orig_{f}"]
++            r[f"absdiff_{f}"] = None if a is None or b is None else abs(a - b)
++        r["trades_match"] = r["repro_oos_trades"] == r["orig_oos_trades"]
++    return {"calibration": calib, "results": results, "oos_returns": oos_rets, "positions": positions, "data": data}
++
++
++def c4_risk(run: dict, cred: dict, grades: dict) -> dict:
++    out = {"note": "描述性风险分析；组合为“全部已登记变体等权”的朴素组合，不是选出来的组合，不作为任何“通过”依据。", "markets": {}}
++    for m, syms in (("us", US), ("crypto", CR)):
++        keys = [k for k in run["oos_returns"] if k.startswith(m + ":")]
++        R = pd.DataFrame({k: run["oos_returns"][k] for k in keys}).fillna(0.0)
++        P = pd.DataFrame({k: run["positions"][k] for k in keys}).reindex(R.index).fillna(0.0)
++        corr = R.corr()
++        iu = np.triu_indices(len(keys), 1)
++        cvals = corr.values[iu]
++        n_nan_pairs = int(np.isnan(cvals).sum())
++        const_series = [k for k in keys if R[k].std() == 0]
++        cvals = cvals[~np.isnan(cvals)]
++        ppy = 252.0 if m == "us" else 365.0
++        def stats(ret):
++            eq = (1 + ret).cumprod()
++            dd = eq / eq.cummax() - 1
++            return {"total_return": nn(eq.iloc[-1] - 1), "ann_vol": nn(ret.std() * np.sqrt(ppy)), "sharpe": nn(ret.mean() / ret.std() * np.sqrt(ppy)) if ret.std() > 0 else None,
++                    "max_dd": nn(dd.min()), "worst_day": nn(ret.min()), "worst_day_date": str(ret.idxmin().date())}
++        ew_all = R.mean(axis=1)
++        # 同期买入持有（标的等权），用同一快照与同一 OOS 区间
++        bh = {}
++        for s in syms:
++            d = run["data"][(m, s)].reindex(R.index)
++            bh[s] = d["Close"].pct_change().fillna(0.0)
++        BH = pd.DataFrame(bh).mean(axis=1)
++        # 不按事后分级挑子组合（避免反向挑选）；只报告“全部已登记变体等权”。
++        per_symbol_exposure = {s: nn(P[[k for k in keys if k.endswith(":" + s)]].mean().mean()) for s in syms}
++        out["markets"][m] = {
++            "n_variants": len(keys), "oos_start": str(R.index.min().date()), "oos_end": str(R.index.max().date()), "oos_n": int(len(R)),
++            "pairwise_corr": {"n_pairs_valid": int(len(cvals)), "n_pairs_nan_constant_series": n_nan_pairs, "constant_return_series": const_series, "mean": nn(cvals.mean()), "median": nn(np.median(cvals)), "max": nn(cvals.max()), "min": nn(cvals.min()), "share_gt_0.7": nn((cvals > 0.7).mean())},
++            "equal_weight_all_variants": stats(ew_all), "equal_weight_buy_hold_symbols": stats(BH),
++            "avg_time_in_market_per_symbol": per_symbol_exposure,
++            "simultaneous_long_share_max": nn((P > 0).mean(axis=1).max()), "simultaneous_long_share_mean": nn((P > 0).mean(axis=1).mean()),
++            "single_variant": {k: {**stats(R[k]), "time_in_market": nn(P[k].mean())} for k in keys},
++        }
++        corr.to_csv(OUT / f"C4_corr_{m}.csv")
++    # 跨市场：两个朴素组合的日收益相关（按日期对齐，美股非交易日剔除）
++    us_ew = pd.DataFrame({k: v for k, v in run["oos_returns"].items() if k.startswith("us:")}).mean(axis=1)
++    cr_ew = pd.DataFrame({k: v for k, v in run["oos_returns"].items() if k.startswith("crypto:")}).mean(axis=1)
++    j = pd.concat([us_ew.rename("us"), cr_ew.rename("crypto")], axis=1, join="inner").dropna()
++    out["cross_market_ew_corr"] = {"overlap_days": int(len(j)), "corr": nn(j.corr().iloc[0, 1]) if len(j) > 2 else None}
++    return out
++
++
++def main():
++    OUT.mkdir(parents=True, exist_ok=True)
++    cred = json.loads(CRED.read_text())
++    reg = yaml.safe_load((ROOT / "config" / "strategy_registry.yaml").read_text())
++    cfg = yaml.safe_load((ROOT / "config" / "watchlist.yaml").read_text())
++    with tempfile.TemporaryDirectory(prefix="phase5_ro_") as td:
++        tmp = Path(td)
++        man = copy_formal(tmp)
++        c1 = c1_data_quality(tmp, man)
++        jdump("C1_data_quality.json", c1)
++        ev = c2_evidence(cred)
++        grades = {}
++        for row in ev:
++            g, why = grade(row)
++            row["grade"], row["grade_reasons"] = g, why
++            grades[f"{row['market']}:{row['variant']}:{row['symbol']}"] = g
++        jdump("C2_evidence_table.json", {"source": str(CRED.relative_to(ROOT)), "source_sha256": sha(CRED), "dsr_gate": DSR_GATE,
++                                          "grade_rules": GRADE_RULES, "rows": ev})
++        pd.DataFrame(ev).drop(columns=["params", "reasons_phase2", "grade_reasons"]).to_csv(OUT / "C2_evidence_table.csv", index=False)
++        run = run_variants(cred, reg, cfg, tmp)
++        rep = run["results"]
++        summ = {}
++        for f in ("oos_sharpe", "oos_total_return", "bh_oos", "dsr"):
++            vals = [r[f"absdiff_{f}"] for r in rep if r[f"absdiff_{f}"] is not None]
++            summ[f] = {"max_absdiff": nn(max(vals)), "median_absdiff": nn(float(np.median(vals))), "n_le_0.01": int(sum(v <= 0.01 for v in vals)), "n": len(vals)}
++        summ["trades_match"] = int(sum(r["trades_match"] for r in rep))
++        summ["repro_dsr_ge_0.95"] = int(sum((r["repro_dsr"] or 0) >= DSR_GATE for r in rep))
++        jdump("C3_reproduction.json", {"snapshot": str(SNAP.relative_to(ROOT)), "snapshot_sha256": {p.name: sha(p) for p in sorted(SNAP.glob('*.csv'))},
++                                        "calibration": run["calibration"], "summary": summ,
++                                        "note": "原 phase2 运行时的原始 CSV 未保留（按 combined data_hash 在 /workspace 下逐个文件比对未找到），因此只能在 20261104 快照上近似复现；不一致项逐条列出。",
++                                        "rows": [{k: v for k, v in r.items() if k not in ("cost_sensitivity",)} for r in rep]})
++        jdump("C5_cost_sensitivity.json", {"cost_multiples": COST_MULTS, "base_costs": {m: cfg["markets"][m]["costs"] for m in ("us", "crypto")},
++                                            "note": "倍数同时作用于 fee/spread/slippage；在 20261104 快照的 OOS 区间上计算；盈亏平衡倍数为总收益降到 0 时的倍数（上限 20 倍）。",
++                                            "rows": [{"key": r["key"], "cost_sensitivity": r["cost_sensitivity"], "breakeven_cost_multiple": r["breakeven_cost_multiple"],
++                                                      "breakeven_note": r["breakeven_note"], "time_in_market": r["time_in_market"], "oos_trades": r["repro_oos_trades"]} for r in rep]})
++        c4 = c4_risk(run, cred, grades)
++        jdump("C4_risk.json", c4)
++        jdump("RUN_MANIFEST.json", {"generated_at_utc": utcnow(), "script": "scripts/phase5_strategy_review.py", "script_sha256": sha(Path(__file__)),
++                                     "formal_inputs_copied_readonly": man, "temp_dir_deleted": True, "network_used": False, "cost_usd": 0})
++    print(json.dumps({"c3_summary": summ, "calibration": run["calibration"]}, ensure_ascii=False, indent=1, default=str))
++
++
++if __name__ == "__main__":
++    main()
+-- 
+2.47.3
+

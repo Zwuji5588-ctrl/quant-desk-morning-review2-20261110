@@ -1,0 +1,177 @@
+== 目录: /workspace/phase3_6/github_upload/stage/b3  文件数: 167
+== [1] gitleaks dir
+4:53AM INF scanned ~2129693 bytes (2.13 MB) in 122ms
+4:53AM INF no leaks found
+gitleaks rc=0
+== [2] 路径扫描
+phase3_6_pack_20261110/03_security_scan/secret_scan.txt
+(路径扫描结束)
+== [3] 正则扫描（文件:行号:命中片段，截断120字符）
+/workspace/phase3_6/github_upload/stage/b3/MANIFEST.md:18:nt 分支的 git 历史**。来源分支的本地历史未改写，其更早的提交里仍有 `real_holdings/snapshot.json` 和嵌套归档�
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/README.md:16:送、不写正式库/账本/订单、不生成 RELEASED、不连接真实账户、不读取任何密钥、费用 $0。�
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/00_plan/PHASE3_6_MASTER_PLAN.md:75:UNT_PERMISSION_CHECKLIST.md` | 不索取/不保存任何密钥；不假设已有交易授权 |
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/00_plan/PHASE3_6_MASTER_PLAN.md:153:- 不索取、读取或保存助记词、私钥、API Secret、验证码。
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/00_plan/PHASE3_6_MASTER_PLAN.md:181: 6 | P6-D3 账户权限清单 | 本次进行 | 无 | 同上 | 不碰任何密钥 | 撰写 |
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/00_plan/INSTRUCTION_PHASE3_6_20261110.txt:12:6. 不得索取、读取或保存助记词、私钥、API Secret、验证码。
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/phase6/patches/0005-docs-phase6-P6-D4-emergency-stop-recovery-manual.patch:41:+| 密钥疑似泄露 | 任何异常登录/调用 | S4 �
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/phase6/patches/0001-feat-phase6-P6-D5-real-trade-guard-default-deny-no-a.patch:146:+4. 密钥卫生：发现名称像交易所密钥�
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/phase6/patches/0001-feat-phase6-P6-D5-real-trade-guard-default-deny-no-a.patch:194:cess-key", "ok-access-sign", "ok-access-passphrase"
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/phase6/patches/0001-feat-phase6-P6-D5-real-trade-guard-default-deny-no-a.patch:195:n", "api-key", "apca-api-key-id", "apca-api-secret-
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/phase6/patches/0001-feat-phase6-P6-D5-real-trade-guard-default-deny-no-a.patch:264:ngBlocked(f"拒绝：对交易所 {u.hostname} 的�
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/phase6/patches/0001-feat-phase6-P6-D5-real-trade-guard-default-deny-no-a.patch:282: raise RealTradingBlocked(f"拒绝启动：发现�
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/phase6/patches/0001-feat-phase6-P6-D5-real-trade-guard-default-deny-no-a.patch:334:+"""P6-D5 真实交易技术阻断：隔离测试�
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/phase6/patches/0006-docs-phase6-P6-D6-audit-log-authorization-change-con.patch:29:ealTradingBlocked` 应写一条（动作、时间、
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/phase6/patches/0004-docs-phase6-P6-D3-account-least-privilege-permission.patch:21:+- 铁律：代理**不索取、不读取、不保�
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/phase6/patches/0004-docs-phase6-P6-D3-account-least-privilege-permission.patch:27:+| C01 | 当前进程环境变量中有无疑似交�
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/phase6/patches/0004-docs-phase6-P6-D3-account-least-privilege-permission.patch:28:+| C02 | 代码中有无交易/账户类交易所端
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/phase6/patches/0004-docs-phase6-P6-D3-account-least-privilege-permission.patch:54:+- [ ] 2FA 开启（用户自己的设备；代理�
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/phase6/patches/0002-docs-phase6-P6-D1-live-readiness-RUNBOOK-draft-accou.patch:23:+- 代理在任何阶段都不会：索取/读取/�
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/phase6/patches/0008-docs-phase6-phase-report-full-suite-log.patch:22:文档 + 真实交易技术阻断的设计与隔离测试。未�
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/phase6/files/src/live/real_trade_guard.py:12:4. 密钥卫生：发现名称像交易所密钥的环境变量即拒绝启动；只检�
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/phase6/files/src/live/real_trade_guard.py:60:cess-key", "ok-access-sign", "ok-access-passphrase", "cb-access-key",
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/phase6/files/src/live/real_trade_guard.py:61:n", "api-key", "apca-api-key-id", "apca-api-secret-key", "authorization")
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/phase6/files/src/live/real_trade_guard.py:130:ngBlocked(f"拒绝：对交易所 {u.hostname} 的请求带签名/密钥参数")
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/phase6/files/src/live/real_trade_guard.py:148: raise RealTradingBlocked(f"拒绝启动：发现疑似交易所密钥环境变量名 {n
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/phase6/files/reports/phase6/P6_PHASE_REPORT.md:4:文档 + 真实交易技术阻断的设计与隔离测试。未连接任何真实账�
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/phase6/files/reports/phase6/P6_D3_ACCOUNT_PERMISSION_CHECKLIST.md:4:- 铁律：代理**不索取、不读取、不保存**助记词、
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/phase6/files/reports/phase6/P6_D3_ACCOUNT_PERMISSION_CHECKLIST.md:10:| C01 | 当前进程环境变量中有无疑似交易所密钥变
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/phase6/files/reports/phase6/P6_D3_ACCOUNT_PERMISSION_CHECKLIST.md:11:| C02 | 代码中有无交易/账户类交易所端点或带密�
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/phase6/files/reports/phase6/P6_D3_ACCOUNT_PERMISSION_CHECKLIST.md:37:- [ ] 2FA 开启（用户自己的设备；代理不接触验证�
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/phase6/files/reports/phase6/P6_D1_LIVE_READINESS_RUNBOOK.md:5:- 代理在任何阶段都不会：索取/读取/保存助记词、私�
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/phase6/files/reports/phase6/P6_D6_AUDIT_CHANGE_CONTROL.md:12:ealTradingBlocked` 应写一条（动作、时间、调用栈摘要，不
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/phase6/files/reports/phase6/P6_D4_EMERGENCY_STOP_RECOVERY.md:25:| 密钥疑似泄露 | 任何异常登录/调用 | S4 删除 Key，修
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/phase6/files/tests/test_phase6_real_trade_guard.py:1:"""P6-D5 真实交易技术阻断：隔离测试（不联网、不读任何密钥
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/03_security_scan/secret_scan.txt:17:关键词检查：'mnemonic' 仅命中 src/live/real_trade_guard.py 中用于识别
+/workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/03_security_scan/secret_scan.txt:17:环境变量名的正则（MNEMONIC），不是密钥。包内无 *.sqlite、无 real_holdings。
+/workspace/phase3_6/github_upload/stage/b3/EXCLUSIONS.md:7:rint 分支的 git 历史（所有提交对象） | 本地历史未改写，早期提交含 real_holdings/snapshot.json 与嵌套归档 | 远
+/workspace/phase3_6/github_upload/stage/b3/EXCLUSIONS.md:9:| real_holdings/（目录与 snapshot.json） | 真实账户敏感快照，安全要求禁止 |
+/workspace/phase3_6/github_upload/stage/b3/EXCLUSIONS.md:9: 不在任何包或导出中；bundle 对象扫描确认无 real_holdings 路径的 blob/tree 对象（仅根树条目名引用，内容对�
+/workspace/phase3_6/github_upload/stage/b3/EXCLUSIONS.md:11:| 私钥/助记词/API Secret/验证码/账户凭证 | 禁止；本项目从未获取 | gitleaks + 正则扫描 0 真
+/workspace/phase3_6/github_upload/stage/b3/EXCLUSIONS.md:16:本分支）：正式 desk.sqlite 的 mode=ro 表行计数，含一行 `real_holdings: 5`，**只是行数，无任何持仓内容**；保�
+/workspace/phase3_6/github_upload/stage/b3/EXCLUSIONS.md:17:- 扫描命中的 `助记词/私钥/密钥/验证码/密码/passphrase/api-secret/mnemonic/real_holdings` 均为：禁令文本、runbook
+/workspace/phase3_6/github_upload/stage/b3/EXCLUSIONS.md:17:real_trade_guard.py）、sparse-checkout 排除 real_holdings 的脚本与日志。逐条见 verification/pre_upload_sens
+/workspace/phase3_6/github_upload/stage/b3/EXCLUSIONS.md:18:secret_scan.txt` 的路径名含 secret：是扫描报告本身，不是密钥。
+/workspace/phase3_6/github_upload/stage/b3/plans/phase3-phase6/PHASE3_6_MASTER_PLAN.md:75:UNT_PERMISSION_CHECKLIST.md` | 不索取/不保存任何密钥；不假设已有交易授权 |
+/workspace/phase3_6/github_upload/stage/b3/plans/phase3-phase6/PHASE3_6_MASTER_PLAN.md:153:- 不索取、读取或保存助记词、私钥、API Secret、验证码。
+/workspace/phase3_6/github_upload/stage/b3/plans/phase3-phase6/PHASE3_6_MASTER_PLAN.md:181: 6 | P6-D3 账户权限清单 | 本次进行 | 无 | 同上 | 不碰任何密钥 | 撰写 |
+/workspace/phase3_6/github_upload/stage/b3/plans/phase3-phase6/INSTRUCTION_UPLOAD_PHASE3_6_20261110.txt:11:三、安全：继续使用私有仓库；不上传 real_holdings、正式数据库、SQLite 
+/workspace/phase3_6/github_upload/stage/b3/plans/phase3-phase6/INSTRUCTION_UPLOAD_PHASE3_6_20261110.txt:11:cret、验证码、账户凭证；不上传真实账户敏感快照；不修改正式分支�
+/workspace/phase3_6/github_upload/stage/b3/plans/phase3-phase6/INSTRUCTION_UPLOAD_PHASE3_6_20261110.txt:18:- 不推送 sprint 分支本身的 git 历史（本地历史未改写，仍含 real_holdings/
+/workspace/phase3_6/github_upload/stage/b3/plans/phase3-phase6/INSTRUCTION_PHASE3_6_20261110.txt:12:6. 不得索取、读取或保存助记词、私钥、API Secret、验证码。
+/workspace/phase3_6/github_upload/stage/b3/phase6/source_branch_export/patches/0005-docs-phase6-P6-D4-emergency-stop-recovery-manual.patch:41:+| 密钥疑似泄露 | 任何异常登录/调用 | S4 删
+/workspace/phase3_6/github_upload/stage/b3/phase6/source_branch_export/patches/0001-feat-phase6-P6-D5-real-trade-guard-default-deny-no-a.patch:146:+4. 密钥卫生：发现名称像交易所密钥的�
+/workspace/phase3_6/github_upload/stage/b3/phase6/source_branch_export/patches/0001-feat-phase6-P6-D5-real-trade-guard-default-deny-no-a.patch:194:cess-key", "ok-access-sign", "ok-access-passphrase", 
+/workspace/phase3_6/github_upload/stage/b3/phase6/source_branch_export/patches/0001-feat-phase6-P6-D5-real-trade-guard-default-deny-no-a.patch:195:n", "api-key", "apca-api-key-id", "apca-api-secret-ke
+/workspace/phase3_6/github_upload/stage/b3/phase6/source_branch_export/patches/0001-feat-phase6-P6-D5-real-trade-guard-default-deny-no-a.patch:264:ngBlocked(f"拒绝：对交易所 {u.hostname} 的请
+/workspace/phase3_6/github_upload/stage/b3/phase6/source_branch_export/patches/0001-feat-phase6-P6-D5-real-trade-guard-default-deny-no-a.patch:282: raise RealTradingBlocked(f"拒绝启动：发现疑�
+/workspace/phase3_6/github_upload/stage/b3/phase6/source_branch_export/patches/0001-feat-phase6-P6-D5-real-trade-guard-default-deny-no-a.patch:334:+"""P6-D5 真实交易技术阻断：隔离测试（�
+/workspace/phase3_6/github_upload/stage/b3/phase6/source_branch_export/patches/0006-docs-phase6-P6-D6-audit-log-authorization-change-con.patch:29:ealTradingBlocked` 应写一条（动作、时间、�
+/workspace/phase3_6/github_upload/stage/b3/phase6/source_branch_export/patches/0004-docs-phase6-P6-D3-account-least-privilege-permission.patch:21:+- 铁律：代理**不索取、不读取、不保存*
+/workspace/phase3_6/github_upload/stage/b3/phase6/source_branch_export/patches/0004-docs-phase6-P6-D3-account-least-privilege-permission.patch:27:+| C01 | 当前进程环境变量中有无疑似交易
+/workspace/phase3_6/github_upload/stage/b3/phase6/source_branch_export/patches/0004-docs-phase6-P6-D3-account-least-privilege-permission.patch:28:+| C02 | 代码中有无交易/账户类交易所端�
+/workspace/phase3_6/github_upload/stage/b3/phase6/source_branch_export/patches/0004-docs-phase6-P6-D3-account-least-privilege-permission.patch:54:+- [ ] 2FA 开启（用户自己的设备；代理不�
+/workspace/phase3_6/github_upload/stage/b3/phase6/source_branch_export/patches/0002-docs-phase6-P6-D1-live-readiness-RUNBOOK-draft-accou.patch:23:+- 代理在任何阶段都不会：索取/读取/保�
+/workspace/phase3_6/github_upload/stage/b3/phase6/source_branch_export/patches/0008-docs-phase6-phase-report-full-suite-log.patch:22:文档 + 真实交易技术阻断的设计与隔离测试。未连�
+/workspace/phase3_6/github_upload/stage/b3/phase6/source_branch_export/files/src/live/real_trade_guard.py:12:4. 密钥卫生：发现名称像交易所密钥的环境变量即拒绝启动；只检查�
+/workspace/phase3_6/github_upload/stage/b3/phase6/source_branch_export/files/src/live/real_trade_guard.py:60:cess-key", "ok-access-sign", "ok-access-passphrase", "cb-access-key",
+/workspace/phase3_6/github_upload/stage/b3/phase6/source_branch_export/files/src/live/real_trade_guard.py:61:n", "api-key", "apca-api-key-id", "apca-api-secret-key", "authorization")
+/workspace/phase3_6/github_upload/stage/b3/phase6/source_branch_export/files/src/live/real_trade_guard.py:130:ngBlocked(f"拒绝：对交易所 {u.hostname} 的请求带签名/密钥参数")
+/workspace/phase3_6/github_upload/stage/b3/phase6/source_branch_export/files/src/live/real_trade_guard.py:148: raise RealTradingBlocked(f"拒绝启动：发现疑似交易所密钥环境变量名 {nam
+/workspace/phase3_6/github_upload/stage/b3/phase6/source_branch_export/files/reports/phase6/P6_PHASE_REPORT.md:4:文档 + 真实交易技术阻断的设计与隔离测试。未连接任何真实账户
+/workspace/phase3_6/github_upload/stage/b3/phase6/source_branch_export/files/reports/phase6/P6_D3_ACCOUNT_PERMISSION_CHECKLIST.md:4:- 铁律：代理**不索取、不读取、不保存**助记词、�
+/workspace/phase3_6/github_upload/stage/b3/phase6/source_branch_export/files/reports/phase6/P6_D3_ACCOUNT_PERMISSION_CHECKLIST.md:10:| C01 | 当前进程环境变量中有无疑似交易所密钥变�
+/workspace/phase3_6/github_upload/stage/b3/phase6/source_branch_export/files/reports/phase6/P6_D3_ACCOUNT_PERMISSION_CHECKLIST.md:11:| C02 | 代码中有无交易/账户类交易所端点或带密钥�
+/workspace/phase3_6/github_upload/stage/b3/phase6/source_branch_export/files/reports/phase6/P6_D3_ACCOUNT_PERMISSION_CHECKLIST.md:37:- [ ] 2FA 开启（用户自己的设备；代理不接触验证码
+/workspace/phase3_6/github_upload/stage/b3/phase6/source_branch_export/files/reports/phase6/P6_D1_LIVE_READINESS_RUNBOOK.md:5:- 代理在任何阶段都不会：索取/读取/保存助记词、私钥�
+/workspace/phase3_6/github_upload/stage/b3/phase6/source_branch_export/files/reports/phase6/P6_D6_AUDIT_CHANGE_CONTROL.md:12:ealTradingBlocked` 应写一条（动作、时间、调用栈摘要，不�
+/workspace/phase3_6/github_upload/stage/b3/phase6/source_branch_export/files/reports/phase6/P6_D4_EMERGENCY_STOP_RECOVERY.md:25:| 密钥疑似泄露 | 任何异常登录/调用 | S4 删除 Key，修�
+/workspace/phase3_6/github_upload/stage/b3/phase6/source_branch_export/files/tests/test_phase6_real_trade_guard.py:1:"""P6-D5 真实交易技术阻断：隔离测试（不联网、不读任何密钥�
+/workspace/phase3_6/github_upload/stage/b3/verification/bundle_object_scans/phase6__source_branch_export__incremental_3a079d7..14b86f6.bundle.txt:24:-- 树对象中出现的条目名含 real_holdings�
+/workspace/phase3_6/github_upload/stage/b3/verification/bundle_object_scans/phase6__source_branch_export__incremental_3a079d7..14b86f6.bundle.txt:25:2e8974b5a7cf4463b25935bf559776146da07ee	real_holdin
+/workspace/phase3_6/github_upload/stage/b3/verification/bundle_object_scans/phase3_6_pack_20261110__02_git__phase5_incremental_3a079d7..2d4c19d.bundle.txt:35:-- 树对象中出现的条目名含 real_
+/workspace/phase3_6/github_upload/stage/b3/verification/bundle_object_scans/phase3_6_pack_20261110__02_git__phase5_incremental_3a079d7..2d4c19d.bundle.txt:36:2e8974b5a7cf4463b25935bf559776146da07ee	re
+/workspace/phase3_6/github_upload/stage/b3/verification/bundle_object_scans/phase3_6_pack_20261110__02_git__phase6_incremental_3a079d7..14b86f6.bundle.txt:24:-- 树对象中出现的条目名含 real_
+/workspace/phase3_6/github_upload/stage/b3/verification/bundle_object_scans/phase3_6_pack_20261110__02_git__phase6_incremental_3a079d7..14b86f6.bundle.txt:25:2e8974b5a7cf4463b25935bf559776146da07ee	re
+/workspace/phase3_6/github_upload/stage/b3/verification/bundle_object_scans/phase5__source_branch_export__incremental_3a079d7..2d4c19d.bundle.txt:35:-- 树对象中出现的条目名含 real_holdings�
+/workspace/phase3_6/github_upload/stage/b3/verification/bundle_object_scans/phase5__source_branch_export__incremental_3a079d7..2d4c19d.bundle.txt:36:2e8974b5a7cf4463b25935bf559776146da07ee	real_holdin
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:10:送、不写正式库/账本/订单、不生成 RELEASED、不连接真实账户、不读取任何密钥、费�
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:11:UNT_PERMISSION_CHECKLIST.md` | 不索取/不保存任何密钥；不假设已有交易授权 |
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:12:/PHASE3_6_MASTER_PLAN.md:153:- 不索取、读取或保存助记词、私钥、API Secret、验证码。
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:13: 6 | P6-D3 账户权限清单 | 本次进行 | 无 | 同上 | 不碰任何密钥 | 撰写 |
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:14:N_PHASE3_6_20261110.txt:12:6. 不得索取、读取或保存助记词、私钥、API Secret、验证码。
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:15:rgency-stop-recovery-manual.patch:41:+| 密钥疑似泄露 | 任何异常登录/调用 | S4 
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:16:e-guard-default-deny-no-a.patch:146:+4. 密钥卫生：发现名称像交易所密钥
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:17:cess-key", "ok-access-sign", "ok-access-passphrase"
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:18:n", "api-key", "apca-api-key-id", "apca-api-secret-
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:29:iles/src/live/real_trade_guard.py:12:4. 密钥卫生：发现名称像交易所密钥的环境变量即拒绝�
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:30:cess-key", "ok-access-sign", "ok-access-passphrase", "cb-access-key",
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:31:n", "api-key", "apca-api-key-id", "apca-api-secret-key", "authorization")
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:32:ngBlocked(f"拒绝：对交易所 {u.hostname} 的请求带签名/密钥参数")
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:33: raise RealTradingBlocked(f"拒绝启动：发现疑似交易所密钥环境变量名 {n
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:35:ON_CHECKLIST.md:4:- 铁律：代理**不索取、不读取、不保存**助记词、
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:36:CHECKLIST.md:10:| C01 | 当前进程环境变量中有无疑似交易所密钥变
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:39:INESS_RUNBOOK.md:5:- 代理在任何阶段都不会：索取/读取/保存助记词、私
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:41:6/P6_D4_EMERGENCY_STOP_RECOVERY.md:25:| 密钥疑似泄露 | 任何异常登录/调用 | S4 删除 Key，修
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:42:ard.py:1:"""P6-D5 真实交易技术阻断：隔离测试（不联网、不读任何密钥
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:43:security_scan/secret_scan.txt:17:关键词检查：'mnemonic' 仅命中 src/live/real_trade_guard.py 中用于�
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:44:secret_scan.txt:17:环境变量名的正则（MNEMONIC），不是密钥。包内无 *.sqlite、无 real_holdin
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:45:UNT_PERMISSION_CHECKLIST.md` | 不索取/不保存任何密钥；不假设已有交易授权 |
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:46:/PHASE3_6_MASTER_PLAN.md:153:- 不索取、读取或保存助记词、私钥、API Secret、验证码。
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:47: 6 | P6-D3 账户权限清单 | 本次进行 | 无 | 同上 | 不碰任何密钥 | 撰写 |
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:48:SE3_6_20261110.txt:11:三、安全：继续使用私有仓库；不上传 real_holdings、正式数据库、SQL
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:49:ON_UPLOAD_PHASE3_6_20261110.txt:11:cret、验证码、账户凭证；不上传真实账户敏感快照；不修
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:50:18:- 不推送 sprint 分支本身的 git 历史（本地历史未改写，仍含 real_holdings/
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:51:N_PHASE3_6_20261110.txt:12:6. 不得索取、读取或保存助记词、私钥、API Secret、验证码。
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:52:rgency-stop-recovery-manual.patch:41:+| 密钥疑似泄露 | 任何异常登录/调用 | S4 删
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:53:e-guard-default-deny-no-a.patch:146:+4. 密钥卫生：发现名称像交易所密钥的
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:54:cess-key", "ok-access-sign", "ok-access-passphrase", 
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:55:n", "api-key", "apca-api-key-id", "apca-api-secret-ke
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:66:iles/src/live/real_trade_guard.py:12:4. 密钥卫生：发现名称像交易所密钥的环境变量即拒绝�
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:67:cess-key", "ok-access-sign", "ok-access-passphrase", "cb-access-key",
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:68:n", "api-key", "apca-api-key-id", "apca-api-secret-key", "authorization")
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:69:ngBlocked(f"拒绝：对交易所 {u.hostname} 的请求带签名/密钥参数")
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:70: raise RealTradingBlocked(f"拒绝启动：发现疑似交易所密钥环境变量名 {nam
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:72:ON_CHECKLIST.md:4:- 铁律：代理**不索取、不读取、不保存**助记词、
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:73:CHECKLIST.md:10:| C01 | 当前进程环境变量中有无疑似交易所密钥变
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:74:ECKLIST.md:11:| C02 | 代码中有无交易/账户类交易所端点或带密钥
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:75:ECKLIST.md:37:- [ ] 2FA 开启（用户自己的设备；代理不接触验证码
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:76:INESS_RUNBOOK.md:5:- 代理在任何阶段都不会：索取/读取/保存助记词、私钥
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:78:6/P6_D4_EMERGENCY_STOP_RECOVERY.md:25:| 密钥疑似泄露 | 任何异常登录/调用 | S4 删除 Key，修
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:79:ard.py:1:"""P6-D5 真实交易技术阻断：隔离测试（不联网、不读任何密钥
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:90:passphrase: 命中文件数 4
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:92:mnemonic: 命中文件数 1
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:93:seed phrase: 命中文件数 0
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:94:助记词: 命中文件数 13
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:95:私钥: 命中文件数 13
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:96:密钥: 命中文件数 26
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:97:验证码: 命中文件数 13
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:98:密码: 命中文件数 8
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:99:口令: 命中文件数 0
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:100:真实持仓: 命中文件数 0
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:101:身份证: 命中文件数 0
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:102:银行卡: 命中文件数 0
+/workspace/phase3_6/github_upload/stage/b3/verification/pre_upload_sensitive_scan.txt:103:real_holdings: 命中文件数 2
+== [4] 正则命中按关键词统计
+PRIVATE KEY: 命中文件数 1
+ghp_: 命中文件数 1
+gho_: 命中文件数 1
+github_pat_: 命中文件数 1
+sk-[A-Za-z0-9]{20,}: 命中文件数 0
+AKIA: 命中文件数 1
+xox: 命中文件数 1
+api[_-]?secret: 命中文件数 6
+secret[_-]?key: 命中文件数 5
+passphrase: 命中文件数 6
+password\s*[=:]: 命中文件数 0
+mnemonic: 命中文件数 3
+seed phrase: 命中文件数 1
+助记词: 命中文件数 15
+私钥: 命中文件数 15
+密钥: 命中文件数 28
+验证码: 命中文件数 15
+密码: 命中文件数 10
+口令: 命中文件数 1
+真实持仓: 命中文件数 1
+身份证: 命中文件数 1
+银行卡: 命中文件数 1
+real_holdings: 命中文件数 9

@@ -1,0 +1,18 @@
+/workspace/phase3_6/pack/stage/phase3_6_pack_20261110/02_git/phase4_incremental_3a079d7..6ca4125.bundle is okay
+The bundle contains this ref:
+6ca412546f2981203323d6e367927a91dc122859 refs/heads/sprint/phase4-forward-sim-prep
+The bundle requires this ref:
+3a079d763d615437fdaaafcdf9956a1feaa3f8ef 
+The bundle uses this hash algorithm: sha1
+/workspace/phase3_6/pack/stage/phase3_6_pack_20261110/02_git/phase5_incremental_3a079d7..2d4c19d.bundle is okay
+The bundle contains this ref:
+2d4c19d5dd8895a3173df8a23b713db695516e1f refs/heads/sprint/phase5-strategy-review
+The bundle requires this ref:
+3a079d763d615437fdaaafcdf9956a1feaa3f8ef 
+The bundle uses this hash algorithm: sha1
+/workspace/phase3_6/pack/stage/phase3_6_pack_20261110/02_git/phase6_incremental_3a079d7..14b86f6.bundle is okay
+The bundle contains this ref:
+14b86f61a379ce206af84d82b2e2f6b445cbd230 refs/heads/sprint/phase6-live-readiness
+The bundle requires this ref:
+3a079d763d615437fdaaafcdf9956a1feaa3f8ef 
+The bundle uses this hash algorithm: sha1

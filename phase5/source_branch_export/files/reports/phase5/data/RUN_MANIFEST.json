@@ -1,0 +1,80 @@
+{
+ "generated_at_utc": "2026-11-10T04:21:01+00:00",
+ "script": "scripts/phase5_strategy_review.py",
+ "script_sha256": "8f989f5bc561a9edf1452442095e27e4637545956c8e355da19c54d7cad2bd58",
+ "formal_inputs_copied_readonly": {
+  "us/SPY": {
+   "formal_path": "/workspace/quant-desk/data/raw/us/SPY_1d.csv",
+   "sha256": "6e326b134557e9ee18b163db9492f925a4d71d449095b6e51e602b473115de70",
+   "bytes": 249703
+  },
+  "us/QQQ": {
+   "formal_path": "/workspace/quant-desk/data/raw/us/QQQ_1d.csv",
+   "sha256": "38df9514f6e3889e1a136be83eba3a65387534314600d22b4058d374a84b43e7",
+   "bytes": 250969
+  },
+  "us/MSFT": {
+   "formal_path": "/workspace/quant-desk/data/raw/us/MSFT_1d.csv",
+   "sha256": "62c7761600a13e8b9919f6ec0c5d27153b9f851b82fb0ec1b1b03539428c791d",
+   "bytes": 252068
+  },
+  "us/NVDA": {
+   "formal_path": "/workspace/quant-desk/data/raw/us/NVDA_1d.csv",
+   "sha256": "8d12fd0d76c529f5091fff182448a836a299f5d6ac997973ce6533575cdb8e0f",
+   "bytes": 259282
+  },
+  "us_nasdaq/SPY": {
+   "formal_path": "/workspace/quant-desk/data/raw/us_nasdaq/SPY_1d.csv",
+   "sha256": "3cbc4c08e01a7ff9b967407aa31e7c7847b47ef4c34153170e064037cb687c30",
+   "bytes": 107007
+  },
+  "us_nasdaq/QQQ": {
+   "formal_path": "/workspace/quant-desk/data/raw/us_nasdaq/QQQ_1d.csv",
+   "sha256": "7929170471ba98e52975a403afb245ca84a3fae136d7e1e66ebc627f7ed77f45",
+   "bytes": 106744
+  },
+  "us_nasdaq/MSFT": {
+   "formal_path": "/workspace/quant-desk/data/raw/us_nasdaq/MSFT_1d.csv",
+   "sha256": "9a271ad8d4741ebd779715705fe991d9302ef1886556a7e2b98e225e7e3aed4e",
+   "bytes": 105981
+  },
+  "us_nasdaq/NVDA": {
+   "formal_path": "/workspace/quant-desk/data/raw/us_nasdaq/NVDA_1d.csv",
+   "sha256": "842500297df23b3f218798aafe89d52def673615443a401c161c8b243d83fa2d",
+   "bytes": 108058
+  },
+  "crypto/BTC": {
+   "formal_path": "/workspace/quant-desk/data/raw/crypto/BTC_1d.csv",
+   "sha256": "01712bc979a0b79522614a4cfefb2a6d90a28151efdad41465283e136a5a5a7d",
+   "bytes": 198777
+  },
+  "crypto/ETH": {
+   "formal_path": "/workspace/quant-desk/data/raw/crypto/ETH_1d.csv",
+   "sha256": "ceda80738b109339431d2e3e1527d7fe61587bc2f523586b5e1e2a8bc620264d",
+   "bytes": 184911
+  },
+  "crypto/BNB": {
+   "formal_path": "/workspace/quant-desk/data/raw/crypto/BNB_1d.csv",
+   "sha256": "352908e8743412f707cd57e5797e2eaaf9d3eb7519bda38870afc893101d2a2a",
+   "bytes": 171392
+  },
+  "crypto_okx/BTC": {
+   "formal_path": "/workspace/quant-desk/data/raw/crypto_okx/BTC_1d.csv",
+   "sha256": "97960706826ebea9069cbe242f94179c6a2676bd8af300204f85e59f698a0376",
+   "bytes": 182534
+  },
+  "crypto_okx/ETH": {
+   "formal_path": "/workspace/quant-desk/data/raw/crypto_okx/ETH_1d.csv",
+   "sha256": "8ad417cf4cadd7ba7cc626c9a94b91d1eb8db24d410f82548600962241004b12",
+   "bytes": 174998
+  },
+  "crypto_okx/BNB": {
+   "formal_path": "/workspace/quant-desk/data/raw/crypto_okx/BNB_1d.csv",
+   "sha256": "46986293f630a611e93fe4a855ff2a7b38c419798978712d00a2482b5cd7bb70",
+   "bytes": 68506
+  }
+ },
+ "temp_dir_deleted": true,
+ "network_used": false,
+ "cost_usd": 0
+}

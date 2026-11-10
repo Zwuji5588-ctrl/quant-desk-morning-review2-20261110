@@ -1,0 +1,25 @@
+== /workspace/phase3_6/github_upload/stage/b3/phase3_6_pack_20261110/02_git/phase6_incremental_3a079d7..14b86f6.bundle
+sha256 ef89ff00fac999e5c56e5fdc667924e00ea56d6d8bad526feaefa7e705e199e5
+14b86f61a379ce206af84d82b2e2f6b445cbd230 refs/heads/sprint/phase6-live-readiness
+index-pack(无 fix-thin) 失败：fatal: pack has 18 unresolved deltas —— 改用 --fix-thin 需基点对象，故以来源仓库 rev-list 对象清单作对照
+rev-list --objects base..tip 对象数: 50
+-- blob 路径（rev-list）:
+reports/phase6/P6_D1_LIVE_READINESS_RUNBOOK.md
+reports/phase6/P6_D2_RISK_CONTROL_MATRIX.md
+reports/phase6/P6_D3_ACCOUNT_PERMISSION_CHECKLIST.md
+reports/phase6/P6_D4_EMERGENCY_STOP_RECOVERY.md
+reports/phase6/P6_D6_AUDIT_CHANGE_CONTROL.md
+reports/phase6/P6_D7_PRELAUNCH_ACCEPTANCE.md
+reports/phase6/P6_PHASE_REPORT.md
+reports/phase6/live_gate_conditions.json
+reports/phase6/logs/P6_D5_guard_pytest.log
+reports/phase6/logs/P6_full_suite_pytest.log
+src/live/__init__.py
+src/live/real_trade_guard.py
+tests/test_phase6_real_trade_guard.py
+-- 敏感路径命中: 无
+4:51AM INF scanned ~49047 bytes (49.05 KB) in 20.7ms
+4:51AM INF no leaks found
+gitleaks rc=0
+-- 树对象中出现的条目名含 real_holdings（仅名称，不含内容）:
+040000 tree d2e8974b5a7cf4463b25935bf559776146da07ee	real_holdings

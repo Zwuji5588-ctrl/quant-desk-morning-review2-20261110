@@ -1,0 +1,25 @@
+ reports/phase5/P5_C1_DATA_QUALITY_ISSUES.md      |   84 +
+ reports/phase5/P5_C2_EVIDENCE_TABLE.md           |   60 +
+ reports/phase5/P5_C3_REPRODUCTION.md             |   80 +
+ reports/phase5/P5_C4_RISK_REPORT.md              |  101 +
+ reports/phase5/P5_C5_COST_SENSITIVITY.md         |   72 +
+ reports/phase5/P5_C6_EVIDENCE_GRADES.md          |   78 +
+ reports/phase5/P5_C7_PREREGISTERED_HYPOTHESES.md |   26 +
+ reports/phase5/P5_PHASE_REPORT.md                |   65 +
+ reports/phase5/data/C1_data_quality.json         |  669 +++++++
+ reports/phase5/data/C2_evidence_table.csv        |   50 +
+ reports/phase5/data/C2_evidence_table.json       | 2153 ++++++++++++++++++++++
+ reports/phase5/data/C3_reproduction.json         | 1483 +++++++++++++++
+ reports/phase5/data/C4_corr_crypto.csv           |   22 +
+ reports/phase5/data/C4_corr_us.csv               |   29 +
+ reports/phase5/data/C4_risk.json                 |  535 ++++++
+ reports/phase5/data/C5_cost_sensitivity.json     | 1642 +++++++++++++++++
+ reports/phase5/data/RUN_MANIFEST.json            |   80 +
+ reports/phase5/logs/P5_full_suite_pytest.log     |   31 +
+ reports/phase5/logs/P5_invariants_pytest.log     |   24 +
+ reports/phase5/logs/P5_render_reports.log        |   11 +
+ reports/phase5/logs/P5_run_strategy_review.log   |   87 +
+ scripts/phase5_render_reports.py                 |  186 ++
+ scripts/phase5_strategy_review.py                |  408 ++++
+ tests/test_phase5_review_invariants.py           |   67 +
+ 24 files changed, 8043 insertions(+)

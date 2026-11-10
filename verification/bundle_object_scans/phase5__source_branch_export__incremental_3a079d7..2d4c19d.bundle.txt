@@ -1,0 +1,36 @@
+== /workspace/phase3_6/github_upload/stage/b3/phase5/source_branch_export/incremental_3a079d7..2d4c19d.bundle
+sha256 8885994fe89d1daa4835cdd23f3de80921cf61b7fcda9b22f27618882a2cb095
+2d4c19d5dd8895a3173df8a23b713db695516e1f refs/heads/sprint/phase5-strategy-review
+index-pack(无 fix-thin) 失败：fatal: pack has 20 unresolved deltas —— 改用 --fix-thin 需基点对象，故以来源仓库 rev-list 对象清单作对照
+rev-list --objects base..tip 对象数: 71
+-- blob 路径（rev-list）:
+reports/phase5/P5_C1_DATA_QUALITY_ISSUES.md
+reports/phase5/P5_C2_EVIDENCE_TABLE.md
+reports/phase5/P5_C3_REPRODUCTION.md
+reports/phase5/P5_C4_RISK_REPORT.md
+reports/phase5/P5_C5_COST_SENSITIVITY.md
+reports/phase5/P5_C6_EVIDENCE_GRADES.md
+reports/phase5/P5_C7_PREREGISTERED_HYPOTHESES.md
+reports/phase5/P5_PHASE_REPORT.md
+reports/phase5/data/C1_data_quality.json
+reports/phase5/data/C2_evidence_table.csv
+reports/phase5/data/C2_evidence_table.json
+reports/phase5/data/C3_reproduction.json
+reports/phase5/data/C4_corr_crypto.csv
+reports/phase5/data/C4_corr_us.csv
+reports/phase5/data/C4_risk.json
+reports/phase5/data/C5_cost_sensitivity.json
+reports/phase5/data/RUN_MANIFEST.json
+reports/phase5/logs/P5_full_suite_pytest.log
+reports/phase5/logs/P5_invariants_pytest.log
+reports/phase5/logs/P5_render_reports.log
+reports/phase5/logs/P5_run_strategy_review.log
+scripts/phase5_render_reports.py
+scripts/phase5_strategy_review.py
+tests/test_phase5_review_invariants.py
+-- 敏感路径命中: 无
+4:51AM INF scanned ~353954 bytes (353.95 KB) in 22.8ms
+4:51AM INF no leaks found
+gitleaks rc=0
+-- 树对象中出现的条目名含 real_holdings（仅名称，不含内容）:
+040000 tree d2e8974b5a7cf4463b25935bf559776146da07ee	real_holdings

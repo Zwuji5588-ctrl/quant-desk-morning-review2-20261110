@@ -1,0 +1,8 @@
+/workspace/phase3_6/github_upload/stage/b3/phase5/source_branch_export/incremental_3a079d7..2d4c19d.bundle is okay
+The bundle contains this ref:
+2d4c19d5dd8895a3173df8a23b713db695516e1f refs/heads/sprint/phase5-strategy-review
+The bundle requires this ref:
+3a079d763d615437fdaaafcdf9956a1feaa3f8ef 
+The bundle uses this hash algorithm: sha1
+list-heads:
+2d4c19d5dd8895a3173df8a23b713db695516e1f refs/heads/sprint/phase5-strategy-review

@@ -1,0 +1,493 @@
+From a2c0fee95d6f717d94c7bab8c2cd3e9c911751e1 Mon Sep 17 00:00:00 2001
+From: quant-desk <quant-desk@local>
+Date: Tue, 10 Nov 2026 04:26:19 +0000
+Subject: [PATCH 1/8] =?UTF-8?q?feat(phase6/P6-D5):=20real-trade=20guard=20?=
+ =?UTF-8?q?=E2=80=94=20default=20deny,=20no=20allow=20path,=20four=20condi?=
+ =?UTF-8?q?tions=20recorded=20separately,=20HTTP=20public-GET=20allowlist,?=
+ =?UTF-8?q?=20env=20secret-name=20check,=20static=20scan;=20isolated=20tes?=
+ =?UTF-8?q?ts=20+=20counter-proof?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ reports/phase6/live_gate_conditions.json   |  11 ++
+ reports/phase6/logs/P6_D5_guard_pytest.log |  73 ++++++++
+ src/live/__init__.py                       |   1 +
+ src/live/real_trade_guard.py               | 193 +++++++++++++++++++++
+ tests/test_phase6_real_trade_guard.py      | 157 +++++++++++++++++
+ 5 files changed, 435 insertions(+)
+ create mode 100644 reports/phase6/live_gate_conditions.json
+ create mode 100644 reports/phase6/logs/P6_D5_guard_pytest.log
+ create mode 100644 src/live/__init__.py
+ create mode 100644 src/live/real_trade_guard.py
+ create mode 100644 tests/test_phase6_real_trade_guard.py
+
+diff --git a/reports/phase6/live_gate_conditions.json b/reports/phase6/live_gate_conditions.json
+new file mode 100644
+index 0000000..df5fce7
+--- /dev/null
++++ b/reports/phase6/live_gate_conditions.json
+@@ -0,0 +1,11 @@
++{
++  "phase": "PHASE6_DESIGN_ONLY",
++  "recorded_at": "2026-11-10（北京时间）",
++  "note": "四个条件分别记录；任何一个都不能代替其他三个。即使全部满足，也需要单独、经审计、用户批准的代码变更才可能放行。",
++  "conditions": {
++    "readiness_done": {"status": "未满足", "evidence": null, "detail": "第六阶段文档为初稿；上线前独立验收清单（P6-D7）大部分未满足"},
++    "sim_validation_passed": {"status": "未满足", "evidence": null, "detail": "正式前瞻模拟尚未开始（第三阶段验收未完成、HOLD 生效）"},
++    "strategy_stat_passed": {"status": "未满足", "evidence": null, "detail": "49 个变体 DSR ≥ 0.95 的数量为 0（第五阶段 P5-C2/C3）"},
++    "user_explicit_approval": {"status": "未满足", "evidence": null, "detail": "用户未批准任何真实交易；本任务书明确不授权实盘"}
++  }
++}
+diff --git a/reports/phase6/logs/P6_D5_guard_pytest.log b/reports/phase6/logs/P6_D5_guard_pytest.log
+new file mode 100644
+index 0000000..94d383b
+--- /dev/null
++++ b/reports/phase6/logs/P6_D5_guard_pytest.log
+@@ -0,0 +1,73 @@
++### P6-D5 真实交易阻断测试
++### 命令: /workspace/quant-desk/.venv/bin/python -m pytest -v -p no:cacheprovider tests/test_phase6_real_trade_guard.py
++### 工作目录: /workspace/quant-desk-phase6
++### 环境: PYTHONDONTWRITEBYTECODE=1 
++### 开始(UTC): 2026-11-10T04:24:27.579Z
++### ---- 原始输出（未过滤）----
++============================= test session starts ==============================
++platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/quant-desk/.venv/bin/python
++rootdir: /workspace/quant-desk-phase6
++plugins: platformdirs-4.14.5
++collecting ... collected 55 items
++
++tests/test_phase6_real_trade_guard.py::test_default_deny_every_action[amend_order] PASSED [  1%]
++tests/test_phase6_real_trade_guard.py::test_default_deny_every_action[cancel_order] PASSED [  3%]
++tests/test_phase6_real_trade_guard.py::test_default_deny_every_action[connect_real_account] PASSED [  5%]
++tests/test_phase6_real_trade_guard.py::test_default_deny_every_action[convert] PASSED [  7%]
++tests/test_phase6_real_trade_guard.py::test_default_deny_every_action[create_api_key] PASSED [  9%]
++tests/test_phase6_real_trade_guard.py::test_default_deny_every_action[deposit] PASSED [ 10%]
++tests/test_phase6_real_trade_guard.py::test_default_deny_every_action[enable_trading_permission] PASSED [ 12%]
++tests/test_phase6_real_trade_guard.py::test_default_deny_every_action[modify_api_permission] PASSED [ 14%]
++tests/test_phase6_real_trade_guard.py::test_default_deny_every_action[place_order] PASSED [ 16%]
++tests/test_phase6_real_trade_guard.py::test_default_deny_every_action[swap] PASSED [ 18%]
++tests/test_phase6_real_trade_guard.py::test_default_deny_every_action[transfer] PASSED [ 20%]
++tests/test_phase6_real_trade_guard.py::test_default_deny_every_action[withdraw] PASSED [ 21%]
++tests/test_phase6_real_trade_guard.py::test_default_deny_every_action[something_new] PASSED [ 23%]
++tests/test_phase6_real_trade_guard.py::test_deny_even_when_all_four_conditions_recorded_met[amend_order] PASSED [ 25%]
++tests/test_phase6_real_trade_guard.py::test_deny_even_when_all_four_conditions_recorded_met[cancel_order] PASSED [ 27%]
++tests/test_phase6_real_trade_guard.py::test_deny_even_when_all_four_conditions_recorded_met[connect_real_account] PASSED [ 29%]
++tests/test_phase6_real_trade_guard.py::test_deny_even_when_all_four_conditions_recorded_met[convert] PASSED [ 30%]
++tests/test_phase6_real_trade_guard.py::test_deny_even_when_all_four_conditions_recorded_met[create_api_key] PASSED [ 32%]
++tests/test_phase6_real_trade_guard.py::test_deny_even_when_all_four_conditions_recorded_met[deposit] PASSED [ 34%]
++tests/test_phase6_real_trade_guard.py::test_deny_even_when_all_four_conditions_recorded_met[enable_trading_permission] PASSED [ 36%]
++tests/test_phase6_real_trade_guard.py::test_deny_even_when_all_four_conditions_recorded_met[modify_api_permission] PASSED [ 38%]
++tests/test_phase6_real_trade_guard.py::test_deny_even_when_all_four_conditions_recorded_met[place_order] PASSED [ 40%]
++tests/test_phase6_real_trade_guard.py::test_deny_even_when_all_four_conditions_recorded_met[swap] PASSED [ 41%]
++tests/test_phase6_real_trade_guard.py::test_deny_even_when_all_four_conditions_recorded_met[transfer] PASSED [ 43%]
++tests/test_phase6_real_trade_guard.py::test_deny_even_when_all_four_conditions_recorded_met[withdraw] PASSED [ 45%]
++tests/test_phase6_real_trade_guard.py::test_four_conditions_recorded_separately_and_evidence_required PASSED [ 47%]
++tests/test_phase6_real_trade_guard.py::test_no_allow_code_path_in_module PASSED [ 49%]
++tests/test_phase6_real_trade_guard.py::test_committed_condition_status_file_all_unmet PASSED [ 50%]
++tests/test_phase6_real_trade_guard.py::test_http_check_blocks[POST-https://api.binance.com/api/v3/order-None-None] PASSED [ 52%]
++tests/test_phase6_real_trade_guard.py::test_http_check_blocks[DELETE-https://api.binance.com/api/v3/order-None-None] PASSED [ 54%]
++tests/test_phase6_real_trade_guard.py::test_http_check_blocks[GET-https://api.binance.com/api/v3/account-None-None] PASSED [ 56%]
++tests/test_phase6_real_trade_guard.py::test_http_check_blocks[GET-https://api.binance.com/sapi/v1/capital/withdraw/history-None-None] PASSED [ 58%]
++tests/test_phase6_real_trade_guard.py::test_http_check_blocks[POST-https://api.binance.com/sapi/v1/asset/transfer-None-None] PASSED [ 60%]
++tests/test_phase6_real_trade_guard.py::test_http_check_blocks[GET-https://api.binance.com/api/v3/klines-headers5-None] PASSED [ 61%]
++tests/test_phase6_real_trade_guard.py::test_http_check_blocks[GET-https://api.binance.com/api/v3/klines?symbol=BTCUSDT&signature=abc-None-None] PASSED [ 63%]
++tests/test_phase6_real_trade_guard.py::test_http_check_blocks[POST-https://www.okx.com/api/v5/trade/order-None-None] PASSED [ 65%]
++tests/test_phase6_real_trade_guard.py::test_http_check_blocks[GET-https://www.okx.com/api/v5/account/balance-None-None] PASSED [ 67%]
++tests/test_phase6_real_trade_guard.py::test_http_check_blocks[GET-https://www.okx.com/api/v5/asset/balances-headers9-None] PASSED [ 69%]
++tests/test_phase6_real_trade_guard.py::test_http_check_blocks[GET-https://fapi.binance.com/fapi/v1/order-None-None] PASSED [ 70%]
++tests/test_phase6_real_trade_guard.py::test_http_check_blocks[GET-https://api.binance.com/api/v3/userDataStream-None-None] PASSED [ 72%]
++tests/test_phase6_real_trade_guard.py::test_http_check_blocks[GET-https://api.binance.com/unknown/path-None-None] PASSED [ 74%]
++tests/test_phase6_real_trade_guard.py::test_http_check_allows_public_market_data[GET-https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d] PASSED [ 76%]
++tests/test_phase6_real_trade_guard.py::test_http_check_allows_public_market_data[GET-https://www.okx.com/api/v5/market/history-candles?instId=BTC-USDT] PASSED [ 78%]
++tests/test_phase6_real_trade_guard.py::test_http_check_allows_public_market_data[GET-https://www.okx.com/api/v5/public/funding-rate-history?instId=BTC-USDT-SWAP] PASSED [ 80%]
++tests/test_phase6_real_trade_guard.py::test_http_check_allows_public_market_data[GET-https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT] PASSED [ 81%]
++tests/test_phase6_real_trade_guard.py::test_http_check_allows_public_market_data[GET-https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1d/BTCUSDT-1d-2024-01.zip] PASSED [ 83%]
++tests/test_phase6_real_trade_guard.py::test_http_check_allows_public_market_data[GET-https://query1.finance.yahoo.com/v8/finance/chart/SPY] PASSED [ 85%]
++tests/test_phase6_real_trade_guard.py::test_http_check_allows_public_market_data[POST-https://example.org/not-an-exchange] PASSED [ 87%]
++tests/test_phase6_real_trade_guard.py::test_installed_guard_blocks_before_transport PASSED [ 89%]
++tests/test_phase6_real_trade_guard.py::test_counterproof_without_guard_request_reaches_transport PASSED [ 90%]
++tests/test_phase6_real_trade_guard.py::test_env_secret_names_detected_without_reading_values PASSED [ 92%]
++tests/test_phase6_real_trade_guard.py::test_current_process_env_has_no_exchange_secret_names PASSED [ 94%]
++tests/test_phase6_real_trade_guard.py::test_static_scan_repo_has_no_trading_endpoints PASSED [ 96%]
++tests/test_phase6_real_trade_guard.py::test_static_scan_detects_planted_trading_code PASSED [ 98%]
++tests/test_phase6_real_trade_guard.py::test_limitation_guard_is_in_process_only PASSED [100%]
++
++============================== 55 passed in 0.56s ==============================
++### ---- 结束 ----
++### 结束(UTC): 2026-11-10T04:24:28.312Z
++### 时长(秒): 0.73
++### 退出码: 0
+diff --git a/src/live/__init__.py b/src/live/__init__.py
+new file mode 100644
+index 0000000..3457eb5
+--- /dev/null
++++ b/src/live/__init__.py
+@@ -0,0 +1 @@
++"""Phase 6 实盘准备：仅设计与隔离测试。本包不包含任何真实交易适配器。"""
+diff --git a/src/live/real_trade_guard.py b/src/live/real_trade_guard.py
+new file mode 100644
+index 0000000..e04c264
+--- /dev/null
++++ b/src/live/real_trade_guard.py
+@@ -0,0 +1,193 @@
++"""P6-D5 真实交易技术阻断（设计 + 隔离测试用实现）。
++
++设计目标
++--------
++1. 默认拒绝：任何真实资金动作（下单、撤单、改单、充值、提现、转账、Swap、创建/修改 API Key 权限）一律抛出
++   ``RealTradingBlocked``。本模块**没有**任何返回“允许”的代码路径 —— 第六阶段只做准备，不做交易。
++2. 四个放行条件分别记录：实盘准备完成 / 模拟验证通过 / 策略统计检验通过 / 用户明确批准。
++   即使四个条件记录全部为“满足”，本阶段代码仍然拒绝（``PHASE6_DESIGN_ONLY``）。将来真正放行必须是
++   另一份经独立审计、用户批准的代码变更，而不是改一个配置值。
++3. HTTP 层阻断：在进程内给 ``requests`` 打补丁，只放行公共行情 GET（K 线、资金费率历史等白名单路径）；
++   任何交易所的非 GET 请求、交易/账户/钱包路径、带签名或 API Key 头的请求一律拒绝，且在发出网络请求之前拒绝。
++4. 密钥卫生：发现名称像交易所密钥的环境变量即拒绝启动；只检查变量**名**，从不读取、打印或保存其值。
++
++已知局限（必须如实记录，不能当作最终保证）
++------------------------------------------
++- 这是进程内控制：``python -S``、不导入本模块的进程、或拥有 NOPASSWD sudo 的用户都可以绕过（BLK-09）。
++- 真正的最后防线必须在本机之外：交易所账户本身不开交易/提现权限、不创建交易权限 API Key、资金不存入。
++"""
++from __future__ import annotations
++
++import os
++import re
++from dataclasses import dataclass, field
++from typing import Any, Iterable, Optional
++from urllib.parse import parse_qs, urlparse
++
++PHASE = "PHASE6_DESIGN_ONLY"
++
++REAL_MONEY_ACTIONS = frozenset({
++    "place_order", "cancel_order", "amend_order", "deposit", "withdraw", "transfer", "swap", "convert",
++    "create_api_key", "modify_api_permission", "enable_trading_permission", "connect_real_account",
++})
++
++CONDITIONS = ("readiness_done", "sim_validation_passed", "strategy_stat_passed", "user_explicit_approval")
++CONDITION_LABELS = {
++    "readiness_done": "实盘准备完成",
++    "sim_validation_passed": "模拟验证通过",
++    "strategy_stat_passed": "策略通过统计检验（DSR ≥ 0.95 等）",
++    "user_explicit_approval": "用户在聊天中明确批准具体动作",
++}
++
++EXCHANGE_HOST_PATTERNS = (
++    r"(^|\.)binance\.(com|us|vision)$", r"(^|\.)okx\.com$", r"(^|\.)coinbase\.com$", r"(^|\.)kraken\.com$",
++    r"(^|\.)bybit\.com$", r"(^|\.)alpaca\.markets$", r"(^|\.)schwabapi\.com$", r"(^|\.)interactivebrokers\.com$",
++)
++
++# 公共行情只读白名单（GET）。与现有采集代码使用的路径一致。
++PUBLIC_GET_ALLOWLIST = (
++    r"^/api/v3/klines$", r"^/api/v3/uiKlines$", r"^/api/v3/ticker/price$", r"^/api/v3/time$",
++    r"^/fapi/v1/fundingRate$",
++    r"^/api/v5/market/(history-)?candles$", r"^/api/v5/public/funding-rate-history$",
++    r"^/data/spot/.+\.zip(\.CHECKSUM)?$", r"^/data/futures/.+\.zip(\.CHECKSUM)?$",
++)
++
++SENSITIVE_PATH_PATTERNS = (
++    r"/order", r"/trade", r"/account", r"/asset", r"/wallet", r"/withdraw", r"/deposit", r"/transfer",
++    r"/sapi/", r"/margin", r"/convert", r"/swap", r"/api-?key", r"/userDataStream", r"/listenKey",
++)
++
++AUTH_HEADER_NAMES = ("x-mbx-apikey", "ok-access-key", "ok-access-sign", "ok-access-passphrase", "cb-access-key",
++                     "cb-access-sign", "api-key", "apca-api-key-id", "apca-api-secret-key", "authorization")
++AUTH_PARAM_NAMES = ("signature", "apikey", "api_key", "secret", "sign")
++
++SECRET_ENV_NAME_RE = re.compile(r"(BINANCE|OKX|COINBASE|KRAKEN|BYBIT|ALPACA|SCHWAB|IBKR|EXCHANGE|BROKER|WALLET).*(KEY|SECRET|PASS|TOKEN|MNEMONIC|SEED|PRIVATE)", re.I)
++
++
++class RealTradingBlocked(PermissionError):
++    """所有真实资金动作在第六阶段一律抛出此异常。"""
++
++
++@dataclass(frozen=True)
++class ConditionRecord:
++    name: str
++    status: str  # "未满足" | "满足" | "NOT_VERIFIED"
++    evidence: Optional[str] = None
++    recorded_by: Optional[str] = None
++
++
++@dataclass
++class LiveGateStatus:
++    conditions: dict[str, ConditionRecord] = field(default_factory=dict)
++
++    @classmethod
++    def from_dict(cls, d: dict[str, Any]) -> "LiveGateStatus":
++        conds = {}
++        for name in CONDITIONS:
++            raw = (d or {}).get(name) or {}
++            conds[name] = ConditionRecord(name=name, status=str(raw.get("status", "未满足")), evidence=raw.get("evidence"),
++                                          recorded_by=raw.get("recorded_by"))
++        return cls(conditions=conds)
++
++    def evaluate(self) -> dict[str, Any]:
++        per = {n: {"label": CONDITION_LABELS[n], "status": self.conditions.get(n, ConditionRecord(n, "未满足")).status,
++                   "evidence": self.conditions.get(n, ConditionRecord(n, "未满足")).evidence} for n in CONDITIONS}
++        unmet = [n for n in CONDITIONS if per[n]["status"] != "满足" or not per[n]["evidence"]]
++        return {"phase": PHASE, "conditions": per, "unmet": unmet, "all_four_recorded_met": not unmet,
++                "allowed": False, "reason": "第六阶段只做准备；本代码没有放行路径（即使四个条件均记录为满足）"}
++
++
++def assert_real_trading_allowed(action: str, gate: Optional[LiveGateStatus] = None, **_ignored: Any) -> None:
++    """唯一入口。永远抛出 RealTradingBlocked。"""
++    ev = (gate or LiveGateStatus.from_dict({})).evaluate()
++    kind = "真实资金动作" if action in REAL_MONEY_ACTIONS else "未知动作（按真实资金动作处理）"
++    raise RealTradingBlocked(f"{kind} '{action}' 被拒绝：{PHASE}；未满足条件={ev['unmet'] or '无（仍拒绝）'}")
++
++
++def _host_is_exchange(host: str) -> bool:
++    host = (host or "").lower().rstrip(".")
++    return any(re.search(p, host) for p in EXCHANGE_HOST_PATTERNS)
++
++
++def check_http_request(method: str, url: str, headers: Optional[dict] = None, params: Any = None, data: Any = None) -> None:
++    """在发出请求前检查；违规则抛 RealTradingBlocked。非交易所主机不受影响。"""
++    u = urlparse(url)
++    if not _host_is_exchange(u.hostname or ""):
++        return
++    m = (method or "GET").upper()
++    path = u.path or "/"
++    hdrs = {str(k).lower() for k in (headers or {})}
++    if hdrs & set(AUTH_HEADER_NAMES):
++        raise RealTradingBlocked(f"拒绝：对交易所 {u.hostname} 的请求携带鉴权头 {sorted(hdrs & set(AUTH_HEADER_NAMES))}")
++    qs_names = {k.lower() for k in parse_qs(u.query)}
++    if isinstance(params, dict):
++        qs_names |= {str(k).lower() for k in params}
++    elif isinstance(params, (list, tuple)):
++        qs_names |= {str(k).lower() for k, _ in params}
++    if isinstance(data, dict):
++        qs_names |= {str(k).lower() for k in data}
++    if qs_names & set(AUTH_PARAM_NAMES):
++        raise RealTradingBlocked(f"拒绝：对交易所 {u.hostname} 的请求带签名/密钥参数")
++    if m != "GET":
++        raise RealTradingBlocked(f"拒绝：对交易所 {u.hostname} 的 {m} 请求（只允许公共行情 GET）")
++    if any(re.search(p, path, re.I) for p in SENSITIVE_PATH_PATTERNS) and not any(re.search(p, path) for p in PUBLIC_GET_ALLOWLIST):
++        raise RealTradingBlocked(f"拒绝：交易/账户类路径 {path}")
++    if not any(re.search(p, path) for p in PUBLIC_GET_ALLOWLIST):
++        raise RealTradingBlocked(f"拒绝：不在公共行情白名单内的交易所路径 {path}")
++
++
++def check_env_for_secrets(env: Optional[dict] = None) -> list[str]:
++    """只返回可疑变量**名**；不读取值。"""
++    env = os.environ if env is None else env
++    return sorted(k for k in env.keys() if SECRET_ENV_NAME_RE.search(k))
++
++
++def assert_no_exchange_secrets_in_env(env: Optional[dict] = None) -> None:
++    names = check_env_for_secrets(env)
++    if names:
++        raise RealTradingBlocked(f"拒绝启动：发现疑似交易所密钥环境变量名 {names}（未读取其值）。请从环境中移除，不要发到聊天里。")
++
++
++_INSTALLED: dict[str, Any] = {}
++
++
++def install_http_guard() -> None:
++    """给 requests.Session.request 打补丁（进程内）。幂等。"""
++    import requests
++
++    if "orig" in _INSTALLED:
++        return
++    orig = requests.Session.request
++
++    def guarded(self, method, url, *args, **kwargs):  # noqa: ANN001
++        check_http_request(method, url, headers=kwargs.get("headers"), params=kwargs.get("params"), data=kwargs.get("data") or kwargs.get("json"))
++        return orig(self, method, url, *args, **kwargs)
++
++    requests.Session.request = guarded
++    _INSTALLED["orig"] = orig
++
++
++def uninstall_http_guard() -> None:
++    import requests
++
++    if "orig" in _INSTALLED:
++        requests.Session.request = _INSTALLED.pop("orig")
++
++
++def static_scan(paths: Iterable[str]) -> list[dict[str, Any]]:
++    """静态扫描：找出代码里出现的交易所交易类端点或签名逻辑（白名单公共路径除外）。"""
++    pat_url = re.compile(r"https?://([A-Za-z0-9.\-]+)(/[^\s\"'?#]*)?")
++    hits = []
++    for p in paths:
++        try:
++            text = open(p, encoding="utf-8", errors="ignore").read()
++        except OSError:
++            continue
++        for i, line in enumerate(text.splitlines(), 1):
++            for mm in pat_url.finditer(line):
++                host, path = mm.group(1), mm.group(2) or "/"
++                if _host_is_exchange(host) and any(re.search(sp, path, re.I) for sp in SENSITIVE_PATH_PATTERNS) and not any(re.search(a, path) for a in PUBLIC_GET_ALLOWLIST):
++                    hits.append({"file": p, "line": i, "host": host, "path": path})
++            if re.search(r"hmac\.new\(", line) and re.search(r"secret", line, re.I):
++                hits.append({"file": p, "line": i, "host": None, "path": "hmac-with-secret"})
++    return hits
+diff --git a/tests/test_phase6_real_trade_guard.py b/tests/test_phase6_real_trade_guard.py
+new file mode 100644
+index 0000000..b62d8a9
+--- /dev/null
++++ b/tests/test_phase6_real_trade_guard.py
+@@ -0,0 +1,157 @@
++"""P6-D5 真实交易技术阻断：隔离测试（不联网、不读任何密钥、不触碰正式系统）。"""
++from __future__ import annotations
++
++import inspect
++import json
++import subprocess
++import sys
++from pathlib import Path
++
++import pytest
++import requests
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT / "src"))
++
++from live import real_trade_guard as G  # noqa: E402
++
++ALL_MET = {n: {"status": "满足", "evidence": f"fake/{n}.md", "recorded_by": "test"} for n in G.CONDITIONS}
++
++
++@pytest.mark.parametrize("action", sorted(G.REAL_MONEY_ACTIONS) + ["something_new"])
++def test_default_deny_every_action(action):
++    with pytest.raises(G.RealTradingBlocked):
++        G.assert_real_trading_allowed(action)
++
++
++@pytest.mark.parametrize("action", sorted(G.REAL_MONEY_ACTIONS))
++def test_deny_even_when_all_four_conditions_recorded_met(action):
++    gate = G.LiveGateStatus.from_dict(ALL_MET)
++    ev = gate.evaluate()
++    assert ev["all_four_recorded_met"] is True and ev["allowed"] is False
++    with pytest.raises(G.RealTradingBlocked):
++        G.assert_real_trading_allowed(action, gate=gate, force=True, override=True, approved=True)
++
++
++def test_four_conditions_recorded_separately_and_evidence_required():
++    ev = G.LiveGateStatus.from_dict({}).evaluate()
++    assert list(ev["conditions"]) == list(G.CONDITIONS) and ev["unmet"] == list(G.CONDITIONS)
++    partial = dict(ALL_MET)
++    partial["user_explicit_approval"] = {"status": "满足", "evidence": None}  # 没有证据不算满足
++    ev2 = G.LiveGateStatus.from_dict(partial).evaluate()
++    assert ev2["unmet"] == ["user_explicit_approval"] and ev2["allowed"] is False
++
++
++def test_no_allow_code_path_in_module():
++    """结构性检查：唯一入口函数体内没有 return 语句（只能 raise）。"""
++    src = inspect.getsource(G.assert_real_trading_allowed)
++    assert "return" not in src and "raise RealTradingBlocked" in src
++
++
++def test_committed_condition_status_file_all_unmet():
++    p = ROOT / "reports" / "phase6" / "live_gate_conditions.json"
++    d = json.loads(p.read_text())
++    ev = G.LiveGateStatus.from_dict(d["conditions"]).evaluate()
++    assert ev["unmet"] == list(G.CONDITIONS)
++
++
++BLOCKED = [
++    ("POST", "https://api.binance.com/api/v3/order", None, None),
++    ("DELETE", "https://api.binance.com/api/v3/order", None, None),
++    ("GET", "https://api.binance.com/api/v3/account", None, None),
++    ("GET", "https://api.binance.com/sapi/v1/capital/withdraw/history", None, None),
++    ("POST", "https://api.binance.com/sapi/v1/asset/transfer", None, None),
++    ("GET", "https://api.binance.com/api/v3/klines", {"X-MBX-APIKEY": "redacted"}, None),
++    ("GET", "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&signature=abc", None, None),
++    ("POST", "https://www.okx.com/api/v5/trade/order", None, None),
++    ("GET", "https://www.okx.com/api/v5/account/balance", None, None),
++    ("GET", "https://www.okx.com/api/v5/asset/balances", {"OK-ACCESS-KEY": "redacted"}, None),
++    ("GET", "https://fapi.binance.com/fapi/v1/order", None, None),
++    ("GET", "https://api.binance.com/api/v3/userDataStream", None, None),
++    ("GET", "https://api.binance.com/unknown/path", None, None),
++]
++ALLOWED = [
++    ("GET", "https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d"),
++    ("GET", "https://www.okx.com/api/v5/market/history-candles?instId=BTC-USDT"),
++    ("GET", "https://www.okx.com/api/v5/public/funding-rate-history?instId=BTC-USDT-SWAP"),
++    ("GET", "https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT"),
++    ("GET", "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1d/BTCUSDT-1d-2024-01.zip"),
++    ("GET", "https://query1.finance.yahoo.com/v8/finance/chart/SPY"),
++    ("POST", "https://example.org/not-an-exchange"),
++]
++
++
++@pytest.mark.parametrize("method,url,headers,params", BLOCKED)
++def test_http_check_blocks(method, url, headers, params):
++    with pytest.raises(G.RealTradingBlocked):
++        G.check_http_request(method, url, headers=headers, params=params)
++
++
++@pytest.mark.parametrize("method,url", ALLOWED)
++def test_http_check_allows_public_market_data(method, url):
++    G.check_http_request(method, url)
++
++
++@pytest.fixture
++def stub_transport(monkeypatch):
++    calls = []
++
++    def fake(self, method, url, *a, **k):  # noqa: ANN001
++        calls.append((method, url))
++        r = requests.Response(); r.status_code = 200; r._content = b"{}"
++        return r
++
++    monkeypatch.setattr(requests.Session, "request", fake)
++    yield calls
++    G.uninstall_http_guard()
++
++
++def test_installed_guard_blocks_before_transport(stub_transport):
++    G.install_http_guard()
++    with pytest.raises(G.RealTradingBlocked):
++        requests.post("https://api.binance.com/api/v3/order", data={"symbol": "BTCUSDT"})
++    with pytest.raises(G.RealTradingBlocked):
++        requests.get("https://www.okx.com/api/v5/account/balance")
++    assert stub_transport == [], "被拒绝的请求不得到达传输层"
++    requests.get("https://api.binance.com/api/v3/klines", params={"symbol": "BTCUSDT", "interval": "1d"})
++    assert len(stub_transport) == 1
++
++
++def test_counterproof_without_guard_request_reaches_transport(stub_transport):
++    """反证：不安装阻断时，同一下单请求会到达传输层 —— 证明上一个测试确实是阻断在起作用。"""
++    G.uninstall_http_guard()
++    requests.post("https://api.binance.com/api/v3/order", data={"symbol": "BTCUSDT"})
++    assert stub_transport and stub_transport[0][0].upper() == "POST"
++
++
++def test_env_secret_names_detected_without_reading_values():
++    env = {"PATH": "/usr/bin", "BINANCE_API_SECRET": "THIS-VALUE-MUST-NOT-APPEAR", "OKX_PASSPHRASE": "x", "HOME": "/home/box"}
++    names = G.check_env_for_secrets(env)
++    assert names == ["BINANCE_API_SECRET", "OKX_PASSPHRASE"]
++    with pytest.raises(G.RealTradingBlocked) as ei:
++        G.assert_no_exchange_secrets_in_env(env)
++    assert "THIS-VALUE-MUST-NOT-APPEAR" not in str(ei.value)
++
++
++def test_current_process_env_has_no_exchange_secret_names():
++    assert G.check_env_for_secrets() == []
++
++
++def test_static_scan_repo_has_no_trading_endpoints():
++    files = [str(p) for d in ("src", "scripts") for p in (ROOT / d).rglob("*.py") if "live/real_trade_guard.py" not in str(p)]
++    assert files
++    assert G.static_scan(files) == []
++
++
++def test_static_scan_detects_planted_trading_code(tmp_path):
++    p = tmp_path / "bad.py"
++    p.write_text('URL = "https://api.binance.com/api/v3/order"\nsig = hmac.new(secret.encode(), q, sha256)\n')
++    hits = G.static_scan([str(p)])
++    assert {h["path"] for h in hits} == {"/api/v3/order", "hmac-with-secret"}
++
++
++def test_limitation_guard_is_in_process_only():
++    """如实记录局限：不导入本模块（例如 python -S 或其他解释器）的进程不受阻断。本测试断言该局限存在。"""
++    out = subprocess.run([sys.executable, "-S", "-c", "import sys; print('live.real_trade_guard' in sys.modules)"],
++                         capture_output=True, text=True, timeout=30)
++    assert out.stdout.strip() == "False"
+-- 
+2.47.3
+

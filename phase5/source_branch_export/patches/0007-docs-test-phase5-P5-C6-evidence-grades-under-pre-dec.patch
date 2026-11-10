@@ -1,0 +1,205 @@
+From 6a4653d6ab018349c31b7d0a452fb20c0d340c1f Mon Sep 17 00:00:00 2001
+From: quant-desk <quant-desk@local>
+Date: Tue, 10 Nov 2026 04:22:18 +0000
+Subject: [PATCH 7/9] docs+test(phase5/P5-C6): evidence grades under
+ pre-declared rules (DSR 0.95 unchanged, no pass) + invariant tests
+
+---
+ reports/phase5/P5_C6_EVIDENCE_GRADES.md      | 78 ++++++++++++++++++++
+ reports/phase5/logs/P5_invariants_pytest.log | 24 ++++++
+ tests/test_phase5_review_invariants.py       | 67 +++++++++++++++++
+ 3 files changed, 169 insertions(+)
+ create mode 100644 reports/phase5/P5_C6_EVIDENCE_GRADES.md
+ create mode 100644 reports/phase5/logs/P5_invariants_pytest.log
+ create mode 100644 tests/test_phase5_review_invariants.py
+
+diff --git a/reports/phase5/P5_C6_EVIDENCE_GRADES.md b/reports/phase5/P5_C6_EVIDENCE_GRADES.md
+new file mode 100644
+index 0000000..e9df306
+--- /dev/null
++++ b/reports/phase5/P5_C6_EVIDENCE_GRADES.md
+@@ -0,0 +1,78 @@
++# P5-C6 每个策略的证据等级与未解决问题
++
++- 工作包：P5-C6　分支：`sprint/phase5-strategy-review`
++- 数据来源：`reports/phase5/data/C2_evidence_table.json`（SHA256 `eef22c58f91935f0…`）
++
++## 1. 分级规则（事先写入脚本 `GRADE_RULES`，阈值全部沿用第二阶段 `verdict_from` 的既有阈值，没有新调）
++
++- **未通过**：既有 verdict=淘汰；或 OOS 总收益 ≤ 0；或 combined_cost 压力收益 ≤ 0
++- **证据不足**：非未通过，且（OOS 完整往返 < 8 或 top1 盈利占比 > 0.6）
++- **研究中**：非以上两类，且存在 delay_2bar 收益 ≤ 0 或 gap_adverse 收益 ≤ -0.05 的稳健性警示
++- **可继续观察**：非以上三类（唯一未过项是 DSR < 0.95）。仍然不是“通过”。
++- **通过**：DSR ≥ 0.95 且通过全部门槛且有可靠前瞻证据 —— 本次没有任何变体可能进入此类（无前瞻证据）
++
++说明：任务书要求的四类状态为“研究中、证据不足、未通过、可继续观察”。“可继续观察”只表示除 DSR 外没有触发其他警示，**仍未通过**；DSR 全部 < 0.95，且没有任何前瞻证据，因此**没有任何变体可以推荐给第六阶段**。
++
++## 2. 分级结果
++
++| 等级 | 数量 |
++|---|---|
++| 通过 | 0 |
++| 可继续观察 | 19 |
++| 研究中 | 4 |
++| 证据不足 | 11 |
++| 未通过 | 15 |
++
++## 3. 逐个变体
++
++| 市场 | 变体@标的 | 等级 | 触发原因 | DSR | 跑输买入持有 | 未解决问题 |
++|---|---|---|---|---|---|---|
++| us | us_trend_sma_20_50@SPY | 证据不足 | round_trips=5<8；top1_pnl_share=0.64>0.6 | 0.607 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有 |
++| us | us_trend_sma_20_50@QQQ | 证据不足 | round_trips=6<8；top1_pnl_share=0.65>0.6 | 0.396 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有 |
++| us | us_trend_sma_20_50@MSFT | 未通过 | oos_total_return<=0；combined_cost_ret<=0 | 0.124 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有；盈亏平衡成本倍数 0.00 < 2 |
++| us | us_trend_sma_20_50@NVDA | 可继续观察 | dsr=0.375<0.95 | 0.375 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有 |
++| us | us_trend_sma_50_200@SPY | 证据不足 | round_trips=1<8；top1_pnl_share=1.00>0.6 | 0.510 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有 |
++| us | us_trend_sma_50_200@QQQ | 证据不足 | round_trips=1<8；top1_pnl_share=1.00>0.6 | 0.463 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有 |
++| us | us_trend_sma_50_200@MSFT | 未通过 | phase2_verdict=淘汰；oos_total_return<=0；combined_cost_ret<=0 | 0.090 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有；盈亏平衡成本倍数 0.00 < 2 |
++| us | us_trend_sma_50_200@NVDA | 证据不足 | round_trips=1<8；top1_pnl_share=1.00>0.6 | 0.501 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有 |
++| us | us_mr_z_20_1.5@SPY | 可继续观察 | dsr=0.432<0.95 | 0.432 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有 |
++| us | us_mr_z_20_1.5@QQQ | 可继续观察 | dsr=0.417<0.95 | 0.417 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有 |
++| us | us_mr_z_20_1.5@MSFT | 研究中 | delay_2bar_ret<=0 | 0.267 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有 |
++| us | us_mr_z_20_1.5@NVDA | 可继续观察 | dsr=0.706<0.95 | 0.706 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有 |
++| us | us_mr_z_20_2.0@SPY | 可继续观察 | dsr=0.475<0.95 | 0.475 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有 |
++| us | us_mr_z_20_2.0@QQQ | 未通过 | combined_cost_ret<=0 | 0.162 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有 |
++| us | us_mr_z_20_2.0@MSFT | 研究中 | delay_2bar_ret<=0 | 0.260 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有 |
++| us | us_mr_z_20_2.0@NVDA | 可继续观察 | dsr=0.713<0.95 | 0.713 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有 |
++| us | us_volspike_2x_hold5@SPY | 未通过 | phase2_verdict=淘汰；oos_total_return<=0；combined_cost_ret<=0 | 0.065 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有；盈亏平衡成本倍数 0.00 < 2 |
++| us | us_volspike_2x_hold5@QQQ | 未通过 | phase2_verdict=淘汰 | 0.147 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有 |
++| us | us_volspike_2x_hold5@MSFT | 可继续观察 | dsr=0.182<0.95 | 0.182 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有 |
++| us | us_volspike_2x_hold5@NVDA | 证据不足 | round_trips=4<8 | 0.267 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有 |
++| us | us_volspike_2.5x_hold3@SPY | 证据不足 | round_trips=1<8；top1_pnl_share=1.00>0.6 | 0.289 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有 |
++| us | us_volspike_2.5x_hold3@QQQ | 证据不足 | round_trips=1<8；top1_pnl_share=1.00>0.6 | 0.147 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有 |
++| us | us_volspike_2.5x_hold3@MSFT | 证据不足 | round_trips=5<8；top1_pnl_share=0.74>0.6 | 0.665 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有 |
++| us | us_volspike_2.5x_hold3@NVDA | 未通过 | phase2_verdict=淘汰；oos_total_return<=0；combined_cost_ret<=0 | 0.123 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有；盈亏平衡成本倍数 0.00 < 2 |
++| us | us_volregime_calm_sma2050@SPY | 可继续观察 | dsr=0.315<0.95 | 0.315 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有 |
++| us | us_volregime_calm_sma2050@QQQ | 可继续观察 | dsr=0.478<0.95 | 0.478 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有 |
++| us | us_volregime_calm_sma2050@MSFT | 可继续观察 | dsr=0.433<0.95 | 0.433 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有 |
++| us | us_volregime_calm_sma2050@NVDA | 可继续观察 | dsr=0.632<0.95 | 0.632 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有 |
++| crypto | crypto_trend_sma_20_50@BTC | 可继续观察 | dsr=0.280<0.95 | 0.280 | 否 | DSR<0.95（门槛不变）；无前瞻证据；所在市场 PBO>0.5 |
++| crypto | crypto_trend_sma_20_50@ETH | 可继续观察 | dsr=0.296<0.95 | 0.296 | 否 | DSR<0.95（门槛不变）；无前瞻证据；所在市场 PBO>0.5 |
++| crypto | crypto_trend_sma_20_50@BNB | 可继续观察 | dsr=0.303<0.95 | 0.303 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有；所在市场 PBO>0.5 |
++| crypto | crypto_trend_sma_50_200@BTC | 未通过 | phase2_verdict=淘汰；oos_total_return<=0；combined_cost_ret<=0 | 0.108 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有；盈亏平衡成本倍数 0.00 < 2；所在市场 PBO>0.5 |
++| crypto | crypto_trend_sma_50_200@ETH | 未通过 | phase2_verdict=淘汰；oos_total_return<=0；combined_cost_ret<=0 | 0.032 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有；盈亏平衡成本倍数 0.00 < 2；所在市场 PBO>0.5 |
++| crypto | crypto_trend_sma_50_200@BNB | 证据不足 | round_trips=3<8；top1_pnl_share=0.84>0.6 | 0.327 | 否 | DSR<0.95（门槛不变）；无前瞻证据；所在市场 PBO>0.5 |
++| crypto | crypto_mr_z_20_1.5@BTC | 研究中 | delay_2bar_ret<=0 | 0.222 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有；所在市场 PBO>0.5 |
++| crypto | crypto_mr_z_20_1.5@ETH | 未通过 | phase2_verdict=淘汰；oos_total_return<=0；combined_cost_ret<=0 | 0.078 | 否 | DSR<0.95（门槛不变）；无前瞻证据；盈亏平衡成本倍数 0.00 < 2；所在市场 PBO>0.5 |
++| crypto | crypto_mr_z_20_1.5@BNB | 未通过 | phase2_verdict=淘汰；oos_total_return<=0；combined_cost_ret<=0 | 0.131 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有；盈亏平衡成本倍数 0.00 < 2；所在市场 PBO>0.5 |
++| crypto | crypto_mr_z_20_2.0@BTC | 研究中 | delay_2bar_ret<=0 | 0.245 | 否 | DSR<0.95（门槛不变）；无前瞻证据；所在市场 PBO>0.5 |
++| crypto | crypto_mr_z_20_2.0@ETH | 未通过 | phase2_verdict=淘汰；oos_total_return<=0；combined_cost_ret<=0 | 0.044 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有；盈亏平衡成本倍数 0.00 < 2；所在市场 PBO>0.5 |
++| crypto | crypto_mr_z_20_2.0@BNB | 可继续观察 | dsr=0.258<0.95 | 0.258 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有；所在市场 PBO>0.5 |
++| crypto | crypto_volspike_2x_hold5@BTC | 可继续观察 | dsr=0.201<0.95 | 0.201 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有；所在市场 PBO>0.5 |
++| crypto | crypto_volspike_2x_hold5@ETH | 可继续观察 | dsr=0.400<0.95 | 0.400 | 否 | DSR<0.95（门槛不变）；无前瞻证据；所在市场 PBO>0.5 |
++| crypto | crypto_volspike_2x_hold5@BNB | 未通过 | combined_cost_ret<=0 | 0.182 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有；盈亏平衡成本倍数 1.76 < 2；所在市场 PBO>0.5 |
++| crypto | crypto_volspike_3x_hold3@BTC | 证据不足 | round_trips=5<8 | 0.167 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有；所在市场 PBO>0.5 |
++| crypto | crypto_volspike_3x_hold3@ETH | 未通过 | phase2_verdict=淘汰；combined_cost_ret<=0 | 0.139 | 否 | DSR<0.95（门槛不变）；无前瞻证据；盈亏平衡成本倍数 1.46 < 2；所在市场 PBO>0.5 |
++| crypto | crypto_volspike_3x_hold3@BNB | 未通过 | phase2_verdict=淘汰；oos_total_return<=0；combined_cost_ret<=0 | 0.000 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有；盈亏平衡成本倍数 0.00 < 2；所在市场 PBO>0.5 |
++| crypto | crypto_volregime_calm_sma2050@BTC | 可继续观察 | dsr=0.218<0.95 | 0.218 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有；所在市场 PBO>0.5 |
++| crypto | crypto_volregime_calm_sma2050@ETH | 未通过 | combined_cost_ret<=0 | 0.168 | 否 | DSR<0.95（门槛不变）；无前瞻证据；盈亏平衡成本倍数 1.02 < 2；所在市场 PBO>0.5 |
++| crypto | crypto_volregime_calm_sma2050@BNB | 可继续观察 | dsr=0.264<0.95 | 0.264 | 是 | DSR<0.95（门槛不变）；无前瞻证据；OOS 跑输买入持有；所在市场 PBO>0.5 |
+diff --git a/reports/phase5/logs/P5_invariants_pytest.log b/reports/phase5/logs/P5_invariants_pytest.log
+new file mode 100644
+index 0000000..c846168
+--- /dev/null
++++ b/reports/phase5/logs/P5_invariants_pytest.log
+@@ -0,0 +1,24 @@
++### P5 产物不变量测试
++### 命令: /workspace/quant-desk/.venv/bin/python -m pytest -v -p no:cacheprovider tests/test_phase5_review_invariants.py
++### 工作目录: /workspace/quant-desk-phase5
++### 环境: PYTHONDONTWRITEBYTECODE=1 
++### 开始(UTC): 2026-11-10T04:22:06.870Z
++### ---- 原始输出（未过滤）----
++============================= test session starts ==============================
++platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/quant-desk/.venv/bin/python
++rootdir: /workspace/quant-desk-phase5
++plugins: platformdirs-4.14.5
++collecting ... collected 6 items
++
++tests/test_phase5_review_invariants.py::test_dsr_gate_unchanged PASSED   [ 16%]
++tests/test_phase5_review_invariants.py::test_all_49_rows_present_and_match_source PASSED [ 33%]
++tests/test_phase5_review_invariants.py::test_no_pass_and_grades_recomputable PASSED [ 50%]
++tests/test_phase5_review_invariants.py::test_grade_rule_counterexamples PASSED [ 66%]
++tests/test_phase5_review_invariants.py::test_reproduction_summary_recorded PASSED [ 83%]
++tests/test_phase5_review_invariants.py::test_risk_report_has_no_post_hoc_subset PASSED [100%]
++
++============================== 6 passed in 0.25s ===============================
++### ---- 结束 ----
++### 结束(UTC): 2026-11-10T04:22:07.341Z
++### 时长(秒): 0.47
++### 退出码: 0
+diff --git a/tests/test_phase5_review_invariants.py b/tests/test_phase5_review_invariants.py
+new file mode 100644
+index 0000000..455ce83
+--- /dev/null
++++ b/tests/test_phase5_review_invariants.py
+@@ -0,0 +1,67 @@
++"""Phase 5 产物不变量：49 行不删不挑、DSR 门槛 0.95 不变、无“通过”、分级可由规则重算、证据表来自原报告。"""
++from __future__ import annotations
++
++import hashlib
++import json
++import sys
++from pathlib import Path
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT / "scripts"))
++import phase5_strategy_review as P  # noqa: E402
++
++D = ROOT / "reports" / "phase5" / "data"
++
++
++def _ev():
++    return json.loads((D / "C2_evidence_table.json").read_text())
++
++
++def test_dsr_gate_unchanged():
++    assert P.DSR_GATE == 0.95 and _ev()["dsr_gate"] == 0.95
++
++
++def test_all_49_rows_present_and_match_source():
++    ev = _ev()
++    src = json.loads((ROOT / "reports" / "phase2" / "credibility_report.json").read_text())
++    assert hashlib.sha256((ROOT / "reports" / "phase2" / "credibility_report.json").read_bytes()).hexdigest() == ev["source_sha256"]
++    a = {(r["market"], r["variant"], r["symbol"]) for r in ev["rows"]}
++    b = {(r["market"], r["id"], r["symbol"]) for r in src["results"]}
++    assert len(ev["rows"]) == 49 and a == b
++    s = {(r["market"], r["id"], r["symbol"]): r for r in src["results"]}
++    for r in ev["rows"]:
++        o = s[(r["market"], r["variant"], r["symbol"])]
++        assert abs(r["dsr"] - o["dsr"]["dsr"]) < 1e-12
++        assert abs(r["oos_total_return"] - o["oos_total_return"]) < 1e-12
++        assert r["lags_buy_hold"] == (o["oos_total_return"] < o["bh_oos"])
++
++
++def test_no_pass_and_grades_recomputable():
++    for r in _ev()["rows"]:
++        assert r["grade"] != "通过"
++        g, why = P.grade(r)
++        assert (g, why) == (r["grade"], r["grade_reasons"])
++        if r["dsr"] < 0.95:
++            assert r["grade"] in ("可继续观察", "研究中", "证据不足", "未通过")
++
++
++def test_grade_rule_counterexamples():
++    base = {"verdict_phase2": "待验证", "oos_total_return": 0.1, "combined_cost_ret": 0.05, "round_trips": 20, "top1_pnl_share": 0.2,
++            "delay_2bar_ret": 0.01, "gap_adverse_ret": 0.0, "dsr": 0.99}
++    assert P.grade(base)[0] == "可继续观察"  # 即使 DSR≥0.95，也不会自动“通过”（无前瞻证据）
++    assert P.grade({**base, "combined_cost_ret": 0.0})[0] == "未通过"
++    assert P.grade({**base, "verdict_phase2": "淘汰"})[0] == "未通过"
++    assert P.grade({**base, "round_trips": 7})[0] == "证据不足"
++    assert P.grade({**base, "delay_2bar_ret": 0.0})[0] == "研究中"
++
++
++def test_reproduction_summary_recorded():
++    c3 = json.loads((D / "C3_reproduction.json").read_text())
++    assert len(c3["rows"]) == 49
++    assert c3["summary"]["repro_dsr_ge_0.95"] == sum((r["repro_dsr"] or 0) >= 0.95 for r in c3["rows"])
++
++
++def test_risk_report_has_no_post_hoc_subset():
++    c4 = json.loads((D / "C4_risk.json").read_text())
++    for m in c4["markets"].values():
++        assert not any("grade" in k for k in m), "组合分析不得按事后分级挑子组合"
+-- 
+2.47.3
+

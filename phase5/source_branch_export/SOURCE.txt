@@ -1,0 +1,4 @@
+source_branch=sprint/phase5-strategy-review
+source_tip=2d4c19d5dd8895a3173df8a23b713db695516e1f
+base=3a079d763d615437fdaaafcdf9956a1feaa3f8ef
+exported_with=git archive <tip> <changed files> (A/M vs base)

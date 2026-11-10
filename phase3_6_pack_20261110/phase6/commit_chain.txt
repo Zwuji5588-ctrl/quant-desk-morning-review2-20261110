@@ -1,0 +1,8 @@
+14b86f61a379ce206af84d82b2e2f6b445cbd230 docs(phase6): phase report + full-suite log
+b89c6234b0b2164b8e68c7c4ffdb3ff524ca4c59 docs(phase6/P6-D7): pre-launch independent acceptance checklist with unmet conditions
+bfc564ad67589ecdadcd156444790788efea3b68 docs(phase6/P6-D6): audit log, authorization, change control and recovery
+f676129d7bcda3b23f5cb82b74d241f50fbc2bb2 docs(phase6/P6-D4): emergency stop & recovery manual
+a8acaba2fd1cee1de6dbeaa473d821f54bf003a1 docs(phase6/P6-D3): account & least-privilege permission checklist (Agentic Wallet demo/read-only)
+cefa3fc92e13cfcc9df3702e6c2583b8c9199e03 docs(phase6/P6-D2): risk control matrix (live values pending user approval)
+b9bee770151ce4a91bf4bf2baed1a9bfc408653d docs(phase6/P6-D1): live-readiness RUNBOOK draft (account/product checks, fund isolation, cost/FX template, staged entry L0-L5)
+a2c0fee95d6f717d94c7bab8c2cd3e9c911751e1 feat(phase6/P6-D5): real-trade guard — default deny, no allow path, four conditions recorded separately, HTTP public-GET allowlist, env secret-name check, static scan; isolated tests + counter-proof

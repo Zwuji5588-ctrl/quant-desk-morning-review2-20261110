@@ -1,0 +1,669 @@
+{
+ "generated_at_utc": "2026-11-10T04:20:16+00:00",
+ "inputs": {
+  "us/SPY": {
+   "formal_path": "/workspace/quant-desk/data/raw/us/SPY_1d.csv",
+   "sha256": "6e326b134557e9ee18b163db9492f925a4d71d449095b6e51e602b473115de70",
+   "bytes": 249703
+  },
+  "us/QQQ": {
+   "formal_path": "/workspace/quant-desk/data/raw/us/QQQ_1d.csv",
+   "sha256": "38df9514f6e3889e1a136be83eba3a65387534314600d22b4058d374a84b43e7",
+   "bytes": 250969
+  },
+  "us/MSFT": {
+   "formal_path": "/workspace/quant-desk/data/raw/us/MSFT_1d.csv",
+   "sha256": "62c7761600a13e8b9919f6ec0c5d27153b9f851b82fb0ec1b1b03539428c791d",
+   "bytes": 252068
+  },
+  "us/NVDA": {
+   "formal_path": "/workspace/quant-desk/data/raw/us/NVDA_1d.csv",
+   "sha256": "8d12fd0d76c529f5091fff182448a836a299f5d6ac997973ce6533575cdb8e0f",
+   "bytes": 259282
+  },
+  "us_nasdaq/SPY": {
+   "formal_path": "/workspace/quant-desk/data/raw/us_nasdaq/SPY_1d.csv",
+   "sha256": "3cbc4c08e01a7ff9b967407aa31e7c7847b47ef4c34153170e064037cb687c30",
+   "bytes": 107007
+  },
+  "us_nasdaq/QQQ": {
+   "formal_path": "/workspace/quant-desk/data/raw/us_nasdaq/QQQ_1d.csv",
+   "sha256": "7929170471ba98e52975a403afb245ca84a3fae136d7e1e66ebc627f7ed77f45",
+   "bytes": 106744
+  },
+  "us_nasdaq/MSFT": {
+   "formal_path": "/workspace/quant-desk/data/raw/us_nasdaq/MSFT_1d.csv",
+   "sha256": "9a271ad8d4741ebd779715705fe991d9302ef1886556a7e2b98e225e7e3aed4e",
+   "bytes": 105981
+  },
+  "us_nasdaq/NVDA": {
+   "formal_path": "/workspace/quant-desk/data/raw/us_nasdaq/NVDA_1d.csv",
+   "sha256": "842500297df23b3f218798aafe89d52def673615443a401c161c8b243d83fa2d",
+   "bytes": 108058
+  },
+  "crypto/BTC": {
+   "formal_path": "/workspace/quant-desk/data/raw/crypto/BTC_1d.csv",
+   "sha256": "01712bc979a0b79522614a4cfefb2a6d90a28151efdad41465283e136a5a5a7d",
+   "bytes": 198777
+  },
+  "crypto/ETH": {
+   "formal_path": "/workspace/quant-desk/data/raw/crypto/ETH_1d.csv",
+   "sha256": "ceda80738b109339431d2e3e1527d7fe61587bc2f523586b5e1e2a8bc620264d",
+   "bytes": 184911
+  },
+  "crypto/BNB": {
+   "formal_path": "/workspace/quant-desk/data/raw/crypto/BNB_1d.csv",
+   "sha256": "352908e8743412f707cd57e5797e2eaaf9d3eb7519bda38870afc893101d2a2a",
+   "bytes": 171392
+  },
+  "crypto_okx/BTC": {
+   "formal_path": "/workspace/quant-desk/data/raw/crypto_okx/BTC_1d.csv",
+   "sha256": "97960706826ebea9069cbe242f94179c6a2676bd8af300204f85e59f698a0376",
+   "bytes": 182534
+  },
+  "crypto_okx/ETH": {
+   "formal_path": "/workspace/quant-desk/data/raw/crypto_okx/ETH_1d.csv",
+   "sha256": "8ad417cf4cadd7ba7cc626c9a94b91d1eb8db24d410f82548600962241004b12",
+   "bytes": 174998
+  },
+  "crypto_okx/BNB": {
+   "formal_path": "/workspace/quant-desk/data/raw/crypto_okx/BNB_1d.csv",
+   "sha256": "46986293f630a611e93fe4a855ff2a7b38c419798978712d00a2482b5cd7bb70",
+   "bytes": 68506
+  }
+ },
+ "snapshot_dir": "data/snapshots/20261104",
+ "symbols": {
+  "us:SPY": {
+   "snapshot_20261104": {
+    "path": "/workspace/quant-desk-phase5/data/snapshots/20261104/us_SPY_1d.csv",
+    "sha256": "93682d71f2481ad517c4445b0df3250458a82189ea1a14ae9342cf20cb2e2697",
+    "rows": 2222,
+    "first": "2018-01-02",
+    "last": "2026-11-03",
+    "duplicate_dates": 0,
+    "nan_cells": 0,
+    "ohlc_violations": 0,
+    "zero_volume_rows": 0,
+    "missing_weekdays_upper_bound": 84,
+    "gaps_gt_4_calendar_days": 0,
+    "has_adj_close": true,
+    "timezone_note": "America/New_York 交易日（日期无时区）",
+    "adj_factor_first": 0.875729628122,
+    "adj_factor_last": 1.0,
+    "adj_factor_jumps_gt_1pct": 0
+   },
+   "formal_current_primary": {
+    "path": "/workspace/quant-desk/data/raw/us/SPY_1d.csv",
+    "sha256": "6e326b134557e9ee18b163db9492f925a4d71d449095b6e51e602b473115de70",
+    "rows": 2226,
+    "first": "2018-01-02",
+    "last": "2026-11-09",
+    "duplicate_dates": 0,
+    "nan_cells": 0,
+    "ohlc_violations": 0,
+    "zero_volume_rows": 0,
+    "missing_weekdays_upper_bound": 84,
+    "gaps_gt_4_calendar_days": 0,
+    "has_adj_close": true,
+    "timezone_note": "America/New_York 交易日（日期无时区）",
+    "adj_factor_first": 0.8757296848946668,
+    "adj_factor_last": 1.0,
+    "adj_factor_jumps_gt_1pct": 0
+   },
+   "formal_current_second": {
+    "path": "/workspace/quant-desk/data/raw/us_nasdaq/SPY_1d.csv",
+    "sha256": "3cbc4c08e01a7ff9b967407aa31e7c7847b47ef4c34153170e064037cb687c30",
+    "rows": 2221,
+    "first": "2018-01-02",
+    "last": "2026-11-02",
+    "duplicate_dates": 0,
+    "nan_cells": 0,
+    "ohlc_violations": 0,
+    "zero_volume_rows": 1,
+    "missing_weekdays_upper_bound": 84,
+    "gaps_gt_4_calendar_days": 0,
+    "has_adj_close": false,
+    "timezone_note": "America/New_York 交易日（日期无时区）"
+   },
+   "dual_source_open_rel_diff": {
+    "overlap_rows": 2221,
+    "max": 0.0019150740743022312,
+    "p99": 7.485638285356909e-06,
+    "n_gt_0.10pct": 1,
+    "n_gt_0.10pct_by_year": {
+     "2026": 1
+    },
+    "first_overlap": "2018-01-02",
+    "last_overlap": "2026-11-02"
+   },
+   "dual_source_close_rel_diff": {
+    "overlap_rows": 2221,
+    "max": 0.001999646966619239,
+    "p99": 5.371436831649468e-08,
+    "n_gt_0.10pct": 1,
+    "n_gt_0.10pct_by_year": {
+     "2026": 1
+    },
+    "first_overlap": "2018-01-02",
+    "last_overlap": "2026-11-02"
+   },
+   "dates_only_in_primary": 5,
+   "dates_only_in_second": 0,
+   "revision_close": {
+    "overlap_rows": 2222,
+    "max_rel_diff": 0.0012991867642668216,
+    "n_gt_1e-6": 1
+   },
+   "revision_adj_close": {
+    "overlap_rows": 2222,
+    "max_rel_diff": 0.0012991867642668216,
+    "n_gt_1e-6": 1
+   }
+  },
+  "us:QQQ": {
+   "snapshot_20261104": {
+    "path": "/workspace/quant-desk-phase5/data/snapshots/20261104/us_QQQ_1d.csv",
+    "sha256": "a0b6591f2e657e157d1864d1edaa51b5e9f9bb568715bcd75dcfd42253ff2026",
+    "rows": 2222,
+    "first": "2018-01-02",
+    "last": "2026-11-03",
+    "duplicate_dates": 0,
+    "nan_cells": 0,
+    "ohlc_violations": 0,
+    "zero_volume_rows": 0,
+    "missing_weekdays_upper_bound": 84,
+    "gaps_gt_4_calendar_days": 0,
+    "has_adj_close": true,
+    "timezone_note": "America/New_York 交易日（日期无时区）",
+    "adj_factor_first": 0.9458077612154118,
+    "adj_factor_last": 1.0,
+    "adj_factor_jumps_gt_1pct": 0
+   },
+   "formal_current_primary": {
+    "path": "/workspace/quant-desk/data/raw/us/QQQ_1d.csv",
+    "sha256": "38df9514f6e3889e1a136be83eba3a65387534314600d22b4058d374a84b43e7",
+    "rows": 2226,
+    "first": "2018-01-02",
+    "last": "2026-11-09",
+    "duplicate_dates": 0,
+    "nan_cells": 0,
+    "ohlc_violations": 0,
+    "zero_volume_rows": 0,
+    "missing_weekdays_upper_bound": 84,
+    "gaps_gt_4_calendar_days": 0,
+    "has_adj_close": true,
+    "timezone_note": "America/New_York 交易日（日期无时区）",
+    "adj_factor_first": 0.9458079537674785,
+    "adj_factor_last": 1.0,
+    "adj_factor_jumps_gt_1pct": 0
+   },
+   "formal_current_second": {
+    "path": "/workspace/quant-desk/data/raw/us_nasdaq/QQQ_1d.csv",
+    "sha256": "7929170471ba98e52975a403afb245ca84a3fae136d7e1e66ebc627f7ed77f45",
+    "rows": 2221,
+    "first": "2018-01-02",
+    "last": "2026-11-02",
+    "duplicate_dates": 0,
+    "nan_cells": 0,
+    "ohlc_violations": 0,
+    "zero_volume_rows": 0,
+    "missing_weekdays_upper_bound": 84,
+    "gaps_gt_4_calendar_days": 0,
+    "has_adj_close": false,
+    "timezone_note": "America/New_York 交易日（日期无时区）"
+   },
+   "dual_source_open_rel_diff": {
+    "overlap_rows": 2221,
+    "max": 0.0019273886603664349,
+    "p99": 0.0006981969514691291,
+    "n_gt_0.10pct": 9,
+    "n_gt_0.10pct_by_year": {
+     "2018": 4,
+     "2019": 1,
+     "2020": 4
+    },
+    "first_overlap": "2018-01-02",
+    "last_overlap": "2026-11-02"
+   },
+   "dual_source_close_rel_diff": {
+    "overlap_rows": 2221,
+    "max": 5.708443752637239e-08,
+    "p99": 5.245342763422785e-08,
+    "n_gt_0.10pct": 0,
+    "n_gt_0.10pct_by_year": {},
+    "first_overlap": "2018-01-02",
+    "last_overlap": "2026-11-02"
+   },
+   "dates_only_in_primary": 5,
+   "dates_only_in_second": 0,
+   "revision_close": {
+    "overlap_rows": 2222,
+    "max_rel_diff": 0.0012257263956376183,
+    "n_gt_1e-6": 1
+   },
+   "revision_adj_close": {
+    "overlap_rows": 2222,
+    "max_rel_diff": 0.0012257263956376183,
+    "n_gt_1e-6": 1
+   }
+  },
+  "us:MSFT": {
+   "snapshot_20261104": {
+    "path": "/workspace/quant-desk-phase5/data/snapshots/20261104/us_MSFT_1d.csv",
+    "sha256": "1358647a34f4041fa57b20dae954ac95b37057149c9014836fff8e97de2e8bea",
+    "rows": 2222,
+    "first": "2018-01-02",
+    "last": "2026-11-03",
+    "duplicate_dates": 0,
+    "nan_cells": 0,
+    "ohlc_violations": 0,
+    "zero_volume_rows": 0,
+    "missing_weekdays_upper_bound": 84,
+    "gaps_gt_4_calendar_days": 0,
+    "has_adj_close": true,
+    "timezone_note": "America/New_York 交易日（日期无时区）",
+    "adj_factor_first": 0.9139272005722179,
+    "adj_factor_last": 1.0,
+    "adj_factor_jumps_gt_1pct": 0
+   },
+   "formal_current_primary": {
+    "path": "/workspace/quant-desk/data/raw/us/MSFT_1d.csv",
+    "sha256": "62c7761600a13e8b9919f6ec0c5d27153b9f851b82fb0ec1b1b03539428c791d",
+    "rows": 2226,
+    "first": "2018-01-02",
+    "last": "2026-11-09",
+    "duplicate_dates": 0,
+    "nan_cells": 0,
+    "ohlc_violations": 0,
+    "zero_volume_rows": 0,
+    "missing_weekdays_upper_bound": 84,
+    "gaps_gt_4_calendar_days": 0,
+    "has_adj_close": true,
+    "timezone_note": "America/New_York 交易日（日期无时区）",
+    "adj_factor_first": 0.9139270230412161,
+    "adj_factor_last": 1.0,
+    "adj_factor_jumps_gt_1pct": 0
+   },
+   "formal_current_second": {
+    "path": "/workspace/quant-desk/data/raw/us_nasdaq/MSFT_1d.csv",
+    "sha256": "9a271ad8d4741ebd779715705fe991d9302ef1886556a7e2b98e225e7e3aed4e",
+    "rows": 2221,
+    "first": "2018-01-02",
+    "last": "2026-11-02",
+    "duplicate_dates": 0,
+    "nan_cells": 0,
+    "ohlc_violations": 0,
+    "zero_volume_rows": 0,
+    "missing_weekdays_upper_bound": 84,
+    "gaps_gt_4_calendar_days": 0,
+    "has_adj_close": false,
+    "timezone_note": "America/New_York 交易日（日期无时区）"
+   },
+   "dual_source_open_rel_diff": {
+    "overlap_rows": 2221,
+    "max": 0.009164404033650606,
+    "p99": 4.227568909751708e-05,
+    "n_gt_0.10pct": 2,
+    "n_gt_0.10pct_by_year": {
+     "2018": 2
+    },
+    "first_overlap": "2018-01-02",
+    "last_overlap": "2026-11-02"
+   },
+   "dual_source_close_rel_diff": {
+    "overlap_rows": 2221,
+    "max": 3.52652359614242e-05,
+    "p99": 5.2814489861284316e-08,
+    "n_gt_0.10pct": 0,
+    "n_gt_0.10pct_by_year": {},
+    "first_overlap": "2018-01-02",
+    "last_overlap": "2026-11-02"
+   },
+   "dates_only_in_primary": 5,
+   "dates_only_in_second": 0,
+   "revision_close": {
+    "overlap_rows": 2222,
+    "max_rel_diff": 1.9212971098536767e-05,
+    "n_gt_1e-6": 1
+   },
+   "revision_adj_close": {
+    "overlap_rows": 2222,
+    "max_rel_diff": 1.9212971098536767e-05,
+    "n_gt_1e-6": 1
+   }
+  },
+  "us:NVDA": {
+   "snapshot_20261104": {
+    "path": "/workspace/quant-desk-phase5/data/snapshots/20261104/us_NVDA_1d.csv",
+    "sha256": "8400225f2db57e65fcffc315d29fd416a465cd84debda435dd5fb676bcca06a1",
+    "rows": 2222,
+    "first": "2018-01-02",
+    "last": "2026-11-03",
+    "duplicate_dates": 0,
+    "nan_cells": 0,
+    "ohlc_violations": 0,
+    "zero_volume_rows": 0,
+    "missing_weekdays_upper_bound": 84,
+    "gaps_gt_4_calendar_days": 0,
+    "has_adj_close": true,
+    "timezone_note": "America/New_York 交易日（日期无时区）",
+    "adj_factor_first": 0.9866120100680456,
+    "adj_factor_last": 1.0,
+    "adj_factor_jumps_gt_1pct": 0
+   },
+   "formal_current_primary": {
+    "path": "/workspace/quant-desk/data/raw/us/NVDA_1d.csv",
+    "sha256": "8d12fd0d76c529f5091fff182448a836a299f5d6ac997973ce6533575cdb8e0f",
+    "rows": 2226,
+    "first": "2018-01-02",
+    "last": "2026-11-09",
+    "duplicate_dates": 0,
+    "nan_cells": 0,
+    "ohlc_violations": 0,
+    "zero_volume_rows": 0,
+    "missing_weekdays_upper_bound": 84,
+    "gaps_gt_4_calendar_days": 0,
+    "has_adj_close": true,
+    "timezone_note": "America/New_York 交易日（日期无时区）",
+    "adj_factor_first": 0.9866122971032124,
+    "adj_factor_last": 1.0,
+    "adj_factor_jumps_gt_1pct": 0
+   },
+   "formal_current_second": {
+    "path": "/workspace/quant-desk/data/raw/us_nasdaq/NVDA_1d.csv",
+    "sha256": "842500297df23b3f218798aafe89d52def673615443a401c161c8b243d83fa2d",
+    "rows": 2221,
+    "first": "2018-01-02",
+    "last": "2026-11-02",
+    "duplicate_dates": 0,
+    "nan_cells": 0,
+    "ohlc_violations": 0,
+    "zero_volume_rows": 0,
+    "missing_weekdays_upper_bound": 84,
+    "gaps_gt_4_calendar_days": 0,
+    "has_adj_close": false,
+    "timezone_note": "America/New_York 交易日（日期无时区）"
+   },
+   "dual_source_open_rel_diff": {
+    "overlap_rows": 2221,
+    "max": 4.8353292424251605e-05,
+    "p99": 3.595471076879604e-05,
+    "n_gt_0.10pct": 0,
+    "n_gt_0.10pct_by_year": {},
+    "first_overlap": "2018-01-02",
+    "last_overlap": "2026-11-02"
+   },
+   "dual_source_close_rel_diff": {
+    "overlap_rows": 2221,
+    "max": 0.00023193893931786782,
+    "p99": 1.3664534236139214e-05,
+    "n_gt_0.10pct": 0,
+    "n_gt_0.10pct_by_year": {},
+    "first_overlap": "2018-01-02",
+    "last_overlap": "2026-11-02"
+   },
+   "dates_only_in_primary": 5,
+   "dates_only_in_second": 0,
+   "revision_close": {
+    "overlap_rows": 2222,
+    "max_rel_diff": 0.0023222977496220923,
+    "n_gt_1e-6": 1
+   },
+   "revision_adj_close": {
+    "overlap_rows": 2222,
+    "max_rel_diff": 0.0023222977496220923,
+    "n_gt_1e-6": 1
+   }
+  },
+  "crypto:BTC": {
+   "snapshot_20261104": {
+    "path": "/workspace/quant-desk-phase5/data/snapshots/20261104/crypto_BTC_1d.csv",
+    "sha256": "84d20dabd354823aa3af22244978b7813deb7187a64433dff0405630106c28ef",
+    "rows": 3229,
+    "first": "2018-01-01",
+    "last": "2026-11-03",
+    "duplicate_dates": 0,
+    "nan_cells": 0,
+    "ohlc_violations": 0,
+    "zero_volume_rows": 0,
+    "missing_calendar_days": 0,
+    "gaps_gt_1_day": 0,
+    "has_adj_close": false,
+    "timezone_note": "UTC 自然日（K 线开盘时间）"
+   },
+   "formal_current_primary": {
+    "path": "/workspace/quant-desk/data/raw/crypto/BTC_1d.csv",
+    "sha256": "01712bc979a0b79522614a4cfefb2a6d90a28151efdad41465283e136a5a5a7d",
+    "rows": 3236,
+    "first": "2018-01-01",
+    "last": "2026-11-10",
+    "duplicate_dates": 0,
+    "nan_cells": 0,
+    "ohlc_violations": 0,
+    "zero_volume_rows": 0,
+    "missing_calendar_days": 0,
+    "gaps_gt_1_day": 0,
+    "has_adj_close": false,
+    "timezone_note": "UTC 自然日（K 线开盘时间）"
+   },
+   "formal_current_second": {
+    "path": "/workspace/quant-desk/data/raw/crypto_okx/BTC_1d.csv",
+    "sha256": "97960706826ebea9069cbe242f94179c6a2676bd8af300204f85e59f698a0376",
+    "rows": 3219,
+    "first": "2018-01-11",
+    "last": "2026-11-03",
+    "duplicate_dates": 0,
+    "nan_cells": 0,
+    "ohlc_violations": 0,
+    "zero_volume_rows": 0,
+    "missing_calendar_days": 0,
+    "gaps_gt_1_day": 0,
+    "has_adj_close": false,
+    "timezone_note": "UTC 自然日（K 线开盘时间）"
+   },
+   "dual_source_open_rel_diff": {
+    "overlap_rows": 3219,
+    "max": 0.11853975907222586,
+    "p99": 0.0037102291470728957,
+    "n_gt_0.10pct": 127,
+    "n_gt_0.10pct_by_year": {
+     "2018": 79,
+     "2019": 10,
+     "2020": 37,
+     "2021": 1
+    },
+    "first_overlap": "2018-01-11",
+    "last_overlap": "2026-11-03"
+   },
+   "dual_source_close_rel_diff": {
+    "overlap_rows": 3219,
+    "max": 0.058878007496070556,
+    "p99": 0.003574429725927009,
+    "n_gt_0.10pct": 133,
+    "n_gt_0.10pct_by_year": {
+     "2018": 78,
+     "2019": 16,
+     "2020": 35,
+     "2021": 3,
+     "2026": 1
+    },
+    "first_overlap": "2018-01-11",
+    "last_overlap": "2026-11-03"
+   },
+   "dates_only_in_primary": 17,
+   "dates_only_in_second": 0,
+   "revision_close": {
+    "overlap_rows": 3229,
+    "max_rel_diff": 0.0009738701208692893,
+    "n_gt_1e-6": 1
+   }
+  },
+  "crypto:ETH": {
+   "snapshot_20261104": {
+    "path": "/workspace/quant-desk-phase5/data/snapshots/20261104/crypto_ETH_1d.csv",
+    "sha256": "3c8c9763517dccc9af3f2adaecffdd516b1e4e3a27632159f081e3e2135a2347",
+    "rows": 3229,
+    "first": "2018-01-01",
+    "last": "2026-11-03",
+    "duplicate_dates": 0,
+    "nan_cells": 0,
+    "ohlc_violations": 0,
+    "zero_volume_rows": 0,
+    "missing_calendar_days": 0,
+    "gaps_gt_1_day": 0,
+    "has_adj_close": false,
+    "timezone_note": "UTC 自然日（K 线开盘时间）"
+   },
+   "formal_current_primary": {
+    "path": "/workspace/quant-desk/data/raw/crypto/ETH_1d.csv",
+    "sha256": "ceda80738b109339431d2e3e1527d7fe61587bc2f523586b5e1e2a8bc620264d",
+    "rows": 3236,
+    "first": "2018-01-01",
+    "last": "2026-11-10",
+    "duplicate_dates": 0,
+    "nan_cells": 0,
+    "ohlc_violations": 0,
+    "zero_volume_rows": 0,
+    "missing_calendar_days": 0,
+    "gaps_gt_1_day": 0,
+    "has_adj_close": false,
+    "timezone_note": "UTC 自然日（K 线开盘时间）"
+   },
+   "formal_current_second": {
+    "path": "/workspace/quant-desk/data/raw/crypto_okx/ETH_1d.csv",
+    "sha256": "8ad417cf4cadd7ba7cc626c9a94b91d1eb8db24d410f82548600962241004b12",
+    "rows": 3219,
+    "first": "2018-01-11",
+    "last": "2026-11-03",
+    "duplicate_dates": 0,
+    "nan_cells": 0,
+    "ohlc_violations": 0,
+    "zero_volume_rows": 0,
+    "missing_calendar_days": 0,
+    "gaps_gt_1_day": 0,
+    "has_adj_close": false,
+    "timezone_note": "UTC 自然日（K 线开盘时间）"
+   },
+   "dual_source_open_rel_diff": {
+    "overlap_rows": 3219,
+    "max": 0.042839728818087654,
+    "p99": 0.003549086627130523,
+    "n_gt_0.10pct": 142,
+    "n_gt_0.10pct_by_year": {
+     "2018": 101,
+     "2019": 7,
+     "2020": 31,
+     "2021": 2,
+     "2025": 1
+    },
+    "first_overlap": "2018-01-11",
+    "last_overlap": "2026-11-03"
+   },
+   "dual_source_close_rel_diff": {
+    "overlap_rows": 3219,
+    "max": 0.039434715821812634,
+    "p99": 0.0035659352415322314,
+    "n_gt_0.10pct": 150,
+    "n_gt_0.10pct_by_year": {
+     "2018": 106,
+     "2019": 9,
+     "2020": 31,
+     "2021": 2,
+     "2025": 1,
+     "2026": 1
+    },
+    "first_overlap": "2018-01-11",
+    "last_overlap": "2026-11-03"
+   },
+   "dates_only_in_primary": 17,
+   "dates_only_in_second": 0,
+   "revision_close": {
+    "overlap_rows": 3229,
+    "max_rel_diff": 0.006145676266171973,
+    "n_gt_1e-6": 1
+   }
+  },
+  "crypto:BNB": {
+   "snapshot_20261104": {
+    "path": "/workspace/quant-desk-phase5/data/snapshots/20261104/crypto_BNB_1d.csv",
+    "sha256": "076ee0d208479059bc1bad7b5423eb43bb54b76f61a8daead8a4b0676d4e8410",
+    "rows": 3229,
+    "first": "2018-01-01",
+    "last": "2026-11-03",
+    "duplicate_dates": 0,
+    "nan_cells": 0,
+    "ohlc_violations": 0,
+    "zero_volume_rows": 0,
+    "missing_calendar_days": 0,
+    "gaps_gt_1_day": 0,
+    "has_adj_close": false,
+    "timezone_note": "UTC 自然日（K 线开盘时间）"
+   },
+   "formal_current_primary": {
+    "path": "/workspace/quant-desk/data/raw/crypto/BNB_1d.csv",
+    "sha256": "352908e8743412f707cd57e5797e2eaaf9d3eb7519bda38870afc893101d2a2a",
+    "rows": 3236,
+    "first": "2018-01-01",
+    "last": "2026-11-10",
+    "duplicate_dates": 0,
+    "nan_cells": 0,
+    "ohlc_violations": 0,
+    "zero_volume_rows": 0,
+    "missing_calendar_days": 0,
+    "gaps_gt_1_day": 0,
+    "has_adj_close": false,
+    "timezone_note": "UTC 自然日（K 线开盘时间）"
+   },
+   "formal_current_second": {
+    "path": "/workspace/quant-desk/data/raw/crypto_okx/BNB_1d.csv",
+    "sha256": "46986293f630a611e93fe4a855ff2a7b38c419798978712d00a2482b5cd7bb70",
+    "rows": 1414,
+    "first": "2022-12-21",
+    "last": "2026-11-03",
+    "duplicate_dates": 0,
+    "nan_cells": 0,
+    "ohlc_violations": 0,
+    "zero_volume_rows": 0,
+    "missing_calendar_days": 0,
+    "gaps_gt_1_day": 0,
+    "has_adj_close": false,
+    "timezone_note": "UTC 自然日（K 线开盘时间）"
+   },
+   "dual_source_open_rel_diff": {
+    "overlap_rows": 1414,
+    "max": 0.14272727272727276,
+    "p99": 0.0009281331282165931,
+    "n_gt_0.10pct": 10,
+    "n_gt_0.10pct_by_year": {
+     "2022": 4,
+     "2023": 1,
+     "2024": 4,
+     "2025": 1
+    },
+    "first_overlap": "2022-12-21",
+    "last_overlap": "2026-11-03"
+   },
+   "dual_source_close_rel_diff": {
+    "overlap_rows": 1414,
+    "max": 0.0023651844843897824,
+    "p99": 0.0009468144560357253,
+    "n_gt_0.10pct": 12,
+    "n_gt_0.10pct_by_year": {
+     "2023": 6,
+     "2024": 4,
+     "2025": 2
+    },
+    "first_overlap": "2022-12-21",
+    "last_overlap": "2026-11-03"
+   },
+   "dates_only_in_primary": 1822,
+   "dates_only_in_second": 0,
+   "revision_close": {
+    "overlap_rows": 3229,
+    "max_rel_diff": 0.0016902054029277079,
+    "n_gt_1e-6": 1
+   }
+  }
+ }
+}

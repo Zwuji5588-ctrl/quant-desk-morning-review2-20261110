@@ -1,0 +1,9 @@
+2d4c19d5dd8895a3173df8a23b713db695516e1f docs(phase5): phase report + full-suite log
+56a383cfee1fef14d919f232e68b8fbdc4809fad docs(phase5/P5-C7): pre-registered follow-up hypotheses (registered, not run)
+6a4653d6ab018349c31b7d0a452fb20c0d340c1f docs+test(phase5/P5-C6): evidence grades under pre-declared rules (DSR 0.95 unchanged, no pass) + invariant tests
+d1ac5404ed9b5cfdb205a838eda1280705e135de docs(phase5/P5-C5): cost sensitivity 0x-5x and breakeven cost multiples
+10990a8447cd4866b6fc7e421220db66ed73b2e9 docs(phase5/P5-C4): single-strategy and all-variants equal-weight portfolio risk (descriptive, no post-hoc subset)
+545da3ab1df4619dea1f877cba2e359f75847b5a docs(phase5/P5-C3): independent approximate reproduction of 49 variants on snapshot 20261104
+0e6c62a73037223ae4563087bc55de53b0db7ba3 docs(phase5/P5-C2): 49-variant evidence table incl. buy-and-hold lag flags (no rows dropped)
+8d37b0dfa56af44bc40eced0e893ceaaff0468d6 docs(phase5/P5-C1): data quality issue list (coverage, dual-source, revisions, unclosed bars)
+90ba6adb9b69beced5fdaf574d01862a68b076c8 feat(phase5): read-only offline review + report renderer (snapshot 20261104, formal data copied to temp, no network, $0)

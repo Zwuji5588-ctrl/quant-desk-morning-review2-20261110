@@ -1,0 +1,87 @@
+### P5 离线复核脚本（最终运行）
+### 命令: /workspace/quant-desk/.venv/bin/python scripts/phase5_strategy_review.py
+### 工作目录: /workspace/quant-desk-phase5
+### 环境: PYTHONDONTWRITEBYTECODE=1 
+### 开始(UTC): 2026-11-10T04:20:16.443Z
+### ---- 原始输出（未过滤）----
+/workspace/quant-desk-phase5/scripts/phase5_strategy_review.py:163: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a[["Open", "Close"]].join(b[["Open", "Close"]], how="inner", rsuffix="_2")
+/workspace/quant-desk-phase5/scripts/phase5_strategy_review.py:178: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a[cols].join(b[cols], rsuffix="_cur", how="inner")
+/workspace/quant-desk-phase5/scripts/phase5_strategy_review.py:163: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a[["Open", "Close"]].join(b[["Open", "Close"]], how="inner", rsuffix="_2")
+/workspace/quant-desk-phase5/scripts/phase5_strategy_review.py:178: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a[cols].join(b[cols], rsuffix="_cur", how="inner")
+/workspace/quant-desk-phase5/scripts/phase5_strategy_review.py:163: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a[["Open", "Close"]].join(b[["Open", "Close"]], how="inner", rsuffix="_2")
+/workspace/quant-desk-phase5/scripts/phase5_strategy_review.py:178: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a[cols].join(b[cols], rsuffix="_cur", how="inner")
+/workspace/quant-desk-phase5/scripts/phase5_strategy_review.py:163: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a[["Open", "Close"]].join(b[["Open", "Close"]], how="inner", rsuffix="_2")
+/workspace/quant-desk-phase5/scripts/phase5_strategy_review.py:178: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a[cols].join(b[cols], rsuffix="_cur", how="inner")
+/workspace/quant-desk-phase5/scripts/phase5_strategy_review.py:163: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a[["Open", "Close"]].join(b[["Open", "Close"]], how="inner", rsuffix="_2")
+/workspace/quant-desk-phase5/scripts/phase5_strategy_review.py:178: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a[cols].join(b[cols], rsuffix="_cur", how="inner")
+/workspace/quant-desk-phase5/scripts/phase5_strategy_review.py:163: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a[["Open", "Close"]].join(b[["Open", "Close"]], how="inner", rsuffix="_2")
+/workspace/quant-desk-phase5/scripts/phase5_strategy_review.py:178: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a[cols].join(b[cols], rsuffix="_cur", how="inner")
+/workspace/quant-desk-phase5/scripts/phase5_strategy_review.py:163: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a[["Open", "Close"]].join(b[["Open", "Close"]], how="inner", rsuffix="_2")
+/workspace/quant-desk-phase5/scripts/phase5_strategy_review.py:178: Pandas4Warning: The 'lsuffix' and 'rsuffix' keywords in DataFrame.join are deprecated and will be removed in a future version. Use the 'suffixes' keyword instead.
+  j = a[cols].join(b[cols], rsuffix="_cur", how="inner")
+{
+ "c3_summary": {
+  "oos_sharpe": {
+   "max_absdiff": 0.007702516989047947,
+   "median_absdiff": 0.00023977568137754923,
+   "n_le_0.01": 49,
+   "n": 49
+  },
+  "oos_total_return": {
+   "max_absdiff": 0.006027315605191763,
+   "median_absdiff": 0.00019402922295341796,
+   "n_le_0.01": 49,
+   "n": 49
+  },
+  "bh_oos": {
+   "max_absdiff": 0.00744709295588919,
+   "median_absdiff": 0.00286604140388369,
+   "n_le_0.01": 49,
+   "n": 49
+  },
+  "dsr": {
+   "max_absdiff": 0.007388053398723282,
+   "median_absdiff": 0.0007075450724680632,
+   "n_le_0.01": 49,
+   "n": 49
+  },
+  "trades_match": 49,
+  "repro_dsr_ge_0.95": 0
+ },
+ "calibration": {
+  "us": {
+   "target_oos_n_obs": 667,
+   "matching_end_dates": [
+    "2026-11-03",
+    "2026-11-02"
+   ],
+   "chosen_end": "2026-11-03"
+  },
+  "crypto": {
+   "target_oos_n_obs": 969,
+   "matching_end_dates": [
+    "2026-11-03",
+    "2026-11-02",
+    "2026-11-01"
+   ],
+   "chosen_end": "2026-11-03"
+  }
+ }
+}
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T04:21:02.030Z
+### 时长(秒): 45.59
+### 退出码: 0

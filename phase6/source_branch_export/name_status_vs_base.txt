@@ -1,0 +1,13 @@
+A	reports/phase6/P6_D1_LIVE_READINESS_RUNBOOK.md
+A	reports/phase6/P6_D2_RISK_CONTROL_MATRIX.md
+A	reports/phase6/P6_D3_ACCOUNT_PERMISSION_CHECKLIST.md
+A	reports/phase6/P6_D4_EMERGENCY_STOP_RECOVERY.md
+A	reports/phase6/P6_D6_AUDIT_CHANGE_CONTROL.md
+A	reports/phase6/P6_D7_PRELAUNCH_ACCEPTANCE.md
+A	reports/phase6/P6_PHASE_REPORT.md
+A	reports/phase6/live_gate_conditions.json
+A	reports/phase6/logs/P6_D5_guard_pytest.log
+A	reports/phase6/logs/P6_full_suite_pytest.log
+A	src/live/__init__.py
+A	src/live/real_trade_guard.py
+A	tests/test_phase6_real_trade_guard.py

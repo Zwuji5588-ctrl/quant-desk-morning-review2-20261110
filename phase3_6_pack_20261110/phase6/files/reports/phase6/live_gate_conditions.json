@@ -1,0 +1,11 @@
+{
+  "phase": "PHASE6_DESIGN_ONLY",
+  "recorded_at": "2026-11-10（北京时间）",
+  "note": "四个条件分别记录；任何一个都不能代替其他三个。即使全部满足，也需要单独、经审计、用户批准的代码变更才可能放行。",
+  "conditions": {
+    "readiness_done": {"status": "未满足", "evidence": null, "detail": "第六阶段文档为初稿；上线前独立验收清单（P6-D7）大部分未满足"},
+    "sim_validation_passed": {"status": "未满足", "evidence": null, "detail": "正式前瞻模拟尚未开始（第三阶段验收未完成、HOLD 生效）"},
+    "strategy_stat_passed": {"status": "未满足", "evidence": null, "detail": "49 个变体 DSR ≥ 0.95 的数量为 0（第五阶段 P5-C2/C3）"},
+    "user_explicit_approval": {"status": "未满足", "evidence": null, "detail": "用户未批准任何真实交易；本任务书明确不授权实盘"}
+  }
+}

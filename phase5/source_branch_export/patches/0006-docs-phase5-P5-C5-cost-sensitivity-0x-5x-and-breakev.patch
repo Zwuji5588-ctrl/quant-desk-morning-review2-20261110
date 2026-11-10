@@ -1,0 +1,1743 @@
+From d1ac5404ed9b5cfdb205a838eda1280705e135de Mon Sep 17 00:00:00 2001
+From: quant-desk <quant-desk@local>
+Date: Tue, 10 Nov 2026 04:22:18 +0000
+Subject: [PATCH 6/9] docs(phase5/P5-C5): cost sensitivity 0x-5x and breakeven
+ cost multiples
+
+---
+ reports/phase5/P5_C5_COST_SENSITIVITY.md     |   72 +
+ reports/phase5/data/C5_cost_sensitivity.json | 1642 ++++++++++++++++++
+ 2 files changed, 1714 insertions(+)
+ create mode 100644 reports/phase5/P5_C5_COST_SENSITIVITY.md
+ create mode 100644 reports/phase5/data/C5_cost_sensitivity.json
+
+diff --git a/reports/phase5/P5_C5_COST_SENSITIVITY.md b/reports/phase5/P5_C5_COST_SENSITIVITY.md
+new file mode 100644
+index 0000000..cdbffe6
+--- /dev/null
++++ b/reports/phase5/P5_C5_COST_SENSITIVITY.md
+@@ -0,0 +1,72 @@
++# P5-C5 成本敏感性分析
++
++- 工作包：P5-C5　分支：`sprint/phase5-strategy-review`
++- 数据来源：`reports/phase5/data/C5_cost_sensitivity.json`（SHA256 `0f0b2e0e601647f5…`）
++- 方法：倍数同时作用于 fee/spread/slippage；在 20261104 快照的 OOS 区间上计算；盈亏平衡倍数为总收益降到 0 时的倍数（上限 20 倍）。
++- 基准成本（`config/watchlist.yaml`）：美股 {'fee_bps': 5.0, 'spread_bps': 2.0, 'slippage_bps': 5.0}；加密 {'fee_bps': 10.0, 'spread_bps': 2.0, 'slippage_bps': 8.0}。
++
++## 1. 美股与加密的结构差异（定性，来自 docs/COST_ASSUMPTIONS.md 与配置）
++
++- 美股：只在交易所开盘时段成交；隔夜跳空风险（压力测试 gap_adverse 已覆盖）；免费数据为延迟数据；滑点假设 5bps。
++- 加密：7×24 交易，周末有 K 线；费用与滑点假设更高（10bps 往返费、8bps 滑点）；本机 Binance 返回 HTTP 451，实际依赖 OKX 公共接口；没有资金费率（现货）。
++- 两市场成本、日历、风险、统计完全独立计算（RULES 硬规则 7）。
++
++## 2. 逐个变体
++
++| 变体 | 交易次数 | 在场时间 | 0× | 0.5× | 1×（基准） | 2× | 3× | 5× | 盈亏平衡倍数 |
++|---|---|---|---|---|---|---|---|---|---|
++| us:us_trend_sma_20_50:SPY | 11 | 0.80 | 28.6% | 28.0% | 27.4% | 26.3% | 25.1% | 22.8% | >20 |
++| us:us_trend_sma_20_50:QQQ | 13 | 0.73 | 22.9% | 22.2% | 21.5% | 20.2% | 18.9% | 16.3% | 18.66 |
++| us:us_trend_sma_20_50:MSFT | 15 | 0.52 | -2.1% | -2.7% | -3.3% | -4.5% | -5.8% | -8.1% | 0.00 |
++| us:us_trend_sma_20_50:NVDA | 20 | 0.62 | 39.4% | 38.2% | 37.0% | 34.7% | 32.4% | 28.0% | 19.53 |
++| us:us_trend_sma_50_200:SPY | 3 | 0.93 | 30.2% | 30.0% | 29.9% | 29.5% | 29.2% | 28.6% | >20 |
++| us:us_trend_sma_50_200:QQQ | 3 | 0.93 | 35.7% | 35.6% | 35.4% | 35.0% | 34.7% | 34.0% | >20 |
++| us:us_trend_sma_50_200:MSFT | 7 | 0.65 | -7.7% | -7.9% | -8.2% | -8.7% | -9.3% | -10.4% | 0.00 |
++| us:us_trend_sma_50_200:NVDA | 3 | 0.90 | 77.5% | 77.2% | 77.0% | 76.5% | 76.1% | 75.2% | >20 |
++| us:us_mr_z_20_1.5:SPY | 37 | 0.20 | 21.7% | 19.8% | 18.0% | 14.3% | 10.8% | 4.0% | 6.25 |
++| us:us_mr_z_20_1.5:QQQ | 33 | 0.21 | 25.2% | 23.4% | 21.7% | 18.3% | 15.1% | 8.8% | 8.00 |
++| us:us_mr_z_20_1.5:MSFT | 33 | 0.29 | 14.1% | 12.5% | 11.0% | 7.9% | 4.9% | -0.8% | 4.71 |
++| us:us_mr_z_20_1.5:NVDA | 35 | 0.23 | 97.9% | 95.0% | 92.1% | 86.5% | 81.0% | 70.5% | >20 |
++| us:us_mr_z_20_2.0:SPY | 29 | 0.15 | 22.3% | 20.8% | 19.3% | 16.4% | 13.6% | 8.1% | 8.17 |
++| us:us_mr_z_20_2.0:QQQ | 19 | 0.17 | 3.7% | 2.9% | 2.0% | 0.4% | -1.2% | -4.4% | 2.24 |
++| us:us_mr_z_20_2.0:MSFT | 21 | 0.21 | 11.2% | 10.2% | 9.2% | 7.3% | 5.4% | 1.7% | 5.95 |
++| us:us_mr_z_20_2.0:NVDA | 23 | 0.15 | 81.0% | 79.2% | 77.4% | 74.0% | 70.6% | 64.1% | >20 |
++| us:us_volspike_2x_hold5:SPY | 4 | 0.01 | -1.0% | -1.2% | -1.4% | -1.7% | -2.0% | -2.7% | 0.00 |
++| us:us_volspike_2x_hold5:QQQ | 4 | 0.02 | 1.5% | 1.4% | 1.2% | 0.8% | 0.5% | -0.2% | 4.48 |
++| us:us_volspike_2x_hold5:MSFT | 16 | 0.06 | 3.7% | 3.0% | 2.3% | 0.9% | -0.5% | -3.1% | 2.66 |
++| us:us_volspike_2x_hold5:NVDA | 8 | 0.03 | 13.8% | 13.4% | 13.0% | 12.2% | 11.5% | 10.0% | 18.96 |
++| us:us_volspike_2.5x_hold3:SPY | 2 | 0.00 | 1.1% | 1.0% | 1.0% | 0.8% | 0.6% | 0.3% | 6.58 |
++| us:us_volspike_2.5x_hold3:QQQ | 2 | 0.00 | 1.5% | 1.4% | 1.3% | 1.1% | 1.0% | 0.6% | 8.65 |
++| us:us_volspike_2.5x_hold3:MSFT | 10 | 0.02 | 13.9% | 13.4% | 12.9% | 12.0% | 11.0% | 9.2% | 15.30 |
++| us:us_volspike_2.5x_hold3:NVDA | 0 | 0.00 | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.0% | 0.00 |
++| us:us_volregime_calm_sma2050:SPY | 28 | 0.52 | 11.2% | 9.8% | 8.5% | 6.0% | 3.5% | -1.3% | 4.45 |
++| us:us_volregime_calm_sma2050:QQQ | 30 | 0.46 | 23.5% | 21.9% | 20.4% | 17.4% | 14.4% | 8.7% | 8.28 |
++| us:us_volregime_calm_sma2050:MSFT | 37 | 0.30 | 21.5% | 19.6% | 17.7% | 14.1% | 10.5% | 3.8% | 6.19 |
++| us:us_volregime_calm_sma2050:NVDA | 30 | 0.33 | 67.4% | 65.3% | 63.2% | 59.1% | 55.1% | 47.4% | >20 |
++| crypto:crypto_trend_sma_20_50:BTC | 24 | 0.56 | 24.7% | 22.6% | 20.6% | 16.6% | 12.7% | 5.4% | 6.57 |
++| crypto:crypto_trend_sma_20_50:ETH | 18 | 0.48 | 28.2% | 26.6% | 25.0% | 21.9% | 18.9% | 13.1% | 9.87 |
++| crypto:crypto_trend_sma_20_50:BNB | 22 | 0.57 | 30.4% | 28.5% | 26.5% | 22.7% | 18.9% | 11.8% | 8.63 |
++| crypto:crypto_trend_sma_50_200:BTC | 7 | 0.57 | -16.6% | -17.0% | -17.4% | -18.2% | -19.0% | -20.6% | 0.00 |
++| crypto:crypto_trend_sma_50_200:ETH | 7 | 0.47 | -53.3% | -53.5% | -53.7% | -54.2% | -54.6% | -55.5% | 0.00 |
++| crypto:crypto_trend_sma_50_200:BNB | 7 | 0.59 | 34.0% | 33.3% | 32.7% | 31.4% | 30.1% | 27.6% | >20 |
++| crypto:crypto_mr_z_20_1.5:BTC | 49 | 0.33 | 17.3% | 13.3% | 9.5% | 2.2% | -4.5% | -16.8% | 2.32 |
++| crypto:crypto_mr_z_20_1.5:ETH | 49 | 0.41 | -31.5% | -33.8% | -36.0% | -40.3% | -44.2% | -51.4% | 0.00 |
++| crypto:crypto_mr_z_20_1.5:BNB | 39 | 0.26 | -2.6% | -5.2% | -7.8% | -12.7% | -17.3% | -25.9% | 0.00 |
++| crypto:crypto_mr_z_20_2.0:BTC | 35 | 0.24 | 18.8% | 15.9% | 13.1% | 7.7% | 2.6% | -7.0% | 3.52 |
++| crypto:crypto_mr_z_20_2.0:ETH | 33 | 0.33 | -41.2% | -42.5% | -43.8% | -46.4% | -48.8% | -53.3% | 0.00 |
++| crypto:crypto_mr_z_20_2.0:BNB | 31 | 0.21 | 19.7% | 17.1% | 14.6% | 9.7% | 5.1% | -3.7% | 4.14 |
++| crypto:crypto_volspike_2x_hold5:BTC | 20 | 0.07 | 9.5% | 8.0% | 6.5% | 3.6% | 0.7% | -4.8% | 3.25 |
++| crypto:crypto_volspike_2x_hold5:ETH | 24 | 0.08 | 35.7% | 33.4% | 31.2% | 26.9% | 22.7% | 14.7% | 9.08 |
++| crypto:crypto_volspike_2x_hold5:BNB | 37 | 0.12 | 9.6% | 6.8% | 4.0% | -1.2% | -6.2% | -15.4% | 1.76 |
++| crypto:crypto_volspike_3x_hold3:BTC | 10 | 0.02 | 3.9% | 3.2% | 2.4% | 1.0% | -0.4% | -3.1% | 2.73 |
++| crypto:crypto_volspike_3x_hold3:ETH | 6 | 0.01 | 1.2% | 0.8% | 0.4% | -0.5% | -1.3% | -2.9% | 1.46 |
++| crypto:crypto_volspike_3x_hold3:BNB | 14 | 0.02 | -25.4% | -26.2% | -26.9% | -28.3% | -29.7% | -32.4% | 0.00 |
++| crypto:crypto_volregime_calm_sma2050:BTC | 38 | 0.37 | 14.9% | 11.9% | 9.0% | 3.3% | -2.0% | -11.9% | 2.61 |
++| crypto:crypto_volregime_calm_sma2050:ETH | 30 | 0.28 | 4.4% | 2.2% | 0.1% | -4.0% | -8.0% | -15.4% | 1.02 |
++| crypto:crypto_volregime_calm_sma2050:BNB | 38 | 0.32 | 23.2% | 19.9% | 16.8% | 10.7% | 5.0% | -5.6% | 3.92 |
++
++## 3. 结论
++
++- 盈亏平衡成本倍数 < 2（成本翻倍即亏损或打平，含基准下已亏损的 0 倍）的变体：**13 / 49**：us:us_trend_sma_20_50:MSFT, us:us_trend_sma_50_200:MSFT, us:us_volspike_2x_hold5:SPY, us:us_volspike_2.5x_hold3:NVDA, crypto:crypto_trend_sma_50_200:BTC, crypto:crypto_trend_sma_50_200:ETH, crypto:crypto_mr_z_20_1.5:ETH, crypto:crypto_mr_z_20_1.5:BNB, crypto:crypto_mr_z_20_2.0:ETH, crypto:crypto_volspike_2x_hold5:BNB, crypto:crypto_volspike_3x_hold3:ETH, crypto:crypto_volspike_3x_hold3:BNB, crypto:crypto_volregime_calm_sma2050:ETH。
++- 交易越频繁（均值回归、加密），对成本越敏感；低频趋势变体对成本不敏感但往返次数极少（见 C6 的“证据不足”）。
++- 实际滑点与费用只能在前瞻模拟中测量（见 P5-C7 假设 H-P5-01）；本表不代表真实成交成本。
+diff --git a/reports/phase5/data/C5_cost_sensitivity.json b/reports/phase5/data/C5_cost_sensitivity.json
+new file mode 100644
+index 0000000..a2b77a5
+--- /dev/null
++++ b/reports/phase5/data/C5_cost_sensitivity.json
+@@ -0,0 +1,1642 @@
++{
++ "cost_multiples": [
++  0.0,
++  0.5,
++  1.0,
++  2.0,
++  3.0,
++  5.0
++ ],
++ "base_costs": {
++  "us": {
++   "fee_bps": 5.0,
++   "spread_bps": 2.0,
++   "slippage_bps": 5.0
++  },
++  "crypto": {
++   "fee_bps": 10.0,
++   "spread_bps": 2.0,
++   "slippage_bps": 8.0
++  }
++ },
++ "note": "倍数同时作用于 fee/spread/slippage；在 20261104 快照的 OOS 区间上计算；盈亏平衡倍数为总收益降到 0 时的倍数（上限 20 倍）。",
++ "rows": [
++  {
++   "key": "us:us_trend_sma_20_50:SPY",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.2863997794866713,
++     "sharpe": 0.9212278627349675
++    },
++    "0.5": {
++     "total_return": 0.2804000114481473,
++     "sharpe": 0.9052377595176511
++    },
++    "1.0": {
++     "total_return": 0.2744284543667195,
++     "sharpe": 0.8891966349503784
++    },
++    "2.0": {
++     "total_return": 0.2625694303745596,
++     "sharpe": 0.8569733993824181
++    },
++    "3.0": {
++     "total_return": 0.25082162887552806,
++     "sharpe": 0.8245825211297237
++    },
++    "5.0": {
++     "total_return": 0.22765543244272002,
++     "sharpe": 0.7593965619322205
++    }
++   },
++   "breakeven_cost_multiple": null,
++   "breakeven_note": ">20x",
++   "time_in_market": 0.8035982008995503,
++   "oos_trades": 11
++  },
++  {
++   "key": "us:us_trend_sma_20_50:QQQ",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.2288217398120136,
++     "sharpe": 0.581907677376111
++    },
++    "0.5": {
++     "total_return": 0.2220513304420535,
++     "sharpe": 0.5684790562483845
++    },
++    "1.0": {
++     "total_return": 0.21531844092392438,
++     "sharpe": 0.5550295651730071
++    },
++    "2.0": {
++     "total_return": 0.20196437656354616,
++     "sharpe": 0.5280738925268939
++    },
++    "3.0": {
++     "total_return": 0.18875786918167714,
++     "sharpe": 0.5010525538237238
++    },
++    "5.0": {
++     "total_return": 0.16278091178700693,
++     "sharpe": 0.44686078310639205
++    }
++   },
++   "breakeven_cost_multiple": 18.657,
++   "breakeven_note": null,
++   "time_in_market": 0.7316341829085458,
++   "oos_trades": 13
++  },
++  {
++   "key": "us:us_trend_sma_20_50:MSFT",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": -0.02076315680744434,
++     "sharpe": 0.02629548867992065
++    },
++    "0.5": {
++     "total_return": -0.02698584799904913,
++     "sharpe": 0.01067275705131867
++    },
++    "1.0": {
++     "total_return": -0.033168823861715824,
++     "sharpe": -0.004960559928244383
++    },
++    "2.0": {
++     "total_return": -0.04541665502354808,
++     "sharpe": -0.036251143550792723
++    },
++    "3.0": {
++     "total_return": -0.05750868425788813,
++     "sharpe": -0.06756059086450496
++    },
++    "5.0": {
++     "total_return": -0.0812333393909257,
++     "sharpe": -0.13017309909505048
++    }
++   },
++   "breakeven_cost_multiple": 0.0,
++   "breakeven_note": null,
++   "time_in_market": 0.5247376311844077,
++   "oos_trades": 15
++  },
++  {
++   "key": "us:us_trend_sma_20_50:NVDA",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.3937472095771961,
++     "sharpe": 0.5353899508275879
++    },
++    "0.5": {
++     "total_return": 0.38195056435329033,
++     "sharpe": 0.526111414326378
++    },
++    "1.0": {
++     "total_return": 0.3702537614632979,
++     "sharpe": 0.5168322721806913
++    },
++    "2.0": {
++     "total_return": 0.3471562933214192,
++     "sharpe": 0.49827341540902975
++    },
++    "3.0": {
++     "total_return": 0.3244480989669134,
++     "sharpe": 0.47971586383300135
++    },
++    "5.0": {
++     "total_return": 0.28017327818429205,
++     "sharpe": 0.4426145577218549
++    }
++   },
++   "breakeven_cost_multiple": 19.527,
++   "breakeven_note": null,
++   "time_in_market": 0.616191904047976,
++   "oos_trades": 20
++  },
++  {
++   "key": "us:us_trend_sma_50_200:SPY",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.3021042491503516,
++     "sharpe": 0.7390936338945164
++    },
++    "0.5": {
++     "total_return": 0.3004452414962693,
++     "sharpe": 0.7359004353679636
++    },
++    "1.0": {
++     "total_return": 0.29878858157514565,
++     "sharpe": 0.7327022053283034
++    },
++    "2.0": {
++     "total_return": 0.2954822882030925,
++     "sharpe": 0.7262910326192993
++    },
++    "3.0": {
++     "total_return": 0.29218533566796623,
++     "sharpe": 0.7198608819115584
++    },
++    "5.0": {
++     "total_return": 0.2856193203693489,
++     "sharpe": 0.7069467277062538
++    }
++   },
++   "breakeven_cost_multiple": null,
++   "breakeven_note": ">20x",
++   "time_in_market": 0.9250374812593704,
++   "oos_trades": 3
++  },
++  {
++   "key": "us:us_trend_sma_50_200:QQQ",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.3572607776260228,
++     "sharpe": 0.666884855607613
++    },
++    "0.5": {
++     "total_return": 0.3555314951817514,
++     "sharpe": 0.6645335695731844
++    },
++    "1.0": {
++     "total_return": 0.353804659919311,
++     "sharpe": 0.6621802661240308
++    },
++    "2.0": {
++     "total_return": 0.35035831350262336,
++     "sharpe": 0.6574677603833091
++    },
++    "3.0": {
++     "total_return": 0.3469217035963572,
++     "sharpe": 0.6527476453784743
++    },
++    "5.0": {
++     "total_return": 0.3400775549531738,
++     "sharpe": 0.6432858166504877
++    }
++   },
++   "breakeven_cost_multiple": null,
++   "breakeven_note": ">20x",
++   "time_in_market": 0.9280359820089955,
++   "oos_trades": 3
++  },
++  {
++   "key": "us:us_trend_sma_50_200:MSFT",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": -0.07653526548626,
++     "sharpe": -0.10215390311790093
++    },
++    "0.5": {
++     "total_return": -0.07927840751320459,
++     "sharpe": -0.1090276826678373
++    },
++    "1.0": {
++     "total_return": -0.08201323624149448,
++     "sharpe": -0.11589577533003695
++    },
++    "2.0": {
++     "total_return": -0.08745806033784642,
++     "sharpe": -0.12961347785212582
++    },
++    "3.0": {
++     "total_return": -0.09286994992319397,
++     "sharpe": -0.14330418270644824
++    },
++    "5.0": {
++     "total_return": -0.10359576681387261,
++     "sharpe": -0.17059343055080958
++    }
++   },
++   "breakeven_cost_multiple": 0.0,
++   "breakeven_note": null,
++   "time_in_market": 0.6536731634182908,
++   "oos_trades": 7
++  },
++  {
++   "key": "us:us_trend_sma_50_200:NVDA",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.7745231591406228,
++     "sharpe": 0.7196696332993192
++    },
++    "0.5": {
++     "total_return": 0.772262243775911,
++     "sharpe": 0.7185432358545851
++    },
++    "1.0": {
++     "total_return": 0.7700045279296017,
++     "sharpe": 0.7174167535547296
++    },
++    "2.0": {
++     "total_return": 0.7654986719941419,
++     "sharpe": 0.7151635511578025
++    },
++    "3.0": {
++     "total_return": 0.7610055458623537,
++     "sharpe": 0.7129100595625585
++    },
++    "5.0": {
++     "total_return": 0.7520573021113095,
++     "sharpe": 0.7084023419287663
++    }
++   },
++   "breakeven_cost_multiple": null,
++   "breakeven_note": ">20x",
++   "time_in_market": 0.896551724137931,
++   "oos_trades": 3
++  },
++  {
++   "key": "us:us_mr_z_20_1.5:SPY",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.21732335423080817,
++     "sharpe": 0.7315302825613421
++    },
++    "0.5": {
++     "total_return": 0.19833077295496815,
++     "sharpe": 0.6770009700586046
++    },
++    "1.0": {
++     "total_return": 0.17963471877846549,
++     "sharpe": 0.6224337166858271
++    },
++    "2.0": {
++     "total_return": 0.1431137068564703,
++     "sharpe": 0.5133159678237241
++    },
++    "3.0": {
++     "total_return": 0.1077240702902198,
++     "sharpe": 0.4044356202722439
++    },
++    "5.0": {
++     "total_return": 0.04019954096935918,
++     "sharpe": 0.18838789613278248
++    }
++   },
++   "breakeven_cost_multiple": 6.253,
++   "breakeven_note": null,
++   "time_in_market": 0.19940029985007496,
++   "oos_trades": 37
++  },
++  {
++   "key": "us:us_mr_z_20_1.5:QQQ",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.25161131325775354,
++     "sharpe": 0.6747905926559679
++    },
++    "0.5": {
++     "total_return": 0.23418009790944305,
++     "sharpe": 0.6366721217666129
++    },
++    "1.0": {
++     "total_return": 0.21699186109307456,
++     "sharpe": 0.5985407932007905
++    },
++    "2.0": {
++     "total_return": 0.18333078674091463,
++     "sharpe": 0.5222897704223289
++    },
++    "3.0": {
++     "total_return": 0.15060149028759962,
++     "sharpe": 0.44613718404309505
++    },
++    "5.0": {
++     "total_return": 0.0878355180132464,
++     "sharpe": 0.2945171449805243
++    }
++   },
++   "breakeven_cost_multiple": 8.002,
++   "breakeven_note": null,
++   "time_in_market": 0.2143928035982009,
++   "oos_trades": 33
++  },
++  {
++   "key": "us:us_mr_z_20_1.5:MSFT",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.14112267417019675,
++     "sharpe": 0.3982110901547844
++    },
++    "0.5": {
++     "total_return": 0.12523023626906626,
++     "sharpe": 0.364037198124647
++    },
++    "1.0": {
++     "total_return": 0.10955932745544006,
++     "sharpe": 0.3298580330652097
++    },
++    "2.0": {
++     "total_return": 0.07886975572234434,
++     "sharpe": 0.2615204188753311
++    },
++    "3.0": {
++     "total_return": 0.04902970722094069,
++     "sharpe": 0.193270948746149
++    },
++    "5.0": {
++     "total_return": -0.008195465937790858,
++     "sharpe": 0.057322604221010924
++    }
++   },
++   "breakeven_cost_multiple": 4.707,
++   "breakeven_note": null,
++   "time_in_market": 0.2893553223388306,
++   "oos_trades": 33
++  },
++  {
++   "key": "us:us_mr_z_20_1.5:NVDA",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.9789571967416184,
++     "sharpe": 1.0701162731536036
++    },
++    "0.5": {
++     "total_return": 0.9497382388395073,
++     "sharpe": 1.0497624736365168
++    },
++    "1.0": {
++     "total_return": 0.9209510304049087,
++     "sharpe": 1.0293843506359504
++    },
++    "2.0": {
++     "total_return": 0.8646463777635476,
++     "sharpe": 0.9885625771851355
++    },
++    "3.0": {
++     "total_return": 0.8099932128536638,
++     "sharpe": 0.94766587080558
++    },
++    "5.0": {
++     "total_return": 0.7054485808062874,
++     "sharpe": 0.8657074659250098
++    }
++   },
++   "breakeven_cost_multiple": null,
++   "breakeven_note": ">20x",
++   "time_in_market": 0.22788605697151423,
++   "oos_trades": 35
++  },
++  {
++   "key": "us:us_mr_z_20_2.0:SPY",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.22311620392333142,
++     "sharpe": 0.772614497626012
++    },
++    "0.5": {
++     "total_return": 0.20813392355132843,
++     "sharpe": 0.7286555600038555
++    },
++    "1.0": {
++     "total_return": 0.1933353754068401,
++     "sharpe": 0.684575088696902
++    },
++    "2.0": {
++     "total_return": 0.16428045984871686,
++     "sharpe": 0.5961401637421441
++    },
++    "3.0": {
++     "total_return": 0.13593370308725627,
++     "sharpe": 0.5074918504958883
++    },
++    "5.0": {
++     "total_return": 0.08129582181155315,
++     "sharpe": 0.3302823140037442
++    }
++   },
++   "breakeven_cost_multiple": 8.171,
++   "breakeven_note": null,
++   "time_in_market": 0.15442278860569716,
++   "oos_trades": 29
++  },
++  {
++   "key": "us:us_mr_z_20_2.0:QQQ",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.0368646616930175,
++     "sharpe": 0.1686997890911632
++    },
++    "0.5": {
++     "total_return": 0.028525785835085138,
++     "sharpe": 0.14528503660943534
++    },
++    "1.0": {
++     "total_return": 0.020254155823509867,
++     "sharpe": 0.12188190876671758
++    },
++    "2.0": {
++     "total_return": 0.003910451099375045,
++     "sharpe": 0.07513115986861885
++    },
++    "3.0": {
++     "total_return": -0.012170772152384601,
++     "sharpe": 0.028488493299661594
++    },
++    "5.0": {
++     "total_return": -0.04356269984940786,
++     "sharpe": -0.06431208411178979
++    }
++   },
++   "breakeven_cost_multiple": 2.242,
++   "breakeven_note": null,
++   "time_in_market": 0.17091454272863568,
++   "oos_trades": 19
++  },
++  {
++   "key": "us:us_mr_z_20_2.0:MSFT",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.11205374989337025,
++     "sharpe": 0.36955418247104754
++    },
++    "0.5": {
++     "total_return": 0.10217292832028546,
++     "sharpe": 0.34393739935865414
++    },
++    "1.0": {
++     "total_return": 0.0923800936264636,
++     "sharpe": 0.31831321764314713
++    },
++    "2.0": {
++     "total_return": 0.07305523716309192,
++     "sharpe": 0.2670672890801677
++    },
++    "3.0": {
++     "total_return": 0.054072956153631724,
++     "sharpe": 0.21586544933067248
++    },
++    "5.0": {
++     "total_return": 0.017111782370502926,
++     "sharpe": 0.11378754893249911
++    }
++   },
++   "breakeven_cost_multiple": 5.951,
++   "breakeven_note": null,
++   "time_in_market": 0.20839580209895053,
++   "oos_trades": 21
++  },
++  {
++   "key": "us:us_mr_z_20_2.0:NVDA",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.8095256430761979,
++     "sharpe": 1.0568053150936139
++    },
++    "0.5": {
++     "total_return": 0.7919238603487033,
++     "sharpe": 1.0411975968218448
++    },
++    "1.0": {
++     "total_return": 0.7744936095380592,
++     "sharpe": 1.0255721631288843
++    },
++    "2.0": {
++     "total_return": 0.7401409968521009,
++     "sharpe": 0.9942733411394075
++    },
++    "3.0": {
++     "total_return": 0.7064545566004814,
++     "sharpe": 0.9629192408457318
++    },
++    "5.0": {
++     "total_return": 0.641028497791372,
++     "sharpe": 0.9000867639446177
++    }
++   },
++   "breakeven_cost_multiple": null,
++   "breakeven_note": ">20x",
++   "time_in_market": 0.14842578710644677,
++   "oos_trades": 23
++  },
++  {
++   "key": "us:us_volspike_2x_hold5:SPY",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": -0.010157018903745985,
++     "sharpe": -0.14734863776287935
++    },
++    "0.5": {
++     "total_return": -0.011838322559816317,
++     "sharpe": -0.17380844318559382
++    },
++    "1.0": {
++     "total_return": -0.013516771033432073,
++     "sharpe": -0.20013999351323072
++    },
++    "2.0": {
++     "total_return": -0.016865124230665107,
++     "sharpe": -0.25227715329807227
++    },
++    "3.0": {
++     "total_return": -0.02020212196702309,
++     "sharpe": -0.3034887216069312
++    },
++    "5.0": {
++     "total_return": -0.02684222396286373,
++     "sharpe": -0.40216550626038516
++    }
++   },
++   "breakeven_cost_multiple": 0.0,
++   "breakeven_note": null,
++   "time_in_market": 0.014992503748125937,
++   "oos_trades": 4
++  },
++  {
++   "key": "us:us_volspike_2x_hold5:QQQ",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.015357890984066591,
++     "sharpe": 0.10733469017730969
++    },
++    "0.5": {
++     "total_return": 0.013633248826740552,
++     "sharpe": 0.10007143721732066
++    },
++    "1.0": {
++     "total_return": 0.011911535449121713,
++     "sharpe": 0.0928180219577733
++    },
++    "2.0": {
++     "total_return": 0.008476872673772506,
++     "sharpe": 0.07834349031688269
++    },
++    "3.0": {
++     "total_return": 0.00505385806588543,
++     "sharpe": 0.06391659414514597
++    },
++    "5.0": {
++     "total_return": -0.001757404010195751,
++     "sharpe": 0.03522708245119153
++    }
++   },
++   "breakeven_cost_multiple": 4.483,
++   "breakeven_note": null,
++   "time_in_market": 0.017991004497751123,
++   "oos_trades": 4
++  },
++  {
++   "key": "us:us_volspike_2x_hold5:MSFT",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.03686769632146203,
++     "sharpe": 0.2343662469113706
++    },
++    "0.5": {
++     "total_return": 0.02984091370083264,
++     "sharpe": 0.19668949769402594
++    },
++    "1.0": {
++     "total_return": 0.02286174860061907,
++     "sharpe": 0.15901578324684704
++    },
++    "2.0": {
++     "total_return": 0.00904497256617498,
++     "sharpe": 0.08378029786321033
++    },
++    "3.0": {
++     "total_return": -0.004585206128243202,
++     "sharpe": 0.008863043568753963
++    },
++    "5.0": {
++     "total_return": -0.03129589160578394,
++     "sharpe": -0.13923489495985494
++    }
++   },
++   "breakeven_cost_multiple": 2.662,
++   "breakeven_note": null,
++   "time_in_market": 0.05997001499250375,
++   "oos_trades": 16
++  },
++  {
++   "key": "us:us_volspike_2x_hold5:NVDA",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.137632290806325,
++     "sharpe": 0.3934403755452577
++    },
++    "0.5": {
++     "total_return": 0.1337709088542125,
++     "sharpe": 0.3848889328981895
++    },
++    "1.0": {
++     "total_return": 0.12992263192018094,
++     "sharpe": 0.3763366948995041
++    },
++    "2.0": {
++     "total_return": 0.12226520985562961,
++     "sharpe": 0.3592322091789697
++    },
++    "3.0": {
++     "total_return": 0.11465965980387982,
++     "sharpe": 0.3421316529297641
++    },
++    "5.0": {
++     "total_return": 0.09960272994857777,
++     "sharpe": 0.30796109427214086
++    }
++   },
++   "breakeven_cost_multiple": 18.961,
++   "breakeven_note": null,
++   "time_in_market": 0.029985007496251874,
++   "oos_trades": 8
++  },
++  {
++   "key": "us:us_volspike_2.5x_hold3:SPY",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.01125393773428951,
++     "sharpe": 0.48486122838669293
++    },
++    "0.5": {
++     "total_return": 0.010394737047507041,
++     "sharpe": 0.4481238071563004
++    },
++    "1.0": {
++     "total_return": 0.00953626606106317,
++     "sharpe": 0.4107184105223705
++    },
++    "2.0": {
++     "total_return": 0.00782150947403526,
++     "sharpe": 0.3347334675872232
++    },
++    "3.0": {
++     "total_return": 0.006109660558642149,
++     "sharpe": 0.25856289658276893
++    },
++    "5.0": {
++     "total_return": 0.0026946562100262916,
++     "sharpe": 0.11157336519215301
++    }
++   },
++   "breakeven_cost_multiple": 6.583,
++   "breakeven_note": null,
++   "time_in_market": 0.004497751124437781,
++   "oos_trades": 2
++  },
++  {
++   "key": "us:us_volspike_2.5x_hold3:QQQ",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.014811940162316795,
++     "sharpe": 0.1059379208076519
++    },
++    "0.5": {
++     "total_return": 0.013949716458253159,
++     "sharpe": 0.10211121017767398
++    },
++    "1.0": {
++     "total_return": 0.013088225021909983,
++     "sharpe": 0.09829342289667396
++    },
++    "2.0": {
++     "total_return": 0.011367435224159728,
++     "sharpe": 0.09068523262438992
++    },
++    "3.0": {
++     "total_return": 0.009649563328415267,
++     "sharpe": 0.08311455120914268
++    },
++    "5.0": {
++     "total_return": 0.006222543606299924,
++     "sharpe": 0.06809030082944392
++    }
++   },
++   "breakeven_cost_multiple": 8.649,
++   "breakeven_note": null,
++   "time_in_market": 0.004497751124437781,
++   "oos_trades": 2
++  },
++  {
++   "key": "us:us_volspike_2.5x_hold3:MSFT",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.13893920225627854,
++     "sharpe": 0.9891815480001073
++    },
++    "0.5": {
++     "total_return": 0.1341089818447312,
++     "sharpe": 0.9571555692196274
++    },
++    "1.0": {
++     "total_return": 0.1292992445761394,
++     "sharpe": 0.9249433569584271
++    },
++    "2.0": {
++     "total_return": 0.11974086554372709,
++     "sharpe": 0.8600646772901799
++    },
++    "3.0": {
++     "total_return": 0.11026336127492309,
++     "sharpe": 0.7947556017340187
++    },
++    "5.0": {
++     "total_return": 0.09154819293612348,
++     "sharpe": 0.6636816717363822
++    }
++   },
++   "breakeven_cost_multiple": 15.305,
++   "breakeven_note": null,
++   "time_in_market": 0.022488755622188907,
++   "oos_trades": 10
++  },
++  {
++   "key": "us:us_volspike_2.5x_hold3:NVDA",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.0,
++     "sharpe": 0.0
++    },
++    "0.5": {
++     "total_return": 0.0,
++     "sharpe": 0.0
++    },
++    "1.0": {
++     "total_return": 0.0,
++     "sharpe": 0.0
++    },
++    "2.0": {
++     "total_return": 0.0,
++     "sharpe": 0.0
++    },
++    "3.0": {
++     "total_return": 0.0,
++     "sharpe": 0.0
++    },
++    "5.0": {
++     "total_return": 0.0,
++     "sharpe": 0.0
++    }
++   },
++   "breakeven_cost_multiple": 0.0,
++   "breakeven_note": null,
++   "time_in_market": 0.0,
++   "oos_trades": 0
++  },
++  {
++   "key": "us:us_volregime_calm_sma2050:SPY",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.11158851407331194,
++     "sharpe": 0.5212560491955237
++    },
++    "0.5": {
++     "total_return": 0.09843900471959666,
++     "sharpe": 0.46762904022757723
++    },
++    "1.0": {
++     "total_return": 0.08544504250149942,
++     "sharpe": 0.413826897391133
++    },
++    "2.0": {
++     "total_return": 0.059916403287096465,
++     "sharpe": 0.30586696139516006
++    },
++    "3.0": {
++     "total_return": 0.03498810229605365,
++     "sharpe": 0.19771843970207714
++    },
++    "5.0": {
++     "total_return": -0.013123753052517562,
++     "sharpe": -0.01777837851725239
++    }
++   },
++   "breakeven_cost_multiple": 4.445,
++   "breakeven_note": null,
++   "time_in_market": 0.5247376311844077,
++   "oos_trades": 28
++  },
++  {
++   "key": "us:us_volregime_calm_sma2050:QQQ",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.23509778599240927,
++     "sharpe": 0.7644825864597758
++    },
++    "0.5": {
++     "total_return": 0.21945025327457968,
++     "sharpe": 0.7218849084362918
++    },
++    "1.0": {
++     "total_return": 0.20400095460236578,
++     "sharpe": 0.6791787279932382
++    },
++    "2.0": {
++     "total_return": 0.17368702438706451,
++     "sharpe": 0.5935200679366754
++    },
++    "3.0": {
++     "total_return": 0.14413624377146106,
++     "sharpe": 0.5076657545588
++    },
++    "5.0": {
++     "total_return": 0.08724761427874772,
++     "sharpe": 0.3360060074602164
++    }
++   },
++   "breakeven_cost_multiple": 8.28,
++   "breakeven_note": null,
++   "time_in_market": 0.4617691154422789,
++   "oos_trades": 30
++  },
++  {
++   "key": "us:us_volregime_calm_sma2050:MSFT",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.21473980149954341,
++     "sharpe": 0.706081356346087
++    },
++    "0.5": {
++     "total_return": 0.19578752860607174,
++     "sharpe": 0.6537919720115474
++    },
++    "1.0": {
++     "total_return": 0.177131153485806,
++     "sharpe": 0.601369546626607
++    },
++    "2.0": {
++     "total_return": 0.14068765092874003,
++     "sharpe": 0.49624296071517493
++    },
++    "3.0": {
++     "total_return": 0.10537312258405773,
++     "sharpe": 0.3909374780580314
++    },
++    "5.0": {
++     "total_return": 0.037991902090344976,
++     "sharpe": 0.18073032269755485
++    }
++   },
++   "breakeven_cost_multiple": 6.186,
++   "breakeven_note": null,
++   "time_in_market": 0.29985007496251875,
++   "oos_trades": 37
++  },
++  {
++   "key": "us:us_volregime_calm_sma2050:NVDA",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.6740824914279997,
++     "sharpe": 0.9587008270843648
++    },
++    "0.5": {
++     "total_return": 0.6528734334456665,
++     "sharpe": 0.9379720770027627
++    },
++    "1.0": {
++     "total_return": 0.6319330668566245,
++     "sharpe": 0.9172084647615841
++    },
++    "2.0": {
++     "total_return": 0.5908448061574691,
++     "sharpe": 0.875585872237566
++    },
++    "3.0": {
++     "total_return": 0.5507909375507325,
++     "sharpe": 0.8338515820374496
++    },
++    "5.0": {
++     "total_return": 0.47368266347301424,
++     "sharpe": 0.7501226179724344
++    }
++   },
++   "breakeven_cost_multiple": null,
++   "breakeven_note": ">20x",
++   "time_in_market": 0.328335832083958,
++   "oos_trades": 30
++  },
++  {
++   "key": "crypto:crypto_trend_sma_20_50:BTC",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.24681623027611055,
++     "sharpe": 0.41632365312681435
++    },
++    "0.5": {
++     "total_return": 0.22604468375016085,
++     "sharpe": 0.3969382429192185
++    },
++    "1.0": {
++     "total_return": 0.20561916447836226,
++     "sharpe": 0.3775487572321342
++    },
++    "2.0": {
++     "total_return": 0.16578317077954652,
++     "sharpe": 0.3387670439623522
++    },
++    "3.0": {
++     "total_return": 0.12726313856173177,
++     "sharpe": 0.2999974295622736
++    },
++    "5.0": {
++     "total_return": 0.05399798915149878,
++     "sharpe": 0.2225695376416972
++    }
++   },
++   "breakeven_cost_multiple": 6.565,
++   "breakeven_note": null,
++   "time_in_market": 0.564499484004128,
++   "oos_trades": 24
++  },
++  {
++   "key": "crypto:crypto_trend_sma_20_50:ETH",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.2823958168719183,
++     "sharpe": 0.4294094753311032
++    },
++    "0.5": {
++     "total_return": 0.26633899735089517,
++     "sharpe": 0.41833994909740385
++    },
++    "1.0": {
++     "total_return": 0.250483209093604,
++     "sharpe": 0.4072700052153597
++    },
++    "2.0": {
++     "total_return": 0.2193646307807322,
++     "sharpe": 0.38513123032204394
++    },
++    "3.0": {
++     "total_return": 0.1890202109291812,
++     "sharpe": 0.3629978689622063
++    },
++    "5.0": {
++     "total_return": 0.1305768648092407,
++     "sharpe": 0.318766131911146
++    }
++   },
++   "breakeven_cost_multiple": 9.87,
++   "breakeven_note": null,
++   "time_in_market": 0.4757481940144479,
++   "oos_trades": 18
++  },
++  {
++   "key": "crypto:crypto_trend_sma_20_50:BNB",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.30445228767040633,
++     "sharpe": 0.4458010605939634
++    },
++    "0.5": {
++     "total_return": 0.2845176101751816,
++     "sharpe": 0.431994620345924
++    },
++    "1.0": {
++     "total_return": 0.2648875559068651,
++     "sharpe": 0.41818611989867455
++    },
++    "2.0": {
++     "total_return": 0.22652269541709447,
++     "sharpe": 0.3905666919045772
++    },
++    "3.0": {
++     "total_return": 0.18932117885212207,
++     "sharpe": 0.36295026670361646
++    },
++    "5.0": {
++     "total_return": 0.11826763606213198,
++     "sharpe": 0.3077562055952478
++    }
++   },
++   "breakeven_cost_multiple": 8.629,
++   "breakeven_note": null,
++   "time_in_market": 0.5748194014447885,
++   "oos_trades": 22
++  },
++  {
++   "key": "crypto:crypto_trend_sma_50_200:BTC",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": -0.16629953456603574,
++     "sharpe": -0.018329436718491184
++    },
++    "0.5": {
++     "total_return": -0.1703744720056044,
++     "sharpe": -0.023584746656785623
++    },
++    "1.0": {
++     "total_return": -0.17442909151582864,
++     "sharpe": -0.0288365730440179
++    },
++    "2.0": {
++     "total_return": -0.18247780480758136,
++     "sharpe": -0.0393291468862582
++    },
++    "3.0": {
++     "total_return": -0.1904465244626511,
++     "sharpe": -0.049805908189301584
++    },
++    "5.0": {
++     "total_return": -0.206147334714475,
++     "sharpe": -0.07070704808549484
++    }
++   },
++   "breakeven_cost_multiple": 0.0,
++   "breakeven_note": null,
++   "time_in_market": 0.5655314757481941,
++   "oos_trades": 7
++  },
++  {
++   "key": "crypto:crypto_trend_sma_50_200:ETH",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": -0.5326031948275629,
++     "sharpe": -0.40547229557536213
++    },
++    "0.5": {
++     "total_return": -0.5348877236475634,
++     "sharpe": -0.40971206191017917
++    },
++    "1.0": {
++     "total_return": -0.5371608616435732,
++     "sharpe": -0.4139474525974951
++    },
++    "2.0": {
++     "total_return": -0.5416732051461716,
++     "sharpe": -0.42240480246736056
++    },
++    "3.0": {
++     "total_return": -0.5461407018821312,
++     "sharpe": -0.4308437395396586
++    },
++    "5.0": {
++     "total_return": -0.5549430342000115,
++     "sharpe": -0.447663981453046
++    }
++   },
++   "breakeven_cost_multiple": 0.0,
++   "breakeven_note": null,
++   "time_in_market": 0.4674922600619195,
++   "oos_trades": 7
++  },
++  {
++   "key": "crypto:crypto_trend_sma_50_200:BNB",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.3399119807173545,
++     "sharpe": 0.46852639763205917
++    },
++    "0.5": {
++     "total_return": 0.33336279702089455,
++     "sharpe": 0.4643230870356964
++    },
++    "1.0": {
++     "total_return": 0.32684626802246974,
++     "sharpe": 0.4601201515316328
++    },
++    "2.0": {
++     "total_return": 0.3139104861486226,
++     "sharpe": 0.4517157413045874
++    },
++    "3.0": {
++     "total_return": 0.30110326895311856,
++     "sharpe": 0.44331383543893266
++    },
++    "5.0": {
++     "total_return": 0.275869141546895,
++     "sharpe": 0.42652018956209575
++    }
++   },
++   "breakeven_cost_multiple": null,
++   "breakeven_note": ">20x",
++   "time_in_market": 0.587203302373581,
++   "oos_trades": 7
++  },
++  {
++   "key": "crypto:crypto_mr_z_20_1.5:BTC",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.17262742604851522,
++     "sharpe": 0.3518174190294133
++    },
++    "0.5": {
++     "total_return": 0.13308854935620884,
++     "sharpe": 0.30702838358052414
++    },
++    "1.0": {
++     "total_return": 0.09488335178973584,
++     "sharpe": 0.2622484897637949
++    },
++    "2.0": {
++     "total_return": 0.022295363930433965,
++     "sharpe": 0.17277139703741307
++    },
++    "3.0": {
++     "total_return": -0.04547886699944215,
++     "sharpe": 0.08349588045560832
++    },
++    "5.0": {
++     "total_return": -0.167843044513866,
++     "sharpe": -0.09402078959872356
++    }
++   },
++   "breakeven_cost_multiple": 2.321,
++   "breakeven_note": null,
++   "time_in_market": 0.32610939112487103,
++   "oos_trades": 49
++  },
++  {
++   "key": "crypto:crypto_mr_z_20_1.5:ETH",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": -0.31495425801264865,
++     "sharpe": -0.08243765119881158
++    },
++    "0.5": {
++     "total_return": -0.33805276186762034,
++     "sharpe": -0.11063640037333122
++    },
++    "1.0": {
++     "total_return": -0.36037213401712886,
++     "sharpe": -0.13880919736492553
++    },
++    "2.0": {
++     "total_return": -0.4027778384189188,
++     "sharpe": -0.19506336027000204
++    },
++    "3.0": {
++     "total_return": -0.44237135916014214,
++     "sharpe": -0.25117319558166873
++    },
++    "5.0": {
++     "total_return": -0.5138561777103198,
++     "sharpe": -0.3628540227869493
++    }
++   },
++   "breakeven_cost_multiple": 0.0,
++   "breakeven_note": null,
++   "time_in_market": 0.41382868937048506,
++   "oos_trades": 49
++  },
++  {
++   "key": "crypto:crypto_mr_z_20_1.5:BNB",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": -0.026085030143913945,
++     "sharpe": 0.1127233302440063
++    },
++    "0.5": {
++     "total_return": -0.05231303651496988,
++     "sharpe": 0.07758496921288155
++    },
++    "1.0": {
++     "total_return": -0.07783428265905423,
++     "sharpe": 0.04248907869165379
++    },
++    "2.0": {
++     "total_return": -0.12683229920029648,
++     "sharpe": -0.027542072785407587
++    },
++    "3.0": {
++     "total_return": -0.17322560642193452,
++     "sharpe": -0.09730449442020739
++    },
++    "5.0": {
++     "total_return": -0.25874548499803607,
++     "sharpe": -0.23576837597694839
++    }
++   },
++   "breakeven_cost_multiple": 0.0,
++   "breakeven_note": null,
++   "time_in_market": 0.26418988648090813,
++   "oos_trades": 39
++  },
++  {
++   "key": "crypto:crypto_mr_z_20_2.0:BTC",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.18798547210503247,
++     "sharpe": 0.3792526162078084
++    },
++    "0.5": {
++     "total_return": 0.15923375752217295,
++     "sharpe": 0.34372949354201415
++    },
++    "1.0": {
++     "total_return": 0.1311784212369782,
++     "sharpe": 0.30818566907847145
++    },
++    "2.0": {
++     "total_return": 0.07708967230930774,
++     "sharpe": 0.2370755545755101
++    },
++    "3.0": {
++     "total_return": 0.02558886258008153,
++     "sharpe": 0.1660014100949065
++    },
++    "5.0": {
++     "total_return": -0.07013931877037993,
++     "sharpe": 0.024274490764608456
++    }
++   },
++   "breakeven_cost_multiple": 3.516,
++   "breakeven_note": null,
++   "time_in_market": 0.23632610939112486,
++   "oos_trades": 35
++  },
++  {
++   "key": "crypto:crypto_mr_z_20_2.0:ETH",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": -0.4116744838571478,
++     "sharpe": -0.2775062743527567
++    },
++    "0.5": {
++     "total_return": -0.4251088981186387,
++     "sharpe": -0.2986940891782978
++    },
++    "1.0": {
++     "total_return": -0.4382362749579325,
++     "sharpe": -0.31986331756513137
++    },
++    "2.0": {
++     "total_return": -0.463597896912869,
++     "sharpe": -0.3621373126267814
++    },
++    "3.0": {
++     "total_return": -0.48781371400344475,
++     "sharpe": -0.40431095543882095
++    },
++    "5.0": {
++     "total_return": -0.533013139597007,
++     "sharpe": -0.4882889291779408
++    }
++   },
++   "breakeven_cost_multiple": 0.0,
++   "breakeven_note": null,
++   "time_in_market": 0.33126934984520123,
++   "oos_trades": 33
++  },
++  {
++   "key": "crypto:crypto_mr_z_20_2.0:BNB",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.19687742080534343,
++     "sharpe": 0.3952132409552154
++    },
++    "0.5": {
++     "total_return": 0.1711852350330727,
++     "sharpe": 0.36287723085052803
++    },
++    "1.0": {
++     "total_return": 0.1460450952349095,
++     "sharpe": 0.3305382682935871
++    },
++    "2.0": {
++     "total_return": 0.09737362268829597,
++     "sharpe": 0.26588512843451517
++    },
++    "3.0": {
++     "total_return": 0.05077088447366784,
++     "sharpe": 0.2013207336144314
++    },
++    "5.0": {
++     "total_return": -0.036577304978076985,
++     "sharpe": 0.07272133800427356
++    }
++   },
++   "breakeven_cost_multiple": 4.141,
++   "breakeven_note": null,
++   "time_in_market": 0.21155830753353974,
++   "oos_trades": 31
++  },
++  {
++   "key": "crypto:crypto_volspike_2x_hold5:BTC",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.0953829755265232,
++     "sharpe": 0.2810129681629181
++    },
++    "0.5": {
++     "total_return": 0.08015445972409796,
++     "sharpe": 0.25146508937999856
++    },
++    "1.0": {
++     "total_return": 0.06513764310918435,
++     "sharpe": 0.22192411127344694
++    },
++    "2.0": {
++     "total_return": 0.03572732057243577,
++     "sharpe": 0.16290283823781532
++    },
++    "3.0": {
++     "total_return": 0.007128847647098313,
++     "sharpe": 0.10402841575185809
++    },
++    "5.0": {
++     "total_return": -0.04772196691931552,
++     "sharpe": -0.012970661491373395
++    }
++   },
++   "breakeven_cost_multiple": 3.254,
++   "breakeven_note": null,
++   "time_in_market": 0.06707946336429309,
++   "oos_trades": 20
++  },
++  {
++   "key": "crypto:crypto_volspike_2x_hold5:ETH",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.3567247762183836,
++     "sharpe": 0.6346040126432216
++    },
++    "0.5": {
++     "total_return": 0.33412218962397455,
++     "sharpe": 0.6057654910965583
++    },
++    "1.0": {
++     "total_return": 0.3118961330566521,
++     "sharpe": 0.5768865103541286
++    },
++    "2.0": {
++     "total_return": 0.26854854234996584,
++     "sharpe": 0.5190387834073321
++    },
++    "3.0": {
++     "total_return": 0.22663291691808674,
++     "sharpe": 0.4611240935862345
++    },
++    "5.0": {
++     "total_return": 0.14690934497180907,
++     "sharpe": 0.34534564107375193
++    }
++   },
++   "breakeven_cost_multiple": 9.079,
++   "breakeven_note": null,
++   "time_in_market": 0.07739938080495357,
++   "oos_trades": 24
++  },
++  {
++   "key": "crypto:crypto_volspike_2x_hold5:BNB",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.0955386128431237,
++     "sharpe": 0.2637054702955483
++    },
++    "0.5": {
++     "total_return": 0.0675287170514538,
++     "sharpe": 0.22100577880129968
++    },
++    "1.0": {
++     "total_return": 0.04023544022777337,
++     "sharpe": 0.17826970084098973
++    },
++    "2.0": {
++     "total_return": -0.012274273488449783,
++     "sharpe": 0.09275336641037311
++    },
++    "3.0": {
++     "total_return": -0.0621319086988642,
++     "sharpe": 0.0072864441470513715
++    },
++    "5.0": {
++     "total_return": -0.15442093613985652,
++     "sharpe": -0.1629835435289992
++    }
++   },
++   "breakeven_cost_multiple": 1.762,
++   "breakeven_note": null,
++   "time_in_market": 0.12487100103199174,
++   "oos_trades": 37
++  },
++  {
++   "key": "crypto:crypto_volspike_3x_hold3:BTC",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.03890055631382916,
++     "sharpe": 0.24186403784596913
++    },
++    "0.5": {
++     "total_return": 0.03165364501704415,
++     "sharpe": 0.20346414617450995
++    },
++    "1.0": {
++     "total_return": 0.02445727794400754,
++     "sharpe": 0.16515215103096337
++    },
++    "2.0": {
++     "total_return": 0.010214741301780572,
++     "sharpe": 0.08896137209599211
++    },
++    "3.0": {
++     "total_return": -0.0038298975475287156,
++     "sharpe": 0.013618745828210954
++    },
++    "5.0": {
++     "total_return": -0.031336649334425926,
++     "sharpe": -0.1333361566273253
++    }
++   },
++   "breakeven_cost_multiple": 2.726,
++   "breakeven_note": null,
++   "time_in_market": 0.015479876160990712,
++   "oos_trades": 10
++  },
++  {
++   "key": "crypto:crypto_volspike_3x_hold3:ETH",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.012339981998255034,
++     "sharpe": 0.09644346557450237
++    },
++    "0.5": {
++     "total_return": 0.008097069733689066,
++     "sharpe": 0.08020789073395561
++    },
++    "1.0": {
++     "total_return": 0.003871936201439885,
++     "sharpe": 0.06406509192087778
++    },
++    "2.0": {
++     "total_return": -0.004525308661683214,
++     "sharpe": 0.03207406696711384
++    },
++    "3.0": {
++     "total_return": -0.012852376785831843,
++     "sharpe": 0.0005011510877700276
++    },
++    "5.0": {
++     "total_return": -0.029298449517650482,
++     "sharpe": -0.06128128314760095
++    }
++   },
++   "breakeven_cost_multiple": 1.46,
++   "breakeven_note": null,
++   "time_in_market": 0.011351909184726523,
++   "oos_trades": 6
++  },
++  {
++   "key": "crypto:crypto_volspike_3x_hold3:BNB",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": -0.25435447956160284,
++     "sharpe": -1.0648321014062654
++    },
++    "0.5": {
++     "total_return": -0.26162611762582577,
++     "sharpe": -1.1004952546880047
++    },
++    "1.0": {
++     "total_return": -0.2688268486938721,
++     "sharpe": -1.1357486153610752
++    },
++    "2.0": {
++     "total_return": -0.28301837607648317,
++     "sharpe": -1.2049366981700498
++    },
++    "3.0": {
++     "total_return": -0.29693456449898425,
++     "sharpe": -1.272230729936175
++    },
++    "5.0": {
++     "total_return": -0.32396238844905645,
++     "sharpe": -1.4005835283740002
++    }
++   },
++   "breakeven_cost_multiple": 0.0,
++   "breakeven_note": null,
++   "time_in_market": 0.022703818369453045,
++   "oos_trades": 14
++  },
++  {
++   "key": "crypto:crypto_volregime_calm_sma2050:BTC",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.14913862662479582,
++     "sharpe": 0.3476086144080162
++    },
++    "0.5": {
++     "total_return": 0.11897449572772167,
++     "sharpe": 0.3019635927676049
++    },
++    "1.0": {
++     "total_return": 0.08960212496454178,
++     "sharpe": 0.25631535624594415
++    },
++    "2.0": {
++     "total_return": 0.033149974796891524,
++     "sharpe": 0.165085800915829
++    },
++    "3.0": {
++     "total_return": -0.020377805108878766,
++     "sharpe": 0.07407198602463332
++    },
++    "5.0": {
++     "total_return": -0.11925902027876456,
++     "sharpe": -0.10671447698384226
++    }
++   },
++   "breakeven_cost_multiple": 2.613,
++   "breakeven_note": null,
++   "time_in_market": 0.3673890608875129,
++   "oos_trades": 38
++  },
++  {
++   "key": "crypto:crypto_volregime_calm_sma2050:ETH",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.043638275533613324,
++     "sharpe": 0.19954321421098353
++    },
++    "0.5": {
++     "total_return": 0.021950388047791147,
++     "sharpe": 0.17287655044242892
++    },
++    "1.0": {
++     "total_return": 0.0007131767983594717,
++     "sharpe": 0.14621718300960726
++    },
++    "2.0": {
++     "total_return": -0.040446560059364534,
++     "sharpe": 0.09293977878380943
++    },
++    "3.0": {
++     "total_return": -0.07991368329914239,
++     "sharpe": 0.03974967668293876
++    },
++    "5.0": {
++     "total_return": -0.15404615707292701,
++     "sharpe": -0.06621619928402905
++    }
++   },
++   "breakeven_cost_multiple": 1.017,
++   "breakeven_note": null,
++   "time_in_market": 0.2776057791537668,
++   "oos_trades": 30
++  },
++  {
++   "key": "crypto:crypto_volregime_calm_sma2050:BNB",
++   "cost_sensitivity": {
++    "0.0": {
++     "total_return": 0.23177660255373378,
++     "sharpe": 0.4235574538610689
++    },
++    "0.5": {
++     "total_return": 0.19944327930228578,
++     "sharpe": 0.3866883192848158
++    },
++    "1.0": {
++     "total_return": 0.16795865401048204,
++     "sharpe": 0.34976135884391824
++    },
++    "2.0": {
++     "total_return": 0.10744686184785923,
++     "sharpe": 0.27577483312524653
++    },
++    "3.0": {
++     "total_return": 0.05006974010908971,
++     "sharpe": 0.20168005844962683
++    },
++    "5.0": {
++     "total_return": -0.0559223172948885,
++     "sharpe": 0.053495922603882286
++    }
++   },
++   "breakeven_cost_multiple": 3.918,
++   "breakeven_note": null,
++   "time_in_market": 0.3157894736842105,
++   "oos_trades": 38
++  }
++ ]
++}
+\ No newline at end of file
+-- 
+2.47.3
+

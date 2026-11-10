@@ -1,0 +1,60 @@
+From b89c6234b0b2164b8e68c7c4ffdb3ff524ca4c59 Mon Sep 17 00:00:00 2001
+From: quant-desk <quant-desk@local>
+Date: Tue, 10 Nov 2026 04:26:19 +0000
+Subject: [PATCH 7/8] docs(phase6/P6-D7): pre-launch independent acceptance
+ checklist with unmet conditions
+
+---
+ reports/phase6/P6_D7_PRELAUNCH_ACCEPTANCE.md | 40 ++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 reports/phase6/P6_D7_PRELAUNCH_ACCEPTANCE.md
+
+diff --git a/reports/phase6/P6_D7_PRELAUNCH_ACCEPTANCE.md b/reports/phase6/P6_D7_PRELAUNCH_ACCEPTANCE.md
+new file mode 100644
+index 0000000..574740e
+--- /dev/null
++++ b/reports/phase6/P6_D7_PRELAUNCH_ACCEPTANCE.md
+@@ -0,0 +1,40 @@
++# P6-D7 上线前独立验收清单（含尚未满足的条件）
++
++- 工作包：P6-D7　分支：`sprint/phase6-live-readiness`
++- 用法：由独立审计（ChatGPT 或用户指定的人）逐项核对证据后勾选；代理不能自行勾选。**当前状态如实标注。**
++
++## 1. 四个放行条件（分别记录，互不替代）
++
++| 条件 | 当前状态 | 证据 / 原因 |
++|---|---|---|
++| ① 实盘准备完成 | **未满足** | 本阶段文档为初稿；下面 §2 大部分未满足 |
++| ② 模拟验证通过 | **未满足** | 正式前瞻模拟未开始；第三阶段工程验收未完成；HOLD 生效 |
++| ③ 策略通过统计检验 | **未满足** | 49 个变体 DSR ≥ 0.95 的数量为 0（第五阶段） |
++| ④ 用户明确批准 | **未满足** | 用户未批准任何真实交易；任务书明确不授权实盘 |
++
++机器可读版本：`reports/phase6/live_gate_conditions.json`（测试 `test_committed_condition_status_file_all_unmet` 保证四项都是未满足）。
++
++## 2. 验收清单
++
++| # | 项目 | 证据要求 | 当前状态 |
++|---|---|---|---|
++| V01 | 第三阶段工程验收 PASS | 工作流 A 报告 + 独立审计 | 未满足 |
++| V02 | 第四阶段准入条件 EC-01 ~ EC-10 全部满足 | P4-B7 | 未满足 |
++| V03 | 前瞻样本：每个候选版本 ≥ 30 笔完整往返且 ≥ 6 个月 | 前瞻报告 | 未满足 |
++| V04 | DSR ≥ 0.95（N 按全部试验） | 统计报告 | 未满足（0/49） |
++| V05 | 风险匹配基准对比为正超额 | 前瞻报告 | 未满足 |
++| V06 | 成本核算全部核实（P6-D1 §4） | 费率表、实测 | 未满足（多项 NOT_VERIFIED） |
++| V07 | 风险限额数值经用户批准（P6-D2） | 聊天批准记录 | 未满足 |
++| V08 | 账户与权限清单全部勾选（P6-D3 §3） | 用户确认 | 未满足 |
++| V09 | 应急停止演练完成（P6-D4 §4，交易所侧由用户演练） | 演练记录 | 未满足 |
++| V10 | 真实交易阻断已实现并通过测试 | `tests/test_phase6_real_trade_guard.py` 日志 | **满足（仅限隔离环境；进程内控制，可被绕过）** |
++| V11 | 阻断拦截落盘审计日志 | 代码 + 测试 | 未满足（设计） |
++| V12 | 实时/准实时行情源确定（免费数据为延迟数据） | 用户决定 | 未满足 |
++| V13 | 事件完整性缺口 P4-F2 修复 | 测试转为通过 | 未满足 |
++| V14 | 经济日历来源确定 | 用户决定 | 未满足 |
++| V15 | 税务/外汇/合规由用户确认 | 用户声明 | NOT_VERIFIED |
++| V16 | 真实交易适配器经独立审计 | 代码审计报告 | 不适用（不存在，也不应在本阶段编写） |
++
++## 3. 结论
++
++**不具备实盘条件。** 四个放行条件全部未满足；16 项验收中只有 V10 在隔离环境满足。完成本清单的编写不代表获得任何授权。
+-- 
+2.47.3
+

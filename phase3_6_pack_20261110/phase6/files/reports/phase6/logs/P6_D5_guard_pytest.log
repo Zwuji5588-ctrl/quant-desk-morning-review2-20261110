@@ -1,0 +1,73 @@
+### P6-D5 真实交易阻断测试
+### 命令: /workspace/quant-desk/.venv/bin/python -m pytest -v -p no:cacheprovider tests/test_phase6_real_trade_guard.py
+### 工作目录: /workspace/quant-desk-phase6
+### 环境: PYTHONDONTWRITEBYTECODE=1 
+### 开始(UTC): 2026-11-10T04:24:27.579Z
+### ---- 原始输出（未过滤）----
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/quant-desk/.venv/bin/python
+rootdir: /workspace/quant-desk-phase6
+plugins: platformdirs-4.14.5
+collecting ... collected 55 items
+
+tests/test_phase6_real_trade_guard.py::test_default_deny_every_action[amend_order] PASSED [  1%]
+tests/test_phase6_real_trade_guard.py::test_default_deny_every_action[cancel_order] PASSED [  3%]
+tests/test_phase6_real_trade_guard.py::test_default_deny_every_action[connect_real_account] PASSED [  5%]
+tests/test_phase6_real_trade_guard.py::test_default_deny_every_action[convert] PASSED [  7%]
+tests/test_phase6_real_trade_guard.py::test_default_deny_every_action[create_api_key] PASSED [  9%]
+tests/test_phase6_real_trade_guard.py::test_default_deny_every_action[deposit] PASSED [ 10%]
+tests/test_phase6_real_trade_guard.py::test_default_deny_every_action[enable_trading_permission] PASSED [ 12%]
+tests/test_phase6_real_trade_guard.py::test_default_deny_every_action[modify_api_permission] PASSED [ 14%]
+tests/test_phase6_real_trade_guard.py::test_default_deny_every_action[place_order] PASSED [ 16%]
+tests/test_phase6_real_trade_guard.py::test_default_deny_every_action[swap] PASSED [ 18%]
+tests/test_phase6_real_trade_guard.py::test_default_deny_every_action[transfer] PASSED [ 20%]
+tests/test_phase6_real_trade_guard.py::test_default_deny_every_action[withdraw] PASSED [ 21%]
+tests/test_phase6_real_trade_guard.py::test_default_deny_every_action[something_new] PASSED [ 23%]
+tests/test_phase6_real_trade_guard.py::test_deny_even_when_all_four_conditions_recorded_met[amend_order] PASSED [ 25%]
+tests/test_phase6_real_trade_guard.py::test_deny_even_when_all_four_conditions_recorded_met[cancel_order] PASSED [ 27%]
+tests/test_phase6_real_trade_guard.py::test_deny_even_when_all_four_conditions_recorded_met[connect_real_account] PASSED [ 29%]
+tests/test_phase6_real_trade_guard.py::test_deny_even_when_all_four_conditions_recorded_met[convert] PASSED [ 30%]
+tests/test_phase6_real_trade_guard.py::test_deny_even_when_all_four_conditions_recorded_met[create_api_key] PASSED [ 32%]
+tests/test_phase6_real_trade_guard.py::test_deny_even_when_all_four_conditions_recorded_met[deposit] PASSED [ 34%]
+tests/test_phase6_real_trade_guard.py::test_deny_even_when_all_four_conditions_recorded_met[enable_trading_permission] PASSED [ 36%]
+tests/test_phase6_real_trade_guard.py::test_deny_even_when_all_four_conditions_recorded_met[modify_api_permission] PASSED [ 38%]
+tests/test_phase6_real_trade_guard.py::test_deny_even_when_all_four_conditions_recorded_met[place_order] PASSED [ 40%]
+tests/test_phase6_real_trade_guard.py::test_deny_even_when_all_four_conditions_recorded_met[swap] PASSED [ 41%]
+tests/test_phase6_real_trade_guard.py::test_deny_even_when_all_four_conditions_recorded_met[transfer] PASSED [ 43%]
+tests/test_phase6_real_trade_guard.py::test_deny_even_when_all_four_conditions_recorded_met[withdraw] PASSED [ 45%]
+tests/test_phase6_real_trade_guard.py::test_four_conditions_recorded_separately_and_evidence_required PASSED [ 47%]
+tests/test_phase6_real_trade_guard.py::test_no_allow_code_path_in_module PASSED [ 49%]
+tests/test_phase6_real_trade_guard.py::test_committed_condition_status_file_all_unmet PASSED [ 50%]
+tests/test_phase6_real_trade_guard.py::test_http_check_blocks[POST-https://api.binance.com/api/v3/order-None-None] PASSED [ 52%]
+tests/test_phase6_real_trade_guard.py::test_http_check_blocks[DELETE-https://api.binance.com/api/v3/order-None-None] PASSED [ 54%]
+tests/test_phase6_real_trade_guard.py::test_http_check_blocks[GET-https://api.binance.com/api/v3/account-None-None] PASSED [ 56%]
+tests/test_phase6_real_trade_guard.py::test_http_check_blocks[GET-https://api.binance.com/sapi/v1/capital/withdraw/history-None-None] PASSED [ 58%]
+tests/test_phase6_real_trade_guard.py::test_http_check_blocks[POST-https://api.binance.com/sapi/v1/asset/transfer-None-None] PASSED [ 60%]
+tests/test_phase6_real_trade_guard.py::test_http_check_blocks[GET-https://api.binance.com/api/v3/klines-headers5-None] PASSED [ 61%]
+tests/test_phase6_real_trade_guard.py::test_http_check_blocks[GET-https://api.binance.com/api/v3/klines?symbol=BTCUSDT&signature=abc-None-None] PASSED [ 63%]
+tests/test_phase6_real_trade_guard.py::test_http_check_blocks[POST-https://www.okx.com/api/v5/trade/order-None-None] PASSED [ 65%]
+tests/test_phase6_real_trade_guard.py::test_http_check_blocks[GET-https://www.okx.com/api/v5/account/balance-None-None] PASSED [ 67%]
+tests/test_phase6_real_trade_guard.py::test_http_check_blocks[GET-https://www.okx.com/api/v5/asset/balances-headers9-None] PASSED [ 69%]
+tests/test_phase6_real_trade_guard.py::test_http_check_blocks[GET-https://fapi.binance.com/fapi/v1/order-None-None] PASSED [ 70%]
+tests/test_phase6_real_trade_guard.py::test_http_check_blocks[GET-https://api.binance.com/api/v3/userDataStream-None-None] PASSED [ 72%]
+tests/test_phase6_real_trade_guard.py::test_http_check_blocks[GET-https://api.binance.com/unknown/path-None-None] PASSED [ 74%]
+tests/test_phase6_real_trade_guard.py::test_http_check_allows_public_market_data[GET-https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1d] PASSED [ 76%]
+tests/test_phase6_real_trade_guard.py::test_http_check_allows_public_market_data[GET-https://www.okx.com/api/v5/market/history-candles?instId=BTC-USDT] PASSED [ 78%]
+tests/test_phase6_real_trade_guard.py::test_http_check_allows_public_market_data[GET-https://www.okx.com/api/v5/public/funding-rate-history?instId=BTC-USDT-SWAP] PASSED [ 80%]
+tests/test_phase6_real_trade_guard.py::test_http_check_allows_public_market_data[GET-https://fapi.binance.com/fapi/v1/fundingRate?symbol=BTCUSDT] PASSED [ 81%]
+tests/test_phase6_real_trade_guard.py::test_http_check_allows_public_market_data[GET-https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1d/BTCUSDT-1d-2024-01.zip] PASSED [ 83%]
+tests/test_phase6_real_trade_guard.py::test_http_check_allows_public_market_data[GET-https://query1.finance.yahoo.com/v8/finance/chart/SPY] PASSED [ 85%]
+tests/test_phase6_real_trade_guard.py::test_http_check_allows_public_market_data[POST-https://example.org/not-an-exchange] PASSED [ 87%]
+tests/test_phase6_real_trade_guard.py::test_installed_guard_blocks_before_transport PASSED [ 89%]
+tests/test_phase6_real_trade_guard.py::test_counterproof_without_guard_request_reaches_transport PASSED [ 90%]
+tests/test_phase6_real_trade_guard.py::test_env_secret_names_detected_without_reading_values PASSED [ 92%]
+tests/test_phase6_real_trade_guard.py::test_current_process_env_has_no_exchange_secret_names PASSED [ 94%]
+tests/test_phase6_real_trade_guard.py::test_static_scan_repo_has_no_trading_endpoints PASSED [ 96%]
+tests/test_phase6_real_trade_guard.py::test_static_scan_detects_planted_trading_code PASSED [ 98%]
+tests/test_phase6_real_trade_guard.py::test_limitation_guard_is_in_process_only PASSED [100%]
+
+============================== 55 passed in 0.56s ==============================
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T04:24:28.312Z
+### 时长(秒): 0.73
+### 退出码: 0

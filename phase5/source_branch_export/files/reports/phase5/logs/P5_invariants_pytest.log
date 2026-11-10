@@ -1,0 +1,24 @@
+### P5 产物不变量测试
+### 命令: /workspace/quant-desk/.venv/bin/python -m pytest -v -p no:cacheprovider tests/test_phase5_review_invariants.py
+### 工作目录: /workspace/quant-desk-phase5
+### 环境: PYTHONDONTWRITEBYTECODE=1 
+### 开始(UTC): 2026-11-10T04:22:06.870Z
+### ---- 原始输出（未过滤）----
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/quant-desk/.venv/bin/python
+rootdir: /workspace/quant-desk-phase5
+plugins: platformdirs-4.14.5
+collecting ... collected 6 items
+
+tests/test_phase5_review_invariants.py::test_dsr_gate_unchanged PASSED   [ 16%]
+tests/test_phase5_review_invariants.py::test_all_49_rows_present_and_match_source PASSED [ 33%]
+tests/test_phase5_review_invariants.py::test_no_pass_and_grades_recomputable PASSED [ 50%]
+tests/test_phase5_review_invariants.py::test_grade_rule_counterexamples PASSED [ 66%]
+tests/test_phase5_review_invariants.py::test_reproduction_summary_recorded PASSED [ 83%]
+tests/test_phase5_review_invariants.py::test_risk_report_has_no_post_hoc_subset PASSED [100%]
+
+============================== 6 passed in 0.25s ===============================
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T04:22:07.341Z
+### 时长(秒): 0.47
+### 退出码: 0
