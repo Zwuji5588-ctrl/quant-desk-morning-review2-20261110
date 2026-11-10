@@ -1,0 +1,4 @@
+sitecustomize: /tmp/w1r2_guard/sitecustomize.py
+audit-or-patch active: os.open patched = qd_ledger_guard | sqlite3.connect = <built-in function connect>
+.
+1 passed in 0.00s

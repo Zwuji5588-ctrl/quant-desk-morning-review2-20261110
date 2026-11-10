@@ -1,0 +1,1052 @@
+### DEF-W1 R2 RED: final tests (ab9d9b96a70ee05c63f4afadb147f1cb5fd1404c) overlaid on 544b8bf production code (archive ee64d9f: src == 544b8bf) | archive=ee64d9f2840c06e5ffdf003135946d28a39c41ed overlays=[ab9d9b96a70ee05c63f4afadb147f1cb5fd1404c:tests/test_def_w1_r2_snapshot_metadata.py] tmp=/tmp/p3_ee64d9f.TSyJ
+### 命令: /workspace/quant-desk/.venv/bin/python -m pytest -rA -q tests/test_def_w1_r2_hardening.py tests/test_def_w1_r2_snapshot_metadata.py tests/test_path_isolation.py tests/test_wpr_wpo_synthetic_db.py tests/test_def_w1_hardlink_protection.py -p no:cacheprovider
+### 工作目录: /tmp/p3_ee64d9f.TSyJ
+### 环境: PYTHONDONTWRITEBYTECODE=1 GIT_DIR=/workspace/quant-desk/.git
+### 开始(UTC): 2026-11-10T10:15:56.668Z
+### ---- 原始输出（未过滤）----
+FFFFFF..FFF.FF.FFFFF.FFFF.F...F.FF.F.F........F......................... [ 63%]
+..........................................                               [100%]
+=================================== FAILURES ===================================
+____________ test_R2_A1_canonical_deleted_alias_still_open_refused _____________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_A1_canonical_deleted_a0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_A1_canonical_deleted_a0')
+
+    def test_R2_A1_canonical_deleted_alias_still_open_refused(official, tmp_path):
+        """题述流程：硬链接 alias → 打开并 SELECT → 删除 canonical → 迁移必须在写前拒绝（无需 pin）。"""
+        alias = tmp_path / "aliasdir/alias.sqlite"; alias.parent.mkdir()
+        os.link(official, alias)
+        c = opened(alias)
+        os.unlink(official)
+        assert not official.exists() and official.parent.exists() and os.stat(alias).st_nlink == 1
+>       refused_no_write(c, alias)
+
+tests/test_def_w1_r2_hardening.py:207: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7fc8d8280b80>
+protected = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_A1_canonical_deleted_a0/aliasdir/alias.sqlite')
+with_logical = True, extra = (), close = True
+
+    def refused_no_write(conn, protected, with_logical=True, extra=(), close=True):
+        """F 组断言：protected = 被保护 inode 当前可达的路径（可能是别名）。"""
+        before = snap(protected, with_logical, extra)
+        out, stmts, d = attempt(conn)
+        if close:
+            conn.close()
+        after = snap(protected, with_logical, extra)
+>       assert out == "OfficialDatabaseForbidden", (out, stmts)
+E       AssertionError: ('ok', ['PRAGMA database_list', 'PRAGMA database_list', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='pape...s)', 'SELECT * FROM paper_accounts', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_positions'", ...])
+E       assert 'ok' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + ok
+
+tests/test_def_w1_r2_hardening.py:174: AssertionError
+_______ test_R2_A2_canonical_and_directory_gone_pinned_identity_refused ________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_A2_canonical_and_direc0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_A2_canonical_and_direc0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fc8d8264d60>
+
+    def test_R2_A2_canonical_and_directory_gone_pinned_identity_refused(official, tmp_path, monkeypatch):
+        """进程启动后（pin）正式文件与其目录都消失；alias 的 nlink=1。关闭 fd 扫描层，文件层的 pin 必须单独拒绝。"""
+        pin()
+        alias = tmp_path / "aliasdir/alias.sqlite"; alias.parent.mkdir()
+        os.link(official, alias)
+        c = opened(alias)
+        os.unlink(official); os.rmdir(official.parent)
+        disable_layer(monkeypatch, "_open_fd_identities", lambda: set())
+>       refused_no_write(c, alias)
+
+tests/test_def_w1_r2_hardening.py:218: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7fc8d7c697b0>
+protected = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_A2_canonical_and_direc0/aliasdir/alias.sqlite')
+with_logical = True, extra = (), close = True
+
+    def refused_no_write(conn, protected, with_logical=True, extra=(), close=True):
+        """F 组断言：protected = 被保护 inode 当前可达的路径（可能是别名）。"""
+        before = snap(protected, with_logical, extra)
+        out, stmts, d = attempt(conn)
+        if close:
+            conn.close()
+        after = snap(protected, with_logical, extra)
+>       assert out == "OfficialDatabaseForbidden", (out, stmts)
+E       AssertionError: ('ok', ['PRAGMA database_list', 'PRAGMA database_list', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='pape...s)', 'SELECT * FROM paper_accounts', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_positions'", ...])
+E       assert 'ok' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + ok
+
+tests/test_def_w1_r2_hardening.py:174: AssertionError
+____ test_R2_A3_alias_path_swapped_after_canonical_gone_refused_by_fd_scan _____
+
+official = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_A3_alias_path_swapped_0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_A3_alias_path_swapped_0')
+
+    def test_R2_A3_alias_path_swapped_after_canonical_gone_refused_by_fd_scan(official, tmp_path):
+        """pin → 通过 alias 打开 → canonical 与目录消失 → alias 路径再被换成独立库：database_list 只看到独立库；
+        本进程 fd 仍持有 pin 过的正式 inode → fd 扫描（含 pin 身份）必须拒绝。"""
+        pin()
+        alias = tmp_path / "aliasdir/alias.sqlite"; alias.parent.mkdir()
+        os.link(official, alias)
+        c = opened(alias)
+        os.unlink(official); os.rmdir(official.parent)
+        moved = tmp_path / "aliasdir/moved.sqlite"
+        os.rename(alias, moved)
+        build_db(alias)
+>       refused_no_write(c, moved)
+
+tests/test_def_w1_r2_hardening.py:232: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7fc8d7c6a5c0>
+protected = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_A3_alias_path_swapped_0/aliasdir/moved.sqlite')
+with_logical = True, extra = (), close = True
+
+    def refused_no_write(conn, protected, with_logical=True, extra=(), close=True):
+        """F 组断言：protected = 被保护 inode 当前可达的路径（可能是别名）。"""
+        before = snap(protected, with_logical, extra)
+        out, stmts, d = attempt(conn)
+        if close:
+            conn.close()
+        after = snap(protected, with_logical, extra)
+>       assert out == "OfficialDatabaseForbidden", (out, stmts)
+E       AssertionError: ('OperationalError', ['PRAGMA database_list', 'PRAGMA database_list', "SELECT 1 FROM sqlite_master WHERE type='table' ...s)', 'SELECT * FROM paper_accounts', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_positions'", ...])
+E       assert 'OperationalError' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + OperationalError
+
+tests/test_def_w1_r2_hardening.py:174: AssertionError
+_ test_R2_A4_is_official_desk_db_fails_closed_when_canonical_missing_but_dir_present _
+
+official = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_A4_is_official_desk_db0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_A4_is_official_desk_db0')
+
+    def test_R2_A4_is_official_desk_db_fails_closed_when_canonical_missing_but_dir_present(official, tmp_path):
+        alias = tmp_path / "a4/alias.sqlite"; alias.parent.mkdir()
+        os.link(official, alias)
+        os.unlink(official)
+>       assert AI.is_official_desk_db(alias) is True
+E       AssertionError: assert False is True
+E        +  where False = <function is_official_desk_db at 0x7fc8d8077600>(PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_A4_is_official_desk_db0/a4/alias.sqlite'))
+E        +    where <function is_official_desk_db at 0x7fc8d8077600> = AI.is_official_desk_db
+
+tests/test_def_w1_r2_hardening.py:239: AssertionError
+___________ test_R2_B1_canonical_renamed_and_replaced_alias_refused ____________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_B1_canonical_renamed_a0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_B1_canonical_renamed_a0')
+
+    def test_R2_B1_canonical_renamed_and_replaced_alias_refused(official, tmp_path):
+        """题述流程：alias 打开 → canonical 改名 → canonical 处新建独立库 → 通过原 alias 连接迁移必须拒绝。"""
+        alias = tmp_path / "b1/alias.sqlite"; alias.parent.mkdir()
+        os.link(official, alias)
+        c = opened(alias)
+        os.rename(official, official.parent / "desk.sqlite.renamed")
+        build_db(official)
+        assert not os.path.samefile(alias, official)
+>       refused_no_write(c, alias)
+
+tests/test_def_w1_r2_hardening.py:251: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7fc8d7c6b2e0>
+protected = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_B1_canonical_renamed_a0/b1/alias.sqlite')
+with_logical = True, extra = (), close = True
+
+    def refused_no_write(conn, protected, with_logical=True, extra=(), close=True):
+        """F 组断言：protected = 被保护 inode 当前可达的路径（可能是别名）。"""
+        before = snap(protected, with_logical, extra)
+        out, stmts, d = attempt(conn)
+        if close:
+            conn.close()
+        after = snap(protected, with_logical, extra)
+>       assert out == "OfficialDatabaseForbidden", (out, stmts)
+E       AssertionError: ('ok', ['PRAGMA database_list', 'PRAGMA database_list', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='pape...s)', 'SELECT * FROM paper_accounts', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_positions'", ...])
+E       assert 'ok' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + ok
+
+tests/test_def_w1_r2_hardening.py:174: AssertionError
+______ test_R2_B2_canonical_replaced_and_old_name_deleted_pinned_refused _______
+
+official = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_B2_canonical_replaced_0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_B2_canonical_replaced_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fc8d81d4250>
+
+    def test_R2_B2_canonical_replaced_and_old_name_deleted_pinned_refused(official, tmp_path, monkeypatch):
+        """pin → alias 打开 → canonical 改名后旧名删除、canonical 新建独立库 → alias nlink=1；关闭 fd 层，pin 必须拒绝。"""
+        pin()
+        alias = tmp_path / "b2/alias.sqlite"; alias.parent.mkdir()
+        os.link(official, alias)
+        c = opened(alias)
+        old = official.parent / "desk.sqlite.old"
+        os.rename(official, old); os.unlink(old)
+        build_db(official)
+        assert os.stat(alias).st_nlink == 1
+        disable_layer(monkeypatch, "_open_fd_identities", lambda: set())
+>       refused_no_write(c, alias)
+
+tests/test_def_w1_r2_hardening.py:265: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7fc8d7c6be20>
+protected = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_B2_canonical_replaced_0/b2/alias.sqlite')
+with_logical = True, extra = (), close = True
+
+    def refused_no_write(conn, protected, with_logical=True, extra=(), close=True):
+        """F 组断言：protected = 被保护 inode 当前可达的路径（可能是别名）。"""
+        before = snap(protected, with_logical, extra)
+        out, stmts, d = attempt(conn)
+        if close:
+            conn.close()
+        after = snap(protected, with_logical, extra)
+>       assert out == "OfficialDatabaseForbidden", (out, stmts)
+E       AssertionError: ('ok', ['PRAGMA database_list', 'PRAGMA database_list', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='pape...s)', 'SELECT * FROM paper_accounts', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_positions'", ...])
+E       assert 'ok' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + ok
+
+tests/test_def_w1_r2_hardening.py:174: AssertionError
+____________ test_R2_C2_official_wal_deleted_alias_remains_refused _____________
+
+wal_official = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_C2_official_wal_delete0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_C2_official_wal_delete0')
+
+    def test_R2_C2_official_wal_deleted_alias_remains_refused(wal_official, tmp_path):
+>       _sidecar_case(wal_official, tmp_path, "-wal", "deleted", pinned=True)
+
+tests/test_def_w1_r2_hardening.py:327: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_def_w1_r2_hardening.py:317: in _sidecar_case
+    out = refused_no_write(c, copy, with_logical=False, extra=(alias_side,))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7fc8d81485e0>
+protected = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_C2_official_wal_delete0/sc_wal_deleted/copy.sqlite')
+with_logical = False
+extra = ('/tmp/pytest-of-box/pytest-758/test_R2_C2_official_wal_delete0/sc_wal_deleted/copy.sqlite-wal',)
+close = True
+
+    def refused_no_write(conn, protected, with_logical=True, extra=(), close=True):
+        """F 组断言：protected = 被保护 inode 当前可达的路径（可能是别名）。"""
+        before = snap(protected, with_logical, extra)
+        out, stmts, d = attempt(conn)
+        if close:
+            conn.close()
+        after = snap(protected, with_logical, extra)
+>       assert out == "OfficialDatabaseForbidden", (out, stmts)
+E       AssertionError: ('ok', ['PRAGMA database_list', 'PRAGMA database_list', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='pape...s)', 'SELECT * FROM paper_accounts', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_positions'", ...])
+E       assert 'ok' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + ok
+
+tests/test_def_w1_r2_hardening.py:174: AssertionError
+____________ test_R2_C3_official_wal_replaced_alias_remains_refused ____________
+
+wal_official = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_C3_official_wal_replac0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_C3_official_wal_replac0')
+
+    def test_R2_C3_official_wal_replaced_alias_remains_refused(wal_official, tmp_path):
+>       _sidecar_case(wal_official, tmp_path, "-wal", "replaced", pinned=True)
+
+tests/test_def_w1_r2_hardening.py:331: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_def_w1_r2_hardening.py:317: in _sidecar_case
+    out = refused_no_write(c, copy, with_logical=False, extra=(alias_side,))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7fc8d8148f40>
+protected = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_C3_official_wal_replac0/sc_wal_replaced/copy.sqlite')
+with_logical = False
+extra = ('/tmp/pytest-of-box/pytest-758/test_R2_C3_official_wal_replac0/sc_wal_replaced/copy.sqlite-wal',)
+close = True
+
+    def refused_no_write(conn, protected, with_logical=True, extra=(), close=True):
+        """F 组断言：protected = 被保护 inode 当前可达的路径（可能是别名）。"""
+        before = snap(protected, with_logical, extra)
+        out, stmts, d = attempt(conn)
+        if close:
+            conn.close()
+        after = snap(protected, with_logical, extra)
+>       assert out == "OfficialDatabaseForbidden", (out, stmts)
+E       AssertionError: ('ok', ['PRAGMA database_list', 'PRAGMA database_list', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='pape...s)', 'SELECT * FROM paper_accounts', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_positions'", ...])
+E       assert 'ok' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + ok
+
+tests/test_def_w1_r2_hardening.py:174: AssertionError
+__ test_R2_C4_independent_main_with_hardlinked_wal_of_unknown_origin_refused ___
+
+official = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_C4_independent_main_wi0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_C4_independent_main_wi0')
+
+    def test_R2_C4_independent_main_with_hardlinked_wal_of_unknown_origin_refused(official, tmp_path):
+        """主库独立、-wal 是某个（非正式）文件的硬链接：来历不明的硬链接旁路文件，失败关闭。"""
+        copy = build_db(tmp_path / "c4/copy.sqlite", wal=True)
+        stray = tmp_path / "c4/stray.bin"; stray.write_bytes(b"")
+        os.link(stray, str(copy) + "-wal")
+>       refused_no_write(sqlite3.connect(copy), copy, with_logical=False, extra=(str(copy) + "-wal",))
+
+tests/test_def_w1_r2_hardening.py:339: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7fc8d8149990>
+protected = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_C4_independent_main_wi0/c4/copy.sqlite')
+with_logical = False
+extra = ('/tmp/pytest-of-box/pytest-758/test_R2_C4_independent_main_wi0/c4/copy.sqlite-wal',)
+close = True
+
+    def refused_no_write(conn, protected, with_logical=True, extra=(), close=True):
+        """F 组断言：protected = 被保护 inode 当前可达的路径（可能是别名）。"""
+        before = snap(protected, with_logical, extra)
+        out, stmts, d = attempt(conn)
+        if close:
+            conn.close()
+        after = snap(protected, with_logical, extra)
+>       assert out == "OfficialDatabaseForbidden", (out, stmts)
+E       AssertionError: ('ok', ['PRAGMA database_list', 'PRAGMA database_list', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='pape...s)', 'SELECT * FROM paper_accounts', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_positions'", ...])
+E       assert 'ok' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + ok
+
+tests/test_def_w1_r2_hardening.py:174: AssertionError
+____________ test_R2_C6_official_shm_deleted_alias_remains_refused _____________
+
+wal_official = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_C6_official_shm_delete0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_C6_official_shm_delete0')
+
+    def test_R2_C6_official_shm_deleted_alias_remains_refused(wal_official, tmp_path):
+>       _sidecar_case(wal_official, tmp_path, "-shm", "deleted", pinned=True)
+
+tests/test_def_w1_r2_hardening.py:347: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_def_w1_r2_hardening.py:317: in _sidecar_case
+    out = refused_no_write(c, copy, with_logical=False, extra=(alias_side,))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7fc8d814a200>
+protected = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_C6_official_shm_delete0/sc_shm_deleted/copy.sqlite')
+with_logical = False
+extra = ('/tmp/pytest-of-box/pytest-758/test_R2_C6_official_shm_delete0/sc_shm_deleted/copy.sqlite-shm',)
+close = True
+
+    def refused_no_write(conn, protected, with_logical=True, extra=(), close=True):
+        """F 组断言：protected = 被保护 inode 当前可达的路径（可能是别名）。"""
+        before = snap(protected, with_logical, extra)
+        out, stmts, d = attempt(conn)
+        if close:
+            conn.close()
+        after = snap(protected, with_logical, extra)
+>       assert out == "OfficialDatabaseForbidden", (out, stmts)
+E       AssertionError: ('ok', ['PRAGMA database_list', 'PRAGMA database_list', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='pape...s)', 'SELECT * FROM paper_accounts', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_positions'", ...])
+E       assert 'ok' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + ok
+
+tests/test_def_w1_r2_hardening.py:174: AssertionError
+____________ test_R2_C7_official_shm_replaced_alias_remains_refused ____________
+
+wal_official = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_C7_official_shm_replac0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_C7_official_shm_replac0')
+
+    def test_R2_C7_official_shm_replaced_alias_remains_refused(wal_official, tmp_path):
+>       _sidecar_case(wal_official, tmp_path, "-shm", "replaced", pinned=True)
+
+tests/test_def_w1_r2_hardening.py:351: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_def_w1_r2_hardening.py:317: in _sidecar_case
+    out = refused_no_write(c, copy, with_logical=False, extra=(alias_side,))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7fc8d814a980>
+protected = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_C7_official_shm_replac0/sc_shm_replaced/copy.sqlite')
+with_logical = False
+extra = ('/tmp/pytest-of-box/pytest-758/test_R2_C7_official_shm_replac0/sc_shm_replaced/copy.sqlite-shm',)
+close = True
+
+    def refused_no_write(conn, protected, with_logical=True, extra=(), close=True):
+        """F 组断言：protected = 被保护 inode 当前可达的路径（可能是别名）。"""
+        before = snap(protected, with_logical, extra)
+        out, stmts, d = attempt(conn)
+        if close:
+            conn.close()
+        after = snap(protected, with_logical, extra)
+>       assert out == "OfficialDatabaseForbidden", (out, stmts)
+E       AssertionError: ('ok', ['PRAGMA database_list', 'PRAGMA database_list', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='pape...s)', 'SELECT * FROM paper_accounts', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_positions'", ...])
+E       assert 'ok' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + ok
+
+tests/test_def_w1_r2_hardening.py:174: AssertionError
+_______________ test_R2_D1_proc_fd_dir_unavailable_fails_closed ________________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_D1_proc_fd_dir_unavail0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_D1_proc_fd_dir_unavail0')
+
+    def test_R2_D1_proc_fd_dir_unavailable_fails_closed(official, tmp_path):
+        def raiser(real):
+            raise FileNotFoundError(errno.ENOENT, "synthetic: /proc not mounted", FD_DIR)
+>       _refused_independent(tmp_path, "d1", lambda mp: _patch_listdir(mp, raiser))
+
+tests/test_def_w1_r2_hardening.py:392: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_D1_proc_fd_dir_unavail0')
+name = 'd1'
+patcher = <function test_R2_D1_proc_fd_dir_unavailable_fails_closed.<locals>.<lambda> at 0x7fc8d8205800>
+
+    def _refused_independent(tmp_path, name, patcher):
+        p = _independent(tmp_path, name)
+        c = sqlite3.connect(p)
+        with pytest.MonkeyPatch.context() as mp:
+            patcher(mp)
+            before = snap(p)
+            out, stmts, d = attempt(c)
+        c.close()
+>       assert out == "OfficialDatabaseForbidden", out
+E       AssertionError: ok
+E       assert 'ok' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + ok
+
+tests/test_def_w1_r2_hardening.py:384: AssertionError
+____________ test_R2_D2_proc_listdir_permission_error_fails_closed _____________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_D2_proc_listdir_permis0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_D2_proc_listdir_permis0')
+
+    def test_R2_D2_proc_listdir_permission_error_fails_closed(official, tmp_path):
+        def raiser(real):
+            raise PermissionError(errno.EACCES, "synthetic: permission denied", FD_DIR)
+>       _refused_independent(tmp_path, "d2", lambda mp: _patch_listdir(mp, raiser))
+
+tests/test_def_w1_r2_hardening.py:398: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_D2_proc_listdir_permis0')
+name = 'd2'
+patcher = <function test_R2_D2_proc_listdir_permission_error_fails_closed.<locals>.<lambda> at 0x7fc8d8205ee0>
+
+    def _refused_independent(tmp_path, name, patcher):
+        p = _independent(tmp_path, name)
+        c = sqlite3.connect(p)
+        with pytest.MonkeyPatch.context() as mp:
+            patcher(mp)
+            before = snap(p)
+            out, stmts, d = attempt(c)
+        c.close()
+>       assert out == "OfficialDatabaseForbidden", out
+E       AssertionError: ok
+E       assert 'ok' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + ok
+
+tests/test_def_w1_r2_hardening.py:384: AssertionError
+____________ test_R2_D3_single_fd_identity_unreadable_fails_closed _____________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_D3_single_fd_identity_0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_D3_single_fd_identity_0')
+
+    def test_R2_D3_single_fd_identity_unreadable_fails_closed(official, tmp_path):
+        held = open(tmp_path / "held.txt", "w")
+        k = held.fileno()
+        try:
+            def patcher(mp):
+                real_fstat, real_stat = os.fstat, os.stat
+    
+                def fstat(fd, *a, **kw):
+                    if fd == k:
+                        raise PermissionError(errno.EACCES, "synthetic: fd identity unreadable")
+                    return real_fstat(fd, *a, **kw)
+    
+                def stat(path, *a, **kw):
+                    if not isinstance(path, int) and os.fsdecode(path) == f"{FD_DIR}/{k}":
+                        raise PermissionError(errno.EACCES, "synthetic: fd identity unreadable", os.fsdecode(path))
+                    return real_stat(path, *a, **kw)
+    
+                mp.setattr(os, "fstat", fstat)
+                mp.setattr(os, "stat", stat)
+>           _refused_independent(tmp_path, "d3", patcher)
+
+tests/test_def_w1_r2_hardening.py:420: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_D3_single_fd_identity_0')
+name = 'd3'
+patcher = <function test_R2_D3_single_fd_identity_unreadable_fails_closed.<locals>.patcher at 0x7fc8d81e6de0>
+
+    def _refused_independent(tmp_path, name, patcher):
+        p = _independent(tmp_path, name)
+        c = sqlite3.connect(p)
+        with pytest.MonkeyPatch.context() as mp:
+            patcher(mp)
+            before = snap(p)
+            out, stmts, d = attempt(c)
+        c.close()
+>       assert out == "OfficialDatabaseForbidden", out
+E       AssertionError: ok
+E       assert 'ok' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + ok
+
+tests/test_def_w1_r2_hardening.py:384: AssertionError
+____________ test_R2_D4_fd_table_changing_during_scan_fails_closed _____________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_D4_fd_table_changing_d0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_D4_fd_table_changing_d0')
+
+    def test_R2_D4_fd_table_changing_during_scan_fails_closed(official, tmp_path):
+        calls = {"n": 0}
+    
+        def changing(real):
+            calls["n"] += 1
+            return real(FD_DIR) + [str(900000 + calls["n"])]
+>       _refused_independent(tmp_path, "d4", lambda mp: _patch_listdir(mp, changing))
+
+tests/test_def_w1_r2_hardening.py:431: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_D4_fd_table_changing_d0')
+name = 'd4'
+patcher = <function test_R2_D4_fd_table_changing_during_scan_fails_closed.<locals>.<lambda> at 0x7fc8d81e5080>
+
+    def _refused_independent(tmp_path, name, patcher):
+        p = _independent(tmp_path, name)
+        c = sqlite3.connect(p)
+        with pytest.MonkeyPatch.context() as mp:
+            patcher(mp)
+            before = snap(p)
+            out, stmts, d = attempt(c)
+        c.close()
+>       assert out == "OfficialDatabaseForbidden", out
+E       AssertionError: ok
+E       assert 'ok' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + ok
+
+tests/test_def_w1_r2_hardening.py:384: AssertionError
+_________________ test_R2_D5_unexpected_fd_entry_fails_closed __________________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_D5_unexpected_fd_entry0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_D5_unexpected_fd_entry0')
+
+    def test_R2_D5_unexpected_fd_entry_fails_closed(official, tmp_path):
+>       _refused_independent(tmp_path, "d5", lambda mp: _patch_listdir(mp, lambda real: real(FD_DIR) + ["not-a-number"]))
+
+tests/test_def_w1_r2_hardening.py:436: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_D5_unexpected_fd_entry0')
+name = 'd5'
+patcher = <function test_R2_D5_unexpected_fd_entry_fails_closed.<locals>.<lambda> at 0x7fc8d8205bc0>
+
+    def _refused_independent(tmp_path, name, patcher):
+        p = _independent(tmp_path, name)
+        c = sqlite3.connect(p)
+        with pytest.MonkeyPatch.context() as mp:
+            patcher(mp)
+            before = snap(p)
+            out, stmts, d = attempt(c)
+        c.close()
+>       assert out == "OfficialDatabaseForbidden", out
+E       AssertionError: ok
+E       assert 'ok' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + ok
+
+tests/test_def_w1_r2_hardening.py:384: AssertionError
+___________ test_R2_D7_E5_policy_holds_even_when_fd_scan_unavailable ___________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_D7_E5_policy_holds_eve0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_D7_E5_policy_holds_eve0')
+
+    def test_R2_D7_E5_policy_holds_even_when_fd_scan_unavailable(official, tmp_path):
+        """E5 保守策略：本进程持有正式 fd 时，无关合成库也拒绝；/proc 不可用时不能把“无法核验”当成“没有 fd”。"""
+        holder = sqlite3.connect(f"file:{official}?mode=ro", uri=True)
+        holder.execute("SELECT count(*) FROM synthetic_fixture").fetchone()
+        try:
+            def raiser(real):
+                raise FileNotFoundError(errno.ENOENT, "synthetic: /proc not mounted", FD_DIR)
+>           _refused_independent(tmp_path, "d7", lambda mp: _patch_listdir(mp, raiser))
+
+tests/test_def_w1_r2_hardening.py:457: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_D7_E5_policy_holds_eve0')
+name = 'd7'
+patcher = <function test_R2_D7_E5_policy_holds_even_when_fd_scan_unavailable.<locals>.<lambda> at 0x7fc8d82056c0>
+
+    def _refused_independent(tmp_path, name, patcher):
+        p = _independent(tmp_path, name)
+        c = sqlite3.connect(p)
+        with pytest.MonkeyPatch.context() as mp:
+            patcher(mp)
+            before = snap(p)
+            out, stmts, d = attempt(c)
+        c.close()
+>       assert out == "OfficialDatabaseForbidden", out
+E       AssertionError: ok
+E       assert 'ok' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + ok
+
+tests/test_def_w1_r2_hardening.py:384: AssertionError
+________________ test_R2_E1_caller_implicit_transaction_refused ________________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_E1_caller_implicit_tra0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_E1_caller_implicit_tra0')
+
+    def test_R2_E1_caller_implicit_transaction_refused(official, tmp_path):
+>       _caller_tx(tmp_path, "e1", lambda c: c.execute("INSERT INTO synthetic_fixture VALUES ('caller','implicit tx')"))
+
+tests/test_def_w1_r2_hardening.py:477: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_E1_caller_implicit_tra0')
+name = 'e1'
+start = <function test_R2_E1_caller_implicit_transaction_refused.<locals>.<lambda> at 0x7fc8d82051c0>
+
+    def _caller_tx(tmp_path, name, start):
+        p = _independent(tmp_path, name)
+        before = snap(p)
+        c = sqlite3.connect(p)
+        start(c)
+        assert c.in_transaction is True
+        out, stmts, d = attempt(c)
+>       assert out == "OfficialDatabaseForbidden", out
+E       AssertionError: ok
+E       assert 'ok' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + ok
+
+tests/test_def_w1_r2_hardening.py:470: AssertionError
+___________________ test_R2_E2_caller_explicit_begin_refused ___________________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_E2_caller_explicit_beg0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_E2_caller_explicit_beg0')
+
+    def test_R2_E2_caller_explicit_begin_refused(official, tmp_path):
+>       _caller_tx(tmp_path, "e2", lambda c: c.execute("BEGIN"))
+
+tests/test_def_w1_r2_hardening.py:481: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_E2_caller_explicit_beg0')
+name = 'e2'
+start = <function test_R2_E2_caller_explicit_begin_refused.<locals>.<lambda> at 0x7fc8d8206c00>
+
+    def _caller_tx(tmp_path, name, start):
+        p = _independent(tmp_path, name)
+        before = snap(p)
+        c = sqlite3.connect(p)
+        start(c)
+        assert c.in_transaction is True
+        out, stmts, d = attempt(c)
+>       assert out == "OfficialDatabaseForbidden", out
+E       AssertionError: ok
+E       assert 'ok' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + ok
+
+tests/test_def_w1_r2_hardening.py:470: AssertionError
+__________________ test_R2_E3_caller_begin_immediate_refused ___________________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_E3_caller_begin_immedi0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_E3_caller_begin_immedi0')
+
+    def test_R2_E3_caller_begin_immediate_refused(official, tmp_path):
+>       _caller_tx(tmp_path, "e3", lambda c: c.execute("BEGIN IMMEDIATE"))
+
+tests/test_def_w1_r2_hardening.py:485: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_E3_caller_begin_immedi0')
+name = 'e3'
+start = <function test_R2_E3_caller_begin_immediate_refused.<locals>.<lambda> at 0x7fc8d82072e0>
+
+    def _caller_tx(tmp_path, name, start):
+        p = _independent(tmp_path, name)
+        before = snap(p)
+        c = sqlite3.connect(p)
+        start(c)
+        assert c.in_transaction is True
+        out, stmts, d = attempt(c)
+>       assert out == "OfficialDatabaseForbidden", out
+E       AssertionError: ok
+E       assert 'ok' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + ok
+
+tests/test_def_w1_r2_hardening.py:470: AssertionError
+____________ test_R2_N1_independent_db_with_extra_hardlink_refused _____________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_N1_independent_db_with0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_N1_independent_db_with0')
+
+    def test_R2_N1_independent_db_with_extra_hardlink_refused(official, tmp_path):
+        p = _independent(tmp_path, "n1")
+        other = tmp_path / "n1_elsewhere/extra_name.sqlite"; other.parent.mkdir()
+        os.link(p, other)
+>       refused_no_write(sqlite3.connect(p), p)
+
+tests/test_def_w1_r2_hardening.py:503: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7fc8d7c6b5b0>
+protected = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_N1_independent_db_with0/n1/work.sqlite')
+with_logical = True, extra = (), close = True
+
+    def refused_no_write(conn, protected, with_logical=True, extra=(), close=True):
+        """F 组断言：protected = 被保护 inode 当前可达的路径（可能是别名）。"""
+        before = snap(protected, with_logical, extra)
+        out, stmts, d = attempt(conn)
+        if close:
+            conn.close()
+        after = snap(protected, with_logical, extra)
+>       assert out == "OfficialDatabaseForbidden", (out, stmts)
+E       AssertionError: ('ok', ['PRAGMA database_list', 'PRAGMA database_list', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='pape...s)', 'SELECT * FROM paper_accounts', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_positions'", ...])
+E       assert 'ok' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + ok
+
+tests/test_def_w1_r2_hardening.py:174: AssertionError
+____________ test_R2_N5_attached_hardlink_of_unknown_origin_refused ____________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_N5_attached_hardlink_o0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_N5_attached_hardlink_o0')
+
+    def test_R2_N5_attached_hardlink_of_unknown_origin_refused(official, tmp_path):
+        main = _independent(tmp_path, "n5")
+        att = _independent(tmp_path, "n5b")
+        os.link(att, tmp_path / "n5b/second_name.sqlite")
+        c = sqlite3.connect(main)
+        c.execute("ATTACH DATABASE ? AS x", (str(att),))
+>       refused_no_write(c, main)
+
+tests/test_def_w1_r2_hardening.py:534: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+conn = <sqlite3.Connection object at 0x7fc8d7c6af20>
+protected = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_N5_attached_hardlink_o0/n5/work.sqlite')
+with_logical = True, extra = (), close = True
+
+    def refused_no_write(conn, protected, with_logical=True, extra=(), close=True):
+        """F 组断言：protected = 被保护 inode 当前可达的路径（可能是别名）。"""
+        before = snap(protected, with_logical, extra)
+        out, stmts, d = attempt(conn)
+        if close:
+            conn.close()
+        after = snap(protected, with_logical, extra)
+>       assert out == "OfficialDatabaseForbidden", (out, stmts)
+E       AssertionError: ('ok', ['PRAGMA database_list', 'PRAGMA database_list', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='pape...s)', 'SELECT * FROM paper_accounts', "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_positions'", ...])
+E       assert 'ok' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + ok
+
+tests/test_def_w1_r2_hardening.py:174: AssertionError
+__________ test_R2_SNAP1_snapshot_uses_no_content_access_on_any_file ___________
+
+synth_root = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_SNAP1_snapshot_uses_no0/synthetic_official_root/quant-desk')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fc8d8136dd0>
+
+    def test_R2_SNAP1_snapshot_uses_no_content_access_on_any_file(synth_root, monkeypatch):
+        files = [synth_root / r for r in DEFAULT_RELS]
+    
+        def boom(*a, **k):
+            raise AssertionError("content read attempted by snapshot_official")
+    
+        monkeypatch.setattr(Path, "read_bytes", boom)
+        monkeypatch.setattr(Path, "read_text", boom)
+        with armed(files) as g:
+>           snap = PI.snapshot_official()
+                   ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_def_w1_r2_snapshot_metadata.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/common/path_isolation.py:185: in snapshot_official
+    "sha256": hashlib.sha256(p.read_bytes()).hexdigest(),
+                             ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = (PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_SNAP1_snapshot_uses_no0/synthetic_official_root/quant-desk/db/desk.sqlite'),)
+k = {}
+
+    def boom(*a, **k):
+>       raise AssertionError("content read attempted by snapshot_official")
+E       AssertionError: content read attempted by snapshot_official
+
+tests/test_def_w1_r2_snapshot_metadata.py:34: AssertionError
+_____________ test_R2_SNAP2_snapshot_returns_metadata_only_fields ______________
+
+synth_root = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_SNAP2_snapshot_returns0/synthetic_official_root/quant-desk')
+
+    def test_R2_SNAP2_snapshot_returns_metadata_only_fields(synth_root):
+        snap = PI.snapshot_official()
+        for rel, v in snap.items():
+>           assert set(v) == META_KEYS, (rel, v)
+E           AssertionError: ('db/desk.sqlite', {'exists': True, 'sha256': 'b48e01d5607d8a7b0057e112194f2a5fe18ecf8bc660926f68a3dedd451a987a', 'size': 8192, 'mtime_ns': 1794305757652893760})
+E           assert {'exists', 'm...a256', 'size'} == {'ctime_ns', ...time_ns', ...}
+E             
+E             Extra items in the left set:
+E             'sha256'
+E             Extra items in the right set:
+E             'dev'
+E             'nlink'
+E             'ino'...
+E             
+E             ...Full output truncated, use '-vv' to show
+
+tests/test_def_w1_r2_snapshot_metadata.py:47: AssertionError
+________________ test_R2_SNAP4_replacement_and_removal_detected ________________
+
+synth_root = PosixPath('/tmp/pytest-of-box/pytest-758/test_R2_SNAP4_replacement_and_0/synthetic_official_root/quant-desk')
+
+    def test_R2_SNAP4_replacement_and_removal_detected(synth_root):
+        before = PI.snapshot_official()
+        p = synth_root / "reports/phase3e/runs_index.jsonl"
+        tmp = p.with_suffix(".new"); tmp.write_text(p.read_text()); os.replace(tmp, p)
+        os.unlink(synth_root / "reports/builder_paper_20261105.json")
+        after = PI.snapshot_official()
+        assert after["reports/builder_paper_20261105.json"] == {"exists": False}
+>       assert PI.diff_snapshots(before, after) == ["reports/builder_paper_20261105.json", "reports/phase3e/runs_index.jsonl"]
+E       AssertionError: assert ['reports/bui...0261105.json'] == ['reports/bui..._index.jsonl']
+E         
+E         Right contains one more item: 'reports/phase3e/runs_index.jsonl'
+E         Use -v to get more diff
+
+tests/test_def_w1_r2_snapshot_metadata.py:78: AssertionError
+_______________ test_R2_SNAP6_source_contains_no_content_access ________________
+
+    def test_R2_SNAP6_source_contains_no_content_access():
+        """静态：函数体（AST，不含文档字符串文字）中不出现任何内容访问接口。"""
+        import ast
+        import textwrap
+        tree = ast.parse(textwrap.dedent(inspect.getsource(PI.snapshot_official)))
+        names = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Name):
+                names.add(node.id)
+            elif isinstance(node, ast.Attribute):
+                names.add(node.attr)
+        forbidden = {"read_bytes", "read_text", "open", "hashlib", "sha256", "sqlite3", "connect", "mmap", "shutil",
+                     "copy", "copyfile", "copy2", "readlines", "read"}
+>       assert not (names & forbidden), names & forbidden
+E       AssertionError: {'hashlib', 'read_bytes', 'sha256'}
+E       assert not ({'Iterable', 'dict', 'hashlib', 'hexdigest', 'is_file', 'list', ...} & {'connect', 'copy', 'copy2', 'copyfile', 'hashlib', 'mmap', ...})
+
+tests/test_def_w1_r2_snapshot_metadata.py:105: AssertionError
+_________________ test_sanitize_index_does_not_touch_official __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-758/test_sanitize_index_does_not_t0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fc8d7fd63c0>
+
+    def test_sanitize_index_does_not_touch_official(tmp_path, monkeypatch):
+        """DEF-W1 R2 重设计（原版本见 git 历史 / 归档 def-w1-hardlink-protection-20261110）：
+        原版本对**真实**正式根调用 snapshot_official()，读取了真实 desk.sqlite 的字节。现在：
+        OFFICIAL_ROOT 指向 tmp 中从零合成的正式根；sanitize 与两次 snapshot 都在内容访问守卫（按路径 + inode 身份）
+        武装期间运行；守卫无命中即证明 sanitizer 与快照都没有读取合成正式库；内容哈希只在守卫外、只对合成库计算。"""
+        import common.path_isolation as PI
+        from w1r2_content_guard import DEFAULT_RELS, armed, build_synthetic_official_root, synthetic_content_sha, synthetic_logical_dump_sha
+    
+        root = build_synthetic_official_root(tmp_path / "synthetic_official_root/quant-desk")
+        monkeypatch.setattr(PI, "OFFICIAL_ROOT", root)
+        assert official_root() == root.resolve() and not str(official_root()).startswith("/workspace/")
+        files = [root / rel for rel in DEFAULT_RELS]
+        db = root / "db/desk.sqlite"
+        sha_before, dump_before = synthetic_content_sha(db), synthetic_logical_dump_sha(db)
+        copy = tmp_path / "qd"
+        idx = copy / "reports/phase3e/runs_index.jsonl"
+        idx.parent.mkdir(parents=True)
+        idx.write_text('{"manifest":"/workspace/quant-desk/reports/phase3e/runs/x/run_manifest.json"}\n')
+        with armed(files) as g:
+>           before = snapshot_official()
+                     ^^^^^^^^^^^^^^^^^^^
+
+tests/test_path_isolation.py:100: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/common/path_isolation.py:185: in snapshot_official
+    "sha256": hashlib.sha256(p.read_bytes()).hexdigest(),
+                             ^^^^^^^^^^^^^^
+/usr/lib/python3.13/pathlib/_abc.py:625: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/pathlib/_local.py:539: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/quant-desk/scripts/qd_ledger_guard.py:61: in _open
+    return _orig["open"](file, mode, *a, **k)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+event = 'open'
+args = ('/tmp/pytest-of-box/pytest-758/test_sanitize_index_does_not_t0/synthetic_official_root/quant-desk/db/desk.sqlite', 'r', 524288)
+
+    def _hook(event, args):
+        if not _STATE["armed"] or _STATE["busy"]:
+            return
+        hit = None
+        if event in ("open", "sqlite3.connect") and args and _target_hit(args[0]):
+            hit = args[0]
+        elif event in ("shutil.copyfile", "os.link") and len(args) >= 2 and (_target_hit(args[0]) or _target_hit(args[1])):
+            hit = args[:2]
+        elif event == "mmap.__new__" and args and isinstance(args[0], int) and args[0] >= 0:
+            try:
+                s = os.fstat(args[0]); ident = (s.st_dev, s.st_ino)
+            except OSError:
+                ident = None
+            if ident in _STATE["ids"]:
+                hit = f"fd={args[0]}"
+        if hit is not None:
+            _STATE["hits"].append((event, repr(hit)))
+>           raise PermissionError(f"w1r2 content guard: {event} on armed synthetic official file: {hit!r}")
+E           PermissionError: w1r2 content guard: open on armed synthetic official file: '/tmp/pytest-of-box/pytest-758/test_sanitize_index_does_not_t0/synthetic_official_root/quant-desk/db/desk.sqlite'
+
+tests/w1r2_content_guard.py:59: PermissionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_B3_replaced_canonical_fresh_independent_db_itself_is_protected
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_C1_F_wal_alias_while_official_wal_exists
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_C5_F_shm_alias_while_official_shm_exists
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_C8_main_alias_of_wal_mode_official_with_sidecars_refused
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_D6_closed_fd_between_listing_and_stat_is_not_a_failure
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_E4_without_caller_transaction_migration_takes_own_write_lock
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_N2_identity_layer_alone_refuses_official_hardlink
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_N3_identity_layer_alone_refuses_official_wal_alias
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_N4_attach_refused_with_nlink_and_fd_layers_disabled
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_S1_no_bypass_switch_and_refusal_first
+PASSED tests/test_def_w1_r2_snapshot_metadata.py::test_R2_SNAP3_content_change_with_restored_mtime_still_detected
+PASSED tests/test_def_w1_r2_snapshot_metadata.py::test_R2_SNAP5_hardlink_to_armed_db_is_blocked_by_identity
+PASSED tests/test_def_w1_r2_snapshot_metadata.py::test_R2_SNAP7_caller_inventory_is_known_and_uses_only_diff_or_metadata
+PASSED tests/test_path_isolation.py::test_make_test_root_not_official
+PASSED tests/test_path_isolation.py::test_refuse_official_db_and_ledger
+PASSED tests/test_path_isolation.py::test_refuse_symlink_to_official
+PASSED tests/test_path_isolation.py::test_refuse_path_traversal_to_official
+PASSED tests/test_path_isolation.py::test_missing_test_root_refused
+PASSED tests/test_path_isolation.py::test_missing_env_require_isolation
+PASSED tests/test_path_isolation.py::test_allow_path_inside_test_root
+PASSED tests/test_path_isolation.py::test_refuse_official_manifest_path
+PASSED tests/test_path_isolation.py::test_contains_traversal
+PASSED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P1_official_path_refused[ro_uri_like_original]
+PASSED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P1_official_path_refused[rw]
+PASSED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P2_alias_paths_cannot_bypass[dotdot]
+PASSED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P2_alias_paths_cannot_bypass[dot_segment]
+PASSED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P2_alias_paths_cannot_bypass[double_slash]
+PASSED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P2_alias_paths_cannot_bypass[relative_cwd]
+PASSED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P2_alias_paths_cannot_bypass[uri_with_params]
+PASSED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P2b_attach_under_memory_main_does_not_write
+PASSED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_F01_hardlink_alias_is_refused
+PASSED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P3_symlink_cannot_bypass[file_symlink]
+PASSED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P3_symlink_cannot_bypass[dir_symlink]
+PASSED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P3_symlink_cannot_bypass[chained_symlink]
+PASSED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P3b_is_official_desk_db_itself_resolves_aliases
+PASSED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P4_synthetic_tmp_db_is_recognised_and_migratable
+PASSED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P5_refusal_before_any_write
+PASSED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P6_content_hash_identical_before_after
+PASSED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_S1_real_constant_still_points_at_formal_path
+PASSED tests/test_def_w1_hardlink_protection.py::test_A1_direct_path_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_A2_ro_uri_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_A3_rw_uri_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_A4_is_official_desk_db_on_canonical_path
+PASSED tests/test_def_w1_hardlink_protection.py::test_B1_dotdot_path_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_B2_dot_slash_path_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_B3_double_slash_path_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_B4_relative_path_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_B5_uri_with_extra_parameters_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_B6_file_symlink_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_B7_directory_symlink_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_B8_multi_level_symlink_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_C1_CORE_hardlink_alias_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_C1b_inspect_reports_hardlink_as_official
+PASSED tests/test_def_w1_hardlink_protection.py::test_C2_multiple_hardlinks_all_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_C3_hardlink_from_other_directory_via_relative_path
+PASSED tests/test_def_w1_hardlink_protection.py::test_C4_same_inode_different_name_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_C5_different_inode_same_filename_is_not_official
+PASSED tests/test_def_w1_hardlink_protection.py::test_C6a_TOCTOU_path_swapped_after_open_still_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_C6b_TOCTOU_path_replaced_by_official_after_first_check
+PASSED tests/test_def_w1_hardlink_protection.py::test_C7_hardlink_refused_even_if_canonical_path_is_shadowed
+PASSED tests/test_def_w1_hardlink_protection.py::test_D1_attach_official_under_memory_main_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_D1b_attach_hardlink_under_independent_main_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_D2_file_uri_hardlink_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_D3_mode_ro_hardlink_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_D4_mode_rw_hardlink_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_D5_wal_mode_official_with_sidecars_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_D5b_wal_mode_hardlink_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_D6_wal_sidecar_hardlinked_to_official_wal_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_D7_temp_and_memory_rows_are_ignored
+PASSED tests/test_def_w1_hardlink_protection.py::test_E1_independent_tmp_db_still_migrates
+PASSED tests/test_def_w1_hardlink_protection.py::test_E2_independent_db_in_wal_mode_still_migrates
+PASSED tests/test_def_w1_hardlink_protection.py::test_E3_symlink_to_independent_db_still_migrates
+PASSED tests/test_def_w1_hardlink_protection.py::test_E4_official_absent_independent_db_migrates
+PASSED tests/test_def_w1_hardlink_protection.py::test_E5_documented_fail_closed_when_process_holds_official_open
+PASSED tests/test_def_w1_hardlink_protection.py::test_G1_official_stat_failure_fails_closed
+PASSED tests/test_def_w1_hardlink_protection.py::test_G2_connection_file_stat_failure_fails_closed
+PASSED tests/test_def_w1_hardlink_protection.py::test_G3_unlinked_connection_file_fails_closed
+PASSED tests/test_def_w1_hardlink_protection.py::test_G4_database_list_failure_fails_closed
+PASSED tests/test_def_w1_hardlink_protection.py::test_G5_is_official_desk_db_fails_closed_on_stat_error
+PASSED tests/test_def_w1_hardlink_protection.py::test_G6_same_inode_number_on_different_device_is_not_official
+PASSED tests/test_def_w1_hardlink_protection.py::test_G7_same_device_different_inode_is_not_official
+PASSED tests/test_def_w1_hardlink_protection.py::test_H1_no_bypass_switch_in_protection_code
+PASSED tests/test_def_w1_hardlink_protection.py::test_H2_refusal_is_first_statement_and_not_wrapped_in_try
+PASSED tests/test_def_w1_hardlink_protection.py::test_H3_recheck_under_write_lock_before_first_write
+PASSED tests/test_def_w1_hardlink_protection.py::test_D1c_attach_refused_without_fd_scan_layer
+PASSED tests/test_def_w1_hardlink_protection.py::test_C1c_hardlink_refused_without_fd_scan_layer
+PASSED tests/test_def_w1_hardlink_protection.py::test_G8_is_official_desk_db_fails_closed_when_official_identity_uncertain
+FAILED tests/test_def_w1_r2_hardening.py::test_R2_A1_canonical_deleted_alias_still_open_refused
+FAILED tests/test_def_w1_r2_hardening.py::test_R2_A2_canonical_and_directory_gone_pinned_identity_refused
+FAILED tests/test_def_w1_r2_hardening.py::test_R2_A3_alias_path_swapped_after_canonical_gone_refused_by_fd_scan
+FAILED tests/test_def_w1_r2_hardening.py::test_R2_A4_is_official_desk_db_fails_closed_when_canonical_missing_but_dir_present
+FAILED tests/test_def_w1_r2_hardening.py::test_R2_B1_canonical_renamed_and_replaced_alias_refused
+FAILED tests/test_def_w1_r2_hardening.py::test_R2_B2_canonical_replaced_and_old_name_deleted_pinned_refused
+FAILED tests/test_def_w1_r2_hardening.py::test_R2_C2_official_wal_deleted_alias_remains_refused
+FAILED tests/test_def_w1_r2_hardening.py::test_R2_C3_official_wal_replaced_alias_remains_refused
+FAILED tests/test_def_w1_r2_hardening.py::test_R2_C4_independent_main_with_hardlinked_wal_of_unknown_origin_refused
+FAILED tests/test_def_w1_r2_hardening.py::test_R2_C6_official_shm_deleted_alias_remains_refused
+FAILED tests/test_def_w1_r2_hardening.py::test_R2_C7_official_shm_replaced_alias_remains_refused
+FAILED tests/test_def_w1_r2_hardening.py::test_R2_D1_proc_fd_dir_unavailable_fails_closed
+FAILED tests/test_def_w1_r2_hardening.py::test_R2_D2_proc_listdir_permission_error_fails_closed
+FAILED tests/test_def_w1_r2_hardening.py::test_R2_D3_single_fd_identity_unreadable_fails_closed
+FAILED tests/test_def_w1_r2_hardening.py::test_R2_D4_fd_table_changing_during_scan_fails_closed
+FAILED tests/test_def_w1_r2_hardening.py::test_R2_D5_unexpected_fd_entry_fails_closed
+FAILED tests/test_def_w1_r2_hardening.py::test_R2_D7_E5_policy_holds_even_when_fd_scan_unavailable
+FAILED tests/test_def_w1_r2_hardening.py::test_R2_E1_caller_implicit_transaction_refused
+FAILED tests/test_def_w1_r2_hardening.py::test_R2_E2_caller_explicit_begin_refused
+FAILED tests/test_def_w1_r2_hardening.py::test_R2_E3_caller_begin_immediate_refused
+FAILED tests/test_def_w1_r2_hardening.py::test_R2_N1_independent_db_with_extra_hardlink_refused
+FAILED tests/test_def_w1_r2_hardening.py::test_R2_N5_attached_hardlink_of_unknown_origin_refused
+FAILED tests/test_def_w1_r2_snapshot_metadata.py::test_R2_SNAP1_snapshot_uses_no_content_access_on_any_file
+FAILED tests/test_def_w1_r2_snapshot_metadata.py::test_R2_SNAP2_snapshot_returns_metadata_only_fields
+FAILED tests/test_def_w1_r2_snapshot_metadata.py::test_R2_SNAP4_replacement_and_removal_detected
+FAILED tests/test_def_w1_r2_snapshot_metadata.py::test_R2_SNAP6_source_contains_no_content_access
+FAILED tests/test_path_isolation.py::test_sanitize_index_does_not_touch_official
+27 failed, 87 passed in 1.64s
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T10:15:58.492Z
+### 时长(秒): 1.82
+### 退出码: 1

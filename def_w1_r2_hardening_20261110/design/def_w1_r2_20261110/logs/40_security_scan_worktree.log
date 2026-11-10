@@ -1,0 +1,20 @@
+## worktree design dir  2026-11-10T10:36:01Z  dir=/workspace/quant-desk-w1r2/design/def_w1_r2_20261110  gitleaks=8.30.1
+### gitleaks dir
+10:36AM INF scanned ~787649 bytes (787.65 KB) in 78.4ms
+10:36AM INF no leaks found
+gitleaks dir exit=0
+### gitleaks git 544b8bf..HEAD
+10:36AM INF scanned ~873509 bytes (873.51 KB) in 225ms
+10:36AM INF no leaks found
+gitleaks git exit=0
+### 敏感路径（sqlite|db|wal|shm|real_holdings|snapshot|.env|pem|key|credential|secret）
+/workspace/quant-desk-w1r2/design/def_w1_r2_20261110/07_SNAPSHOT_OFFICIAL_CALLERS.md
+### 内容正则（令牌 / 私钥 / 密钥赋值 / 助记词字样）
+无命中
+### SQLite 文件（按文件头 'SQLite format 3\0' 判断）
+无 SQLite 文件
+### real_holdings 文字出现位置（应只是说明性文本）
+logs/40_security_scan_worktree.log
+tools/w1r2_security_scan.sh
+### 大小
+912K	/workspace/quant-desk-w1r2/design/def_w1_r2_20261110

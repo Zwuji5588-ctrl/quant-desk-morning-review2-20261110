@@ -1,0 +1,12 @@
+# 全量回归逐项比较
+- 基线：544b8bf，`logs/10_full_baseline_544b8bf.log`（3 deselect：两项真实路径测试 + 旧 sanitize 测试）：834 passed / 4 failed（h01、g01、旧 F01、旧 P2b）/ 3 xfailed。
+- 最终：6364620（代码 = 266ebe3），`DEF_W1_R2_FULL_REGRESSION.log`（2 deselect：`test_wpr_official_path_refused`、`test_wpo_official_db_refused`——两者打开真实正式路径；**重设计的 sanitize 测试运行**），W1R2 系统守卫：**878 passed / 2 failed（h01、g01）/ 3 xfailed**。
+- 比较输出：`logs/11_regression_diff.txt`
+  - 删除 1：旧 F01 名称（改名）
+  - 新增 43，全部 PASSED：R2 34、snapshot 7、sanitize 1（基线中被 deselect）、F01-new 1
+  - 结果变化 1：P2b FAILED→PASSED
+  - xfail 集合一致（3/3）
+- h01/g01：与基线 544b8bf 相同的既有失败——`scripts/run_builder_gated.py` 与登记的 gate 基线字节不同（该文件在 544b8bf 之前的分支血统中已被修改；R2 未改动该文件，`git diff 544b8bf HEAD -- scripts/run_builder_gated.py` 为空），与本次改动无关。
+- 定向绿：`logs/05_green_final_tip.log` 150 passed / 2 deselected。
+- 早期全量（fa67711）结果：876 passed / 2 failed / 3 xfailed（当时无 N6/N7）。
+- 各文件：W1 48/48、R2 34/34、snapshot 7/7、wpr_wpo_synthetic 17/17、path_isolation 10/10、wpo 22/22（1 deselect）、wpr 12/12（1 deselect）、wpk_stress 3/3。

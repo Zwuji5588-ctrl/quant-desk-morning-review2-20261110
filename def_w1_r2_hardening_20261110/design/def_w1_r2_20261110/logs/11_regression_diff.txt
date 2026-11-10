@@ -1,0 +1,10 @@
+base: 841 results {'PASSED': 834, 'XFAIL': 3, 'FAILED': 4}
+fix : 883 results {'PASSED': 878, 'XFAIL': 3, 'FAILED': 2}
+tests in base but not in fix (deleted/renamed): 1
+  - tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_F01_FINDING_hardlink_alias_is_not_refused
+new tests only in fix: 43  outcomes {'PASSED': 43}
+  NEW OUTSIDE ALLOWED CONTRACT FILES: tests/test_path_isolation.py::test_sanitize_index_does_not_touch_official
+new per file: {'tests/test_def_w1_r2_hardening.py': 34, 'tests/test_def_w1_r2_snapshot_metadata.py': 7, 'tests/test_path_isolation.py': 1, 'tests/test_wpr_wpo_synthetic_db.py': 1}
+same test, different outcome: 1
+  FAILED -> PASSED  tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P2b_attach_under_memory_main_does_not_write
+xfail/xpass set identical: True  (3 vs 3)

@@ -1,0 +1,522 @@
+{
+ "rev": "414762a8679f8110838ab3e5c6bbe8e4113f0b1e",
+ "results": [
+  {
+   "id": "P01",
+   "category": "path",
+   "mutation": "remove missing-official-with-directory-present rule in refuse_official_db",
+   "killed": true,
+   "summary": "1 failed, 147 passed, 2 deselected in 6.60s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_hardening.py::test_R2_A1_canonical_deleted_alias_still_open_refused"
+   ]
+  },
+  {
+   "id": "P02",
+   "category": "path",
+   "mutation": "is_official_desk_db: remove missing-official rule",
+   "killed": true,
+   "summary": "1 failed, 147 passed, 2 deselected in 7.53s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_hardening.py::test_R2_A4_is_official_desk_db_fails_closed_when_canonical_missing_but_dir_present"
+   ]
+  },
+  {
+   "id": "P03",
+   "category": "path",
+   "mutation": "missing-official rule fails OPEN when the directory cannot be stat'ed",
+   "killed": false,
+   "summary": "148 passed, 2 deselected in 6.18s",
+   "killing_tests": []
+  },
+  {
+   "id": "P04",
+   "category": "path",
+   "mutation": "symlink-blind identity (lstat + absolute())",
+   "killed": true,
+   "summary": "7 failed, 141 passed, 2 deselected in 7.02s",
+   "killing_tests": [
+    "tests/test_def_w1_hardlink_protection.py::test_B6_file_symlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B8_multi_level_symlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_G1_official_stat_failure_fails_closed",
+    "tests/test_def_w1_hardlink_protection.py::test_G2_connection_file_stat_failure_fails_closed",
+    "tests/test_def_w1_hardlink_protection.py::test_G5_is_official_desk_db_fails_closed_on_stat_error",
+    "tests/test_def_w1_hardlink_protection.py::test_G8_is_official_desk_db_fails_closed_when_official_identity_uncertain",
+    "tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P3b_is_official_desk_db_itself_resolves_aliases"
+   ]
+  },
+  {
+   "id": "I01",
+   "category": "inode",
+   "mutation": "remove protected-identity comparison of database files",
+   "killed": true,
+   "summary": "3 failed, 145 passed, 2 deselected in 7.06s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_hardening.py::test_R2_A2_canonical_and_directory_gone_pinned_identity_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_B2_canonical_replaced_and_old_name_deleted_pinned_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_N2_identity_layer_alone_refuses_official_hardlink"
+   ]
+  },
+  {
+   "id": "I02",
+   "category": "inode",
+   "mutation": "drop pinned identities (current official identity only)",
+   "killed": true,
+   "summary": "7 failed, 141 passed, 2 deselected in 6.83s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_hardening.py::test_R2_A2_canonical_and_directory_gone_pinned_identity_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_A3_alias_path_swapped_after_canonical_gone_refused_by_fd_scan",
+    "tests/test_def_w1_r2_hardening.py::test_R2_B2_canonical_replaced_and_old_name_deleted_pinned_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_C2_official_wal_deleted_alias_remains_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_C3_official_wal_replaced_alias_remains_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_C6_official_shm_deleted_alias_remains_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_C7_official_shm_replaced_alias_remains_refused"
+   ]
+  },
+  {
+   "id": "I03",
+   "category": "inode",
+   "mutation": "never pin observed identities",
+   "killed": true,
+   "summary": "7 failed, 141 passed, 2 deselected in 6.50s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_hardening.py::test_R2_A2_canonical_and_directory_gone_pinned_identity_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_A3_alias_path_swapped_after_canonical_gone_refused_by_fd_scan",
+    "tests/test_def_w1_r2_hardening.py::test_R2_B2_canonical_replaced_and_old_name_deleted_pinned_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_C2_official_wal_deleted_alias_remains_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_C3_official_wal_replaced_alias_remains_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_C6_official_shm_deleted_alias_remains_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_C7_official_shm_replaced_alias_remains_refused"
+   ]
+  },
+  {
+   "id": "I04",
+   "category": "inode",
+   "mutation": "remove unknown-hardlink (st_nlink > 1) rule",
+   "killed": true,
+   "summary": "4 failed, 144 passed, 2 deselected in 6.09s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_hardening.py::test_R2_B1_canonical_renamed_and_replaced_alias_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_C4_independent_main_with_hardlinked_wal_of_unknown_origin_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_N1_independent_db_with_extra_hardlink_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_N5_attached_hardlink_of_unknown_origin_refused"
+   ]
+  },
+  {
+   "id": "I05",
+   "category": "inode",
+   "mutation": "ignore st_dev in identities (st_ino only)",
+   "killed": true,
+   "summary": "9 failed, 139 passed, 2 deselected in 6.67s",
+   "killing_tests": [
+    "tests/test_def_w1_hardlink_protection.py::test_C6a_TOCTOU_path_swapped_after_open_still_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_E5_documented_fail_closed_when_process_holds_official_open",
+    "tests/test_def_w1_hardlink_protection.py::test_G6_same_inode_number_on_different_device_is_not_official",
+    "tests/test_def_w1_r2_hardening.py::test_R2_A3_alias_path_swapped_after_canonical_gone_refused_by_fd_scan",
+    "tests/test_def_w1_r2_hardening.py::test_R2_C2_official_wal_deleted_alias_remains_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_C3_official_wal_replaced_alias_remains_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_C6_official_shm_deleted_alias_remains_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_C7_official_shm_replaced_alias_remains_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_N3_identity_layer_alone_refuses_official_wal_alias"
+   ]
+  },
+  {
+   "id": "I06",
+   "category": "inode",
+   "mutation": "is_official_desk_db: identity comparison removed",
+   "killed": true,
+   "summary": "4 failed, 144 passed, 2 deselected in 6.42s",
+   "killing_tests": [
+    "tests/test_def_w1_hardlink_protection.py::test_C1_CORE_hardlink_alias_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_C1b_inspect_reports_hardlink_as_official",
+    "tests/test_def_w1_hardlink_protection.py::test_C2_multiple_hardlinks_all_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_C3_hardlink_from_other_directory_via_relative_path"
+   ]
+  },
+  {
+   "id": "W01",
+   "category": "WAL",
+   "mutation": "skip WAL/SHM sidecar checks",
+   "killed": true,
+   "summary": "9 failed, 139 passed, 2 deselected in 6.51s",
+   "killing_tests": [
+    "tests/test_def_w1_hardlink_protection.py::test_D6_wal_sidecar_hardlinked_to_official_wal_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_C1_F_wal_alias_while_official_wal_exists",
+    "tests/test_def_w1_r2_hardening.py::test_R2_C2_official_wal_deleted_alias_remains_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_C3_official_wal_replaced_alias_remains_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_C4_independent_main_with_hardlinked_wal_of_unknown_origin_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_C5_F_shm_alias_while_official_shm_exists",
+    "tests/test_def_w1_r2_hardening.py::test_R2_C6_official_shm_deleted_alias_remains_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_C7_official_shm_replaced_alias_remains_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_N3_identity_layer_alone_refuses_official_wal_alias"
+   ]
+  },
+  {
+   "id": "W02",
+   "category": "WAL",
+   "mutation": "sidecars compared with CURRENT official sidecars only (pins ignored)",
+   "killed": true,
+   "summary": "4 failed, 144 passed, 2 deselected in 6.49s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_hardening.py::test_R2_C2_official_wal_deleted_alias_remains_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_C3_official_wal_replaced_alias_remains_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_C6_official_shm_deleted_alias_remains_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_C7_official_shm_replaced_alias_remains_refused"
+   ]
+  },
+  {
+   "id": "W03",
+   "category": "WAL",
+   "mutation": "remove unknown-hardlink rule for sidecars",
+   "killed": true,
+   "summary": "1 failed, 147 passed, 2 deselected in 6.22s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_hardening.py::test_R2_C4_independent_main_with_hardlinked_wal_of_unknown_origin_refused"
+   ]
+  },
+  {
+   "id": "W04",
+   "category": "WAL",
+   "mutation": "only -wal protected (SHM ignored)",
+   "killed": true,
+   "summary": "3 failed, 145 passed, 2 deselected in 6.68s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_hardening.py::test_R2_C5_F_shm_alias_while_official_shm_exists",
+    "tests/test_def_w1_r2_hardening.py::test_R2_C6_official_shm_deleted_alias_remains_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_C7_official_shm_replaced_alias_remains_refused"
+   ]
+  },
+  {
+   "id": "T01",
+   "category": "ATTACH",
+   "mutation": "only the main database row is checked",
+   "killed": true,
+   "summary": "2 failed, 146 passed, 2 deselected in 6.86s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_hardening.py::test_R2_N4_attach_refused_with_nlink_and_fd_layers_disabled",
+    "tests/test_def_w1_r2_hardening.py::test_R2_N5_attached_hardlink_of_unknown_origin_refused"
+   ]
+  },
+  {
+   "id": "F01",
+   "category": "fd",
+   "mutation": "remove fd identity scan",
+   "killed": true,
+   "summary": "9 failed, 139 passed, 2 deselected in 5.61s",
+   "killing_tests": [
+    "tests/test_def_w1_hardlink_protection.py::test_C6a_TOCTOU_path_swapped_after_open_still_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_E5_documented_fail_closed_when_process_holds_official_open",
+    "tests/test_def_w1_r2_hardening.py::test_R2_A3_alias_path_swapped_after_canonical_gone_refused_by_fd_scan",
+    "tests/test_def_w1_r2_hardening.py::test_R2_D1_proc_fd_dir_unavailable_fails_closed",
+    "tests/test_def_w1_r2_hardening.py::test_R2_D2_proc_listdir_permission_error_fails_closed",
+    "tests/test_def_w1_r2_hardening.py::test_R2_D3_single_fd_identity_unreadable_fails_closed",
+    "tests/test_def_w1_r2_hardening.py::test_R2_D4_fd_table_changing_during_scan_fails_closed",
+    "tests/test_def_w1_r2_hardening.py::test_R2_D5_unexpected_fd_entry_fails_closed",
+    "tests/test_def_w1_r2_hardening.py::test_R2_D7_E5_policy_holds_even_when_fd_scan_unavailable"
+   ]
+  },
+  {
+   "id": "F02",
+   "category": "fd",
+   "mutation": "/proc unavailable treated as 'no fds' (return empty set)",
+   "killed": true,
+   "summary": "3 failed, 145 passed, 2 deselected in 6.32s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_hardening.py::test_R2_D1_proc_fd_dir_unavailable_fails_closed",
+    "tests/test_def_w1_r2_hardening.py::test_R2_D2_proc_listdir_permission_error_fails_closed",
+    "tests/test_def_w1_r2_hardening.py::test_R2_D7_E5_policy_holds_even_when_fd_scan_unavailable"
+   ]
+  },
+  {
+   "id": "F03",
+   "category": "fd",
+   "mutation": "unreadable fd identity skipped",
+   "killed": true,
+   "summary": "1 failed, 147 passed, 2 deselected in 6.63s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_hardening.py::test_R2_D3_single_fd_identity_unreadable_fails_closed"
+   ]
+  },
+  {
+   "id": "F04",
+   "category": "fd",
+   "mutation": "no stable-listing requirement (accept first pass)",
+   "killed": true,
+   "summary": "1 failed, 147 passed, 2 deselected in 5.82s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_hardening.py::test_R2_D4_fd_table_changing_during_scan_fails_closed"
+   ]
+  },
+  {
+   "id": "F05",
+   "category": "fd",
+   "mutation": "unexpected fd entry ignored",
+   "killed": true,
+   "summary": "1 failed, 147 passed, 2 deselected in 6.46s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_hardening.py::test_R2_D5_unexpected_fd_entry_fails_closed"
+   ]
+  },
+  {
+   "id": "F06",
+   "category": "fd",
+   "mutation": "fd scan targets exclude pinned identities",
+   "killed": true,
+   "summary": "1 failed, 147 passed, 2 deselected in 6.51s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_hardening.py::test_R2_A3_alias_path_swapped_after_canonical_gone_refused_by_fd_scan"
+   ]
+  },
+  {
+   "id": "F07",
+   "category": "fd",
+   "mutation": "closed-fd (EBADF) treated as failure (over-strict; availability)",
+   "killed": true,
+   "summary": "47 failed, 101 passed, 2 deselected in 3.07s",
+   "killing_tests": [
+    "tests/test_def_w1_hardlink_protection.py::test_C5_different_inode_same_filename_is_not_official",
+    "tests/test_def_w1_hardlink_protection.py::test_C6b_TOCTOU_path_replaced_by_official_after_first_check",
+    "tests/test_def_w1_hardlink_protection.py::test_D7_temp_and_memory_rows_are_ignored",
+    "tests/test_def_w1_hardlink_protection.py::test_E1_independent_tmp_db_still_migrates",
+    "tests/test_def_w1_hardlink_protection.py::test_E2_independent_db_in_wal_mode_still_migrates",
+    "tests/test_def_w1_hardlink_protection.py::test_E3_symlink_to_independent_db_still_migrates",
+    "tests/test_def_w1_hardlink_protection.py::test_E5_documented_fail_closed_when_process_holds_official_open",
+    "tests/test_def_w1_hardlink_protection.py::test_G6_same_inode_number_on_different_device_is_not_official",
+    "tests/test_def_w1_hardlink_protection.py::test_H3_recheck_under_write_lock_before_first_write",
+    "tests/test_def_w1_r2_hardening.py::test_R2_D4_fd_table_changing_during_scan_fails_closed",
+    "tests/test_def_w1_r2_hardening.py::test_R2_D6_closed_fd_between_listing_and_stat_is_not_a_failure",
+    "tests/test_def_w1_r2_hardening.py::test_R2_E4_without_caller_transaction_migration_takes_own_write_lock",
+    "tests/test_wpo_account_isolation.py::test_wpo_cancel_releases_reserve_only_on_that_account",
+    "tests/test_wpo_account_isolation.py::test_wpo_commit_then_hook_does_not_double",
+    "tests/test_wpo_account_isolation.py::test_wpo_concurrent_processes",
+    "tests/test_wpo_account_isolation.py::test_wpo_concurrent_threads_no_cross_book",
+    "tests/test_wpo_account_isolation.py::test_wpo_db_constraints_reject_empty_and_unknown_account",
+    "tests/test_wpo_account_isolation.py::test_wpo_ensure_does_not_transfer",
+    "tests/test_wpo_account_isolation.py::test_wpo_insufficient_cash_does_not_borrow",
+    "tests/test_wpo_account_isolation.py::test_wpo_intentional_shared_update_is_detectable",
+    "tests/test_wpo_account_isolation.py::test_wpo_kill_switch_is_per_account",
+    "tests/test_wpo_account_isolation.py::test_wpo_ledger_chains_are_independent",
+    "tests/test_wpo_account_isolation.py::test_wpo_migration_from_legacy_schema",
+    "tests/test_wpo_account_isolation.py::test_wpo_migration_stops_when_unattributable",
+    "tests/test_wpo_account_isolation.py::test_wpo_missing_account_refused",
+    "tests/test_wpo_account_isolation.py::test_wpo_os_kill_after_commit_no_double",
+    "tests/test_wpo_account_isolation.py::test_wpo_os_kill_after_insert_rolls_back_owner_only",
+    "tests/test_wpo_account_isolation.py::test_wpo_replay_does_not_double_debit",
+    "tests/test_wpo_account_isolation.py::test_wpo_repro_shared_pool_is_gone",
+    "tests/test_wpo_account_isolation.py::test_wpo_rollback_does_not_contaminate",
+    "tests/test_wpo_account_isolation.py::test_wpo_same_symbol_independent_positions",
+    "tests/test_wpo_account_isolation.py::test_wpo_schema_unique_is_market_plus_account",
+    "tests/test_wpo_account_isolation.py::test_wpo_sell_and_reject_stay_on_book",
+    "tests/test_wpo_account_isolation.py::test_wpo_unknown_keeps_reserve_on_owner_only",
+    "tests/test_wpr_multiacct_partial_stress.py::test_wpr_alice_unknown_does_not_block_bob",
+    "tests/test_wpr_multiacct_partial_stress.py::test_wpr_cancel_vs_apply_fill_race",
+    "tests/test_wpr_multiacct_partial_stress.py::test_wpr_concurrent_partial_fills_two_accounts",
+    "tests/test_wpr_multiacct_partial_stress.py::test_wpr_consistency_tip_damage_on_one_account",
+    "tests/test_wpr_multiacct_partial_stress.py::test_wpr_consistency_tip_is_account_scoped",
+    "tests/test_wpr_multiacct_partial_stress.py::test_wpr_consistency_tip_new_event_does_not_clobber_other",
+    "tests/test_wpr_multiacct_partial_stress.py::test_wpr_reserved_cross_account_pollution_detected",
+    "tests/test_wpr_multiacct_partial_stress.py::test_wpr_reserved_double_release_detected",
+    "tests/test_wpr_multiacct_partial_stress.py::test_wpr_reserved_forgotten_release_detected",
+    "tests/test_wpr_multiacct_partial_stress.py::test_wpr_reserved_lifecycle_happy_path",
+    "tests/test_wpr_multiacct_partial_stress.py::test_wpr_same_client_order_id_fully_isolated",
+    "tests/test_wpr_multiacct_partial_stress.py::test_wpr_sigkill_alice_bob_continues",
+    "tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P4_synthetic_tmp_db_is_recognised_and_migratable"
+   ]
+  },
+  {
+   "id": "X01",
+   "category": "exception",
+   "mutation": "official stat failure -> fail OPEN",
+   "killed": true,
+   "summary": "2 failed, 146 passed, 2 deselected in 6.20s",
+   "killing_tests": [
+    "tests/test_def_w1_hardlink_protection.py::test_G1_official_stat_failure_fails_closed",
+    "tests/test_def_w1_hardlink_protection.py::test_G8_is_official_desk_db_fails_closed_when_official_identity_uncertain"
+   ]
+  },
+  {
+   "id": "X02",
+   "category": "exception",
+   "mutation": "database file stat failure -> skip",
+   "killed": true,
+   "summary": "2 failed, 146 passed, 2 deselected in 6.68s",
+   "killing_tests": [
+    "tests/test_def_w1_hardlink_protection.py::test_G2_connection_file_stat_failure_fails_closed",
+    "tests/test_def_w1_hardlink_protection.py::test_G3_unlinked_connection_file_fails_closed"
+   ]
+  },
+  {
+   "id": "X03",
+   "category": "exception",
+   "mutation": "PRAGMA database_list failure -> empty list",
+   "killed": true,
+   "summary": "1 failed, 147 passed, 2 deselected in 6.64s",
+   "killing_tests": [
+    "tests/test_def_w1_hardlink_protection.py::test_G4_database_list_failure_fails_closed"
+   ]
+  },
+  {
+   "id": "X04",
+   "category": "exception",
+   "mutation": "catch-and-continue around the initial refusal",
+   "killed": true,
+   "summary": "74 failed, 74 passed, 2 deselected in 7.59s",
+   "killing_tests": [
+    "tests/test_def_w1_hardlink_protection.py::test_A1_direct_path_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_A2_ro_uri_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_A3_rw_uri_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B1_dotdot_path_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B2_dot_slash_path_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B3_double_slash_path_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B4_relative_path_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B5_uri_with_extra_parameters_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B6_file_symlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B7_directory_symlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_B8_multi_level_symlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_C1_CORE_hardlink_alias_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_C1c_hardlink_refused_without_fd_scan_layer",
+    "tests/test_def_w1_hardlink_protection.py::test_C2_multiple_hardlinks_all_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_C3_hardlink_from_other_directory_via_relative_path",
+    "tests/test_def_w1_hardlink_protection.py::test_C4_same_inode_different_name_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_C6a_TOCTOU_path_swapped_after_open_still_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_C7_hardlink_refused_even_if_canonical_path_is_shadowed",
+    "tests/test_def_w1_hardlink_protection.py::test_D1_attach_official_under_memory_main_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D1b_attach_hardlink_under_independent_main_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D1c_attach_refused_without_fd_scan_layer",
+    "tests/test_def_w1_hardlink_protection.py::test_D2_file_uri_hardlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D3_mode_ro_hardlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D4_mode_rw_hardlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D5_wal_mode_official_with_sidecars_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D5b_wal_mode_hardlink_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_D6_wal_sidecar_hardlinked_to_official_wal_refused",
+    "tests/test_def_w1_hardlink_protection.py::test_E5_documented_fail_closed_when_process_holds_official_open",
+    "tests/test_def_w1_hardlink_protection.py::test_G1_official_stat_failure_fails_closed",
+    "tests/test_def_w1_hardlink_protection.py::test_G2_connection_file_stat_failure_fails_closed",
+    "tests/test_def_w1_hardlink_protection.py::test_G3_unlinked_connection_file_fails_closed",
+    "tests/test_def_w1_hardlink_protection.py::test_G4_database_list_failure_fails_closed",
+    "tests/test_def_w1_hardlink_protection.py::test_H2_refusal_is_first_statement_and_not_wrapped_in_try",
+    "tests/test_def_w1_r2_hardening.py::test_R2_A1_canonical_deleted_alias_still_open_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_A2_canonical_and_directory_gone_pinned_identity_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_A3_alias_path_swapped_after_canonical_gone_refused_by_fd_scan",
+    "tests/test_def_w1_r2_hardening.py::test_R2_B1_canonical_renamed_and_replaced_alias_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_B2_canonical_replaced_and_old_name_deleted_pinned_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_B3_replaced_canonical_fresh_independent_db_itself_is_protected",
+    "tests/test_def_w1_r2_hardening.py::test_R2_C1_F_wal_alias_while_official_wal_exists",
+    "tests/test_def_w1_r2_hardening.py::test_R2_C2_official_wal_deleted_alias_remains_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_C3_official_wal_replaced_alias_remains_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_C4_independent_main_with_hardlinked_wal_of_unknown_origin_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_C5_F_shm_alias_while_official_shm_exists",
+    "tests/test_def_w1_r2_hardening.py::test_R2_C6_official_shm_deleted_alias_remains_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_C7_official_shm_replaced_alias_remains_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_C8_main_alias_of_wal_mode_official_with_sidecars_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_D1_proc_fd_dir_unavailable_fails_closed",
+    "tests/test_def_w1_r2_hardening.py::test_R2_D2_proc_listdir_permission_error_fails_closed",
+    "tests/test_def_w1_r2_hardening.py::test_R2_D3_single_fd_identity_unreadable_fails_closed",
+    "tests/test_def_w1_r2_hardening.py::test_R2_D4_fd_table_changing_during_scan_fails_closed",
+    "tests/test_def_w1_r2_hardening.py::test_R2_D5_unexpected_fd_entry_fails_closed",
+    "tests/test_def_w1_r2_hardening.py::test_R2_D7_E5_policy_holds_even_when_fd_scan_unavailable",
+    "tests/test_def_w1_r2_hardening.py::test_R2_N1_independent_db_with_extra_hardlink_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_N2_identity_layer_alone_refuses_official_hardlink",
+    "tests/test_def_w1_r2_hardening.py::test_R2_N3_identity_layer_alone_refuses_official_wal_alias",
+    "tests/test_def_w1_r2_hardening.py::test_R2_N4_attach_refused_with_nlink_and_fd_layers_disabled",
+    "tests/test_def_w1_r2_hardening.py::test_R2_N5_attached_hardlink_of_unknown_origin_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_S1_no_bypass_switch_and_refusal_first",
+    "tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_F01_hardlink_alias_is_refused",
+    "tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P1_official_path_refused[ro_uri_like_original]",
+    "tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P1_official_path_refused[rw]",
+    "tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P2_alias_paths_cannot_bypass[dot_segment]",
+    "tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P2_alias_paths_cannot_bypass[dotdot]",
+    "tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P2_alias_paths_cannot_bypass[double_slash]",
+    "tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P2_alias_paths_cannot_bypass[relative_cwd]",
+    "tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P2_alias_paths_cannot_bypass[uri_with_params]",
+    "tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P2b_attach_under_memory_main_does_not_write",
+    "tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P3_symlink_cannot_bypass[chained_symlink]",
+    "tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P3_symlink_cannot_bypass[dir_symlink]",
+    "tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P3_symlink_cannot_bypass[file_symlink]",
+    "tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P5_refusal_before_any_write",
+    "tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P6_content_hash_identical_before_after",
+    "tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_S1_real_constant_still_points_at_formal_path"
+   ]
+  },
+  {
+   "id": "X05",
+   "category": "exception",
+   "mutation": "sidecar stat failure -> skip",
+   "killed": false,
+   "summary": "148 passed, 2 deselected in 6.49s",
+   "killing_tests": []
+  },
+  {
+   "id": "E01",
+   "category": "transaction",
+   "mutation": "allow migration inside a caller transaction (check removed)",
+   "killed": true,
+   "summary": "3 failed, 145 passed, 2 deselected in 6.79s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_hardening.py::test_R2_E1_caller_implicit_transaction_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_E2_caller_explicit_begin_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_E3_caller_begin_immediate_refused"
+   ]
+  },
+  {
+   "id": "E02",
+   "category": "transaction",
+   "mutation": "commit the caller's transaction then continue (plausible bad fix)",
+   "killed": true,
+   "summary": "3 failed, 145 passed, 2 deselected in 6.65s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_hardening.py::test_R2_E1_caller_implicit_transaction_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_E2_caller_explicit_begin_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_E3_caller_begin_immediate_refused"
+   ]
+  },
+  {
+   "id": "E03",
+   "category": "transaction",
+   "mutation": "remove under-lock re-check before first write",
+   "killed": true,
+   "summary": "2 failed, 146 passed, 2 deselected in 6.25s",
+   "killing_tests": [
+    "tests/test_def_w1_hardlink_protection.py::test_C6b_TOCTOU_path_replaced_by_official_after_first_check",
+    "tests/test_def_w1_hardlink_protection.py::test_H3_recheck_under_write_lock_before_first_write"
+   ]
+  },
+  {
+   "id": "S01",
+   "category": "snapshot",
+   "mutation": "snapshot_official reads content again (sha256 of bytes)",
+   "killed": true,
+   "summary": "4 failed, 144 passed, 2 deselected in 6.57s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_snapshot_metadata.py::test_R2_SNAP1_snapshot_uses_no_content_access_on_any_file",
+    "tests/test_def_w1_r2_snapshot_metadata.py::test_R2_SNAP2_snapshot_returns_metadata_only_fields",
+    "tests/test_def_w1_r2_snapshot_metadata.py::test_R2_SNAP6_source_contains_no_content_access",
+    "tests/test_path_isolation.py::test_sanitize_index_does_not_touch_official"
+   ]
+  },
+  {
+   "id": "S02",
+   "category": "snapshot",
+   "mutation": "snapshot drops ctime_ns (same-size rewrite with restored mtime undetected)",
+   "killed": true,
+   "summary": "2 failed, 146 passed, 2 deselected in 6.67s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_snapshot_metadata.py::test_R2_SNAP2_snapshot_returns_metadata_only_fields",
+    "tests/test_def_w1_r2_snapshot_metadata.py::test_R2_SNAP3_content_change_with_restored_mtime_still_detected"
+   ]
+  },
+  {
+   "id": "S03",
+   "category": "snapshot",
+   "mutation": "snapshot drops dev/ino (replacement with same size/mtime undetected)",
+   "killed": true,
+   "summary": "2 failed, 146 passed, 2 deselected in 6.47s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_snapshot_metadata.py::test_R2_SNAP2_snapshot_returns_metadata_only_fields",
+    "tests/test_def_w1_r2_snapshot_metadata.py::test_R2_SNAP4_replacement_and_removal_detected"
+   ]
+  }
+ ],
+ "killed": 31,
+ "total": 33
+}

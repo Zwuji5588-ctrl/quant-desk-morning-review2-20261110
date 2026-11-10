@@ -1,0 +1,82 @@
+BLOCKED pid=922935 event=open target='/tmp/w1r2_guard_selftest.BK3B/elsewhere/hardlink.sqlite' argv=['tools/w1r2_guard_selftest.py', '/tmp/w1r2_guard_selftest.BK3B/synthetic_official.sqlite', '/tmp/w1r2_guard_selftest.BK3B/elsewhere/hardlink.sqlite']
+  File "/workspace/quant-desk-w1r2/design/def_w1_r2_20261110/tools/w1r2_guard_selftest.py", line 14, in <module>
+    attempt("open(hardlink_path)", lambda: open(hl, "rb").close(), "BLOCKED")
+  File "/workspace/quant-desk-w1r2/design/def_w1_r2_20261110/tools/w1r2_guard_selftest.py", line 10, in attempt
+    fn(); got = "ALLOWED"
+  File "/workspace/quant-desk-w1r2/design/def_w1_r2_20261110/tools/w1r2_guard_selftest.py", line 14, in <lambda>
+    attempt("open(hardlink_path)", lambda: open(hl, "rb").close(), "BLOCKED")
+  File "/workspace/quant-desk/scripts/qd_ledger_guard.py", line 61, in _open
+    return _orig["open"](file, mode, *a, **k)
+----
+BLOCKED pid=922935 event=open target='/tmp/w1r2_guard_selftest.BK3B/elsewhere/hardlink.sqlite' argv=['tools/w1r2_guard_selftest.py', '/tmp/w1r2_guard_selftest.BK3B/synthetic_official.sqlite', '/tmp/w1r2_guard_selftest.BK3B/elsewhere/hardlink.sqlite']
+  File "/workspace/quant-desk-w1r2/design/def_w1_r2_20261110/tools/w1r2_guard_selftest.py", line 15, in <module>
+    attempt("os.open(hardlink_path)", lambda: os.close(os.open(hl, os.O_RDONLY)), "BLOCKED")
+  File "/workspace/quant-desk-w1r2/design/def_w1_r2_20261110/tools/w1r2_guard_selftest.py", line 10, in attempt
+    fn(); got = "ALLOWED"
+  File "/workspace/quant-desk-w1r2/design/def_w1_r2_20261110/tools/w1r2_guard_selftest.py", line 15, in <lambda>
+    attempt("os.open(hardlink_path)", lambda: os.close(os.open(hl, os.O_RDONLY)), "BLOCKED")
+  File "/workspace/quant-desk/scripts/qd_ledger_guard.py", line 66, in _os_open
+    return _orig["os_open"](path, flags, *a, **k)
+----
+BLOCKED pid=922935 event=sqlite3.connect target='/tmp/w1r2_guard_selftest.BK3B/elsewhere/hardlink.sqlite' argv=['tools/w1r2_guard_selftest.py', '/tmp/w1r2_guard_selftest.BK3B/synthetic_official.sqlite', '/tmp/w1r2_guard_selftest.BK3B/elsewhere/hardlink.sqlite']
+  File "/workspace/quant-desk-w1r2/design/def_w1_r2_20261110/tools/w1r2_guard_selftest.py", line 16, in <module>
+    attempt("sqlite3.connect(hardlink_path)", lambda: sqlite3.connect(hl).close(), "BLOCKED")
+  File "/workspace/quant-desk-w1r2/design/def_w1_r2_20261110/tools/w1r2_guard_selftest.py", line 10, in attempt
+    fn(); got = "ALLOWED"
+  File "/workspace/quant-desk-w1r2/design/def_w1_r2_20261110/tools/w1r2_guard_selftest.py", line 16, in <lambda>
+    attempt("sqlite3.connect(hardlink_path)", lambda: sqlite3.connect(hl).close(), "BLOCKED")
+----
+BLOCKED pid=922935 event=sqlite3.connect target='file:/tmp/w1r2_guard_selftest.BK3B/elsewhere/hardlink.sqlite?mode=ro' argv=['tools/w1r2_guard_selftest.py', '/tmp/w1r2_guard_selftest.BK3B/synthetic_official.sqlite', '/tmp/w1r2_guard_selftest.BK3B/elsewhere/hardlink.sqlite']
+  File "/workspace/quant-desk-w1r2/design/def_w1_r2_20261110/tools/w1r2_guard_selftest.py", line 17, in <module>
+    attempt("sqlite3.connect(file:URI hardlink ?mode=ro)", lambda: sqlite3.connect(f"file:{hl}?mode=ro", uri=True).close(), "BLOCKED")
+  File "/workspace/quant-desk-w1r2/design/def_w1_r2_20261110/tools/w1r2_guard_selftest.py", line 10, in attempt
+    fn(); got = "ALLOWED"
+  File "/workspace/quant-desk-w1r2/design/def_w1_r2_20261110/tools/w1r2_guard_selftest.py", line 17, in <lambda>
+    attempt("sqlite3.connect(file:URI hardlink ?mode=ro)", lambda: sqlite3.connect(f"file:{hl}?mode=ro", uri=True).close(), "BLOCKED")
+----
+BLOCKED pid=922935 event=open target='/tmp/w1r2_guard_selftest.BK3B/sym.sqlite' argv=['tools/w1r2_guard_selftest.py', '/tmp/w1r2_guard_selftest.BK3B/synthetic_official.sqlite', '/tmp/w1r2_guard_selftest.BK3B/elsewhere/hardlink.sqlite']
+  File "/workspace/quant-desk-w1r2/design/def_w1_r2_20261110/tools/w1r2_guard_selftest.py", line 18, in <module>
+    attempt("open(symlink_to_protected)", lambda: open(sl, "rb").close(), "BLOCKED")
+  File "/workspace/quant-desk-w1r2/design/def_w1_r2_20261110/tools/w1r2_guard_selftest.py", line 10, in attempt
+    fn(); got = "ALLOWED"
+  File "/workspace/quant-desk-w1r2/design/def_w1_r2_20261110/tools/w1r2_guard_selftest.py", line 18, in <lambda>
+    attempt("open(symlink_to_protected)", lambda: open(sl, "rb").close(), "BLOCKED")
+  File "/workspace/quant-desk/scripts/qd_ledger_guard.py", line 61, in _open
+    return _orig["open"](file, mode, *a, **k)
+----
+BLOCKED pid=922935 event=open target='/tmp/w1r2_guard_selftest.BK3B/synthetic_official.sqlite' argv=['tools/w1r2_guard_selftest.py', '/tmp/w1r2_guard_selftest.BK3B/synthetic_official.sqlite', '/tmp/w1r2_guard_selftest.BK3B/elsewhere/hardlink.sqlite']
+  File "/workspace/quant-desk-w1r2/design/def_w1_r2_20261110/tools/w1r2_guard_selftest.py", line 19, in <module>
+    attempt("open(protected itself)", lambda: open(prot, "rb").close(), "BLOCKED")
+  File "/workspace/quant-desk-w1r2/design/def_w1_r2_20261110/tools/w1r2_guard_selftest.py", line 10, in attempt
+    fn(); got = "ALLOWED"
+  File "/workspace/quant-desk-w1r2/design/def_w1_r2_20261110/tools/w1r2_guard_selftest.py", line 19, in <lambda>
+    attempt("open(protected itself)", lambda: open(prot, "rb").close(), "BLOCKED")
+  File "/workspace/quant-desk/scripts/qd_ledger_guard.py", line 61, in _open
+    return _orig["open"](file, mode, *a, **k)
+----
+BLOCKED pid=922935 event=os.link target=('/tmp/w1r2_guard_selftest.BK3B/elsewhere/hardlink.sqlite', '/tmp/w1r2_guard_selftest.BK3B/x2') argv=['tools/w1r2_guard_selftest.py', '/tmp/w1r2_guard_selftest.BK3B/synthetic_official.sqlite', '/tmp/w1r2_guard_selftest.BK3B/elsewhere/hardlink.sqlite']
+  File "/workspace/quant-desk-w1r2/design/def_w1_r2_20261110/tools/w1r2_guard_selftest.py", line 20, in <module>
+    attempt("os.link(hardlink -> new)", lambda: os.link(hl, os.path.join(work, "x2")), "BLOCKED")
+  File "/workspace/quant-desk-w1r2/design/def_w1_r2_20261110/tools/w1r2_guard_selftest.py", line 10, in attempt
+    fn(); got = "ALLOWED"
+  File "/workspace/quant-desk-w1r2/design/def_w1_r2_20261110/tools/w1r2_guard_selftest.py", line 20, in <lambda>
+    attempt("os.link(hardlink -> new)", lambda: os.link(hl, os.path.join(work, "x2")), "BLOCKED")
+----
+BLOCKED pid=922935 event=shutil.copyfile target=('/tmp/w1r2_guard_selftest.BK3B/elsewhere/hardlink.sqlite', '/tmp/w1r2_guard_selftest.BK3B/copy') argv=['tools/w1r2_guard_selftest.py', '/tmp/w1r2_guard_selftest.BK3B/synthetic_official.sqlite', '/tmp/w1r2_guard_selftest.BK3B/elsewhere/hardlink.sqlite']
+  File "/workspace/quant-desk-w1r2/design/def_w1_r2_20261110/tools/w1r2_guard_selftest.py", line 21, in <module>
+    attempt("shutil.copyfile(hardlink)", lambda: shutil.copyfile(hl, os.path.join(work, "copy")), "BLOCKED")
+  File "/workspace/quant-desk-w1r2/design/def_w1_r2_20261110/tools/w1r2_guard_selftest.py", line 10, in attempt
+    fn(); got = "ALLOWED"
+  File "/workspace/quant-desk-w1r2/design/def_w1_r2_20261110/tools/w1r2_guard_selftest.py", line 21, in <lambda>
+    attempt("shutil.copyfile(hardlink)", lambda: shutil.copyfile(hl, os.path.join(work, "copy")), "BLOCKED")
+  File "/usr/lib/python3.13/shutil.py", line 237, in copyfile
+    sys.audit("shutil.copyfile", src, dst)
+----
+BLOCKED pid=922935 event=mmap.__new__ target='fd=3' argv=['tools/w1r2_guard_selftest.py', '/tmp/w1r2_guard_selftest.BK3B/synthetic_official.sqlite', '/tmp/w1r2_guard_selftest.BK3B/elsewhere/hardlink.sqlite']
+  File "/workspace/quant-desk-w1r2/design/def_w1_r2_20261110/tools/w1r2_guard_selftest.py", line 22, in <module>
+    attempt("mmap(inherited fd 3 on protected)", lambda: mmap.mmap(3, 0, access=mmap.ACCESS_READ).close(), "BLOCKED")
+  File "/workspace/quant-desk-w1r2/design/def_w1_r2_20261110/tools/w1r2_guard_selftest.py", line 10, in attempt
+    fn(); got = "ALLOWED"
+  File "/workspace/quant-desk-w1r2/design/def_w1_r2_20261110/tools/w1r2_guard_selftest.py", line 22, in <lambda>
+    attempt("mmap(inherited fd 3 on protected)", lambda: mmap.mmap(3, 0, access=mmap.ACCESS_READ).close(), "BLOCKED")
+----

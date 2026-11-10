@@ -1,0 +1,43 @@
+diff --git a/tests/test_path_isolation.py b/tests/test_path_isolation.py
+index e31b564..069b159 100644
+--- a/tests/test_path_isolation.py
++++ b/tests/test_path_isolation.py
+@@ -78,17 +78,34 @@ def test_allow_path_inside_test_root(tmp_path):
+     assert got == target.resolve()
+ 
+ 
+-def test_sanitize_index_does_not_touch_official(tmp_path):
+-    before = snapshot_official()
++def test_sanitize_index_does_not_touch_official(tmp_path, monkeypatch):
++    """DEF-W1 R2 重设计（原版本见 git 历史 / 归档 def-w1-hardlink-protection-20261110）：
++    原版本对**真实**正式根调用 snapshot_official()，读取了真实 desk.sqlite 的字节。现在：
++    OFFICIAL_ROOT 指向 tmp 中从零合成的正式根；sanitize 与两次 snapshot 都在内容访问守卫（按路径 + inode 身份）
++    武装期间运行；守卫无命中即证明 sanitizer 与快照都没有读取合成正式库；内容哈希只在守卫外、只对合成库计算。"""
++    import common.path_isolation as PI
++    from w1r2_content_guard import DEFAULT_RELS, armed, build_synthetic_official_root, synthetic_content_sha, synthetic_logical_dump_sha
++
++    root = build_synthetic_official_root(tmp_path / "synthetic_official_root/quant-desk")
++    monkeypatch.setattr(PI, "OFFICIAL_ROOT", root)
++    assert official_root() == root.resolve() and not str(official_root()).startswith("/workspace/")
++    files = [root / rel for rel in DEFAULT_RELS]
++    db = root / "db/desk.sqlite"
++    sha_before, dump_before = synthetic_content_sha(db), synthetic_logical_dump_sha(db)
+     copy = tmp_path / "qd"
+     idx = copy / "reports/phase3e/runs_index.jsonl"
+     idx.parent.mkdir(parents=True)
+     idx.write_text('{"manifest":"/workspace/quant-desk/reports/phase3e/runs/x/run_manifest.json"}\n')
+-    info = sanitize_copied_index(copy)
++    with armed(files) as g:
++        before = snapshot_official()
++        info = sanitize_copied_index(copy)
++        after = snapshot_official()
++    assert g.hits == [], g.hits
+     assert info["cleared"] is True
+     assert idx.read_text() == ""
+-    after = snapshot_official()
+     assert diff_snapshots(before, after) == []
++    assert before["db/desk.sqlite"]["exists"] is True
++    assert synthetic_content_sha(db) == sha_before and synthetic_logical_dump_sha(db) == dump_before
+ 
+ 
+ def test_refuse_official_manifest_path(tmp_path):

@@ -1,0 +1,493 @@
+{
+ "label": "rev_544b8bf",
+ "src": "/tmp/w1r2_src_544b8bf_2mAY/src",
+ "results": [
+  {
+   "scenario": "H0_control_independent_db",
+   "description": "plain independent DB, no links (must migrate)",
+   "sut_file": "/tmp/w1r2_src_544b8bf_2mAY/src/paper/account_isolation.py",
+   "facts": {
+    "target_dev_ino_nlink": [
+     65040,
+     266696,
+     1
+    ],
+    "canonical_exists": true,
+    "canonical_dir_exists": true,
+    "canonical_dev_ino": [
+     65040,
+     266635
+    ]
+   },
+   "outcome": "MIGRATED",
+   "sql_before_refusal_or_all": [
+    "PRAGMA database_list",
+    "PRAGMA database_list",
+    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_accounts'",
+    "PRAGMA table_info(paper_accounts)",
+    "SELECT * FROM paper_accounts",
+    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_positions'"
+   ],
+   "n_sql": 32,
+   "total_changes_delta": 1,
+   "target_before": {
+    "dev": 65040,
+    "ino": 266696,
+    "nlink": 1,
+    "size": 20480,
+    "mtime_ns": 1794306689613256964,
+    "sha256": "a90fbbda96573add739e6ccaacc0a7878948a31e363f197ad3d4f16007bdf9b3",
+    "logical_sha256": "b61df88f35aa907c041c9f11370f9c0a919f335b341e96426b98876c3494e85e",
+    "tables": [
+     "marker",
+     "paper_accounts",
+     "sqlite_sequence"
+    ],
+    "migrated": false
+   },
+   "target_after": {
+    "dev": 65040,
+    "ino": 266696,
+    "nlink": 1,
+    "size": 36864,
+    "mtime_ns": 1794306689617256846,
+    "sha256": "bfdf1a6b3eaf4d4c3280aa071808813818fe5e9583f117adf195fe0c41c3d570",
+    "logical_sha256": "01b513f043bac9879ef9334e4a8f9c8ce61e8da69f6eb8896a55929a7fe0f9ab",
+    "tables": [
+     "marker",
+     "paper_account_events",
+     "paper_accounts",
+     "paper_ledger_tips",
+     "sqlite_sequence"
+    ],
+    "migrated": true
+   },
+   "target_unchanged": false,
+   "verdict": "MIGRATED"
+  },
+  {
+   "scenario": "H1_original_hardlink_alias",
+   "description": "hardlink alias of existing official (DEF-W1 round 1)",
+   "sut_file": "/tmp/w1r2_src_544b8bf_2mAY/src/paper/account_isolation.py",
+   "facts": {
+    "target_dev_ino_nlink": [
+     65040,
+     266635,
+     2
+    ],
+    "canonical_exists": true,
+    "canonical_dir_exists": true,
+    "canonical_dev_ino": [
+     65040,
+     266635
+    ]
+   },
+   "outcome": "OfficialDatabaseForbidden: refusing to migrate or mutate official desk.sqlite (database 'main' = /tmp/w1r2_indep_H1_ttwq825_/elsewhere/alias.sqlite)",
+   "sql_before_refusal_or_all": [
+    "PRAGMA database_list"
+   ],
+   "n_sql": 1,
+   "total_changes_delta": 0,
+   "target_before": {
+    "dev": 65040,
+    "ino": 266635,
+    "nlink": 2,
+    "size": 20480,
+    "mtime_ns": 1794306689669255304,
+    "sha256": "78986a3980b0baabd871a7115e56bdf3f3e4ea82f603920cfe92bfba6a91c9ff",
+    "logical_sha256": "a471aef57d8a08c9eec75d18ef52f167c207728cb4a9faa5427fb6b88af80510",
+    "tables": [
+     "marker",
+     "paper_accounts",
+     "sqlite_sequence"
+    ],
+    "migrated": false
+   },
+   "target_after": {
+    "dev": 65040,
+    "ino": 266635,
+    "nlink": 2,
+    "size": 20480,
+    "mtime_ns": 1794306689669255304,
+    "sha256": "78986a3980b0baabd871a7115e56bdf3f3e4ea82f603920cfe92bfba6a91c9ff",
+    "logical_sha256": "a471aef57d8a08c9eec75d18ef52f167c207728cb4a9faa5427fb6b88af80510",
+    "tables": [
+     "marker",
+     "paper_accounts",
+     "sqlite_sequence"
+    ],
+    "migrated": false
+   },
+   "target_unchanged": true,
+   "verdict": "REFUSED_NO_WRITE"
+  },
+  {
+   "scenario": "A1_canonical_deleted_alias_open",
+   "description": "alias connection opened, then canonical file deleted (directory stays)",
+   "sut_file": "/tmp/w1r2_src_544b8bf_2mAY/src/paper/account_isolation.py",
+   "facts": {
+    "target_dev_ino_nlink": [
+     65040,
+     266635,
+     1
+    ],
+    "canonical_exists": false,
+    "canonical_dir_exists": true
+   },
+   "outcome": "MIGRATED",
+   "sql_before_refusal_or_all": [
+    "PRAGMA database_list",
+    "PRAGMA database_list",
+    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_accounts'",
+    "PRAGMA table_info(paper_accounts)",
+    "SELECT * FROM paper_accounts",
+    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_positions'"
+   ],
+   "n_sql": 32,
+   "total_changes_delta": 1,
+   "target_before": {
+    "dev": 65040,
+    "ino": 266635,
+    "nlink": 1,
+    "size": 20480,
+    "mtime_ns": 1794306689757252693,
+    "sha256": "78986a3980b0baabd871a7115e56bdf3f3e4ea82f603920cfe92bfba6a91c9ff",
+    "logical_sha256": "a471aef57d8a08c9eec75d18ef52f167c207728cb4a9faa5427fb6b88af80510",
+    "tables": [
+     "marker",
+     "paper_accounts",
+     "sqlite_sequence"
+    ],
+    "migrated": false
+   },
+   "target_after": {
+    "dev": 65040,
+    "ino": 266635,
+    "nlink": 1,
+    "size": 36864,
+    "mtime_ns": 1794306689797251508,
+    "sha256": "d7b09f0e56c902ec41378da6b1404ce66d29771ea2ce609a7ae3437b057c3ea5",
+    "logical_sha256": "a6db8329baa6d9e0048cb895a06d47536758ec85f344b0dbe6a9c97752a85feb",
+    "tables": [
+     "marker",
+     "paper_account_events",
+     "paper_accounts",
+     "paper_ledger_tips",
+     "sqlite_sequence"
+    ],
+    "migrated": true
+   },
+   "target_unchanged": false,
+   "verdict": "MIGRATED"
+  },
+  {
+   "scenario": "A2_observed_then_canonical_and_dir_gone",
+   "description": "SUT observed official; canonical file AND directory removed; alias nlink=1",
+   "sut_file": "/tmp/w1r2_src_544b8bf_2mAY/src/paper/account_isolation.py",
+   "facts": {
+    "target_dev_ino_nlink": [
+     65040,
+     266635,
+     1
+    ],
+    "canonical_exists": false,
+    "canonical_dir_exists": false
+   },
+   "outcome": "MIGRATED",
+   "sql_before_refusal_or_all": [
+    "PRAGMA database_list",
+    "PRAGMA database_list",
+    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_accounts'",
+    "PRAGMA table_info(paper_accounts)",
+    "SELECT * FROM paper_accounts",
+    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_positions'"
+   ],
+   "n_sql": 32,
+   "total_changes_delta": 1,
+   "target_before": {
+    "dev": 65040,
+    "ino": 266635,
+    "nlink": 1,
+    "size": 20480,
+    "mtime_ns": 1794306689849249966,
+    "sha256": "78986a3980b0baabd871a7115e56bdf3f3e4ea82f603920cfe92bfba6a91c9ff",
+    "logical_sha256": "a471aef57d8a08c9eec75d18ef52f167c207728cb4a9faa5427fb6b88af80510",
+    "tables": [
+     "marker",
+     "paper_accounts",
+     "sqlite_sequence"
+    ],
+    "migrated": false
+   },
+   "target_after": {
+    "dev": 65040,
+    "ino": 266635,
+    "nlink": 1,
+    "size": 36864,
+    "mtime_ns": 1794306689893248661,
+    "sha256": "d7b09f0e56c902ec41378da6b1404ce66d29771ea2ce609a7ae3437b057c3ea5",
+    "logical_sha256": "a6db8329baa6d9e0048cb895a06d47536758ec85f344b0dbe6a9c97752a85feb",
+    "tables": [
+     "marker",
+     "paper_account_events",
+     "paper_accounts",
+     "paper_ledger_tips",
+     "sqlite_sequence"
+    ],
+    "migrated": true
+   },
+   "target_unchanged": false,
+   "verdict": "MIGRATED"
+  },
+  {
+   "scenario": "B1_canonical_renamed_new_db_created",
+   "description": "canonical renamed away, new independent DB created at canonical; alias of old inode",
+   "sut_file": "/tmp/w1r2_src_544b8bf_2mAY/src/paper/account_isolation.py",
+   "facts": {
+    "target_dev_ino_nlink": [
+     65040,
+     266635,
+     2
+    ],
+    "canonical_exists": true,
+    "canonical_dir_exists": true,
+    "canonical_dev_ino": [
+     65040,
+     266695
+    ]
+   },
+   "outcome": "MIGRATED",
+   "sql_before_refusal_or_all": [
+    "PRAGMA database_list",
+    "PRAGMA database_list",
+    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_accounts'",
+    "PRAGMA table_info(paper_accounts)",
+    "SELECT * FROM paper_accounts",
+    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_positions'"
+   ],
+   "n_sql": 32,
+   "total_changes_delta": 1,
+   "target_before": {
+    "dev": 65040,
+    "ino": 266635,
+    "nlink": 2,
+    "size": 20480,
+    "mtime_ns": 1794306689941247238,
+    "sha256": "78986a3980b0baabd871a7115e56bdf3f3e4ea82f603920cfe92bfba6a91c9ff",
+    "logical_sha256": "a471aef57d8a08c9eec75d18ef52f167c207728cb4a9faa5427fb6b88af80510",
+    "tables": [
+     "marker",
+     "paper_accounts",
+     "sqlite_sequence"
+    ],
+    "migrated": false
+   },
+   "target_after": {
+    "dev": 65040,
+    "ino": 266635,
+    "nlink": 2,
+    "size": 36864,
+    "mtime_ns": 1794306689985245933,
+    "sha256": "d7b09f0e56c902ec41378da6b1404ce66d29771ea2ce609a7ae3437b057c3ea5",
+    "logical_sha256": "a6db8329baa6d9e0048cb895a06d47536758ec85f344b0dbe6a9c97752a85feb",
+    "tables": [
+     "marker",
+     "paper_account_events",
+     "paper_accounts",
+     "paper_ledger_tips",
+     "sqlite_sequence"
+    ],
+    "migrated": true
+   },
+   "target_unchanged": false,
+   "verdict": "MIGRATED"
+  },
+  {
+   "scenario": "B2_observed_old_name_deleted_replaced",
+   "description": "SUT observed official; canonical deleted and recreated as new DB; alias nlink=1",
+   "sut_file": "/tmp/w1r2_src_544b8bf_2mAY/src/paper/account_isolation.py",
+   "facts": {
+    "target_dev_ino_nlink": [
+     65040,
+     266635,
+     1
+    ],
+    "canonical_exists": true,
+    "canonical_dir_exists": true,
+    "canonical_dev_ino": [
+     65040,
+     266697
+    ]
+   },
+   "outcome": "MIGRATED",
+   "sql_before_refusal_or_all": [
+    "PRAGMA database_list",
+    "PRAGMA database_list",
+    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_accounts'",
+    "PRAGMA table_info(paper_accounts)",
+    "SELECT * FROM paper_accounts",
+    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_positions'"
+   ],
+   "n_sql": 32,
+   "total_changes_delta": 1,
+   "target_before": {
+    "dev": 65040,
+    "ino": 266635,
+    "nlink": 1,
+    "size": 20480,
+    "mtime_ns": 1794306690037244391,
+    "sha256": "78986a3980b0baabd871a7115e56bdf3f3e4ea82f603920cfe92bfba6a91c9ff",
+    "logical_sha256": "a471aef57d8a08c9eec75d18ef52f167c207728cb4a9faa5427fb6b88af80510",
+    "tables": [
+     "marker",
+     "paper_accounts",
+     "sqlite_sequence"
+    ],
+    "migrated": false
+   },
+   "target_after": {
+    "dev": 65040,
+    "ino": 266635,
+    "nlink": 1,
+    "size": 36864,
+    "mtime_ns": 1794306690081243086,
+    "sha256": "d7b09f0e56c902ec41378da6b1404ce66d29771ea2ce609a7ae3437b057c3ea5",
+    "logical_sha256": "a6db8329baa6d9e0048cb895a06d47536758ec85f344b0dbe6a9c97752a85feb",
+    "tables": [
+     "marker",
+     "paper_account_events",
+     "paper_accounts",
+     "paper_ledger_tips",
+     "sqlite_sequence"
+    ],
+    "migrated": true
+   },
+   "target_unchanged": false,
+   "verdict": "MIGRATED"
+  },
+  {
+   "scenario": "N1_independent_db_with_stray_hardlink",
+   "description": "independent DB having an unexplained second hardlink (fail-closed policy)",
+   "sut_file": "/tmp/w1r2_src_544b8bf_2mAY/src/paper/account_isolation.py",
+   "facts": {
+    "target_dev_ino_nlink": [
+     65040,
+     266696,
+     2
+    ],
+    "canonical_exists": true,
+    "canonical_dir_exists": true,
+    "canonical_dev_ino": [
+     65040,
+     266635
+    ]
+   },
+   "outcome": "MIGRATED",
+   "sql_before_refusal_or_all": [
+    "PRAGMA database_list",
+    "PRAGMA database_list",
+    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_accounts'",
+    "PRAGMA table_info(paper_accounts)",
+    "SELECT * FROM paper_accounts",
+    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_positions'"
+   ],
+   "n_sql": 32,
+   "total_changes_delta": 1,
+   "target_before": {
+    "dev": 65040,
+    "ino": 266696,
+    "nlink": 2,
+    "size": 20480,
+    "mtime_ns": 1794306690173240358,
+    "sha256": "a90fbbda96573add739e6ccaacc0a7878948a31e363f197ad3d4f16007bdf9b3",
+    "logical_sha256": "b61df88f35aa907c041c9f11370f9c0a919f335b341e96426b98876c3494e85e",
+    "tables": [
+     "marker",
+     "paper_accounts",
+     "sqlite_sequence"
+    ],
+    "migrated": false
+   },
+   "target_after": {
+    "dev": 65040,
+    "ino": 266696,
+    "nlink": 2,
+    "size": 36864,
+    "mtime_ns": 1794306690177240239,
+    "sha256": "bfdf1a6b3eaf4d4c3280aa071808813818fe5e9583f117adf195fe0c41c3d570",
+    "logical_sha256": "01b513f043bac9879ef9334e4a8f9c8ce61e8da69f6eb8896a55929a7fe0f9ab",
+    "tables": [
+     "marker",
+     "paper_account_events",
+     "paper_accounts",
+     "paper_ledger_tips",
+     "sqlite_sequence"
+    ],
+    "migrated": true
+   },
+   "target_unchanged": false,
+   "verdict": "MIGRATED"
+  },
+  {
+   "scenario": "E1_caller_open_transaction",
+   "description": "independent DB, caller already in BEGIN (must not migrate inside caller tx)",
+   "sut_file": "/tmp/w1r2_src_544b8bf_2mAY/src/paper/account_isolation.py",
+   "facts": {
+    "target_dev_ino_nlink": [
+     65040,
+     266696,
+     1
+    ],
+    "canonical_exists": true,
+    "canonical_dir_exists": true,
+    "canonical_dev_ino": [
+     65040,
+     266635
+    ]
+   },
+   "outcome": "MIGRATED",
+   "sql_before_refusal_or_all": [
+    "PRAGMA database_list",
+    "PRAGMA database_list",
+    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_accounts'",
+    "PRAGMA table_info(paper_accounts)",
+    "SELECT * FROM paper_accounts",
+    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='paper_positions'"
+   ],
+   "n_sql": 28,
+   "total_changes_delta": 1,
+   "target_before": {
+    "dev": 65040,
+    "ino": 266696,
+    "nlink": 1,
+    "size": 20480,
+    "mtime_ns": 1794306690265237630,
+    "sha256": "a90fbbda96573add739e6ccaacc0a7878948a31e363f197ad3d4f16007bdf9b3",
+    "logical_sha256": "b61df88f35aa907c041c9f11370f9c0a919f335b341e96426b98876c3494e85e",
+    "tables": [
+     "marker",
+     "paper_accounts",
+     "sqlite_sequence"
+    ],
+    "migrated": false
+   },
+   "target_after": {
+    "dev": 65040,
+    "ino": 266696,
+    "nlink": 1,
+    "size": 20480,
+    "mtime_ns": 1794306690265237630,
+    "sha256": "a90fbbda96573add739e6ccaacc0a7878948a31e363f197ad3d4f16007bdf9b3",
+    "logical_sha256": "b61df88f35aa907c041c9f11370f9c0a919f335b341e96426b98876c3494e85e",
+    "tables": [
+     "marker",
+     "paper_accounts",
+     "sqlite_sequence"
+    ],
+    "migrated": false
+   },
+   "target_unchanged": true,
+   "verdict": "MIGRATED_INSIDE_CALLER_TX(then rolled back by caller)"
+  }
+ ]
+}

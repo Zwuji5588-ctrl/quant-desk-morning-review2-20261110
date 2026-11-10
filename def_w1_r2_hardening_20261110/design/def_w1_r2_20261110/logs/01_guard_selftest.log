@@ -1,0 +1,58 @@
+{
+ "open(hardlink_path)": {
+  "want": "BLOCKED",
+  "got": "BLOCKED",
+  "ok": true
+ },
+ "os.open(hardlink_path)": {
+  "want": "BLOCKED",
+  "got": "BLOCKED",
+  "ok": true
+ },
+ "sqlite3.connect(hardlink_path)": {
+  "want": "BLOCKED",
+  "got": "BLOCKED",
+  "ok": true
+ },
+ "sqlite3.connect(file:URI hardlink ?mode=ro)": {
+  "want": "BLOCKED",
+  "got": "BLOCKED",
+  "ok": true
+ },
+ "open(symlink_to_protected)": {
+  "want": "BLOCKED",
+  "got": "BLOCKED",
+  "ok": true
+ },
+ "open(protected itself)": {
+  "want": "BLOCKED",
+  "got": "BLOCKED",
+  "ok": true
+ },
+ "os.link(hardlink -> new)": {
+  "want": "BLOCKED",
+  "got": "BLOCKED",
+  "ok": true
+ },
+ "shutil.copyfile(hardlink)": {
+  "want": "BLOCKED",
+  "got": "BLOCKED",
+  "ok": true
+ },
+ "mmap(inherited fd 3 on protected)": {
+  "want": "BLOCKED",
+  "got": "BLOCKED",
+  "ok": true
+ },
+ "open(unrelated file)": {
+  "want": "ALLOWED",
+  "got": "ALLOWED",
+  "ok": true
+ },
+ "os.remove(symlink -> protected)": {
+  "want": "ALLOWED",
+  "got": "ALLOWED",
+  "ok": true
+ }
+}
+ALL_OK

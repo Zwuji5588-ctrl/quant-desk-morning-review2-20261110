@@ -1,0 +1,8 @@
+rev_544b8bf H0_control_independent_db: MIGRATED | MIGRATED | tc=1 unchanged=False
+rev_544b8bf H1_original_hardlink_alias: REFUSED_NO_WRITE | OfficialDatabaseForbidden: refusing to migrate or mutate official desk.sqlite (database 'main' = /tmp/w1r2_ind | tc=0 unchanged=True
+rev_544b8bf A1_canonical_deleted_alias_open: MIGRATED | MIGRATED | tc=1 unchanged=False
+rev_544b8bf A2_observed_then_canonical_and_dir_gone: MIGRATED | MIGRATED | tc=1 unchanged=False
+rev_544b8bf B1_canonical_renamed_new_db_created: MIGRATED | MIGRATED | tc=1 unchanged=False
+rev_544b8bf B2_observed_old_name_deleted_replaced: MIGRATED | MIGRATED | tc=1 unchanged=False
+rev_544b8bf N1_independent_db_with_stray_hardlink: MIGRATED | MIGRATED | tc=1 unchanged=False
+rev_544b8bf E1_caller_open_transaction: MIGRATED_INSIDE_CALLER_TX(then rolled back by caller) | MIGRATED | tc=1 unchanged=True

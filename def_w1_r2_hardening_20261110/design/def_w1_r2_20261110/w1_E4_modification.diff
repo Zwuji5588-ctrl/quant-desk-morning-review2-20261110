@@ -1,0 +1,14 @@
+diff --git a/tests/test_def_w1_hardlink_protection.py b/tests/test_def_w1_hardlink_protection.py
+index c6d2c79..6cd0f02 100644
+--- a/tests/test_def_w1_hardlink_protection.py
++++ b/tests/test_def_w1_hardlink_protection.py
+@@ -472,7 +472,9 @@ def test_E3_symlink_to_independent_db_still_migrates(official, tmp_path):
+ 
+ 
+ def test_E4_official_absent_independent_db_migrates(official, tmp_path):
++    # DEF-W1 R2：“正式库未安装”= 正式文件及其目录都不存在（R2 起，目录存在而文件缺失属于身份不确定 → 失败关闭，见 test_R2_A1/A4）
+     os.unlink(official)
++    os.rmdir(official.parent)
+     p = build_db(tmp_path / "indep4/work.sqlite")
+     c = sqlite3.connect(p)
+     out, _, _ = attempt(c); c.close()

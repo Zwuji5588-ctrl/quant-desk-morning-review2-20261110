@@ -1,0 +1,381 @@
+diff --git a/src/common/path_isolation.py b/src/common/path_isolation.py
+index 737f293..ae7925a 100644
+--- a/src/common/path_isolation.py
++++ b/src/common/path_isolation.py
+@@ -5,8 +5,8 @@ Does NOT claim to stop a same-user attacker who can chmod/ptrace/edit this file.
+ """
+ from __future__ import annotations
+ 
+-import hashlib
+ import os
++import stat
+ import tempfile
+ import uuid
+ from pathlib import Path
+@@ -164,6 +164,14 @@ def sanitize_copied_index(copy_root: Path) -> dict:
+ 
+ 
+ def snapshot_official(paths: Iterable[str] | None = None) -> dict:
++    """Metadata-only snapshot of official state (DEF-W1 R2).
++
++    Uses os.stat ONLY - never reads file content (no read_bytes/open/SQLite connect/mmap/copy/content hash), so it
++    may be called on the real official root without opening the formal desk.sqlite. ``ctime_ns`` changes on every
++    content write (it cannot be reset from user space), ``dev``/``ino`` change on replacement, so a modification
++    with a restored mtime and same size is still detected. Content hashes, where needed, are computed by tests on
++    synthetic tmp files only.
++    """
+     off = official_root()
+     rels = list(paths) if paths is not None else [
+         "db/desk.sqlite",
+@@ -176,15 +184,23 @@ def snapshot_official(paths: Iterable[str] | None = None) -> dict:
+     out = {}
+     for rel in rels:
+         p = off / rel
+-        if not p.is_file():
++        try:
++            st = os.stat(p)
++        except FileNotFoundError:
++            out[rel] = {"exists": False}
++            continue
++        if not stat.S_ISREG(st.st_mode):
+             out[rel] = {"exists": False}
+             continue
+-        st = p.stat()
+         out[rel] = {
+             "exists": True,
+-            "sha256": hashlib.sha256(p.read_bytes()).hexdigest(),
+             "size": st.st_size,
+             "mtime_ns": st.st_mtime_ns,
++            "ctime_ns": st.st_ctime_ns,
++            "dev": st.st_dev,
++            "ino": st.st_ino,
++            "nlink": st.st_nlink,
++            "mode": st.st_mode,
+         }
+     return out
+ 
+diff --git a/src/paper/account_isolation.py b/src/paper/account_isolation.py
+index 92b18f8..bc8f75f 100644
+--- a/src/paper/account_isolation.py
++++ b/src/paper/account_isolation.py
+@@ -10,9 +10,11 @@ Ambiguous historical rows abort the migration; nothing is guessed.
+ """
+ from __future__ import annotations
+ 
++import errno
+ import json
+ import os
+ import sqlite3
++import time
+ from pathlib import Path
+ from typing import Any, Optional
+ 
+@@ -77,7 +79,23 @@ def connection_db_path(conn: sqlite3.Connection) -> Optional[Path]:
+ # with the identity of the official file and of its -wal / -shm sidecars. Whenever identity cannot be
+ # established, the check fails closed (refuses). There is deliberately no switch, parameter or environment
+ # variable that allows migrating the official database.
++#
++# DEF-W1 R2 hardening (identity must survive the official *path* disappearing or being replaced):
++#  1. Pinned identities: every identity ever observed for the official main/-wal/-shm path in this process
++#     (recorded at module import = process start, and on every check) stays protected, so an alias of the
++#     original inode is still recognised after the canonical path was deleted or replaced.
++#  2. Missing-official rule: the official file missing while its directory exists means the identity of the
++#     official database cannot be established -> fail closed.
++#  3. Unknown-hardlink rule: an open database file or sidecar with st_nlink > 1 is a hardlink of unknown origin
++#     -> fail closed (catches aliases of an official inode that was renamed away before this process started).
++#  4. fd scan fails closed: /proc/self/fd unavailable, unreadable fd identity (other than "already closed"),
++#     unexpected entries, or an fd table that keeps changing during the scan -> refuse.
++#  5. A caller-held transaction is refused: the migration must take its own BEGIN IMMEDIATE write lock.
+ _SIDECARS = ("-wal", "-shm")
++_FD_DIR = "/proc/self/fd"
++_FD_SCAN_ATTEMPTS = 40          # bounded retries for a stable fd table (other threads may open/close files)
++_FD_SCAN_BACKOFF_S = (0.0005, 0.02)  # first sleep, cap (exponential); worst case ~0.7 s before failing closed
++_OBSERVED_OFFICIAL: dict[tuple[str, str], set[tuple[int, int]]] = {}
+ 
+ 
+ def _file_identity(path) -> tuple[int, int]:
+@@ -85,27 +103,66 @@ def _file_identity(path) -> tuple[int, int]:
+     return (st.st_dev, st.st_ino)
+ 
+ 
++def _is_unknown_hardlink(st: os.stat_result) -> bool:
++    return st.st_nlink > 1
++
++
+ def _official_identities() -> dict[str, Optional[tuple[int, int]]]:
+     """Identity of the official main file and its sidecars. ``None`` = does not exist.
+ 
+     Any error other than "does not exist" means the identity is uncertain -> OfficialDatabaseForbidden.
++    Every identity observed is pinned for the lifetime of the process.
+     """
++    base = str(OFFICIAL_DESK_DB)
+     out: dict[str, Optional[tuple[int, int]]] = {}
+     for suffix in ("",) + _SIDECARS:
+-        target = str(OFFICIAL_DESK_DB) + suffix
+         try:
+-            out[suffix] = _file_identity(target)
++            ident: Optional[tuple[int, int]] = _file_identity(base + suffix)
+         except FileNotFoundError:
+-            out[suffix] = None
++            ident = None
+         except OSError as exc:
+             raise OfficialDatabaseForbidden(
+                 f"cannot establish identity of official desk.sqlite{suffix} ({exc!r}); failing closed"
+             ) from exc
++        out[suffix] = ident
++        if ident is not None:
++            _OBSERVED_OFFICIAL.setdefault((base, suffix), set()).add(ident)
+     return out
+ 
+ 
+-def _same_identity(a: Optional[tuple[int, int]], b: Optional[tuple[int, int]]) -> bool:
+-    return a is not None and b is not None and a[0] == b[0] and a[1] == b[1]
++def pin_official_identity() -> None:
++    """Record the current identity of the official database (and sidecars) for this process.
++
++    Called at import (process start). Only ever adds protection; it cannot remove or relax anything.
++    """
++    try:
++        _official_identities()
++    except OfficialDatabaseForbidden:
++        pass
++
++
++def _protected_identities(official: dict[str, Optional[tuple[int, int]]]) -> dict[str, set[tuple[int, int]]]:
++    base = str(OFFICIAL_DESK_DB)
++    out: dict[str, set[tuple[int, int]]] = {}
++    for suffix in ("",) + _SIDECARS:
++        ids = set(_OBSERVED_OFFICIAL.get((base, suffix), ()))
++        if official[suffix] is not None:
++            ids.add(official[suffix])
++        out[suffix] = ids
++    return out
++
++
++def _official_location_uncertain(official: dict[str, Optional[tuple[int, int]]]) -> bool:
++    """Official file missing while its directory exists (or the directory cannot be stat'ed) -> uncertain."""
++    if official[""] is not None:
++        return False
++    try:
++        os.stat(OFFICIAL_DESK_DB.parent)
++    except FileNotFoundError:
++        return False
++    except OSError:
++        return True
++    return True
+ 
+ 
+ def _same_official_path(path) -> bool:
+@@ -128,103 +185,153 @@ def _connection_db_files(conn: sqlite3.Connection) -> list[tuple[str, str]]:
+     return files
+ 
+ 
+-def _process_holds_official(official: dict[str, Optional[tuple[int, int]]]) -> bool:
+-    """TOCTOU mitigation: does this process hold an fd on the official inode (main/-wal/-shm)?
++def _open_fd_identities() -> set[tuple[int, int]]:
++    """Identities of every file descriptor open in this process. Fails closed when the scan is incomplete.
+ 
+-    A connection may have opened the official inode through a path that was renamed/replaced afterwards, in which
+-    case ``database_list`` no longer leads to the official file. SQLite keeps the original fd, so scanning
+-    /proc/self/fd catches it. On systems without /proc this mitigation is unavailable (documented limitation).
++    TOCTOU mitigation: a connection may hold the official inode through a path that was renamed/replaced later.
++    The fd table is listed twice around the fstat pass; it must be identical, otherwise the scan is retried with
++    bounded exponential backoff (other threads of the process may be opening/closing files) and finally refused.
++    A descriptor that is already closed when fstat'ed (EBADF - e.g. the listing's own directory descriptor)
++    cannot be written through and is skipped; any other error is a failure.
+     """
+-    targets = {v for v in official.values() if v is not None}
+-    if not targets:
+-        return False
+-    fd_dir = "/proc/self/fd"
+-    try:
+-        fds = os.listdir(fd_dir)
+-    except OSError:
+-        return False
+-    for fd in fds:
++    delay = _FD_SCAN_BACKOFF_S[0]
++    for attempt in range(_FD_SCAN_ATTEMPTS):
++        if attempt:
++            time.sleep(delay)
++            delay = min(delay * 2, _FD_SCAN_BACKOFF_S[1])
+         try:
+-            ident = _file_identity(f"{fd_dir}/{fd}")
+-        except OSError:
+-            continue
+-        if ident in targets:
+-            return True
+-    return False
++            first = sorted(os.listdir(_FD_DIR))
++        except OSError as exc:
++            raise OfficialDatabaseForbidden(
++                f"cannot enumerate open file descriptors ({_FD_DIR}: {exc!r}); failing closed"
++            ) from exc
++        idents: set[tuple[int, int]] = set()
++        for name in first:
++            try:
++                fd = int(name)
++            except ValueError:
++                raise OfficialDatabaseForbidden(
++                    f"unexpected entry {name!r} in {_FD_DIR}; failing closed"
++                ) from None
++            try:
++                st = os.fstat(fd)
++            except OSError as exc:
++                if exc.errno == errno.EBADF:
++                    continue
++                raise OfficialDatabaseForbidden(
++                    f"cannot establish identity of file descriptor {fd} ({exc!r}); failing closed"
++                ) from exc
++            idents.add((st.st_dev, st.st_ino))
++        try:
++            second = sorted(os.listdir(_FD_DIR))
++        except OSError as exc:
++            raise OfficialDatabaseForbidden(
++                f"cannot enumerate open file descriptors ({_FD_DIR}: {exc!r}); failing closed"
++            ) from exc
++        if first == second:
++            return idents
++    raise OfficialDatabaseForbidden(
++        "file descriptor table kept changing during the identity scan; failing closed"
++    )
+ 
+ 
+ def is_official_desk_db(path: Optional[Path]) -> bool:
+-    """True if ``path`` is (an alias of) the official desk.sqlite; fails closed (True) when uncertain."""
++    """True if ``path`` is (an alias of) the official desk.sqlite; fails closed (True) when uncertain.
++
++    A path that does not exist cannot be the official file (False).
++    """
+     if path is None:
+         return False
+     try:
+         official = _official_identities()
+     except OfficialDatabaseForbidden:
+         return True
+-    if official[""] is None:
+-        return False
+-    try:
+-        if _same_official_path(path):
+-            return True
+-    except (OSError, RuntimeError):
+-        return True
+     try:
+         ident = _file_identity(path)
+     except FileNotFoundError:
+         return False
+     except OSError:
+         return True
+-    return _same_identity(ident, official[""])
++    if _official_location_uncertain(official):
++        return True
++    if official[""] is not None:
++        try:
++            if _same_official_path(path):
++                return True
++        except (OSError, RuntimeError):
++            return True
++    return ident in _protected_identities(official)[""]
+ 
+ 
+ def refuse_official_db(conn: sqlite3.Connection) -> None:
+-    """Raise OfficialDatabaseForbidden if any database file of ``conn`` is (an alias of) the official desk.sqlite.
++    """Raise OfficialDatabaseForbidden if any database file of ``conn`` is (or may be) the official desk.sqlite.
+ 
+-    Executes exactly one SQL statement (PRAGMA database_list); everything else is file-system metadata (os.stat).
++    Executes exactly one SQL statement (PRAGMA database_list); everything else is file-system metadata
++    (os.stat / os.fstat / listing /proc/self/fd).
+     """
+     official = _official_identities()
+     files = _connection_db_files(conn)
+-    if official[""] is None:
+-        return
++    protected = _protected_identities(official)
++    if _official_location_uncertain(official):
++        raise OfficialDatabaseForbidden(
++            f"official desk.sqlite is missing while its directory exists ({OFFICIAL_DESK_DB}); "
++            "its identity cannot be established; failing closed"
++        )
+     for name, file in files:
+         try:
+-            ident = _file_identity(file)
++            st = os.stat(file)
+         except OSError as exc:
+             raise OfficialDatabaseForbidden(
+                 f"cannot establish identity of database {name!r} ({file}): {exc!r}; failing closed"
+             ) from exc
+-        try:
+-            same_path = _same_official_path(file)
+-        except (OSError, RuntimeError) as exc:
+-            raise OfficialDatabaseForbidden(
+-                f"cannot resolve database {name!r} ({file}): {exc!r}; failing closed"
+-            ) from exc
+-        if same_path or _same_identity(ident, official[""]):
++        ident = (st.st_dev, st.st_ino)
++        if official[""] is not None:
++            try:
++                same_path = _same_official_path(file)
++            except (OSError, RuntimeError) as exc:
++                raise OfficialDatabaseForbidden(
++                    f"cannot resolve database {name!r} ({file}): {exc!r}; failing closed"
++                ) from exc
++            if same_path:
++                raise OfficialDatabaseForbidden(
++                    f"refusing to migrate or mutate official desk.sqlite (database {name!r} = {file})"
++                )
++        if ident in protected[""]:
+             raise OfficialDatabaseForbidden(
+                 f"refusing to migrate or mutate official desk.sqlite (database {name!r} = {file})"
+             )
++        if _is_unknown_hardlink(st):
++            raise OfficialDatabaseForbidden(
++                f"refusing: database {name!r} ({file}) has {st.st_nlink} hard links of unknown origin; failing closed"
++            )
+         for suffix in _SIDECARS:
+-            if official[suffix] is None:
+-                continue
+             try:
+-                side = _file_identity(file + suffix)
++                sst = os.stat(file + suffix)
+             except FileNotFoundError:
+                 continue
+             except OSError as exc:
+                 raise OfficialDatabaseForbidden(
+                     f"cannot establish identity of {file}{suffix}: {exc!r}; failing closed"
+                 ) from exc
+-            if _same_identity(side, official[suffix]):
++            if (sst.st_dev, sst.st_ino) in protected[suffix]:
+                 raise OfficialDatabaseForbidden(
+                     f"refusing: {file}{suffix} is the official desk.sqlite{suffix} (database {name!r})"
+                 )
+-    if _process_holds_official(official):
++            if _is_unknown_hardlink(sst):
++                raise OfficialDatabaseForbidden(
++                    f"refusing: {file}{suffix} has {sst.st_nlink} hard links of unknown origin; failing closed"
++                )
++    targets = set().union(*protected.values())
++    if targets and (targets & _open_fd_identities()):
+         raise OfficialDatabaseForbidden(
+             "refusing: this process holds an open descriptor on the official desk.sqlite (or its sidecars); "
+             "the identity of the connection cannot be proven; failing closed"
+         )
+ 
+ 
++pin_official_identity()
++
++
+ def cols_of(conn: sqlite3.Connection, table: str) -> set[str]:
+     return {r[1] for r in conn.execute(f"PRAGMA table_info({table})").fetchall()}
+ 
+@@ -381,6 +488,12 @@ def _legacy_account_id_for_market(conn: sqlite3.Connection, market: str) -> str:
+ def migrate_account_isolation(conn: sqlite3.Connection) -> dict[str, Any]:
+     """Additive/rebuild migration. Safe to re-run. Never touches official DB."""
+     refuse_official_db(conn)
++    if conn.in_transaction:
++        # DEF-W1 R2: never migrate inside a caller's transaction - the migration must hold its own write lock.
++        raise OfficialDatabaseForbidden(
++            "refusing: the caller already holds an open transaction; the migration requires its own "
++            "BEGIN IMMEDIATE write lock before the first write"
++        )
+     result: dict[str, Any] = {"status": "ok", "rebuilt": [], "issues": []}
+     inspect = inspect_account_isolation(conn)
+     result["inspect"] = inspect

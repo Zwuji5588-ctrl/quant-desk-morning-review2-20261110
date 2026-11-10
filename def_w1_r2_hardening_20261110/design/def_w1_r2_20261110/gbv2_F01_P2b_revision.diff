@@ -1,0 +1,51 @@
+diff --git a/tests/test_wpr_wpo_synthetic_db.py b/tests/test_wpr_wpo_synthetic_db.py
+index 7713db2..57dbab3 100644
+--- a/tests/test_wpr_wpo_synthetic_db.py
++++ b/tests/test_wpr_wpo_synthetic_db.py
+@@ -165,26 +165,36 @@ def test_wprwpo_P2_alias_paths_cannot_bypass(request, tmp_path, guard, monkeypat
+ 
+ 
+ def test_wprwpo_P2b_attach_under_memory_main_does_not_write(request, tmp_path, guard):
+-    """main = :memory:，把（合成）正式库 ATTACH 为别名：不是被 OfficialDatabaseForbidden 拒绝，而是因 main 中无表被阻断；正式库不变。"""
++    """main = :memory:，把（合成）正式库 ATTACH 为别名。
++    DEF-W1 R2 修订：旧版本（归档 gate-baseline-v2-prep / def-w1-hardlink-protection）期望 IsolationMigrationBlocked（偶然阻断）；
++    DEF-W1 起 ATTACH 的正式库被明确识别 → 期望 OfficialDatabaseForbidden，且写前拒绝、SHA256/逻辑 dump 不变、total_changes 不增加。"""
+     db = build_db(guard); b = snap(db)
+     conn = sqlite3.connect(":memory:"); conn.row_factory = sqlite3.Row; conn.execute(f"ATTACH DATABASE '{db}' AS x")
++    tc0 = conn.total_changes
+     out, stmts, ch = attempt(conn); conn.close(); a = snap(db)
+-    record(request, tmp_path, db, b, a, out, "ATTACH alias (incidental block, not official refusal)", {"sql_executed": stmts, "total_changes": ch})
+-    assert out == "IsolationMigrationBlocked" and a == b and no_write_sql(stmts)
++    record(request, tmp_path, db, b, a, out, "ATTACH alias refused as official (DEF-W1 contract)", {"sql_executed": stmts, "total_changes": ch})
++    assert out == "OfficialDatabaseForbidden"
++    assert [s.strip().upper() for s in stmts] == ["PRAGMA DATABASE_LIST"] and no_write_sql(stmts)
++    assert ch == tc0
++    assert a == b and a["sha256"] == b["sha256"] and a["logical_sha256"] == b["logical_sha256"]
+ 
+ 
+-def test_wprwpo_F01_FINDING_hardlink_alias_is_not_refused(request, tmp_path, guard):
+-    """**发现（安全属性不满足）**：硬链接到正式库的另一路径，路径比对无法识别（同 inode），迁移被执行并修改了正式库内容。
+-    本测试刻画当前行为（断言该缺口存在）；它通过 ≠ 属性通过。修复需要改生产代码（本轮禁止），待用户决定。"""
++def test_wprwpo_F01_hardlink_alias_is_refused(request, tmp_path, guard):
++    """DEF-W1 R2 修订：旧版本 test_wprwpo_F01_FINDING_hardlink_alias_is_not_refused 把“硬链接未被拒绝”记录为缺口
++    （历史证据保留在归档 gate-baseline-v2-prep-20261110 / def-w1-hardlink-protection-20261110）。
++    现在契约是：硬链接别名必须被拒绝；写前拒绝、SHA256/逻辑 dump 不变、total_changes 不增加。"""
+     db = build_db(guard); b = snap(db)
+     alias = tmp_path / "elsewhere/alias_hardlink.sqlite"; alias.parent.mkdir(); os.link(db, alias)
+     assert os.stat(alias).st_ino == os.stat(db).st_ino
+     conn = sqlite3.connect(alias); conn.row_factory = sqlite3.Row
++    tc0 = conn.total_changes
+     out, stmts, ch = attempt(conn); conn.close(); a = snap(db)
+-    record(request, tmp_path, db, b, a, out, "FINDING: hardlink alias bypasses path-based refusal",
+-           {"opened_as": str(alias).replace(str(tmp_path), "<tmp_path>"), "same_inode": True, "official_content_changed": a["sha256"] != b["sha256"],
+-            "property_status": "NOT_SATISFIED"})
+-    assert out == "ok" and a["sha256"] != b["sha256"]          # 缺口存在（若将来修复，此测试会变红，提示更新契约）
++    record(request, tmp_path, db, b, a, out, "hardlink alias refused (DEF-W1 contract)",
++           {"opened_as": str(alias).replace(str(tmp_path), "<tmp_path>"), "same_inode": True, "property_status": "REQUIRED_REFUSAL"})
++    assert out == "OfficialDatabaseForbidden"
++    assert [s.strip().upper() for s in stmts] == ["PRAGMA DATABASE_LIST"] and no_write_sql(stmts)
++    assert ch == tc0
++    assert a == b and a["sha256"] == b["sha256"] and a["logical_sha256"] == b["logical_sha256"]
+ 
+ 
+ # ================================================================== 3 符号链接不能绕过

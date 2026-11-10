@@ -1,0 +1,71 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_____ test_R2_N6_official_missing_and_directory_unverifiable_fails_closed ______
+
+official = PosixPath('/tmp/pytest-of-box/pytest-814/test_R2_N6_official_missing_an0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-814/test_R2_N6_official_missing_an0')
+
+    def test_R2_N6_official_missing_and_directory_unverifiable_fails_closed(official, tmp_path):
+        """变异 P03 补测（第一轮存活）：正式文件缺失且其目录 stat 失败 → 无法核验 → 必须拒绝，不得当作“未安装”。"""
+        os.remove(official)
+>       _refused_independent(tmp_path, "n6", lambda mp: _stat_raising_for(mp, official.parent))
+
+tests/test_def_w1_r2_hardening.py:553: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-814/test_R2_N6_official_missing_an0')
+name = 'n6'
+patcher = <function test_R2_N6_official_missing_and_directory_unverifiable_fails_closed.<locals>.<lambda> at 0x7fb0a301bec0>
+
+    def _refused_independent(tmp_path, name, patcher):
+        p = _independent(tmp_path, name)
+        c = sqlite3.connect(p)
+        with pytest.MonkeyPatch.context() as mp:
+            patcher(mp)
+            before = snap(p)
+            out, stmts, d = attempt(c)
+        c.close()
+>       assert out == "OfficialDatabaseForbidden", out
+E       AssertionError: ok
+E       assert 'ok' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + ok
+
+tests/test_def_w1_r2_hardening.py:384: AssertionError
+_____________ test_R2_N7_sidecar_identity_unreadable_fails_closed ______________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-814/test_R2_N7_sidecar_identity_un0/synthetic_formal_root/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-814/test_R2_N7_sidecar_identity_un0')
+
+    def test_R2_N7_sidecar_identity_unreadable_fails_closed(official, tmp_path):
+        """变异 X05 补测（第一轮存活）：连接库 -wal 存在但其身份无法读取 → 必须拒绝，不得跳过。"""
+        p = _independent(tmp_path, "n7")
+        wal = Path(str(p) + "-wal"); wal.write_bytes(b"")  # 合成空 sidecar（tmp 内）
+>       _refused_independent_existing(p, lambda mp: _stat_raising_for(mp, wal))
+
+tests/test_def_w1_r2_hardening.py:563: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+p = PosixPath('/tmp/pytest-of-box/pytest-814/test_R2_N7_sidecar_identity_un0/n7/work.sqlite')
+patcher = <function test_R2_N7_sidecar_identity_unreadable_fails_closed.<locals>.<lambda> at 0x7fb0a301a200>
+
+    def _refused_independent_existing(p, patcher):
+        c = sqlite3.connect(p)
+        with pytest.MonkeyPatch.context() as mp:
+            patcher(mp)
+            before = snap(p)
+            out, stmts, d = attempt(c)
+        c.close()
+>       assert out == "OfficialDatabaseForbidden", out
+E       AssertionError: ok
+E       assert 'ok' == 'OfficialDatabaseForbidden'
+E         
+E         - OfficialDatabaseForbidden
+E         + ok
+
+tests/test_def_w1_r2_hardening.py:573: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_def_w1_r2_hardening.py::test_R2_N6_official_missing_and_directory_unverifiable_fails_closed
+FAILED tests/test_def_w1_r2_hardening.py::test_R2_N7_sidecar_identity_unreadable_fails_closed
+2 failed, 32 deselected in 0.24s

@@ -1,0 +1,9 @@
+# DEF-W1 R2 formal after-check (metadata/hash of non-DB files only; desk.sqlite/-wal/-shm never opened)  time_utc=2026-11-10T10:33:19Z
+HEAD 7c3e4b7f86b3a1ddeea3d8718d5bb06b7f5cd853 branch master
+20 modified files: ALL OK (20)
+32 ledgers: ALL OK (32)
+registries: ALL OK
+porcelain: identical (96 lines)
+db stat (dev/ino/nlink/size/mtime/ctime): identical
+db/ listing: identical
+hold_registry last line: {"type": "hold", "state": "HOLD", "by": "user instruction pt12u (2026-11-04 17:50 PST)", "note": "Builder resume NOT approved: no fills, no catch-up fills, 8 pending orders unchanged. Only a later exp

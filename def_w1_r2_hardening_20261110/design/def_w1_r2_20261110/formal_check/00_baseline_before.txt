@@ -1,0 +1,39 @@
+# DEF-W1 R2 pre-start verification + formal baseline  time_utc=2026-11-10T10:09:37Z
+## visibility: {"isPrivate":true,"visibility":"PRIVATE"}
+02eded9308f6cd4cadded4f1eb4458885f4fa5cb	HEAD
+1e25f78c4f45e4a7fa253381f92cabf986e792e0	refs/heads/archive/def-h3-fix-20261110
+88d261802f13b1722b5590a95ad2b52cf9a9d485	refs/heads/archive/def-h3-test-contract-20261110
+123e549fad6a069fcfa9e3a4ce1372783a104a1a	refs/heads/archive/def-w1-hardlink-protection-20261110
+bc629f8b4a6aa1d1c48f3f46bbf5f1dc0a193b90	refs/heads/archive/gate-baseline-v2-prep-20261110
+02eded9308f6cd4cadded4f1eb4458885f4fa5cb	refs/heads/archive/morning-review2-20261110
+23a6785e1a98b8b8606a3894bd536d02141ccbdb	refs/heads/archive/phase3-acceptance-20261110
+a44fcfd4872c8d64b1ee1e0e69f2ef117c8813f3	refs/heads/archive/phase4-forward-sim-prep-20261110
+4651f873ad66d25e34251a5fdeed2c70df9ab213	refs/heads/archive/phase5-phase6-deliverables-20261110
+58992fb6fa9888d97d568a45250b558510414a6d	refs/heads/archive/remediation-design-20261110
+remote refs identical to DEF-W1 post-upload record (10 refs)
+local sprint/def-w1-hardlink-protection-20261110 = 544b8bf31e4db6c1bd9975c304b622b19fe32594 MATCH
+archive clone HEAD=123e549fad6a069fcfa9e3a4ce1372783a104a1a parents=0 files=47
+ARCHIVE_SHA256SUMS OK (46)
+per-file local 544b8bf vs archive 123e549: match 40 / mismatch 0
+local sprint/def-h3-fail-closed-20261110 aa5a98c331fa413487ef0ff0f4fef736ded00564 MATCH
+local sprint/def-h3-test-contract-20261110 61b014be78166d23f6c4680a7d81c37a5d40cde8 MATCH
+local sprint/gate-baseline-v2-prep-20261110 5c8b7eb7ffa89933491b78105b99556603f33c1e MATCH
+local sprint/def-w1-hardlink-protection-20261110 544b8bf31e4db6c1bd9975c304b622b19fe32594 MATCH
+## formal HEAD 7c3e4b7f86b3a1ddeea3d8718d5bb06b7f5cd853 branch master
+20 modified files: ALL OK vs recorded
+32 ledgers: ALL OK vs reference
+porcelain lines: 96; diff vs DEF-W1 record: identical
+4a2a2ddb2e388b51a1c4b7e48bfc960053553f66abb58e794f07ce98f3a67c19  reports/phase3k/hold_registry.jsonl
+2f3fcf5c18a24855c20b300ac699633e0b91d25055680cf42a34e4be3c1640f1  reports/phase3j/gate_registry.jsonl
+fe9bb52144be017b277db8f63737dcd4805ddfbccb3c6a9ca7f8ab81078447b0  reports/phase3k/entry_restriction_registry.jsonl
+## db/ metadata only (ls + stat; no open)
+total 1464
+drwxr-xr-x  2 box box    4096 2026-11-10 04:27:42.354518274 +0000 .
+drwxr-xr-x 17 box box    4096 2026-11-05 22:40:31.022661460 +0000 ..
+-rw-r--r--  1 box box 1458176 2026-11-10 04:09:05.079650554 +0000 desk.sqlite
+-rw-r--r--  1 box box   32768 2026-11-10 04:36:58.198035022 +0000 desk.sqlite-shm
+-rw-r--r--  1 box box       0 2026-11-10 04:27:42.354518274 +0000 desk.sqlite-wal
+db/desk.sqlite dev=65040 ino=97197 nlink=1 size=1458176 mtime=2026-11-10 04:09:05.079650554 +0000 ctime=2026-11-10 04:09:05.079650554 +0000
+db/desk.sqlite-wal dev=65040 ino=106911 nlink=1 size=0 mtime=2026-11-10 04:27:42.354518274 +0000 ctime=2026-11-10 04:27:42.354518274 +0000
+db/desk.sqlite-shm dev=65040 ino=106912 nlink=1 size=32768 mtime=2026-11-10 04:36:58.198035022 +0000 ctime=2026-11-10 04:36:58.198035022 +0000
+HOLD tail: HOLD
