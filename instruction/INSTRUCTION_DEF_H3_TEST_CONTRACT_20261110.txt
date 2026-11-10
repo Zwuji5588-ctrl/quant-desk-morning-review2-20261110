@@ -1,0 +1,173 @@
+DEF-H3 后续测试契约整理 — 独立工作包
+
+一、当前基线
+
+H3 修复分支：
+sprint/def-h3-fail-closed-20261110
+
+本地 tip：
+aa5a98c331fa413487ef0ff0f4fef736ded00564
+
+私有归档分支：
+archive/def-h3-fix-20261110
+
+归档 tip：
+1e25f78c4f45e4a7fa253381f92cabf986e792e0
+
+修复代码 SHA256：
+d342c4ad0184d54b737cbba150b755502d56339adfa16184cec74fa79f0047e5
+
+必须先核对以上信息。不要修改或覆盖现有 H3 修复提交和归档分支。
+
+二、授权范围
+
+本轮只允许建立新的隔离测试分支，处理 H3 修复引发的测试契约冲突。
+
+允许：
+
+* 新建隔离测试分支。
+* 新增测试。
+* 在新分支中调整测试契约，但必须保留原始测试和历史证据。
+* 使用纯合成数据、临时目录、mock。
+* 对比原测试与新测试的行为。
+* 生成报告和 SHA256。
+* 上传私有 GitHub 新归档分支。
+
+禁止：
+
+* 修改任何生产代码，包括 run_builder_gated.py。
+* 修改正式 HOLD、账本、SQLite、pending 订单、账户。
+* 运行正式 Builder。
+* 运行会复制或读取正式数据库的 phase3j/phase3k 脚本。
+* 合并或推送到正式开发分支。
+* 解除 HOLD。
+* 恢复任何本地 RELEASED 放行路径。
+* 连接真实交易账户、下单、转账或付费。
+
+三、处理 H01 / G01 冻结测试
+
+原测试：
+
+* test_morning1110_data_gates.py::test_h01_registered_gate_files_unchanged_from_baseline
+* test_morning1110_review2.py::test_g01_registered_gate_files_unchanged_from_baseline
+
+当前两项测试都要求 run_builder_gated.py 与 9a4cb1d 逐字节一致。
+
+本轮不得直接删除或弱化这两个测试。
+
+要求：
+
+1. 原始测试保持原样，保存原始文件及 SHA256。
+2. 分析它们原本保护的安全属性。
+3. 提出一个新测试方案，区分：
+    * 未授权代码变化；
+    * 用户批准的精确代码变化；
+    * 未登记变化；
+    * 登记哈希不匹配；
+    * 登记文件缺失或损坏；
+    * 回滚到旧代码但没有恢复登记。
+4. 新测试必须要求：
+    * 允许变更必须有精确的批准提交 SHA；
+    * 允许变更文件必须在明确的白名单中；
+    * 文件 SHA256 必须与批准清单完全一致；
+    * gate_code_hash 必须与登记记录一致；
+    * ER hash 必须与登记记录一致；
+    * 未授权变化一律失败关闭。
+5. 不允许仅凭“登记存在”就判定安全。
+6. 不允许使用通配符允许修改整个 scripts 目录。
+7. 本轮只在隔离测试副本验证，不触碰正式登记。
+
+请提出两种方案：
+A. 保留原始冻结测试不变，在新工作包中增加经过批准的例外测试。
+B. 新增一个版本化的 gate-baseline 契约测试，原始测试继续作为历史冻结证据。
+
+不要擅自选择方案或合并测试。
+
+四、处理 phase3j / phase3k 旧正向 RELEASED 测试
+
+旧测试包括但不限于：
+
+* phase3k K12_gated_entry_still_works_when_released
+* e2e_sim 中 release=True 的正向场景
+* phase3k_rerun_3j 中依赖本地合法 RELEASED 的正向场景。
+
+当前 H3 安全语义：
+hold_state() 永远返回 HOLD。
+
+因此在 H1/H2 离线检查点尚未实施前，不能允许本地 RELEASED 放行。
+
+要求：
+
+1. 只读分析旧测试，不运行任何会访问正式数据库的脚本。
+2. 在全新临时目录中创建纯合成测试夹具。
+3. 将旧正向场景映射成新负向测试：
+    * 合法格式 RELEASED；
+    * 重新计算完整哈希的 RELEASED；
+    * 未链接 RELEASED；
+    * 旧 RELEASED；
+    * 模拟检查点匹配但入口尚未实现检查点验证。
+4. 每个场景必须验证：
+    * hold_state() == "HOLD"；
+    * full 写窗口没有打开；
+    * LP.unlock 调用 0 次；
+    * Builder 账本执行器调用 0 次；
+    * 没有订单和成交事件。
+5. 保留旧测试源文件，不得直接删除。
+6. 报告哪些旧测试语义已失效、哪些仍然有效。
+7. H1/H2 完成前，不得创建任何正向 RELEASED 测试。
+
+五、正式数据库相关测试
+
+以下两项不得运行：
+
+* test_wpr_official_path_refused
+* test_wpo_official_db_refused
+
+不得以只读模式打开正式 desk.sqlite。
+
+如果要补充覆盖：
+
+* 使用人工构造的最小合成数据库；
+* 或从已有测试 fixture 重新生成数据库；
+* 证明测试数据与正式数据库无关；
+* 测试前后记录合成数据库 SHA256；
+* 禁止复制正式数据库作为 fixture。
+
+六、测试报告要求
+
+至少包括：
+
+1. H3_TEST_CONTRACT_MIGRATION.md
+2. H3_H01_G01_COMPATIBILITY.md
+3. H3_PHASE3J_3K_TEST_RECONTRACT.md
+4. H3_SYNTHETIC_FIXTURE_INVENTORY.md
+5. H3_TEST_BASELINE_COMPARISON.md
+6. H3_TEST_RED_RUN.log
+7. H3_TEST_GREEN_RUN.log
+8. H3_FULL_REGRESSION.log
+9. H3_SECURITY_SCAN.md
+10. SHA256SUMS
+
+必须报告：
+
+* 原有测试数量与文件数量；
+* 新增测试数量；
+* 改写测试数量；
+* 删除测试数量（必须为 0）；
+* skip/xfail 数量变化（必须为 0）；
+* 所有原有失败和预期失败；
+* 是否仍有本地 RELEASED 放行路径（必须为 0）；
+* 是否访问正式数据库（必须为否）；
+* 是否运行正式 Builder（必须为否）。
+
+七、停止条件
+
+如果发现需要修改生产代码、正式登记或正式数据才能继续，立即停止。
+
+如果发现某项旧测试无法在纯合成环境复现，不得伪造成功，标记 NOT_VERIFIED。
+
+完成后上传私有 GitHub 新归档分支，不覆盖任何旧分支。
+
+最终停止，等待 ChatGPT 独立审阅。
+
+本工作包完成不代表 H3 正式部署，不代表 HOLD 解除，不代表第三阶段验收通过。

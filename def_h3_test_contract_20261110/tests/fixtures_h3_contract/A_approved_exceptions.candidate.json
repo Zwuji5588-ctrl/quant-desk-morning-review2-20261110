@@ -1,0 +1,20 @@
+{
+ "contract": "H3 gate-file freeze: approved-exception list (proposal A)",
+ "status": "CANDIDATE - NOT ADOPTED. The user has not chosen between proposal A and proposal B; nothing in this file authorises a formal registration or deployment.",
+ "frozen_baseline_commit": "9a4cb1db8b84df4bbb8f5a5bdd171b50e64e44c7",
+ "frozen_by_tests": [
+  "tests/test_morning1110_data_gates.py::test_h01_registered_gate_files_unchanged_from_baseline",
+  "tests/test_morning1110_review2.py::test_g01_registered_gate_files_unchanged_from_baseline"
+ ],
+ "registered_gate_files": ["scripts/continuity_gate.py", "scripts/run_builder_gated.py", "src/paper/sched_data.py", "src/paper/run_gate.py", "src/paper/shadow_runner.py"],
+ "exceptions": [
+  {
+   "path": "scripts/run_builder_gated.py",
+   "approval_ref": "U-05 (user approved the ISOLATED DEF-H3 fail-closed fix, 2026-11-10); adoption as a gate baseline still pending",
+   "approved_commit": "aa5a98c331fa413487ef0ff0f4fef736ded00564",
+   "fix_commit": "f4b7f3215db3006862ffda3528246b4522a12a58",
+   "from_sha256": "c2594c584d079fb4185395393a80514fd1fbdb05b7bc1c138eb4022e1fbd6756",
+   "sha256": "d342c4ad0184d54b737cbba150b755502d56339adfa16184cec74fa79f0047e5"
+  }
+ ]
+}

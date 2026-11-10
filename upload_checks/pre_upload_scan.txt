@@ -1,0 +1,20 @@
+## PRE-UPLOAD (upload tree)  2026-11-10T08:12:44Z  dir=<tree>  gitleaks=8.30.1
+### gitleaks dir
+8:12AM INF scanned ~729195 bytes (729.20 KB) in 71.4ms
+8:12AM INF no leaks found
+gitleaks dir exit=0
+### 敏感路径（sqlite|db|wal|shm|real_holdings|snapshot|.env|pem|key|credential|secret）
+无命中
+### 内容正则（令牌 / 私钥 / 密钥赋值 / 助记词字样）
+无命中
+### SQLite 文件（按文件头 'SQLite format 3\0' 判断）
+无 SQLite 文件
+### real_holdings 文字出现位置（应只是说明性文本）
+MANIFEST.md
+def_h3_test_contract_20261110/design/def_h3_test_contract_20261110/logs/31_security_scan_upload_stage.txt
+def_h3_test_contract_20261110/design/def_h3_test_contract_20261110/logs/30_security_scan_worktree.txt
+def_h3_test_contract_20261110/design/def_h3_test_contract_20261110/H3_SECURITY_SCAN.md
+def_h3_test_contract_20261110/design/def_h3_test_contract_20261110/tools/h3_security_scan.sh
+upload_checks/scan.sh
+### 大小
+860K	<tree>

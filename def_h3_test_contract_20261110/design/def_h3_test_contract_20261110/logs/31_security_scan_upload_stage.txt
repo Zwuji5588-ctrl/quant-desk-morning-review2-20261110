@@ -1,0 +1,16 @@
+## staged upload file set (pre-commit)  2026-11-10T08:11:45Z  dir=/tmp/h3c_stage  gitleaks=8.30.1
+### gitleaks dir
+8:11AM INF scanned ~717559 bytes (717.56 KB) in 80.2ms
+8:11AM INF no leaks found
+gitleaks dir exit=0
+### 敏感路径（sqlite|db|wal|shm|real_holdings|snapshot|.env|pem|key|credential|secret）
+无命中
+### 内容正则（令牌 / 私钥 / 密钥赋值 / 助记词字样）
+无命中
+### SQLite 文件（按文件头 'SQLite format 3\0' 判断）
+无 SQLite 文件
+### real_holdings 文字出现位置（应只是说明性文本）
+design/def_h3_test_contract_20261110/logs/30_security_scan_worktree.txt
+design/def_h3_test_contract_20261110/tools/h3_security_scan.sh
+### 大小
+816K	/tmp/h3c_stage

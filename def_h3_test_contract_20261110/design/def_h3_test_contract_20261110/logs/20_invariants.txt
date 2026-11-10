@@ -1,0 +1,30 @@
+# invariants  HEAD=e58ed863335a5d01840af1c6cb086708448df80b  base=aa5a98c331fa413487ef0ff0f4fef736ded00564  time_utc=2026-11-10T08:08:54Z
+## 1 diff name-status aa5a98c..HEAD (committed)
+A	design/def_h3_test_contract_20261110/original_test_sha/legacy_script_tests_sha256_at_aa5a98c.txt
+A	design/def_h3_test_contract_20261110/original_test_sha/tests_sha256_at_aa5a98c.txt
+A	tests/fixtures_h3_contract/A_approved_exceptions.candidate.json
+A	tests/fixtures_h3_contract/B_gate_baseline_v2.candidate.json
+A	tests/h3_contract_support.py
+A	tests/test_h3_contract_A_approved_exception.py
+A	tests/test_h3_contract_B_gate_baseline_v2.py
+A	tests/test_h3_phase3jk_negative_recontract.py
+## 2 non-A status entries outside tests/ new files + design/ (must be empty):
+(end)
+## 3 original tests byte-identical (sha256sum -c tests_sha256_at_aa5a98c.txt)
+     29 OK
+ALL OK (29 files)
+## 4 legacy script tests byte-identical
+ALL OK (5 files)
+## 5 production code unchanged: run_builder_gated.py sha256
+d342c4ad0184d54b737cbba150b755502d56339adfa16184cec74fa79f0047e5  scripts/run_builder_gated.py
+scripts/ src/ : no diff vs aa5a98c
+## 6 skip/xfail markers (grep -rEo 'pytest\.mark\.(skip|skipif|xfail)|pytest\.(skip|xfail)\(' tests)
+aa5a98c: 5
+HEAD: 5
+## 7 test_*.py files / def test_ count
+aa5a98c: files=24  def_test=407  tracked_under_tests=29
+HEAD: files=27  def_test=442  tracked_under_tests=35
+## 8 new files contain no skip/xfail
+none
+## 9 new files reference formal paths? (desk.sqlite / data/ledgers / /workspace/quant-desk/data)
+HEAD:tests/test_h3_phase3jk_negative_recontract.py:3:旧场景（只读分析，未运行；它们会复制正式 desk.sqlite）：

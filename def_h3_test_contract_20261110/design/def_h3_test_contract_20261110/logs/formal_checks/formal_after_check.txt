@@ -1,0 +1,18 @@
+# formal after-check (no DB open; stat/ls + sha of non-DB files only)  time_utc=2026-11-10T08:09:09Z
+## HEAD
+7c3e4b7f86b3a1ddeea3d8718d5bb06b7f5cd853
+master
+## 20 modified files sha
+20-file sha: ALL OK (20)
+## porcelain
+/workspace/def_h3_test_contract/work/formal_porcelain_before.txt /workspace/def_h3_test_contract/work/formal_porcelain_after.txt differ: byte 1637, line 42
+## registries (HOLD/gate/ER)
+/workspace/quant-desk/reports/phase3k/hold_registry.jsonl: OK
+/workspace/quant-desk/reports/phase3j/gate_registry.jsonl: OK
+/workspace/quant-desk/reports/phase3k/entry_restriction_registry.jsonl: OK
+## db dir listing (ls only, desk.sqlite not opened)
+db dir listing identical (size+mtime of desk.sqlite/-shm/-wal unchanged)
+## 32 ledgers sha (sha256sum -c of /workspace/phase3_work/formal_ledgers_sha256.txt; ledger files, not the DB)
+32 ledgers: ALL OK
+## HOLD last state (registry tail, read-only)
+last state = HOLD

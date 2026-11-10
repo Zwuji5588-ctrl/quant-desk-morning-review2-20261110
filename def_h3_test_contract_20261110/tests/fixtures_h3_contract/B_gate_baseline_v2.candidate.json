@@ -1,0 +1,24 @@
+{
+ "contract": "gate-baseline (versioned, proposal B)",
+ "status": "CANDIDATE - NOT ADOPTED. The user has not chosen between proposal A and proposal B; nothing in this file authorises a formal registration or deployment.",
+ "version": 2,
+ "previous": {"version": 1, "commit": "9a4cb1db8b84df4bbb8f5a5bdd171b50e64e44c7", "kept_as_history_by": [
+   "tests/test_morning1110_data_gates.py::test_h01_registered_gate_files_unchanged_from_baseline",
+   "tests/test_morning1110_review2.py::test_g01_registered_gate_files_unchanged_from_baseline"]},
+ "approval_ref": "U-05 (user approved the ISOLATED DEF-H3 fail-closed fix, 2026-11-10); adoption as gate baseline v2 still pending",
+ "approved_commit": "aa5a98c331fa413487ef0ff0f4fef736ded00564",
+ "files": {
+  "scripts/continuity_gate.py": "b7b16312f190e22073feca6f3fc167602c1173e301b9f8df6a37c624cfd88869",
+  "scripts/run_builder_gated.py": "d342c4ad0184d54b737cbba150b755502d56339adfa16184cec74fa79f0047e5",
+  "src/paper/sched_data.py": "3f2dd946a93f43925535c4034ba6c46b4be7f548837026c73319aab7d7da3cf0",
+  "src/paper/run_gate.py": "9ebafa2664942fac067a8bc45fbfe02db60e832d3fc488555776407494a2943c",
+  "src/paper/shadow_runner.py": "0cd51db2ad9feac892c9c116949bfbe54fb4a083c6add7768a589714e840793d"
+ },
+ "er_files": {
+  "scripts/qd_ledger_guard.py": "bc348adef399176b069ace32bbb6d2827d5ed4ed0ba028656637c6057c93eecb",
+  "scripts/ledger_perms.py": "5a13a07b7ffbf5e714ba8f0d777e4cfde0964eaa5790d4f154d263b1bfdfff34",
+  "scripts/run_builder_gated.py": "d342c4ad0184d54b737cbba150b755502d56339adfa16184cec74fa79f0047e5",
+  "scripts/continuity_gate.py": "b7b16312f190e22073feca6f3fc167602c1173e301b9f8df6a37c624cfd88869"
+ },
+ "gate_code_hash": "d6ae746257c1742c0a0137f67d219cc1f2ac7465319c40a9da416cabcdd704be"
+}
