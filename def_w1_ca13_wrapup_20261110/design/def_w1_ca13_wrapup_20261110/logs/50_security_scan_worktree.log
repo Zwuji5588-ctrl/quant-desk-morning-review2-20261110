@@ -1,0 +1,114 @@
+## worktree pre  2026-11-10T12:08:19Z  dir=/workspace/quant-desk-wrap  gitleaks=8.30.1
+### gitleaks dir
+12:08PM INF scanned ~47301092 bytes (47.30 MB) in 1.57s
+12:08PM INF no leaks found
+gitleaks dir exit=0
+### gitleaks git 6b60384..HEAD
+12:08PM INF scanned ~26664 bytes (26.66 KB) in 130ms
+12:08PM INF no leaks found
+gitleaks git exit=0
+### 敏感路径（sqlite|db|wal|shm|real_holdings|snapshot|.env|pem|key|credential|secret）
+/workspace/quant-desk-wrap/data/snapshots/20261104/crypto_BTC_1d.csv
+/workspace/quant-desk-wrap/data/snapshots/20261104/crypto_ETH_1d.csv
+/workspace/quant-desk-wrap/data/snapshots/20261104/crypto_BNB_1d.csv
+/workspace/quant-desk-wrap/data/snapshots/20261104/us_SPY_1d.csv
+/workspace/quant-desk-wrap/data/snapshots/20261104/us_NVDA_1d.csv
+/workspace/quant-desk-wrap/data/snapshots/20261104/us_MSFT_1d.csv
+/workspace/quant-desk-wrap/data/snapshots/20261104/us_QQQ_1d.csv
+/workspace/quant-desk-wrap/data/snapshots/20261106/crypto_BTC_1d.csv
+/workspace/quant-desk-wrap/data/snapshots/20261106/crypto_ETH_1d.csv
+/workspace/quant-desk-wrap/data/snapshots/20261106/crypto_BNB_1d.csv
+/workspace/quant-desk-wrap/data/snapshots/20261106/us_SPY_1d.csv
+/workspace/quant-desk-wrap/data/snapshots/20261106/us_NVDA_1d.csv
+/workspace/quant-desk-wrap/data/snapshots/20261106/us_MSFT_1d.csv
+/workspace/quant-desk-wrap/data/snapshots/20261106/us_QQQ_1d.csv
+/workspace/quant-desk-wrap/reports/phase3_wpm/evidence/M0_formal_readonly_snapshot.json
+/workspace/quant-desk-wrap/reports/phase3_wpf_i/third_special_evidence/official_snapshot_before.json
+/workspace/quant-desk-wrap/reports/phase3_wpf_i/third_special_evidence/official_snapshot_diff.json
+/workspace/quant-desk-wrap/reports/phase3_wpf_i/third_special_evidence/official_snapshot_after.json
+/workspace/quant-desk-wrap/reports/phase3_stress/raw_20261105/snapshot_20261105_crypto_BTC_1d.csv
+/workspace/quant-desk-wrap/reports/phase3_stress/raw_20261105/snapshot_20261105_us_SPY_1d.csv
+/workspace/quant-desk-wrap/reports/phase3_stress/raw_20261105/snapshot_20261105_us_QQQ_1d.csv
+/workspace/quant-desk-wrap/reports/phase3_stress/raw_20261105/snapshot_20261105_crypto_ETH_1d.csv
+/workspace/quant-desk-wrap/reports/phase3_stress/raw_20261105/snapshot_20261105_us_NVDA_1d.csv
+/workspace/quant-desk-wrap/tests/test_def_w1_r2_snapshot_metadata.py
+/workspace/quant-desk-wrap/real_holdings/snapshot.json
+/workspace/quant-desk-wrap/design/def_w1_r2_20261110/07_SNAPSHOT_OFFICIAL_CALLERS.md
+### 内容正则（令牌 / 私钥 / 密钥赋值 / 助记词字样）
+无命中
+### SQLite 文件（按文件头 'SQLite format 3\0' 判断）
+design/def_w1_ca13_wrapup_20261110/tools/security_scan.sh: line 14: warning: command substitution: ignored null byte in input
+design/def_w1_ca13_wrapup_20261110/tools/security_scan.sh: line 14: warning: command substitution: ignored null byte in input
+design/def_w1_ca13_wrapup_20261110/tools/security_scan.sh: line 14: warning: command substitution: ignored null byte in input
+design/def_w1_ca13_wrapup_20261110/tools/security_scan.sh: line 14: warning: command substitution: ignored null byte in input
+无 SQLite 文件
+### real_holdings 文字出现位置（应只是说明性文本）
+src/common/db.py
+src/common/paths.py
+RULES.md
+reports/phase3/PHASE3_INDEPENDENT_RESTORE_REPORT.md
+reports/phase3/PHASE3_ACCEPTANCE_REPORT.md
+reports/phase3/evidence/wp34_independent_restore_review3_pack.txt
+reports/phase3/evidence/wp37_desk_readonly_detail_1.txt
+reports/PHASE1_STATUS.json
+reports/phase3_handoff/FINAL_INDEPENDENT_HANDOFF_REPORT.json
+reports/phase3_handoff/DATA_BACKUP.md
+reports/phase3_handoff/wpC_acceptance_20261105T165724.json
+reports/phase3_handoff/wpE2E_evidence/synth_crypto_collect/src/common/db.py
+reports/phase3_handoff/wpE2E_evidence/synth_crypto_collect/src/common/paths.py
+reports/phase3_handoff/wpC_acceptance_20261105T165724.md
+reports/phase3_handoff/FINAL_INDEPENDENT_HANDOFF_REPORT.md
+reports/phase3_handoff/inventory_20261105T165242.json
+reports/phase3_handoff/wpC_evidence_20261106T005500/static_checks.json
+docs/ARCHITECTURE.md
+README.md
+tests/test_def_w1_ca13_wrapup.py
+scripts/init_desk.py
+scripts/phase3_independent_restore.sh
+scripts/paper_smoke.py
+scripts/validate_paper_engine.py
+design/def_w1_r2_caller_audit_20261110/logs/60_post_upload_verify.txt
+design/def_w1_r2_caller_audit_20261110/logs/50_security_scan_worktree.log
+design/def_w1_r2_caller_audit_20261110/tools/ca_security_scan.sh
+design/def_w1_r2_20261110/logs/40_security_scan_worktree.log
+design/def_w1_r2_20261110/tools/w1r2_security_scan.sh
+design/def_w1_r2_20261110/15_SECURITY_SCAN.md
+design/def_w1_ca1_ca3_20261110/logs/60_post_upload_verify.txt
+design/def_w1_ca1_ca3_20261110/logs/50_security_scan_worktree.log
+design/def_w1_ca1_ca3_20261110/tools/security_scan.sh
+design/def_w1_ca1_ca3_20261110/06_CA2_DB_ACCESS_DESIGN.md
+design/def_w1_ca1_ca3_20261110/14_ARCHIVE_AND_FRESH_CLONE_VERIFY.md
+design/gate_baseline_v2_prep_20261110/SECURITY_SCAN.md
+design/gate_baseline_v2_prep_20261110/logs/31_security_scan_upload_stage.txt
+design/gate_baseline_v2_prep_20261110/logs/30_security_scan_worktree.txt
+design/gate_baseline_v2_prep_20261110/tools/gbv2_security_scan.sh
+design/def_h3_20261110/DEF_H3_SECURITY_SCAN.md
+design/def_h3_20261110/logs/80_security_scan_local.log
+design/def_h3_20261110/tools/h3_security_scan.sh
+design/def_w1_ca13_wrapup_20261110/logs/05_red_tests_586117a_on_6b60384_code.log
+design/def_w1_ca13_wrapup_20261110/logs/07_engine_check_same_thread_true_variant.log
+design/def_w1_ca13_wrapup_20261110/logs/06a_green_targeted_02ef156_two_test_bugs.log
+design/def_w1_ca13_wrapup_20261110/logs/06b_green_targeted_c999684_two_test_bugs.log
+design/def_w1_ca13_wrapup_20261110/logs/06_green_targeted_bcbc585.log
+design/def_w1_ca13_wrapup_20261110/logs/20a_mutations_bcbc585_W12_survived.json
+design/def_w1_ca13_wrapup_20261110/logs/10_full_bcbc585.log
+design/def_w1_ca13_wrapup_20261110/logs/20_mutations_db4bf69.json
+design/def_w1_ca13_wrapup_20261110/logs/05b_red_fixed_new_tests_on_6b60384_code.log
+design/def_w1_ca13_wrapup_20261110/logs/11_full_tip_db4bf69.log
+design/def_w1_ca13_wrapup_20261110/01a_SRC_DIFF_6b60384..db4bf69.patch
+design/def_w1_ca13_wrapup_20261110/08_CA2_DESIGN_FREEZE.md
+design/def_w1_ca13_wrapup_20261110/tools/wrapup_mutations.py
+design/def_w1_ca13_wrapup_20261110/tools/security_scan.sh
+design/def_w1_ca13_wrapup_20261110/02_SCRUB_REPORT.md
+design/def_w1_ca13_wrapup_20261110/11_RISKS_AND_NOT_VERIFIED.md
+design/def_w1_hardlink_20261110/tools/w1_security_scan.sh
+design/def_h3_test_contract_20261110/logs/31_security_scan_upload_stage.txt
+design/def_h3_test_contract_20261110/logs/30_security_scan_worktree.txt
+design/def_h3_test_contract_20261110/H3_SECURITY_SCAN.md
+design/def_h3_test_contract_20261110/tools/h3_security_scan.sh
+design/remediation_20261110/PHASE5_REPRODUCIBILITY_PLAN.md
+### 大小
+76M	/workspace/quant-desk-wrap
+### 保护代码检查: /workspace/quant-desk-wrap/src/paper/account_isolation.py
+环境变量/开关读取 (os.environ|getenv|argv|force|bypass|allow_official): 0 处
+网络/子进程模块: 0 处

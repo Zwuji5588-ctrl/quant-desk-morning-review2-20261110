@@ -1,0 +1,1778 @@
+### t44ua8 red | archive=586117a overlays=[] tmp=/tmp/p3_586117a.gzkl
+### 命令: /workspace/quant-desk/.venv/bin/python -m pytest -rA -q tests/test_def_w1_ca13_wrapup.py tests/test_def_w1_ca1_ca3_remediation.py tests/test_def_w1_r2_ca_callers.py tests/test_morning1110_review3.py::test_p1f13_order_lifecycle_modules_unchanged_from_round2 tests/test_morning1110_review3.py::test_p1f13_legacy_rule_still_detects_the_recorded_drift tests/test_morning1110_review3.py::test_p1f13_versioned_freeze_fails_closed_on_synthetic_bad_manifests -p no:cacheprovider
+### 工作目录: /tmp/p3_586117a.gzkl
+### 环境: PYTHONDONTWRITEBYTECODE=1 GIT_DIR=/workspace/quant-desk/.git
+### 开始(UTC): 2026-11-10T11:55:51.287Z
+### ---- 原始输出（未过滤）----
+FF.FFFF...FFFFFFFF.............................................FFFFFFFFF [ 54%]
+FFFFFFFFFFFFFFFFFFF....FFF..................FFFFFFFFFFFFFFFF             [100%]
+=================================== FAILURES ===================================
+__________ test_W1_seed_real_holdings_fails_closed_and_writes_nothing __________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_W1_seed_real_holdings_fai0')
+
+    def test_W1_seed_real_holdings_fails_closed_and_writes_nothing(tmp_path):
+        db = fresh(tmp_path)
+        d0 = dump(db)
+        conn = get_conn(db)
+        out, stmts, d = traced(conn, lambda: DBM.seed_real_holdings(conn))
+>       assert type(out).__name__ == "RealHoldingsSeedRemoved" and isinstance(out, RuntimeError), out
+E       AssertionError: ok
+E       assert ('str' == 'RealHoldingsSeedRemoved'
+E         
+E         - RealHoldingsSeedRemoved
+E         + str)
+
+tests/test_def_w1_ca13_wrapup.py:109: AssertionError
+____________ test_W2_seed_real_holdings_source_has_no_data_literals ____________
+
+    def test_W2_seed_real_holdings_source_has_no_data_literals():
+        """AST of the function: no numeric constants, no SQL, no tuple/list rows (no replacement / placeholder data)."""
+        src = textwrap.dedent(inspect.getsource(DBM.seed_real_holdings))
+        fn = ast.parse(src).body[0]
+        nums = [n for n in ast.walk(fn) if isinstance(n, ast.Constant) and isinstance(n.value, (int, float))
+                and not isinstance(n.value, bool)]
+>       assert nums == [], [ast.dump(n) for n in nums]
+<REDACTED: line of the removed hard-coded holdings constant>
+E       assert [<ast.Constan...a7c9610>, ...] == []
+E         
+E         Left contains 12 more items, first extra item: <ast.Constant object at 0x7f1b6a7c8250>
+E         Use -v to get more diff
+
+tests/test_def_w1_ca13_wrapup.py:122: AssertionError
+______ test_P1_partial_fills_refuses_official_before_any_statement[path] _______
+
+official = PosixPath('/tmp/pytest-of-box/pytest-941/test_P1_partial_fills_refuses_0/synthetic_formal/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_P1_partial_fills_refuses_0')
+target = 'path'
+
+    @pytest.mark.parametrize("target", ["path", "hardlink_alias"])
+    def test_P1_partial_fills_refuses_official_before_any_statement(official, tmp_path, target):
+        path = official
+        if target == "hardlink_alias":
+            path = _tmp(tmp_path / "elsewhere/alias.sqlite"); path.parent.mkdir(); os.link(official, path)
+        d0, f0 = dump(official), fstate(official)
+        out, stmts, d, in_tx = _call_pf(path)
+>       assert isinstance(out, OfficialDatabaseForbidden), out
+E       AssertionError: ok
+E       assert False
+E        +  where False = isinstance('ok', OfficialDatabaseForbidden)
+
+tests/test_def_w1_ca13_wrapup.py:152: AssertionError
+_ test_P1_partial_fills_refuses_official_before_any_statement[hardlink_alias] __
+
+official = PosixPath('/tmp/pytest-of-box/pytest-941/test_P1_partial_fills_refuses_1/synthetic_formal/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_P1_partial_fills_refuses_1')
+target = 'hardlink_alias'
+
+    @pytest.mark.parametrize("target", ["path", "hardlink_alias"])
+    def test_P1_partial_fills_refuses_official_before_any_statement(official, tmp_path, target):
+        path = official
+        if target == "hardlink_alias":
+            path = _tmp(tmp_path / "elsewhere/alias.sqlite"); path.parent.mkdir(); os.link(official, path)
+        d0, f0 = dump(official), fstate(official)
+        out, stmts, d, in_tx = _call_pf(path)
+>       assert isinstance(out, OfficialDatabaseForbidden), out
+E       AssertionError: ok
+E       assert False
+E        +  where False = isinstance('ok', OfficialDatabaseForbidden)
+
+tests/test_def_w1_ca13_wrapup.py:152: AssertionError
+___________________ test_P2_partial_fills_live_wal_untouched ___________________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-941/test_P2_partial_fills_live_wal0/synthetic_formal/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_P2_partial_fills_live_wal0')
+
+    def test_P2_partial_fills_live_wal_untouched(official, tmp_path):
+        h = sqlite3.connect(official)
+        h.execute("PRAGMA wal_autocheckpoint=0")
+        h.execute("UPDATE paper_accounts SET notes='WAL-FRAME' WHERE market='us' AND account_id='us'"); h.commit()
+        try:
+            f0 = fstate(official)
+            out, stmts, d, _ = _call_pf(official)
+>           assert isinstance(out, OfficialDatabaseForbidden) and writes(stmts) == [] and d == 0
+E           AssertionError: assert (False)
+E            +  where False = isinstance('ok', OfficialDatabaseForbidden)
+
+tests/test_def_w1_ca13_wrapup.py:166: AssertionError
+____________ test_P3_partial_fills_identity_uncertain_fails_closed _____________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-941/test_P3_partial_fills_identity0/synthetic_formal/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_P3_partial_fills_identity0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f1b6ac81350>
+
+    def test_P3_partial_fills_identity_uncertain_fails_closed(official, tmp_path, monkeypatch):
+        db = fresh(tmp_path)
+        d0 = dump(db)
+        for s in ("", "-wal", "-shm"):
+            if os.path.exists(str(official) + s):
+                os.remove(str(official) + s)
+        monkeypatch.setenv("QD_ALLOW_OFFICIAL", "1")
+        out, stmts, d, _ = _call_pf(db)
+>       assert isinstance(out, OfficialDatabaseForbidden) and writes(stmts) == [] and d == 0
+E       AssertionError: assert (False)
+E        +  where False = isinstance('ok', OfficialDatabaseForbidden)
+
+tests/test_def_w1_ca13_wrapup.py:188: AssertionError
+________ test_P6_partial_fills_refusal_precedes_its_first_own_statement ________
+
+official = PosixPath('/tmp/pytest-of-box/pytest-941/test_P6_partial_fills_refusal_0/synthetic_formal/quant-desk/db/desk.sqlite')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f1b6abc4050>
+
+    def test_P6_partial_fills_refusal_precedes_its_first_own_statement(official, monkeypatch):
+        """Spy: refuse_official_db is called before any other statement of migrate_partial_fills."""
+        order = []
+        real = AI.refuse_official_db
+    
+        def spy(conn):
+            order.append("refuse")
+            return real(conn)
+        monkeypatch.setattr(AI, "refuse_official_db", spy)
+        c = sqlite3.connect(str(official))
+        c.set_trace_callback(lambda s: order.append(s.strip().upper()))
+>       with pytest.raises(OfficialDatabaseForbidden):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE OfficialDatabaseForbidden
+
+tests/test_def_w1_ca13_wrapup.py:236: Failed
+_______________ test_P7_entries_still_work_through_partial_fills _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_P7_entries_still_work_thr0')
+
+    def test_P7_entries_still_work_through_partial_fills(tmp_path):
+        """The fill path (apply_fill_event -> _persist_new_fill -> migrate_partial_fills inside the entry's own
+        transaction) still works on an independent DB."""
+        db = fresh(tmp_path)
+        eng = PaperEngine("us", db_path=db)
+        eng.test_hooks = {"sim": "timeout"}
+        assert eng.submit("SPY", "buy", 2, fill_price=100.0, client_order_id="PRE")["lifecycle"] == "UNKNOWN"
+        eng.test_hooks = {}
+        o = eng.apply_fill_event(fill_event_id="E1", qty=1, fill_price=100.0, client_order_id="PRE")
+>       assert float(o["filled_qty"]) == 1.0
+                     ^^^^^^^^^^^^^^^
+E       KeyError: 'filled_qty'
+
+tests/test_def_w1_ca13_wrapup.py:251: KeyError
+______________ test_C1_caller_transaction_open_is_dedicated_type _______________
+
+    def test_C1_caller_transaction_open_is_dedicated_type():
+>       cls = CTO()
+              ^^^^^
+
+tests/test_def_w1_ca13_wrapup.py:260: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def CTO():
+>       return IDEMP.CallerTransactionOpen
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_ca13_wrapup.py:43: AttributeError
+_____ test_C2_every_caller_tx_refusal_is_caller_transaction_open[migrate] ______
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_C2_every_caller_tx_refusa0')
+entry = 'migrate'
+
+    @pytest.mark.parametrize("entry", ["migrate", *ENTRIES])
+    def test_C2_every_caller_tx_refusal_is_caller_transaction_open(tmp_path, entry):
+        db = fresh(tmp_path)
+        eng = PaperEngine("us", db_path=db)
+        eng.test_hooks = {"sim": "timeout"}
+        eng.submit("SPY", "buy", 2, fill_price=100.0, client_order_id="PRE"); eng.test_hooks = {}
+        eng.conn.execute("BEGIN IMMEDIATE")
+        eng.conn.execute("UPDATE paper_accounts SET notes='CALLER-TX' WHERE market='us' AND account_id='us'")
+        fn = (lambda: IDEMP.migrate_paper_idempotency(eng.conn)) if entry == "migrate" else (lambda: ENTRIES[entry](eng))
+        out, stmts, d = traced(eng.conn, fn)
+>       assert type(out) is CTO(), out
+                            ^^^^^
+
+tests/test_def_w1_ca13_wrapup.py:283: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def CTO():
+>       return IDEMP.CallerTransactionOpen
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_ca13_wrapup.py:43: AttributeError
+______ test_C2_every_caller_tx_refusal_is_caller_transaction_open[submit] ______
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_C2_every_caller_tx_refusa1')
+entry = 'submit'
+
+    @pytest.mark.parametrize("entry", ["migrate", *ENTRIES])
+    def test_C2_every_caller_tx_refusal_is_caller_transaction_open(tmp_path, entry):
+        db = fresh(tmp_path)
+        eng = PaperEngine("us", db_path=db)
+        eng.test_hooks = {"sim": "timeout"}
+        eng.submit("SPY", "buy", 2, fill_price=100.0, client_order_id="PRE"); eng.test_hooks = {}
+        eng.conn.execute("BEGIN IMMEDIATE")
+        eng.conn.execute("UPDATE paper_accounts SET notes='CALLER-TX' WHERE market='us' AND account_id='us'")
+        fn = (lambda: IDEMP.migrate_paper_idempotency(eng.conn)) if entry == "migrate" else (lambda: ENTRIES[entry](eng))
+        out, stmts, d = traced(eng.conn, fn)
+>       assert type(out) is CTO(), out
+                            ^^^^^
+
+tests/test_def_w1_ca13_wrapup.py:283: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def CTO():
+>       return IDEMP.CallerTransactionOpen
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_ca13_wrapup.py:43: AttributeError
+______ test_C2_every_caller_tx_refusal_is_caller_transaction_open[cancel] ______
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_C2_every_caller_tx_refusa2')
+entry = 'cancel'
+
+    @pytest.mark.parametrize("entry", ["migrate", *ENTRIES])
+    def test_C2_every_caller_tx_refusal_is_caller_transaction_open(tmp_path, entry):
+        db = fresh(tmp_path)
+        eng = PaperEngine("us", db_path=db)
+        eng.test_hooks = {"sim": "timeout"}
+        eng.submit("SPY", "buy", 2, fill_price=100.0, client_order_id="PRE"); eng.test_hooks = {}
+        eng.conn.execute("BEGIN IMMEDIATE")
+        eng.conn.execute("UPDATE paper_accounts SET notes='CALLER-TX' WHERE market='us' AND account_id='us'")
+        fn = (lambda: IDEMP.migrate_paper_idempotency(eng.conn)) if entry == "migrate" else (lambda: ENTRIES[entry](eng))
+        out, stmts, d = traced(eng.conn, fn)
+>       assert type(out) is CTO(), out
+                            ^^^^^
+
+tests/test_def_w1_ca13_wrapup.py:283: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def CTO():
+>       return IDEMP.CallerTransactionOpen
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_ca13_wrapup.py:43: AttributeError
+____ test_C2_every_caller_tx_refusal_is_caller_transaction_open[apply_fill] ____
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_C2_every_caller_tx_refusa3')
+entry = 'apply_fill'
+
+    @pytest.mark.parametrize("entry", ["migrate", *ENTRIES])
+    def test_C2_every_caller_tx_refusal_is_caller_transaction_open(tmp_path, entry):
+        db = fresh(tmp_path)
+        eng = PaperEngine("us", db_path=db)
+        eng.test_hooks = {"sim": "timeout"}
+        eng.submit("SPY", "buy", 2, fill_price=100.0, client_order_id="PRE"); eng.test_hooks = {}
+        eng.conn.execute("BEGIN IMMEDIATE")
+        eng.conn.execute("UPDATE paper_accounts SET notes='CALLER-TX' WHERE market='us' AND account_id='us'")
+        fn = (lambda: IDEMP.migrate_paper_idempotency(eng.conn)) if entry == "migrate" else (lambda: ENTRIES[entry](eng))
+        out, stmts, d = traced(eng.conn, fn)
+>       assert type(out) is CTO(), out
+                            ^^^^^
+
+tests/test_def_w1_ca13_wrapup.py:283: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def CTO():
+>       return IDEMP.CallerTransactionOpen
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_ca13_wrapup.py:43: AttributeError
+___ test_C2_every_caller_tx_refusal_is_caller_transaction_open[consistency] ____
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_C2_every_caller_tx_refusa4')
+entry = 'consistency'
+
+    @pytest.mark.parametrize("entry", ["migrate", *ENTRIES])
+    def test_C2_every_caller_tx_refusal_is_caller_transaction_open(tmp_path, entry):
+        db = fresh(tmp_path)
+        eng = PaperEngine("us", db_path=db)
+        eng.test_hooks = {"sim": "timeout"}
+        eng.submit("SPY", "buy", 2, fill_price=100.0, client_order_id="PRE"); eng.test_hooks = {}
+        eng.conn.execute("BEGIN IMMEDIATE")
+        eng.conn.execute("UPDATE paper_accounts SET notes='CALLER-TX' WHERE market='us' AND account_id='us'")
+        fn = (lambda: IDEMP.migrate_paper_idempotency(eng.conn)) if entry == "migrate" else (lambda: ENTRIES[entry](eng))
+        out, stmts, d = traced(eng.conn, fn)
+>       assert type(out) is CTO(), out
+                            ^^^^^
+
+tests/test_def_w1_ca13_wrapup.py:283: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def CTO():
+>       return IDEMP.CallerTransactionOpen
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_ca13_wrapup.py:43: AttributeError
+_ test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration[submit-implicit] _
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA3_order_entry_refuses_c0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f1b838d33f0>
+entry = 'submit', mode = 'implicit'
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("entry", list(ENTRIES))
+    def test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration(tmp_path, monkeypatch, entry, mode):
+        eng = engine_with_pre(fresh(tmp_path))
+        calls = []
+        for n in ("migrate_paper_idempotency", "migrate_account_isolation", "migrate_partial_fills"):
+            monkeypatch.setattr(OT, n, _spy(calls, n))
+        _open_tx(eng.conn, mode)
+>       with pytest.raises(CTO()) as ei:
+                           ^^^^^
+
+tests/test_def_w1_ca1_ca3_remediation.py:539: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def CTO():
+        """paper.idempotency.CallerTransactionOpen (t44ua8); resolved at call time so a missing class fails per test."""
+>       return IDEMP.CallerTransactionOpen
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_ca1_ca3_remediation.py:48: AttributeError
+_ test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration[submit-explicit] _
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA3_order_entry_refuses_c1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f1b838ece50>
+entry = 'submit', mode = 'explicit'
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("entry", list(ENTRIES))
+    def test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration(tmp_path, monkeypatch, entry, mode):
+        eng = engine_with_pre(fresh(tmp_path))
+        calls = []
+        for n in ("migrate_paper_idempotency", "migrate_account_isolation", "migrate_partial_fills"):
+            monkeypatch.setattr(OT, n, _spy(calls, n))
+        _open_tx(eng.conn, mode)
+>       with pytest.raises(CTO()) as ei:
+                           ^^^^^
+
+tests/test_def_w1_ca1_ca3_remediation.py:539: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def CTO():
+        """paper.idempotency.CallerTransactionOpen (t44ua8); resolved at call time so a missing class fails per test."""
+>       return IDEMP.CallerTransactionOpen
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_ca1_ca3_remediation.py:48: AttributeError
+_ test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration[submit-immediate] _
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA3_order_entry_refuses_c2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f1b838ecb40>
+entry = 'submit', mode = 'immediate'
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("entry", list(ENTRIES))
+    def test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration(tmp_path, monkeypatch, entry, mode):
+        eng = engine_with_pre(fresh(tmp_path))
+        calls = []
+        for n in ("migrate_paper_idempotency", "migrate_account_isolation", "migrate_partial_fills"):
+            monkeypatch.setattr(OT, n, _spy(calls, n))
+        _open_tx(eng.conn, mode)
+>       with pytest.raises(CTO()) as ei:
+                           ^^^^^
+
+tests/test_def_w1_ca1_ca3_remediation.py:539: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def CTO():
+        """paper.idempotency.CallerTransactionOpen (t44ua8); resolved at call time so a missing class fails per test."""
+>       return IDEMP.CallerTransactionOpen
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_ca1_ca3_remediation.py:48: AttributeError
+_ test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration[cancel-implicit] _
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA3_order_entry_refuses_c3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f1b838ed4e0>
+entry = 'cancel', mode = 'implicit'
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("entry", list(ENTRIES))
+    def test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration(tmp_path, monkeypatch, entry, mode):
+        eng = engine_with_pre(fresh(tmp_path))
+        calls = []
+        for n in ("migrate_paper_idempotency", "migrate_account_isolation", "migrate_partial_fills"):
+            monkeypatch.setattr(OT, n, _spy(calls, n))
+        _open_tx(eng.conn, mode)
+>       with pytest.raises(CTO()) as ei:
+                           ^^^^^
+
+tests/test_def_w1_ca1_ca3_remediation.py:539: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def CTO():
+        """paper.idempotency.CallerTransactionOpen (t44ua8); resolved at call time so a missing class fails per test."""
+>       return IDEMP.CallerTransactionOpen
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_ca1_ca3_remediation.py:48: AttributeError
+_ test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration[cancel-explicit] _
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA3_order_entry_refuses_c4')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f1b838ed470>
+entry = 'cancel', mode = 'explicit'
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("entry", list(ENTRIES))
+    def test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration(tmp_path, monkeypatch, entry, mode):
+        eng = engine_with_pre(fresh(tmp_path))
+        calls = []
+        for n in ("migrate_paper_idempotency", "migrate_account_isolation", "migrate_partial_fills"):
+            monkeypatch.setattr(OT, n, _spy(calls, n))
+        _open_tx(eng.conn, mode)
+>       with pytest.raises(CTO()) as ei:
+                           ^^^^^
+
+tests/test_def_w1_ca1_ca3_remediation.py:539: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def CTO():
+        """paper.idempotency.CallerTransactionOpen (t44ua8); resolved at call time so a missing class fails per test."""
+>       return IDEMP.CallerTransactionOpen
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_ca1_ca3_remediation.py:48: AttributeError
+_ test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration[cancel-immediate] _
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA3_order_entry_refuses_c5')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f1b838d35b0>
+entry = 'cancel', mode = 'immediate'
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("entry", list(ENTRIES))
+    def test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration(tmp_path, monkeypatch, entry, mode):
+        eng = engine_with_pre(fresh(tmp_path))
+        calls = []
+        for n in ("migrate_paper_idempotency", "migrate_account_isolation", "migrate_partial_fills"):
+            monkeypatch.setattr(OT, n, _spy(calls, n))
+        _open_tx(eng.conn, mode)
+>       with pytest.raises(CTO()) as ei:
+                           ^^^^^
+
+tests/test_def_w1_ca1_ca3_remediation.py:539: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def CTO():
+        """paper.idempotency.CallerTransactionOpen (t44ua8); resolved at call time so a missing class fails per test."""
+>       return IDEMP.CallerTransactionOpen
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_ca1_ca3_remediation.py:48: AttributeError
+_ test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration[apply_fill-implicit] _
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA3_order_entry_refuses_c6')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f1b83881cc0>
+entry = 'apply_fill', mode = 'implicit'
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("entry", list(ENTRIES))
+    def test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration(tmp_path, monkeypatch, entry, mode):
+        eng = engine_with_pre(fresh(tmp_path))
+        calls = []
+        for n in ("migrate_paper_idempotency", "migrate_account_isolation", "migrate_partial_fills"):
+            monkeypatch.setattr(OT, n, _spy(calls, n))
+        _open_tx(eng.conn, mode)
+>       with pytest.raises(CTO()) as ei:
+                           ^^^^^
+
+tests/test_def_w1_ca1_ca3_remediation.py:539: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def CTO():
+        """paper.idempotency.CallerTransactionOpen (t44ua8); resolved at call time so a missing class fails per test."""
+>       return IDEMP.CallerTransactionOpen
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_ca1_ca3_remediation.py:48: AttributeError
+_ test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration[apply_fill-explicit] _
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA3_order_entry_refuses_c7')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f1b83881c50>
+entry = 'apply_fill', mode = 'explicit'
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("entry", list(ENTRIES))
+    def test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration(tmp_path, monkeypatch, entry, mode):
+        eng = engine_with_pre(fresh(tmp_path))
+        calls = []
+        for n in ("migrate_paper_idempotency", "migrate_account_isolation", "migrate_partial_fills"):
+            monkeypatch.setattr(OT, n, _spy(calls, n))
+        _open_tx(eng.conn, mode)
+>       with pytest.raises(CTO()) as ei:
+                           ^^^^^
+
+tests/test_def_w1_ca1_ca3_remediation.py:539: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def CTO():
+        """paper.idempotency.CallerTransactionOpen (t44ua8); resolved at call time so a missing class fails per test."""
+>       return IDEMP.CallerTransactionOpen
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_ca1_ca3_remediation.py:48: AttributeError
+_ test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration[apply_fill-immediate] _
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA3_order_entry_refuses_c8')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f1b83881fd0>
+entry = 'apply_fill', mode = 'immediate'
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("entry", list(ENTRIES))
+    def test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration(tmp_path, monkeypatch, entry, mode):
+        eng = engine_with_pre(fresh(tmp_path))
+        calls = []
+        for n in ("migrate_paper_idempotency", "migrate_account_isolation", "migrate_partial_fills"):
+            monkeypatch.setattr(OT, n, _spy(calls, n))
+        _open_tx(eng.conn, mode)
+>       with pytest.raises(CTO()) as ei:
+                           ^^^^^
+
+tests/test_def_w1_ca1_ca3_remediation.py:539: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def CTO():
+        """paper.idempotency.CallerTransactionOpen (t44ua8); resolved at call time so a missing class fails per test."""
+>       return IDEMP.CallerTransactionOpen
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_ca1_ca3_remediation.py:48: AttributeError
+_ test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration[consistency-implicit] _
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA3_order_entry_refuses_c9')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f1b838ede10>
+entry = 'consistency', mode = 'implicit'
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("entry", list(ENTRIES))
+    def test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration(tmp_path, monkeypatch, entry, mode):
+        eng = engine_with_pre(fresh(tmp_path))
+        calls = []
+        for n in ("migrate_paper_idempotency", "migrate_account_isolation", "migrate_partial_fills"):
+            monkeypatch.setattr(OT, n, _spy(calls, n))
+        _open_tx(eng.conn, mode)
+>       with pytest.raises(CTO()) as ei:
+                           ^^^^^
+
+tests/test_def_w1_ca1_ca3_remediation.py:539: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def CTO():
+        """paper.idempotency.CallerTransactionOpen (t44ua8); resolved at call time so a missing class fails per test."""
+>       return IDEMP.CallerTransactionOpen
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_ca1_ca3_remediation.py:48: AttributeError
+_ test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration[consistency-explicit] _
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA3_order_entry_refuses_c10')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f1b838ecbb0>
+entry = 'consistency', mode = 'explicit'
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("entry", list(ENTRIES))
+    def test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration(tmp_path, monkeypatch, entry, mode):
+        eng = engine_with_pre(fresh(tmp_path))
+        calls = []
+        for n in ("migrate_paper_idempotency", "migrate_account_isolation", "migrate_partial_fills"):
+            monkeypatch.setattr(OT, n, _spy(calls, n))
+        _open_tx(eng.conn, mode)
+>       with pytest.raises(CTO()) as ei:
+                           ^^^^^
+
+tests/test_def_w1_ca1_ca3_remediation.py:539: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def CTO():
+        """paper.idempotency.CallerTransactionOpen (t44ua8); resolved at call time so a missing class fails per test."""
+>       return IDEMP.CallerTransactionOpen
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_ca1_ca3_remediation.py:48: AttributeError
+_ test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration[consistency-immediate] _
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA3_order_entry_refuses_c11')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f1b838ece50>
+entry = 'consistency', mode = 'immediate'
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("entry", list(ENTRIES))
+    def test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration(tmp_path, monkeypatch, entry, mode):
+        eng = engine_with_pre(fresh(tmp_path))
+        calls = []
+        for n in ("migrate_paper_idempotency", "migrate_account_isolation", "migrate_partial_fills"):
+            monkeypatch.setattr(OT, n, _spy(calls, n))
+        _open_tx(eng.conn, mode)
+>       with pytest.raises(CTO()) as ei:
+                           ^^^^^
+
+tests/test_def_w1_ca1_ca3_remediation.py:539: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def CTO():
+        """paper.idempotency.CallerTransactionOpen (t44ua8); resolved at call time so a missing class fails per test."""
+>       return IDEMP.CallerTransactionOpen
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_ca1_ca3_remediation.py:48: AttributeError
+_____ test_CA3_migrate_paper_idempotency_never_commits_caller_tx[implicit] _____
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA3_migrate_paper_idempot0')
+mode = 'implicit'
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    def test_CA3_migrate_paper_idempotency_never_commits_caller_tx(tmp_path, mode):
+        db = fresh(tmp_path)
+        b0, d0 = book(db), dump(db)
+        conn = get_conn(db)
+        _open_tx(conn, mode)
+        stmts = []
+        conn.set_trace_callback(stmts.append)
+        tc0 = conn.total_changes
+>       with pytest.raises(CTO()) as ei:
+                           ^^^^^
+
+tests/test_def_w1_ca1_ca3_remediation.py:577: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def CTO():
+        """paper.idempotency.CallerTransactionOpen (t44ua8); resolved at call time so a missing class fails per test."""
+>       return IDEMP.CallerTransactionOpen
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_ca1_ca3_remediation.py:48: AttributeError
+_____ test_CA3_migrate_paper_idempotency_never_commits_caller_tx[explicit] _____
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA3_migrate_paper_idempot1')
+mode = 'explicit'
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    def test_CA3_migrate_paper_idempotency_never_commits_caller_tx(tmp_path, mode):
+        db = fresh(tmp_path)
+        b0, d0 = book(db), dump(db)
+        conn = get_conn(db)
+        _open_tx(conn, mode)
+        stmts = []
+        conn.set_trace_callback(stmts.append)
+        tc0 = conn.total_changes
+>       with pytest.raises(CTO()) as ei:
+                           ^^^^^
+
+tests/test_def_w1_ca1_ca3_remediation.py:577: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def CTO():
+        """paper.idempotency.CallerTransactionOpen (t44ua8); resolved at call time so a missing class fails per test."""
+>       return IDEMP.CallerTransactionOpen
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_ca1_ca3_remediation.py:48: AttributeError
+____ test_CA3_migrate_paper_idempotency_never_commits_caller_tx[immediate] _____
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA3_migrate_paper_idempot2')
+mode = 'immediate'
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    def test_CA3_migrate_paper_idempotency_never_commits_caller_tx(tmp_path, mode):
+        db = fresh(tmp_path)
+        b0, d0 = book(db), dump(db)
+        conn = get_conn(db)
+        _open_tx(conn, mode)
+        stmts = []
+        conn.set_trace_callback(stmts.append)
+        tc0 = conn.total_changes
+>       with pytest.raises(CTO()) as ei:
+                           ^^^^^
+
+tests/test_def_w1_ca1_ca3_remediation.py:577: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def CTO():
+        """paper.idempotency.CallerTransactionOpen (t44ua8); resolved at call time so a missing class fails per test."""
+>       return IDEMP.CallerTransactionOpen
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_ca1_ca3_remediation.py:48: AttributeError
+________ test_CA3_order_entries_never_commit_caller_tx[submit-implicit] ________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA3_order_entries_never_c0')
+entry = 'submit', mode = 'implicit'
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("entry", list(ENTRIES))
+    def test_CA3_order_entries_never_commit_caller_tx(tmp_path, entry, mode):
+        """All 4 entries behave identically inside a caller transaction: OfficialDatabaseForbidden propagates before any
+        statement of the entry; the caller's uncommitted write is neither committed nor rolled back by the entry; after
+        the caller's rollback there is no order / fill / cash / position / audit / outbox change."""
+        db = fresh(tmp_path)
+        eng = engine_with_pre(db)
+        b0, d0 = book(db), dump(db)
+        _open_tx(eng.conn, mode)
+        stmts = []
+        eng.conn.set_trace_callback(stmts.append)
+        tc0 = eng.conn.total_changes
+>       with pytest.raises(CTO()) as ei:
+                           ^^^^^
+
+tests/test_def_w1_ca1_ca3_remediation.py:604: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def CTO():
+        """paper.idempotency.CallerTransactionOpen (t44ua8); resolved at call time so a missing class fails per test."""
+>       return IDEMP.CallerTransactionOpen
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_ca1_ca3_remediation.py:48: AttributeError
+________ test_CA3_order_entries_never_commit_caller_tx[submit-explicit] ________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA3_order_entries_never_c1')
+entry = 'submit', mode = 'explicit'
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("entry", list(ENTRIES))
+    def test_CA3_order_entries_never_commit_caller_tx(tmp_path, entry, mode):
+        """All 4 entries behave identically inside a caller transaction: OfficialDatabaseForbidden propagates before any
+        statement of the entry; the caller's uncommitted write is neither committed nor rolled back by the entry; after
+        the caller's rollback there is no order / fill / cash / position / audit / outbox change."""
+        db = fresh(tmp_path)
+        eng = engine_with_pre(db)
+        b0, d0 = book(db), dump(db)
+        _open_tx(eng.conn, mode)
+        stmts = []
+        eng.conn.set_trace_callback(stmts.append)
+        tc0 = eng.conn.total_changes
+>       with pytest.raises(CTO()) as ei:
+                           ^^^^^
+
+tests/test_def_w1_ca1_ca3_remediation.py:604: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def CTO():
+        """paper.idempotency.CallerTransactionOpen (t44ua8); resolved at call time so a missing class fails per test."""
+>       return IDEMP.CallerTransactionOpen
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_ca1_ca3_remediation.py:48: AttributeError
+_______ test_CA3_order_entries_never_commit_caller_tx[submit-immediate] ________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA3_order_entries_never_c2')
+entry = 'submit', mode = 'immediate'
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("entry", list(ENTRIES))
+    def test_CA3_order_entries_never_commit_caller_tx(tmp_path, entry, mode):
+        """All 4 entries behave identically inside a caller transaction: OfficialDatabaseForbidden propagates before any
+        statement of the entry; the caller's uncommitted write is neither committed nor rolled back by the entry; after
+        the caller's rollback there is no order / fill / cash / position / audit / outbox change."""
+        db = fresh(tmp_path)
+        eng = engine_with_pre(db)
+        b0, d0 = book(db), dump(db)
+        _open_tx(eng.conn, mode)
+        stmts = []
+        eng.conn.set_trace_callback(stmts.append)
+        tc0 = eng.conn.total_changes
+>       with pytest.raises(CTO()) as ei:
+                           ^^^^^
+
+tests/test_def_w1_ca1_ca3_remediation.py:604: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def CTO():
+        """paper.idempotency.CallerTransactionOpen (t44ua8); resolved at call time so a missing class fails per test."""
+>       return IDEMP.CallerTransactionOpen
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_ca1_ca3_remediation.py:48: AttributeError
+________ test_CA3_order_entries_never_commit_caller_tx[cancel-implicit] ________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA3_order_entries_never_c3')
+entry = 'cancel', mode = 'implicit'
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("entry", list(ENTRIES))
+    def test_CA3_order_entries_never_commit_caller_tx(tmp_path, entry, mode):
+        """All 4 entries behave identically inside a caller transaction: OfficialDatabaseForbidden propagates before any
+        statement of the entry; the caller's uncommitted write is neither committed nor rolled back by the entry; after
+        the caller's rollback there is no order / fill / cash / position / audit / outbox change."""
+        db = fresh(tmp_path)
+        eng = engine_with_pre(db)
+        b0, d0 = book(db), dump(db)
+        _open_tx(eng.conn, mode)
+        stmts = []
+        eng.conn.set_trace_callback(stmts.append)
+        tc0 = eng.conn.total_changes
+>       with pytest.raises(CTO()) as ei:
+                           ^^^^^
+
+tests/test_def_w1_ca1_ca3_remediation.py:604: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def CTO():
+        """paper.idempotency.CallerTransactionOpen (t44ua8); resolved at call time so a missing class fails per test."""
+>       return IDEMP.CallerTransactionOpen
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_ca1_ca3_remediation.py:48: AttributeError
+________ test_CA3_order_entries_never_commit_caller_tx[cancel-explicit] ________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA3_order_entries_never_c4')
+entry = 'cancel', mode = 'explicit'
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("entry", list(ENTRIES))
+    def test_CA3_order_entries_never_commit_caller_tx(tmp_path, entry, mode):
+        """All 4 entries behave identically inside a caller transaction: OfficialDatabaseForbidden propagates before any
+        statement of the entry; the caller's uncommitted write is neither committed nor rolled back by the entry; after
+        the caller's rollback there is no order / fill / cash / position / audit / outbox change."""
+        db = fresh(tmp_path)
+        eng = engine_with_pre(db)
+        b0, d0 = book(db), dump(db)
+        _open_tx(eng.conn, mode)
+        stmts = []
+        eng.conn.set_trace_callback(stmts.append)
+        tc0 = eng.conn.total_changes
+>       with pytest.raises(CTO()) as ei:
+                           ^^^^^
+
+tests/test_def_w1_ca1_ca3_remediation.py:604: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def CTO():
+        """paper.idempotency.CallerTransactionOpen (t44ua8); resolved at call time so a missing class fails per test."""
+>       return IDEMP.CallerTransactionOpen
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_ca1_ca3_remediation.py:48: AttributeError
+_______ test_CA3_order_entries_never_commit_caller_tx[cancel-immediate] ________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA3_order_entries_never_c5')
+entry = 'cancel', mode = 'immediate'
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("entry", list(ENTRIES))
+    def test_CA3_order_entries_never_commit_caller_tx(tmp_path, entry, mode):
+        """All 4 entries behave identically inside a caller transaction: OfficialDatabaseForbidden propagates before any
+        statement of the entry; the caller's uncommitted write is neither committed nor rolled back by the entry; after
+        the caller's rollback there is no order / fill / cash / position / audit / outbox change."""
+        db = fresh(tmp_path)
+        eng = engine_with_pre(db)
+        b0, d0 = book(db), dump(db)
+        _open_tx(eng.conn, mode)
+        stmts = []
+        eng.conn.set_trace_callback(stmts.append)
+        tc0 = eng.conn.total_changes
+>       with pytest.raises(CTO()) as ei:
+                           ^^^^^
+
+tests/test_def_w1_ca1_ca3_remediation.py:604: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def CTO():
+        """paper.idempotency.CallerTransactionOpen (t44ua8); resolved at call time so a missing class fails per test."""
+>       return IDEMP.CallerTransactionOpen
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_ca1_ca3_remediation.py:48: AttributeError
+______ test_CA3_order_entries_never_commit_caller_tx[apply_fill-implicit] ______
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA3_order_entries_never_c6')
+entry = 'apply_fill', mode = 'implicit'
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("entry", list(ENTRIES))
+    def test_CA3_order_entries_never_commit_caller_tx(tmp_path, entry, mode):
+        """All 4 entries behave identically inside a caller transaction: OfficialDatabaseForbidden propagates before any
+        statement of the entry; the caller's uncommitted write is neither committed nor rolled back by the entry; after
+        the caller's rollback there is no order / fill / cash / position / audit / outbox change."""
+        db = fresh(tmp_path)
+        eng = engine_with_pre(db)
+        b0, d0 = book(db), dump(db)
+        _open_tx(eng.conn, mode)
+        stmts = []
+        eng.conn.set_trace_callback(stmts.append)
+        tc0 = eng.conn.total_changes
+>       with pytest.raises(CTO()) as ei:
+                           ^^^^^
+
+tests/test_def_w1_ca1_ca3_remediation.py:604: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def CTO():
+        """paper.idempotency.CallerTransactionOpen (t44ua8); resolved at call time so a missing class fails per test."""
+>       return IDEMP.CallerTransactionOpen
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_ca1_ca3_remediation.py:48: AttributeError
+______ test_CA3_order_entries_never_commit_caller_tx[apply_fill-explicit] ______
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA3_order_entries_never_c7')
+entry = 'apply_fill', mode = 'explicit'
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("entry", list(ENTRIES))
+    def test_CA3_order_entries_never_commit_caller_tx(tmp_path, entry, mode):
+        """All 4 entries behave identically inside a caller transaction: OfficialDatabaseForbidden propagates before any
+        statement of the entry; the caller's uncommitted write is neither committed nor rolled back by the entry; after
+        the caller's rollback there is no order / fill / cash / position / audit / outbox change."""
+        db = fresh(tmp_path)
+        eng = engine_with_pre(db)
+        b0, d0 = book(db), dump(db)
+        _open_tx(eng.conn, mode)
+        stmts = []
+        eng.conn.set_trace_callback(stmts.append)
+        tc0 = eng.conn.total_changes
+>       with pytest.raises(CTO()) as ei:
+                           ^^^^^
+
+tests/test_def_w1_ca1_ca3_remediation.py:604: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def CTO():
+        """paper.idempotency.CallerTransactionOpen (t44ua8); resolved at call time so a missing class fails per test."""
+>       return IDEMP.CallerTransactionOpen
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_ca1_ca3_remediation.py:48: AttributeError
+_____ test_CA3_order_entries_never_commit_caller_tx[apply_fill-immediate] ______
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA3_order_entries_never_c8')
+entry = 'apply_fill', mode = 'immediate'
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("entry", list(ENTRIES))
+    def test_CA3_order_entries_never_commit_caller_tx(tmp_path, entry, mode):
+        """All 4 entries behave identically inside a caller transaction: OfficialDatabaseForbidden propagates before any
+        statement of the entry; the caller's uncommitted write is neither committed nor rolled back by the entry; after
+        the caller's rollback there is no order / fill / cash / position / audit / outbox change."""
+        db = fresh(tmp_path)
+        eng = engine_with_pre(db)
+        b0, d0 = book(db), dump(db)
+        _open_tx(eng.conn, mode)
+        stmts = []
+        eng.conn.set_trace_callback(stmts.append)
+        tc0 = eng.conn.total_changes
+>       with pytest.raises(CTO()) as ei:
+                           ^^^^^
+
+tests/test_def_w1_ca1_ca3_remediation.py:604: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def CTO():
+        """paper.idempotency.CallerTransactionOpen (t44ua8); resolved at call time so a missing class fails per test."""
+>       return IDEMP.CallerTransactionOpen
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_ca1_ca3_remediation.py:48: AttributeError
+_____ test_CA3_order_entries_never_commit_caller_tx[consistency-implicit] ______
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA3_order_entries_never_c9')
+entry = 'consistency', mode = 'implicit'
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("entry", list(ENTRIES))
+    def test_CA3_order_entries_never_commit_caller_tx(tmp_path, entry, mode):
+        """All 4 entries behave identically inside a caller transaction: OfficialDatabaseForbidden propagates before any
+        statement of the entry; the caller's uncommitted write is neither committed nor rolled back by the entry; after
+        the caller's rollback there is no order / fill / cash / position / audit / outbox change."""
+        db = fresh(tmp_path)
+        eng = engine_with_pre(db)
+        b0, d0 = book(db), dump(db)
+        _open_tx(eng.conn, mode)
+        stmts = []
+        eng.conn.set_trace_callback(stmts.append)
+        tc0 = eng.conn.total_changes
+>       with pytest.raises(CTO()) as ei:
+                           ^^^^^
+
+tests/test_def_w1_ca1_ca3_remediation.py:604: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def CTO():
+        """paper.idempotency.CallerTransactionOpen (t44ua8); resolved at call time so a missing class fails per test."""
+>       return IDEMP.CallerTransactionOpen
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_ca1_ca3_remediation.py:48: AttributeError
+_____ test_CA3_order_entries_never_commit_caller_tx[consistency-explicit] ______
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA3_order_entries_never_c10')
+entry = 'consistency', mode = 'explicit'
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("entry", list(ENTRIES))
+    def test_CA3_order_entries_never_commit_caller_tx(tmp_path, entry, mode):
+        """All 4 entries behave identically inside a caller transaction: OfficialDatabaseForbidden propagates before any
+        statement of the entry; the caller's uncommitted write is neither committed nor rolled back by the entry; after
+        the caller's rollback there is no order / fill / cash / position / audit / outbox change."""
+        db = fresh(tmp_path)
+        eng = engine_with_pre(db)
+        b0, d0 = book(db), dump(db)
+        _open_tx(eng.conn, mode)
+        stmts = []
+        eng.conn.set_trace_callback(stmts.append)
+        tc0 = eng.conn.total_changes
+>       with pytest.raises(CTO()) as ei:
+                           ^^^^^
+
+tests/test_def_w1_ca1_ca3_remediation.py:604: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def CTO():
+        """paper.idempotency.CallerTransactionOpen (t44ua8); resolved at call time so a missing class fails per test."""
+>       return IDEMP.CallerTransactionOpen
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_ca1_ca3_remediation.py:48: AttributeError
+_____ test_CA3_order_entries_never_commit_caller_tx[consistency-immediate] _____
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA3_order_entries_never_c11')
+entry = 'consistency', mode = 'immediate'
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("entry", list(ENTRIES))
+    def test_CA3_order_entries_never_commit_caller_tx(tmp_path, entry, mode):
+        """All 4 entries behave identically inside a caller transaction: OfficialDatabaseForbidden propagates before any
+        statement of the entry; the caller's uncommitted write is neither committed nor rolled back by the entry; after
+        the caller's rollback there is no order / fill / cash / position / audit / outbox change."""
+        db = fresh(tmp_path)
+        eng = engine_with_pre(db)
+        b0, d0 = book(db), dump(db)
+        _open_tx(eng.conn, mode)
+        stmts = []
+        eng.conn.set_trace_callback(stmts.append)
+        tc0 = eng.conn.total_changes
+>       with pytest.raises(CTO()) as ei:
+                           ^^^^^
+
+tests/test_def_w1_ca1_ca3_remediation.py:604: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def CTO():
+        """paper.idempotency.CallerTransactionOpen (t44ua8); resolved at call time so a missing class fails per test."""
+>       return IDEMP.CallerTransactionOpen
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_ca1_ca3_remediation.py:48: AttributeError
+______________ test_CA3_caller_tx_commit_is_the_callers_decision _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA3_caller_tx_commit_is_t0')
+
+    def test_CA3_caller_tx_commit_is_the_callers_decision(tmp_path):
+        """After a refused entry the caller may also commit its own work; only the caller's write lands."""
+        db = fresh(tmp_path)
+        eng = engine_with_pre(db)
+        b0 = book(db)
+        _open_tx(eng.conn, "explicit")
+>       with pytest.raises(CTO()):
+                           ^^^^^
+
+tests/test_def_w1_ca1_ca3_remediation.py:627: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def CTO():
+        """paper.idempotency.CallerTransactionOpen (t44ua8); resolved at call time so a missing class fails per test."""
+>       return IDEMP.CallerTransactionOpen
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_ca1_ca3_remediation.py:48: AttributeError
+______ test_CA4_shared_connection_other_threads_tx_not_committed[migrate] ______
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA4_shared_connection_oth0')
+entry = 'migrate'
+
+    @pytest.mark.parametrize("entry", ["migrate", "submit", "consistency"])
+    def test_CA4_shared_connection_other_threads_tx_not_committed(tmp_path, entry):
+        """Thread A holds BEGIN IMMEDIATE with an uncommitted write on the shared engine connection
+        (check_same_thread=False); thread B calls the migration / an entry on the same connection.
+        B is refused (the connection is in a transaction); A's work is not committed and A can roll back."""
+        db = fresh(tmp_path)
+        eng = engine_with_pre(db)
+        b0 = book(db)
+        held, release, res = threading.Event(), threading.Event(), {}
+    
+        def holder():
+            eng.conn.execute("BEGIN IMMEDIATE")
+            eng.conn.execute("UPDATE paper_accounts SET notes='CALLER-TX' WHERE market='us' AND account_id='us'")
+            held.set(); release.wait(10)
+            res["a_in_tx"] = eng.conn.in_transaction
+            eng.conn.rollback()
+    
+        t = threading.Thread(target=holder); t.start(); assert held.wait(10)
+        try:
+            if entry == "migrate":
+                migrate_paper_idempotency(eng.conn)
+            else:
+                ENTRIES[entry](eng)
+            res["b"] = "ok"
+        except Exception as e:  # noqa: BLE001
+            res["b"] = type(e).__name__
+        res["committed_while_held"] = _committed_marker(db) == "CALLER-TX"
+        release.set(); t.join(10)
+>       assert res["b"] == "CallerTransactionOpen"
+E       AssertionError: assert 'OfficialDatabaseForbidden' == 'CallerTransactionOpen'
+E         
+E         - CallerTransactionOpen
+E         + OfficialDatabaseForbidden
+
+tests/test_def_w1_ca1_ca3_remediation.py:690: AssertionError
+______ test_CA4_shared_connection_other_threads_tx_not_committed[submit] _______
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA4_shared_connection_oth1')
+entry = 'submit'
+
+    @pytest.mark.parametrize("entry", ["migrate", "submit", "consistency"])
+    def test_CA4_shared_connection_other_threads_tx_not_committed(tmp_path, entry):
+        """Thread A holds BEGIN IMMEDIATE with an uncommitted write on the shared engine connection
+        (check_same_thread=False); thread B calls the migration / an entry on the same connection.
+        B is refused (the connection is in a transaction); A's work is not committed and A can roll back."""
+        db = fresh(tmp_path)
+        eng = engine_with_pre(db)
+        b0 = book(db)
+        held, release, res = threading.Event(), threading.Event(), {}
+    
+        def holder():
+            eng.conn.execute("BEGIN IMMEDIATE")
+            eng.conn.execute("UPDATE paper_accounts SET notes='CALLER-TX' WHERE market='us' AND account_id='us'")
+            held.set(); release.wait(10)
+            res["a_in_tx"] = eng.conn.in_transaction
+            eng.conn.rollback()
+    
+        t = threading.Thread(target=holder); t.start(); assert held.wait(10)
+        try:
+            if entry == "migrate":
+                migrate_paper_idempotency(eng.conn)
+            else:
+                ENTRIES[entry](eng)
+            res["b"] = "ok"
+        except Exception as e:  # noqa: BLE001
+            res["b"] = type(e).__name__
+        res["committed_while_held"] = _committed_marker(db) == "CALLER-TX"
+        release.set(); t.join(10)
+>       assert res["b"] == "CallerTransactionOpen"
+E       AssertionError: assert 'OfficialDatabaseForbidden' == 'CallerTransactionOpen'
+E         
+E         - CallerTransactionOpen
+E         + OfficialDatabaseForbidden
+
+tests/test_def_w1_ca1_ca3_remediation.py:690: AssertionError
+____ test_CA4_shared_connection_other_threads_tx_not_committed[consistency] ____
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA4_shared_connection_oth2')
+entry = 'consistency'
+
+    @pytest.mark.parametrize("entry", ["migrate", "submit", "consistency"])
+    def test_CA4_shared_connection_other_threads_tx_not_committed(tmp_path, entry):
+        """Thread A holds BEGIN IMMEDIATE with an uncommitted write on the shared engine connection
+        (check_same_thread=False); thread B calls the migration / an entry on the same connection.
+        B is refused (the connection is in a transaction); A's work is not committed and A can roll back."""
+        db = fresh(tmp_path)
+        eng = engine_with_pre(db)
+        b0 = book(db)
+        held, release, res = threading.Event(), threading.Event(), {}
+    
+        def holder():
+            eng.conn.execute("BEGIN IMMEDIATE")
+            eng.conn.execute("UPDATE paper_accounts SET notes='CALLER-TX' WHERE market='us' AND account_id='us'")
+            held.set(); release.wait(10)
+            res["a_in_tx"] = eng.conn.in_transaction
+            eng.conn.rollback()
+    
+        t = threading.Thread(target=holder); t.start(); assert held.wait(10)
+        try:
+            if entry == "migrate":
+                migrate_paper_idempotency(eng.conn)
+            else:
+                ENTRIES[entry](eng)
+            res["b"] = "ok"
+        except Exception as e:  # noqa: BLE001
+            res["b"] = type(e).__name__
+        res["committed_while_held"] = _committed_marker(db) == "CALLER-TX"
+        release.set(); t.join(10)
+>       assert res["b"] == "CallerTransactionOpen"
+E       AssertionError: assert 'OfficialDatabaseForbidden' == 'CallerTransactionOpen'
+E         
+E         - CallerTransactionOpen
+E         + OfficialDatabaseForbidden
+
+tests/test_def_w1_ca1_ca3_remediation.py:690: AssertionError
+_ test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[submit-implicit] _
+
+kind = 'submit', mode = 'implicit'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA_FINDING_F3_order_txn_s0')
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("kind", ["submit", "cancel", "apply_fill", "consistency"])
+    def test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal(kind, mode, tmp_path):
+        """t44ua6 发现 F3（4 个入口经 migrate_paper_idempotency 的 commit 提交调用方事务）——t44ua7 已修复：
+        入口在调用方事务中一致拒绝（OfficialDatabaseForbidden 传播），无任何写语句 / COMMIT，调用方事务仍打开且未提交，
+        调用方 rollback 后数据库与调用前一致。"""
+        db = fresh(tmp_path)
+        eng = PaperEngine("us", db_path=db)
+        eng.test_hooks = {"sim": "timeout"}
+        assert buy(eng, "PRE")["lifecycle"] == "UNKNOWN"          # remainder exists (apply_fill / cancel target)
+        eng.test_hooks = {}
+        d0, c0 = dump(db), counts(db)
+        assert not _marker_committed(db)
+        _open_tx(eng.conn, mode)
+        out, stmts, d = traced(eng.conn, lambda: _engine_call(kind)(eng))
+        import paper.idempotency as _I                                      # t44ua8: dedicated exception type
+>       assert type(out) is _I.CallerTransactionOpen, out                   # FIXED: refusal reached and propagated
+                            ^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_r2_ca_callers.py:294: AttributeError
+_ test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[submit-explicit] _
+
+kind = 'submit', mode = 'explicit'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA_FINDING_F3_order_txn_s1')
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("kind", ["submit", "cancel", "apply_fill", "consistency"])
+    def test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal(kind, mode, tmp_path):
+        """t44ua6 发现 F3（4 个入口经 migrate_paper_idempotency 的 commit 提交调用方事务）——t44ua7 已修复：
+        入口在调用方事务中一致拒绝（OfficialDatabaseForbidden 传播），无任何写语句 / COMMIT，调用方事务仍打开且未提交，
+        调用方 rollback 后数据库与调用前一致。"""
+        db = fresh(tmp_path)
+        eng = PaperEngine("us", db_path=db)
+        eng.test_hooks = {"sim": "timeout"}
+        assert buy(eng, "PRE")["lifecycle"] == "UNKNOWN"          # remainder exists (apply_fill / cancel target)
+        eng.test_hooks = {}
+        d0, c0 = dump(db), counts(db)
+        assert not _marker_committed(db)
+        _open_tx(eng.conn, mode)
+        out, stmts, d = traced(eng.conn, lambda: _engine_call(kind)(eng))
+        import paper.idempotency as _I                                      # t44ua8: dedicated exception type
+>       assert type(out) is _I.CallerTransactionOpen, out                   # FIXED: refusal reached and propagated
+                            ^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_r2_ca_callers.py:294: AttributeError
+_ test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[submit-immediate] _
+
+kind = 'submit', mode = 'immediate'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA_FINDING_F3_order_txn_s2')
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("kind", ["submit", "cancel", "apply_fill", "consistency"])
+    def test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal(kind, mode, tmp_path):
+        """t44ua6 发现 F3（4 个入口经 migrate_paper_idempotency 的 commit 提交调用方事务）——t44ua7 已修复：
+        入口在调用方事务中一致拒绝（OfficialDatabaseForbidden 传播），无任何写语句 / COMMIT，调用方事务仍打开且未提交，
+        调用方 rollback 后数据库与调用前一致。"""
+        db = fresh(tmp_path)
+        eng = PaperEngine("us", db_path=db)
+        eng.test_hooks = {"sim": "timeout"}
+        assert buy(eng, "PRE")["lifecycle"] == "UNKNOWN"          # remainder exists (apply_fill / cancel target)
+        eng.test_hooks = {}
+        d0, c0 = dump(db), counts(db)
+        assert not _marker_committed(db)
+        _open_tx(eng.conn, mode)
+        out, stmts, d = traced(eng.conn, lambda: _engine_call(kind)(eng))
+        import paper.idempotency as _I                                      # t44ua8: dedicated exception type
+>       assert type(out) is _I.CallerTransactionOpen, out                   # FIXED: refusal reached and propagated
+                            ^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_r2_ca_callers.py:294: AttributeError
+_ test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[cancel-implicit] _
+
+kind = 'cancel', mode = 'implicit'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA_FINDING_F3_order_txn_s3')
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("kind", ["submit", "cancel", "apply_fill", "consistency"])
+    def test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal(kind, mode, tmp_path):
+        """t44ua6 发现 F3（4 个入口经 migrate_paper_idempotency 的 commit 提交调用方事务）——t44ua7 已修复：
+        入口在调用方事务中一致拒绝（OfficialDatabaseForbidden 传播），无任何写语句 / COMMIT，调用方事务仍打开且未提交，
+        调用方 rollback 后数据库与调用前一致。"""
+        db = fresh(tmp_path)
+        eng = PaperEngine("us", db_path=db)
+        eng.test_hooks = {"sim": "timeout"}
+        assert buy(eng, "PRE")["lifecycle"] == "UNKNOWN"          # remainder exists (apply_fill / cancel target)
+        eng.test_hooks = {}
+        d0, c0 = dump(db), counts(db)
+        assert not _marker_committed(db)
+        _open_tx(eng.conn, mode)
+        out, stmts, d = traced(eng.conn, lambda: _engine_call(kind)(eng))
+        import paper.idempotency as _I                                      # t44ua8: dedicated exception type
+>       assert type(out) is _I.CallerTransactionOpen, out                   # FIXED: refusal reached and propagated
+                            ^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_r2_ca_callers.py:294: AttributeError
+_ test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[cancel-explicit] _
+
+kind = 'cancel', mode = 'explicit'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA_FINDING_F3_order_txn_s4')
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("kind", ["submit", "cancel", "apply_fill", "consistency"])
+    def test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal(kind, mode, tmp_path):
+        """t44ua6 发现 F3（4 个入口经 migrate_paper_idempotency 的 commit 提交调用方事务）——t44ua7 已修复：
+        入口在调用方事务中一致拒绝（OfficialDatabaseForbidden 传播），无任何写语句 / COMMIT，调用方事务仍打开且未提交，
+        调用方 rollback 后数据库与调用前一致。"""
+        db = fresh(tmp_path)
+        eng = PaperEngine("us", db_path=db)
+        eng.test_hooks = {"sim": "timeout"}
+        assert buy(eng, "PRE")["lifecycle"] == "UNKNOWN"          # remainder exists (apply_fill / cancel target)
+        eng.test_hooks = {}
+        d0, c0 = dump(db), counts(db)
+        assert not _marker_committed(db)
+        _open_tx(eng.conn, mode)
+        out, stmts, d = traced(eng.conn, lambda: _engine_call(kind)(eng))
+        import paper.idempotency as _I                                      # t44ua8: dedicated exception type
+>       assert type(out) is _I.CallerTransactionOpen, out                   # FIXED: refusal reached and propagated
+                            ^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_r2_ca_callers.py:294: AttributeError
+_ test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[cancel-immediate] _
+
+kind = 'cancel', mode = 'immediate'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA_FINDING_F3_order_txn_s5')
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("kind", ["submit", "cancel", "apply_fill", "consistency"])
+    def test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal(kind, mode, tmp_path):
+        """t44ua6 发现 F3（4 个入口经 migrate_paper_idempotency 的 commit 提交调用方事务）——t44ua7 已修复：
+        入口在调用方事务中一致拒绝（OfficialDatabaseForbidden 传播），无任何写语句 / COMMIT，调用方事务仍打开且未提交，
+        调用方 rollback 后数据库与调用前一致。"""
+        db = fresh(tmp_path)
+        eng = PaperEngine("us", db_path=db)
+        eng.test_hooks = {"sim": "timeout"}
+        assert buy(eng, "PRE")["lifecycle"] == "UNKNOWN"          # remainder exists (apply_fill / cancel target)
+        eng.test_hooks = {}
+        d0, c0 = dump(db), counts(db)
+        assert not _marker_committed(db)
+        _open_tx(eng.conn, mode)
+        out, stmts, d = traced(eng.conn, lambda: _engine_call(kind)(eng))
+        import paper.idempotency as _I                                      # t44ua8: dedicated exception type
+>       assert type(out) is _I.CallerTransactionOpen, out                   # FIXED: refusal reached and propagated
+                            ^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_r2_ca_callers.py:294: AttributeError
+_ test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[apply_fill-implicit] _
+
+kind = 'apply_fill', mode = 'implicit'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA_FINDING_F3_order_txn_s6')
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("kind", ["submit", "cancel", "apply_fill", "consistency"])
+    def test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal(kind, mode, tmp_path):
+        """t44ua6 发现 F3（4 个入口经 migrate_paper_idempotency 的 commit 提交调用方事务）——t44ua7 已修复：
+        入口在调用方事务中一致拒绝（OfficialDatabaseForbidden 传播），无任何写语句 / COMMIT，调用方事务仍打开且未提交，
+        调用方 rollback 后数据库与调用前一致。"""
+        db = fresh(tmp_path)
+        eng = PaperEngine("us", db_path=db)
+        eng.test_hooks = {"sim": "timeout"}
+        assert buy(eng, "PRE")["lifecycle"] == "UNKNOWN"          # remainder exists (apply_fill / cancel target)
+        eng.test_hooks = {}
+        d0, c0 = dump(db), counts(db)
+        assert not _marker_committed(db)
+        _open_tx(eng.conn, mode)
+        out, stmts, d = traced(eng.conn, lambda: _engine_call(kind)(eng))
+        import paper.idempotency as _I                                      # t44ua8: dedicated exception type
+>       assert type(out) is _I.CallerTransactionOpen, out                   # FIXED: refusal reached and propagated
+                            ^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_r2_ca_callers.py:294: AttributeError
+_ test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[apply_fill-explicit] _
+
+kind = 'apply_fill', mode = 'explicit'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA_FINDING_F3_order_txn_s7')
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("kind", ["submit", "cancel", "apply_fill", "consistency"])
+    def test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal(kind, mode, tmp_path):
+        """t44ua6 发现 F3（4 个入口经 migrate_paper_idempotency 的 commit 提交调用方事务）——t44ua7 已修复：
+        入口在调用方事务中一致拒绝（OfficialDatabaseForbidden 传播），无任何写语句 / COMMIT，调用方事务仍打开且未提交，
+        调用方 rollback 后数据库与调用前一致。"""
+        db = fresh(tmp_path)
+        eng = PaperEngine("us", db_path=db)
+        eng.test_hooks = {"sim": "timeout"}
+        assert buy(eng, "PRE")["lifecycle"] == "UNKNOWN"          # remainder exists (apply_fill / cancel target)
+        eng.test_hooks = {}
+        d0, c0 = dump(db), counts(db)
+        assert not _marker_committed(db)
+        _open_tx(eng.conn, mode)
+        out, stmts, d = traced(eng.conn, lambda: _engine_call(kind)(eng))
+        import paper.idempotency as _I                                      # t44ua8: dedicated exception type
+>       assert type(out) is _I.CallerTransactionOpen, out                   # FIXED: refusal reached and propagated
+                            ^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_r2_ca_callers.py:294: AttributeError
+_ test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[apply_fill-immediate] _
+
+kind = 'apply_fill', mode = 'immediate'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA_FINDING_F3_order_txn_s8')
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("kind", ["submit", "cancel", "apply_fill", "consistency"])
+    def test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal(kind, mode, tmp_path):
+        """t44ua6 发现 F3（4 个入口经 migrate_paper_idempotency 的 commit 提交调用方事务）——t44ua7 已修复：
+        入口在调用方事务中一致拒绝（OfficialDatabaseForbidden 传播），无任何写语句 / COMMIT，调用方事务仍打开且未提交，
+        调用方 rollback 后数据库与调用前一致。"""
+        db = fresh(tmp_path)
+        eng = PaperEngine("us", db_path=db)
+        eng.test_hooks = {"sim": "timeout"}
+        assert buy(eng, "PRE")["lifecycle"] == "UNKNOWN"          # remainder exists (apply_fill / cancel target)
+        eng.test_hooks = {}
+        d0, c0 = dump(db), counts(db)
+        assert not _marker_committed(db)
+        _open_tx(eng.conn, mode)
+        out, stmts, d = traced(eng.conn, lambda: _engine_call(kind)(eng))
+        import paper.idempotency as _I                                      # t44ua8: dedicated exception type
+>       assert type(out) is _I.CallerTransactionOpen, out                   # FIXED: refusal reached and propagated
+                            ^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_r2_ca_callers.py:294: AttributeError
+_ test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[consistency-implicit] _
+
+kind = 'consistency', mode = 'implicit'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA_FINDING_F3_order_txn_s9')
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("kind", ["submit", "cancel", "apply_fill", "consistency"])
+    def test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal(kind, mode, tmp_path):
+        """t44ua6 发现 F3（4 个入口经 migrate_paper_idempotency 的 commit 提交调用方事务）——t44ua7 已修复：
+        入口在调用方事务中一致拒绝（OfficialDatabaseForbidden 传播），无任何写语句 / COMMIT，调用方事务仍打开且未提交，
+        调用方 rollback 后数据库与调用前一致。"""
+        db = fresh(tmp_path)
+        eng = PaperEngine("us", db_path=db)
+        eng.test_hooks = {"sim": "timeout"}
+        assert buy(eng, "PRE")["lifecycle"] == "UNKNOWN"          # remainder exists (apply_fill / cancel target)
+        eng.test_hooks = {}
+        d0, c0 = dump(db), counts(db)
+        assert not _marker_committed(db)
+        _open_tx(eng.conn, mode)
+        out, stmts, d = traced(eng.conn, lambda: _engine_call(kind)(eng))
+        import paper.idempotency as _I                                      # t44ua8: dedicated exception type
+>       assert type(out) is _I.CallerTransactionOpen, out                   # FIXED: refusal reached and propagated
+                            ^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_r2_ca_callers.py:294: AttributeError
+_ test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[consistency-explicit] _
+
+kind = 'consistency', mode = 'explicit'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA_FINDING_F3_order_txn_s10')
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("kind", ["submit", "cancel", "apply_fill", "consistency"])
+    def test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal(kind, mode, tmp_path):
+        """t44ua6 发现 F3（4 个入口经 migrate_paper_idempotency 的 commit 提交调用方事务）——t44ua7 已修复：
+        入口在调用方事务中一致拒绝（OfficialDatabaseForbidden 传播），无任何写语句 / COMMIT，调用方事务仍打开且未提交，
+        调用方 rollback 后数据库与调用前一致。"""
+        db = fresh(tmp_path)
+        eng = PaperEngine("us", db_path=db)
+        eng.test_hooks = {"sim": "timeout"}
+        assert buy(eng, "PRE")["lifecycle"] == "UNKNOWN"          # remainder exists (apply_fill / cancel target)
+        eng.test_hooks = {}
+        d0, c0 = dump(db), counts(db)
+        assert not _marker_committed(db)
+        _open_tx(eng.conn, mode)
+        out, stmts, d = traced(eng.conn, lambda: _engine_call(kind)(eng))
+        import paper.idempotency as _I                                      # t44ua8: dedicated exception type
+>       assert type(out) is _I.CallerTransactionOpen, out                   # FIXED: refusal reached and propagated
+                            ^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_r2_ca_callers.py:294: AttributeError
+_ test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[consistency-immediate] _
+
+kind = 'consistency', mode = 'immediate'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA_FINDING_F3_order_txn_s11')
+
+    @pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+    @pytest.mark.parametrize("kind", ["submit", "cancel", "apply_fill", "consistency"])
+    def test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal(kind, mode, tmp_path):
+        """t44ua6 发现 F3（4 个入口经 migrate_paper_idempotency 的 commit 提交调用方事务）——t44ua7 已修复：
+        入口在调用方事务中一致拒绝（OfficialDatabaseForbidden 传播），无任何写语句 / COMMIT，调用方事务仍打开且未提交，
+        调用方 rollback 后数据库与调用前一致。"""
+        db = fresh(tmp_path)
+        eng = PaperEngine("us", db_path=db)
+        eng.test_hooks = {"sim": "timeout"}
+        assert buy(eng, "PRE")["lifecycle"] == "UNKNOWN"          # remainder exists (apply_fill / cancel target)
+        eng.test_hooks = {}
+        d0, c0 = dump(db), counts(db)
+        assert not _marker_committed(db)
+        _open_tx(eng.conn, mode)
+        out, stmts, d = traced(eng.conn, lambda: _engine_call(kind)(eng))
+        import paper.idempotency as _I                                      # t44ua8: dedicated exception type
+>       assert type(out) is _I.CallerTransactionOpen, out                   # FIXED: refusal reached and propagated
+                            ^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'paper.idempotency' has no attribute 'CallerTransactionOpen'
+
+tests/test_def_w1_r2_ca_callers.py:294: AttributeError
+_ test_CA_FINDING_F4_shared_connection_other_threads_tx_committed_from_under_it _
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-941/test_CA_FINDING_F4_shared_conn0')
+
+    def test_CA_FINDING_F4_shared_connection_other_threads_tx_committed_from_under_it(tmp_path):
+        """t44ua6 发现 F4（共享连接上线程 B 的入口提交线程 A 的事务）——t44ua7 已修复：B 被拒绝，A 的写入未被提交，
+        A 仍在事务中并可 rollback。"""
+        db = fresh(tmp_path)
+        eng = PaperEngine("us", db_path=db)
+        held, release, res = threading.Event(), threading.Event(), {}
+    
+        def holder():
+            eng.conn.execute("BEGIN IMMEDIATE")
+            eng.conn.execute("UPDATE paper_accounts SET notes='CALLER-TX' WHERE market='us' AND account_id='us'")
+            held.set(); release.wait(10)
+            res["a_in_tx_before_rollback"] = eng.conn.in_transaction
+            eng.conn.rollback()
+    
+        t = threading.Thread(target=holder); t.start(); held.wait(10)
+        try:
+            eng.consistency(); res["b"] = "ok"
+        except Exception as e:  # noqa: BLE001
+            res["b"] = type(e).__name__
+        res["committed_while_held"] = _marker_committed(db)
+        release.set(); t.join(10)
+        eng.conn.close()
+>       assert res["b"] == "CallerTransactionOpen" and res["a_in_tx_before_rollback"] is True       # FIXED (t44ua8 type)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert ('OfficialDatabaseForbidden' == 'CallerTransactionOpen'
+E         
+E         - CallerTransactionOpen
+E         + OfficialDatabaseForbidden)
+
+tests/test_def_w1_r2_ca_callers.py:326: AssertionError
+___________ test_p1f13_order_lifecycle_modules_unchanged_from_round2 ___________
+
+    def test_p1f13_order_lifecycle_modules_unchanged_from_round2():
+        """Name kept for continuity. Now: versioned freeze (round2 anchor + approved versions only)."""
+        errs = _p1f13_errors(P1F13_VERSIONS)
+>       assert errs == [], errs
+E       AssertionError: ["malformed entry 2 for src/paper/order_txn.py: {'version': 't44ua8', 'approval': 't44ua8 DEF-W1 CA-1/CA-3 wrap-up', '...up', 'sha256': '__T44UA8_IDEMPOTENCY__'}", 'current bytes != last approved version (t44ua8): src/paper/idempotency.py']
+E       assert ["malformed e...empotency.py'] == []
+E         
+E         Left contains 6 more items, first extra item: "malformed entry 2 for src/paper/order_txn.py: {'version': 't44ua8', 'approval': 't44ua8 DEF-W1 CA-1/CA-3 wrap-up', 'sha256': '__T44UA8_ORDER_TXN__'}"
+E         Use -v to get more diff
+
+tests/test_morning1110_review3.py:696: AssertionError
+___________ test_p1f13_legacy_rule_still_detects_the_recorded_drift ____________
+
+    def test_p1f13_legacy_rule_still_detects_the_recorded_drift():
+        """Evidence: the original strict rule still fails, and only modules that have an approved later version differ."""
+        with pytest.raises(AssertionError):
+            _p1f13_legacy_strict_round2_check()
+        for m in P1F13_MODULES:
+            same = _p1f13_current(m) == _p1f13_git_blob(P1F13_ROUND2_COMMIT, m)
+>           assert same == (len(P1F13_VERSIONS[m]) == 1), m
+E           AssertionError: src/paper/partial_fills.py
+E           assert True == (2 == 1)
+E            +  where 2 = len(({'version': 'round2', 'commit': 'c194df06db9febd04367423198268ed0d2e8270a', 'sha256': 'a262c449e6dd577ce531f6e99213f2...39b31169'}, {'version': 't44ua8', 'approval': 't44ua8 DEF-W1 CA-1/CA-3 wrap-up', 'sha256': '__T44UA8_PARTIAL_FILLS__'}))
+
+tests/test_morning1110_review3.py:705: AssertionError
+_____ test_p1f13_versioned_freeze_fails_closed_on_synthetic_bad_manifests ______
+
+    def test_p1f13_versioned_freeze_fails_closed_on_synthetic_bad_manifests():
+        import copy
+        good = P1F13_VERSIONS
+>       assert _p1f13_errors(good) == []
+E       assert ["malformed e...empotency.py'] == []
+E         
+E         Left contains 6 more items, first extra item: "malformed entry 2 for src/paper/order_txn.py: {'version': 't44ua8', 'approval': 't44ua8 DEF-W1 CA-1/CA-3 wrap-up', 'sha256': '__T44UA8_ORDER_TXN__'}"
+E         Use -v to get more diff
+
+tests/test_morning1110_review3.py:711: AssertionError
+==================================== PASSES ====================================
+__________________ test_CA1_independent_db_success_and_repeat __________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:55:54,057 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:834 FILL us buy SPY qty=1.0 px=100.060000
+________________ test_CA_C05_order_txn_sites_normal_and_repeat _________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:55:56,776 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=10.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:834 FILL us buy SPY qty=10.0 px=100.060000
+__________ test_CA_M02_separate_connections_eight_threads_no_refusal ___________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:55:57,190 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=100.060000
+2026-11-10 11:55:57,201 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=100.060000
+2026-11-10 11:55:57,231 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=100.060000
+2026-11-10 11:55:57,239 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=100.060000
+2026-11-10 11:55:57,323 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=100.060000
+2026-11-10 11:55:57,348 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=100.060000
+2026-11-10 11:55:57,360 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=100.060000
+2026-11-10 11:55:57,390 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:834 FILL us buy SPY qty=1.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:834 FILL us buy SPY qty=1.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:834 FILL us buy SPY qty=1.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:834 FILL us buy SPY qty=1.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:834 FILL us buy SPY qty=1.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:834 FILL us buy SPY qty=1.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:834 FILL us buy SPY qty=1.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:834 FILL us buy SPY qty=1.0 px=100.060000
+=========================== short test summary info ============================
+PASSED tests/test_def_w1_ca13_wrapup.py::test_W3_real_holdings_schema_kept
+PASSED tests/test_def_w1_ca13_wrapup.py::test_P4_partial_fills_independent_db_success_and_repeat
+PASSED tests/test_def_w1_ca13_wrapup.py::test_P5_partial_fills_has_no_caller_tx_rule_joins_and_does_not_commit[explicit]
+PASSED tests/test_def_w1_ca13_wrapup.py::test_P5_partial_fills_has_no_caller_tx_rule_joins_and_does_not_commit[immediate]
+PASSED tests/test_def_w1_ca13_wrapup.py::test_C3_identity_checked_before_caller_tx[migrate]
+PASSED tests/test_def_w1_ca13_wrapup.py::test_C3_identity_checked_before_caller_tx[submit]
+PASSED tests/test_def_w1_ca13_wrapup.py::test_C3_identity_checked_before_caller_tx[cancel]
+PASSED tests/test_def_w1_ca13_wrapup.py::test_C3_identity_checked_before_caller_tx[apply_fill]
+PASSED tests/test_def_w1_ca13_wrapup.py::test_C3_identity_checked_before_caller_tx[consistency]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_migrate_paper_idempotency_refused_before_any_write[path]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_migrate_paper_idempotency_refused_before_any_write[hardlink_alias]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_engine_init_refused_before_any_write[path]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_engine_init_refused_before_any_write[hardlink_alias]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_init_db_refused_before_schema_and_migrations[path]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_init_db_refused_before_schema_and_migrations[hardlink_alias]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_order_txn_entries_refused_before_any_write[submit-path]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_order_txn_entries_refused_before_any_write[submit-hardlink_alias]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_order_txn_entries_refused_before_any_write[cancel-path]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_order_txn_entries_refused_before_any_write[cancel-hardlink_alias]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_order_txn_entries_refused_before_any_write[apply_fill-path]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_order_txn_entries_refused_before_any_write[apply_fill-hardlink_alias]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_order_txn_entries_refused_before_any_write[consistency-path]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_order_txn_entries_refused_before_any_write[consistency-hardlink_alias]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_wal_shm_live_frames_untouched[migrate-path]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_wal_shm_live_frames_untouched[migrate-hardlink_alias]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_wal_shm_live_frames_untouched[engine-path]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_wal_shm_live_frames_untouched[engine-hardlink_alias]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_wal_shm_live_frames_untouched[init_db-path]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_wal_shm_live_frames_untouched[init_db-hardlink_alias]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_wal_shm_live_frames_untouched[submit-path]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_wal_shm_live_frames_untouched[submit-hardlink_alias]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_wal_shm_live_frames_untouched[consistency-path]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_wal_shm_live_frames_untouched[consistency-hardlink_alias]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_official_wal_hardlinked_next_to_independent_db_refused
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_identity_uncertain_fails_closed_before_any_write[migrate]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_identity_uncertain_fails_closed_before_any_write[engine]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_identity_uncertain_fails_closed_before_any_write[init_db]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_identity_uncertain_fails_closed_before_any_write[submit]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_independent_db_success_and_repeat
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_migration_without_paper_orders_is_read_only
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_failed_migration_leaves_no_partial_result_and_propagates[trigger]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_failed_migration_leaves_no_partial_result_and_propagates[audit]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_blocked_migration_commits_only_its_own_transaction
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_engine_refuses_before_calling_any_migration
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_init_db_refuses_before_executescript_and_migrations
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_order_entry_refuses_before_calling_any_migration[submit]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_order_entry_refuses_before_calling_any_migration[cancel]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_order_entry_refuses_before_calling_any_migration[apply_fill]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_order_entry_refuses_before_calling_any_migration[consistency]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA3_migration_failure_inside_entry_propagates_and_leaves_no_open_tx[submit]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA3_migration_failure_inside_entry_propagates_and_leaves_no_open_tx[cancel]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA3_migration_failure_inside_entry_propagates_and_leaves_no_open_tx[apply_fill]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA3_migration_failure_inside_entry_propagates_and_leaves_no_open_tx[consistency]
+PASSED tests/test_def_w1_ca1_ca3_remediation.py::test_CA1_identity_rechecked_under_write_lock_before_first_write
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_C01_engine_init_normal_and_repeat
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_C02_init_db_normal_and_repeat
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_C03_seed_paper_accounts_normal_and_repeat
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_C04_ensure_paper_account_normal_and_repeat
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_C05_order_txn_sites_normal_and_repeat
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[seed-implicit]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[seed-explicit]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[seed-immediate]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[ensure-implicit]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[ensure-explicit]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[ensure-immediate]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_T03_ensure_paper_account_failure_leaves_no_partial_account_on_official
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_T04_seed_paper_accounts_on_official_refused_before_any_write
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_M02_separate_connections_eight_threads_no_refusal
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F1_engine_init_writes_official_before_isolation_refusal[path]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F1_engine_init_writes_official_before_isolation_refusal[hardlink_alias]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F2_init_db_writes_official_before_isolation_refusal
+FAILED tests/test_def_w1_ca13_wrapup.py::test_W1_seed_real_holdings_fails_closed_and_writes_nothing
+FAILED tests/test_def_w1_ca13_wrapup.py::test_W2_seed_real_holdings_source_has_no_data_literals
+FAILED tests/test_def_w1_ca13_wrapup.py::test_P1_partial_fills_refuses_official_before_any_statement[path]
+FAILED tests/test_def_w1_ca13_wrapup.py::test_P1_partial_fills_refuses_official_before_any_statement[hardlink_alias]
+FAILED tests/test_def_w1_ca13_wrapup.py::test_P2_partial_fills_live_wal_untouched
+FAILED tests/test_def_w1_ca13_wrapup.py::test_P3_partial_fills_identity_uncertain_fails_closed
+FAILED tests/test_def_w1_ca13_wrapup.py::test_P6_partial_fills_refusal_precedes_its_first_own_statement
+FAILED tests/test_def_w1_ca13_wrapup.py::test_P7_entries_still_work_through_partial_fills
+FAILED tests/test_def_w1_ca13_wrapup.py::test_C1_caller_transaction_open_is_dedicated_type
+FAILED tests/test_def_w1_ca13_wrapup.py::test_C2_every_caller_tx_refusal_is_caller_transaction_open[migrate]
+FAILED tests/test_def_w1_ca13_wrapup.py::test_C2_every_caller_tx_refusal_is_caller_transaction_open[submit]
+FAILED tests/test_def_w1_ca13_wrapup.py::test_C2_every_caller_tx_refusal_is_caller_transaction_open[cancel]
+FAILED tests/test_def_w1_ca13_wrapup.py::test_C2_every_caller_tx_refusal_is_caller_transaction_open[apply_fill]
+FAILED tests/test_def_w1_ca13_wrapup.py::test_C2_every_caller_tx_refusal_is_caller_transaction_open[consistency]
+FAILED tests/test_def_w1_ca1_ca3_remediation.py::test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration[submit-implicit]
+FAILED tests/test_def_w1_ca1_ca3_remediation.py::test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration[submit-explicit]
+FAILED tests/test_def_w1_ca1_ca3_remediation.py::test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration[submit-immediate]
+FAILED tests/test_def_w1_ca1_ca3_remediation.py::test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration[cancel-implicit]
+FAILED tests/test_def_w1_ca1_ca3_remediation.py::test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration[cancel-explicit]
+FAILED tests/test_def_w1_ca1_ca3_remediation.py::test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration[cancel-immediate]
+FAILED tests/test_def_w1_ca1_ca3_remediation.py::test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration[apply_fill-implicit]
+FAILED tests/test_def_w1_ca1_ca3_remediation.py::test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration[apply_fill-explicit]
+FAILED tests/test_def_w1_ca1_ca3_remediation.py::test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration[apply_fill-immediate]
+FAILED tests/test_def_w1_ca1_ca3_remediation.py::test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration[consistency-implicit]
+FAILED tests/test_def_w1_ca1_ca3_remediation.py::test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration[consistency-explicit]
+FAILED tests/test_def_w1_ca1_ca3_remediation.py::test_CA3_order_entry_refuses_caller_tx_before_calling_any_migration[consistency-immediate]
+FAILED tests/test_def_w1_ca1_ca3_remediation.py::test_CA3_migrate_paper_idempotency_never_commits_caller_tx[implicit]
+FAILED tests/test_def_w1_ca1_ca3_remediation.py::test_CA3_migrate_paper_idempotency_never_commits_caller_tx[explicit]
+FAILED tests/test_def_w1_ca1_ca3_remediation.py::test_CA3_migrate_paper_idempotency_never_commits_caller_tx[immediate]
+FAILED tests/test_def_w1_ca1_ca3_remediation.py::test_CA3_order_entries_never_commit_caller_tx[submit-implicit]
+FAILED tests/test_def_w1_ca1_ca3_remediation.py::test_CA3_order_entries_never_commit_caller_tx[submit-explicit]
+FAILED tests/test_def_w1_ca1_ca3_remediation.py::test_CA3_order_entries_never_commit_caller_tx[submit-immediate]
+FAILED tests/test_def_w1_ca1_ca3_remediation.py::test_CA3_order_entries_never_commit_caller_tx[cancel-implicit]
+FAILED tests/test_def_w1_ca1_ca3_remediation.py::test_CA3_order_entries_never_commit_caller_tx[cancel-explicit]
+FAILED tests/test_def_w1_ca1_ca3_remediation.py::test_CA3_order_entries_never_commit_caller_tx[cancel-immediate]
+FAILED tests/test_def_w1_ca1_ca3_remediation.py::test_CA3_order_entries_never_commit_caller_tx[apply_fill-implicit]
+FAILED tests/test_def_w1_ca1_ca3_remediation.py::test_CA3_order_entries_never_commit_caller_tx[apply_fill-explicit]
+FAILED tests/test_def_w1_ca1_ca3_remediation.py::test_CA3_order_entries_never_commit_caller_tx[apply_fill-immediate]
+FAILED tests/test_def_w1_ca1_ca3_remediation.py::test_CA3_order_entries_never_commit_caller_tx[consistency-implicit]
+FAILED tests/test_def_w1_ca1_ca3_remediation.py::test_CA3_order_entries_never_commit_caller_tx[consistency-explicit]
+FAILED tests/test_def_w1_ca1_ca3_remediation.py::test_CA3_order_entries_never_commit_caller_tx[consistency-immediate]
+FAILED tests/test_def_w1_ca1_ca3_remediation.py::test_CA3_caller_tx_commit_is_the_callers_decision
+FAILED tests/test_def_w1_ca1_ca3_remediation.py::test_CA4_shared_connection_other_threads_tx_not_committed[migrate]
+FAILED tests/test_def_w1_ca1_ca3_remediation.py::test_CA4_shared_connection_other_threads_tx_not_committed[submit]
+FAILED tests/test_def_w1_ca1_ca3_remediation.py::test_CA4_shared_connection_other_threads_tx_not_committed[consistency]
+FAILED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[submit-implicit]
+FAILED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[submit-explicit]
+FAILED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[submit-immediate]
+FAILED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[cancel-implicit]
+FAILED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[cancel-explicit]
+FAILED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[cancel-immediate]
+FAILED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[apply_fill-implicit]
+FAILED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[apply_fill-explicit]
+FAILED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[apply_fill-immediate]
+FAILED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[consistency-implicit]
+FAILED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[consistency-explicit]
+FAILED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[consistency-immediate]
+FAILED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F4_shared_connection_other_threads_tx_committed_from_under_it
+FAILED tests/test_morning1110_review3.py::test_p1f13_order_lifecycle_modules_unchanged_from_round2
+FAILED tests/test_morning1110_review3.py::test_p1f13_legacy_rule_still_detects_the_recorded_drift
+FAILED tests/test_morning1110_review3.py::test_p1f13_versioned_freeze_fails_closed_on_synthetic_bad_manifests
+61 failed, 71 passed in 6.95s
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T11:55:58.504Z
+### 时长(秒): 7.22
+### 退出码: 1

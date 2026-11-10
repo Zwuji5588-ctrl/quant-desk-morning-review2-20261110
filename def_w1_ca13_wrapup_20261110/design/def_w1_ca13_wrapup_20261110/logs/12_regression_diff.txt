@@ -1,0 +1,8 @@
+base: 1015 results {'PASSED': 1009, 'XFAIL': 3, 'FAILED': 3}
+fix : 1040 results {'PASSED': 1035, 'XFAIL': 3, 'FAILED': 2}
+tests in base but not in fix (deleted/renamed): 0
+new tests only in fix: 25  outcomes {'PASSED': 25}
+new per file: {'tests/test_def_w1_ca13_wrapup.py': 23, 'tests/test_morning1110_review3.py': 2}
+same test, different outcome: 1
+  FAILED -> PASSED  tests/test_morning1110_review3.py::test_p1f13_order_lifecycle_modules_unchanged_from_round2
+xfail/xpass set identical: True  (3 vs 3)

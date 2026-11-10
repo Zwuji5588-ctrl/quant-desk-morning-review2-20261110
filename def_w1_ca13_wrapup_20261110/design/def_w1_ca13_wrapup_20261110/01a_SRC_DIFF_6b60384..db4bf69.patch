@@ -1,0 +1,144 @@
+diff --git a/src/common/db.py b/src/common/db.py
+index 50c16eb..26e3559 100644
+--- a/src/common/db.py
++++ b/src/common/db.py
+@@ -251,24 +251,17 @@ def seed_paper_accounts(conn: sqlite3.Connection, us_capital: float = 10000.0, c
+     conn.commit()
+ 
+ 
++class RealHoldingsSeedRemoved(RuntimeError):
++    """seed_real_holdings no longer contains or writes any holdings data (t44ua8)."""
++
++
+ def seed_real_holdings(conn: sqlite3.Connection) -> None:
+-    """Tracking-only snapshot from user rules — NOT paper capital."""
+-    from datetime import datetime, timezone
++    """Removed (t44ua8): the hard-coded real-holdings snapshot was deleted from the source.
+ 
+-    count = conn.execute("SELECT COUNT(*) AS c FROM real_holdings").fetchone()["c"]
+-    if count > 0:
+-        return
+-    now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+-    rows = [
+-<REDACTED: line of the removed hard-coded holdings constant>
+-<REDACTED: line of the removed hard-coded holdings constant>
+-<REDACTED: line of the removed hard-coded holdings constant>
+-<REDACTED: line of the removed hard-coded holdings constant>
+-<REDACTED: line of the removed hard-coded holdings constant>
+-    ]
+-    conn.executemany(
+-        """INSERT INTO real_holdings (captured_at_utc, asset, quantity, approx_cny, venue, notes)
+-           VALUES (?, ?, ?, ?, ?, ?)""",
+-        rows,
++    Fails closed: raises RealHoldingsSeedRemoved and writes nothing (no statement is executed on ``conn``).
++    No replacement or placeholder data is provided. The ``real_holdings`` table stays in SCHEMA; tracking
++    data, if ever needed, must come from an explicitly authorised, user-provided source - never from code.
++    """
++    raise RealHoldingsSeedRemoved(
++        "seed_real_holdings was removed: no hard-coded holdings exist in the source; nothing was written"
+     )
+-    conn.commit()
+diff --git a/src/paper/idempotency.py b/src/paper/idempotency.py
+index 7232713..f496b9c 100644
+--- a/src/paper/idempotency.py
++++ b/src/paper/idempotency.py
+@@ -96,6 +96,19 @@ class JournalSyncError(OSError):
+     error_type = "JournalSyncError"
+ 
+ 
++class CallerTransactionOpen(RuntimeError):
++    """The caller already holds an open transaction on this connection.
++
++    Raised (DEF-W1 CA-3, t44ua8) by migrate_paper_idempotency and the four paper order entries
++    (submit_idempotent, cancel_remaining, apply_fill_event, consistency_report) before their first own
++    statement: they never join, commit or roll back a transaction they did not create. The caller's
++    transaction is left open and untouched; the caller decides to commit or roll back.
++    Deliberately NOT a subclass of OfficialDatabaseForbidden: it says nothing about database identity.
++    """
++
++    error_type = "CallerTransactionOpen"
++
++
+ class MigrationBlocked(Exception):
+     """Additive columns may exist, but uniqueness/NOT NULL constraints were not applied."""
+ 
+@@ -435,15 +448,15 @@ def _refuse_before_migration(conn) -> None:
+     1. Official desk.sqlite (path, hardlink alias, official -wal/-shm, uncertain identity, latched startup
+        failure) is refused via ``account_isolation.refuse_official_db`` (one ``PRAGMA database_list`` plus
+        file-system metadata; fails closed).
+-    2. A caller transaction that is already open is refused: the migration never runs inside, joins,
+-       commits or rolls back a transaction it did not create.
++    2. A caller transaction that is already open is refused with CallerTransactionOpen: the migration never
++       runs inside, joins, commits or rolls back a transaction it did not create.
+     Imported lazily because account_isolation imports this module.
+     """
+-    from paper.account_isolation import OfficialDatabaseForbidden, refuse_official_db
++    from paper.account_isolation import refuse_official_db
+ 
+     refuse_official_db(conn)
+     if conn.in_transaction:
+-        raise OfficialDatabaseForbidden(
++        raise CallerTransactionOpen(
+             "refusing: the caller already holds an open transaction; migrate_paper_idempotency only runs "
+             "in its own BEGIN IMMEDIATE transaction and never commits a caller's transaction"
+         )
+diff --git a/src/paper/order_txn.py b/src/paper/order_txn.py
+index 8119bb5..b64617b 100644
+--- a/src/paper/order_txn.py
++++ b/src/paper/order_txn.py
+@@ -13,6 +13,7 @@ from pathlib import Path
+ from typing import Any, Optional
+ 
+ from paper.idempotency import (
++    CallerTransactionOpen,
+     ACKNOWLEDGED,
+     CANCELLED,
+     CREATED,
+@@ -50,7 +51,6 @@ from paper.journal_outbox import (
+ )
+ from paper.account_isolation import (
+     AccountNotFound,
+-    OfficialDatabaseForbidden,
+     available_cash,
+     adjust_reserved,
+     apply_settled_cash,
+@@ -82,12 +82,12 @@ def _entry_preflight(conn) -> None:
+     apply_fill_event, consistency_report); runs before their migrations and before any write.
+ 
+     - the official desk.sqlite (path, hardlink alias, sidecars, uncertain identity) is refused;
+-    - an already-open caller transaction is refused: the entry neither joins nor commits it, so the
+-      caller's uncommitted work stays uncommitted and the caller can roll it back.
++    - an already-open caller transaction is refused with CallerTransactionOpen: the entry neither joins
++      nor commits it, so the caller's uncommitted work stays uncommitted and the caller can roll it back.
+     """
+     refuse_official_db(conn)
+     if conn.in_transaction:
+-        raise OfficialDatabaseForbidden(
++        raise CallerTransactionOpen(
+             "refusing: the caller already holds an open transaction on this connection; paper order entries "
+             "run their own BEGIN IMMEDIATE transactions and never commit a caller's transaction"
+         )
+diff --git a/src/paper/partial_fills.py b/src/paper/partial_fills.py
+index 3af5c74..2c541d6 100644
+--- a/src/paper/partial_fills.py
++++ b/src/paper/partial_fills.py
+@@ -79,7 +79,18 @@ def _add_column(conn: sqlite3.Connection, table: str, name: str, decl: str, resu
+ 
+ 
+ def migrate_partial_fills(conn: sqlite3.Connection) -> dict[str, Any]:
+-    """Additive columns/indexes. Does not rewrite historical economics. Re-entrant."""
++    """Additive columns/indexes. Does not rewrite historical economics. Re-entrant.
++
++    DEF-W1 (t44ua8): the official desk.sqlite (path, hardlink alias, official -wal/-shm, uncertain identity,
++    latched startup failure) is refused via account_isolation.refuse_official_db before any statement of
++    this function (one PRAGMA database_list + file-system metadata; fails closed). Deliberately no
++    caller-transaction rule here: the order entries call this inside their own BEGIN IMMEDIATE
++    (e.g. _persist_new_fill), where it joins that transaction and does not commit it.
++    Imported lazily (account_isolation imports paper.idempotency, which this module also imports).
++    """
++    from paper.account_isolation import refuse_official_db
++
++    refuse_official_db(conn)
+     result: dict[str, Any] = {"status": "ok", "added": []}
+     names = table_names(conn)
+     if "paper_orders" not in names:

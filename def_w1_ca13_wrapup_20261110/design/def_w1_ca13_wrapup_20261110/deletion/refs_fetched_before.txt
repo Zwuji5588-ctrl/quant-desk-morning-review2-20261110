@@ -1,0 +1,12 @@
+1e25f78c4f45e4a7fa253381f92cabf986e792e0 refs/heads/archive/def-h3-fix-20261110
+88d261802f13b1722b5590a95ad2b52cf9a9d485 refs/heads/archive/def-h3-test-contract-20261110
+3764bc253fe7f58d0d2a25d994583bddad8e1ae2 refs/heads/archive/def-w1-ca1-ca3-remediation-20261110
+123e549fad6a069fcfa9e3a4ce1372783a104a1a refs/heads/archive/def-w1-hardlink-protection-20261110
+4db1a939cf4dc9c8dcf6b4b8501390d12714a111 refs/heads/archive/def-w1-r2-caller-audit-20261110
+cdab7efeb3ba2b102af856fc424b272a804f7ef1 refs/heads/archive/def-w1-r2-hardening-20261110
+bc629f8b4a6aa1d1c48f3f46bbf5f1dc0a193b90 refs/heads/archive/gate-baseline-v2-prep-20261110
+02eded9308f6cd4cadded4f1eb4458885f4fa5cb refs/heads/archive/morning-review2-20261110
+23a6785e1a98b8b8606a3894bd536d02141ccbdb refs/heads/archive/phase3-acceptance-20261110
+a44fcfd4872c8d64b1ee1e0e69f2ef117c8813f3 refs/heads/archive/phase4-forward-sim-prep-20261110
+4651f873ad66d25e34251a5fdeed2c70df9ab213 refs/heads/archive/phase5-phase6-deliverables-20261110
+58992fb6fa9888d97d568a45250b558510414a6d refs/heads/archive/remediation-design-20261110

@@ -1,0 +1,117 @@
+{
+ "rev": "bcbc585",
+ "tests": [
+  "tests/test_def_w1_ca13_wrapup.py",
+  "tests/test_def_w1_ca1_ca3_remediation.py",
+  "tests/test_def_w1_r2_ca_callers.py",
+  "tests/test_morning1110_review3.py"
+ ],
+ "results": [
+  {
+   "mutant": "W01 partial_fills: drop official refusal",
+   "file": "src/paper/partial_fills.py",
+   "status": "KILLED",
+   "summary": "1 failed, 3 passed in 0.65s",
+   "first_failure": "FAILED tests/test_def_w1_ca13_wrapup.py::test_P1_partial_fills_refuses_official_before_any_statement[path]",
+   "secs": 0.9
+  },
+  {
+   "mutant": "W02 partial_fills: refusal after first own statement",
+   "file": "src/paper/partial_fills.py",
+   "status": "KILLED",
+   "summary": "1 failed, 3 passed in 2.22s",
+   "first_failure": "FAILED tests/test_def_w1_ca13_wrapup.py::test_P1_partial_fills_refuses_official_before_any_statement[path]",
+   "secs": 2.4
+  },
+  {
+   "mutant": "W03 partial_fills: adds caller-tx rejection (forbidden by the instruction)",
+   "file": "src/paper/partial_fills.py",
+   "status": "KILLED",
+   "summary": "1 failed, 8 passed in 2.32s",
+   "first_failure": "FAILED tests/test_def_w1_ca13_wrapup.py::test_P5_partial_fills_has_no_caller_tx_rule_joins_and_does_not_commit[explicit]",
+   "secs": 2.5
+  },
+  {
+   "mutant": "W04 idemp: caller-tx refusal back to OfficialDatabaseForbidden",
+   "file": "src/paper/idempotency.py",
+   "status": "KILLED",
+   "summary": "1 failed, 13 passed in 0.88s",
+   "first_failure": "FAILED tests/test_def_w1_ca13_wrapup.py::test_C2_every_caller_tx_refusal_is_caller_transaction_open[migrate]",
+   "secs": 1.1
+  },
+  {
+   "mutant": "W05 order_txn: caller-tx refusal back to OfficialDatabaseForbidden",
+   "file": "src/paper/order_txn.py",
+   "status": "KILLED",
+   "summary": "1 failed, 14 passed in 0.92s",
+   "first_failure": "FAILED tests/test_def_w1_ca13_wrapup.py::test_C2_every_caller_tx_refusal_is_caller_transaction_open[submit]",
+   "secs": 1.1
+  },
+  {
+   "mutant": "W06 idemp: CallerTransactionOpen subclasses OfficialDatabaseForbidden",
+   "file": "src/paper/idempotency.py",
+   "status": "KILLED",
+   "summary": "1 error in 0.11s",
+   "first_failure": "",
+   "secs": 0.3
+  },
+  {
+   "mutant": "W07 order_txn: caller-tx checked before identity",
+   "file": "src/paper/order_txn.py",
+   "status": "KILLED",
+   "summary": "1 failed, 19 passed in 1.15s",
+   "first_failure": "FAILED tests/test_def_w1_ca13_wrapup.py::test_C3_identity_checked_before_caller_tx[submit]",
+   "secs": 1.4
+  },
+  {
+   "mutant": "W08 db: seed_real_holdings becomes a silent no-op",
+   "file": "src/common/db.py",
+   "status": "KILLED",
+   "summary": "1 failed in 0.50s",
+   "first_failure": "FAILED tests/test_def_w1_ca13_wrapup.py::test_W1_seed_real_holdings_fails_closed_and_writes_nothing",
+   "secs": 0.7
+  },
+  {
+   "mutant": "W09 db: seed_real_holdings writes a placeholder row",
+   "file": "src/common/db.py",
+   "status": "KILLED",
+   "summary": "1 failed in 0.47s",
+   "first_failure": "FAILED tests/test_def_w1_ca13_wrapup.py::test_W1_seed_real_holdings_fails_closed_and_writes_nothing",
+   "secs": 0.7
+  },
+  {
+   "mutant": "W10 p1f13: unknown-module check removed",
+   "file": "tests/test_morning1110_review3.py",
+   "status": "KILLED",
+   "summary": "1 failed, 174 passed, 12 warnings in 11.11s",
+   "first_failure": "FAILED tests/test_morning1110_review3.py::test_p1f13_versioned_freeze_fails_closed_on_synthetic_bad_manifests",
+   "secs": 11.3
+  },
+  {
+   "mutant": "W11 p1f13: round2 anchor not verified against git",
+   "file": "tests/test_morning1110_review3.py",
+   "status": "KILLED",
+   "summary": "1 failed, 174 passed, 12 warnings in 10.45s",
+   "first_failure": "FAILED tests/test_morning1110_review3.py::test_p1f13_versioned_freeze_fails_closed_on_synthetic_bad_manifests",
+   "secs": 10.7
+  },
+  {
+   "mutant": "W12 p1f13: current compared to ANY approved version",
+   "file": "tests/test_morning1110_review3.py",
+   "status": "SURVIVED",
+   "summary": "175 passed, 12 warnings in 10.78s",
+   "first_failure": "",
+   "secs": 11.0
+  },
+  {
+   "mutant": "W13 p1f13: missing file tolerated",
+   "file": "tests/test_morning1110_review3.py",
+   "status": "KILLED",
+   "summary": "1 failed, 174 passed, 12 warnings in 10.98s",
+   "first_failure": "FAILED tests/test_morning1110_review3.py::test_p1f13_versioned_freeze_fails_closed_on_synthetic_bad_manifests",
+   "secs": 11.2
+  }
+ ],
+ "killed": 12,
+ "total": 13
+}

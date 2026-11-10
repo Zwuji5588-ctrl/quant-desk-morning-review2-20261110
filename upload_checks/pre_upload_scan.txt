@@ -1,0 +1,42 @@
+## PRE-UPLOAD (upload tree)  2026-11-10T12:09:41Z  dir=<tree>  gitleaks=8.30.1
+### gitleaks dir
+12:09PM INF scanned ~1532308 bytes (1.53 MB) in 111ms
+12:09PM INF no leaks found
+gitleaks dir exit=0
+### 敏感路径（sqlite|db|wal|shm|real_holdings|snapshot|.env|pem|key|credential|secret）
+无命中
+### 内容正则（令牌 / 私钥 / 密钥赋值 / 助记词字样）
+无命中
+### SQLite 文件（按文件头 'SQLite format 3\0' 判断）
+无 SQLite 文件
+### real_holdings 文字出现位置（应只是说明性文本）
+def_w1_ca13_wrapup_20261110/src/common/db.py
+def_w1_ca13_wrapup_20261110/tests/test_def_w1_ca13_wrapup.py
+def_w1_ca13_wrapup_20261110/design/def_w1_ca13_wrapup_20261110/logs/05_red_tests_586117a_on_6b60384_code.log
+def_w1_ca13_wrapup_20261110/design/def_w1_ca13_wrapup_20261110/logs/07_engine_check_same_thread_true_variant.log
+def_w1_ca13_wrapup_20261110/design/def_w1_ca13_wrapup_20261110/logs/06a_green_targeted_02ef156_two_test_bugs.log
+def_w1_ca13_wrapup_20261110/design/def_w1_ca13_wrapup_20261110/logs/06b_green_targeted_c999684_two_test_bugs.log
+def_w1_ca13_wrapup_20261110/design/def_w1_ca13_wrapup_20261110/logs/06_green_targeted_bcbc585.log
+def_w1_ca13_wrapup_20261110/design/def_w1_ca13_wrapup_20261110/logs/20a_mutations_bcbc585_W12_survived.json
+def_w1_ca13_wrapup_20261110/design/def_w1_ca13_wrapup_20261110/logs/10_full_bcbc585.log
+def_w1_ca13_wrapup_20261110/design/def_w1_ca13_wrapup_20261110/logs/20_mutations_db4bf69.json
+def_w1_ca13_wrapup_20261110/design/def_w1_ca13_wrapup_20261110/logs/50_security_scan_worktree.log
+def_w1_ca13_wrapup_20261110/design/def_w1_ca13_wrapup_20261110/logs/05b_red_fixed_new_tests_on_6b60384_code.log
+def_w1_ca13_wrapup_20261110/design/def_w1_ca13_wrapup_20261110/logs/11_full_tip_db4bf69.log
+def_w1_ca13_wrapup_20261110/design/def_w1_ca13_wrapup_20261110/01a_SRC_DIFF_6b60384..db4bf69.patch
+def_w1_ca13_wrapup_20261110/design/def_w1_ca13_wrapup_20261110/08_CA2_DESIGN_FREEZE.md
+def_w1_ca13_wrapup_20261110/design/def_w1_ca13_wrapup_20261110/tools/wrapup_mutations.py
+def_w1_ca13_wrapup_20261110/design/def_w1_ca13_wrapup_20261110/tools/security_scan.sh
+def_w1_ca13_wrapup_20261110/design/def_w1_ca13_wrapup_20261110/02_SCRUB_REPORT.md
+def_w1_ca13_wrapup_20261110/design/def_w1_ca13_wrapup_20261110/11_RISKS_AND_NOT_VERIFIED.md
+MANIFEST.md
+upload_checks/scan.sh
+### 大小
+1.7M	<tree>
+### 保护代码检查: <tree>/def_w1_ca13_wrapup_20261110/src/paper/account_isolation.py
+环境变量/开关读取 (os.environ|getenv|argv|force|bypass|allow_official): 0 处
+网络/子进程模块: 0 处
+### 持仓数值扫描（工具在本地，模式不公开）
+holdings-value files: 0
+### 8 位小数片段扫描
+无

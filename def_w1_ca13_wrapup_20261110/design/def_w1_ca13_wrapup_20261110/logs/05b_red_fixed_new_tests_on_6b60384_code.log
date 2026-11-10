@@ -1,0 +1,72 @@
+### t44ua8 red2 | archive=bcbc585 overlays=[6b60384:src/common/db.py 6b60384:src/paper/partial_fills.py] tmp=/tmp/p3_bcbc585.IN7O
+### 命令: /workspace/quant-desk/.venv/bin/python -m pytest -rA -q tests/test_def_w1_ca13_wrapup.py::test_W2_seed_real_holdings_source_has_no_data_literals tests/test_def_w1_ca13_wrapup.py::test_P7_entries_still_work_through_partial_fills tests/test_def_w1_ca13_wrapup.py::test_P1_partial_fills_refuses_official_before_any_statement -p no:cacheprovider
+### 工作目录: /tmp/p3_bcbc585.IN7O
+### 环境: PYTHONDONTWRITEBYTECODE=1 GIT_DIR=/workspace/quant-desk/.git
+### 开始(UTC): 2026-11-10T11:57:30.735Z
+### ---- 原始输出（未过滤）----
+F.FF                                                                     [100%]
+=================================== FAILURES ===================================
+____________ test_W2_seed_real_holdings_source_has_no_data_literals ____________
+
+    def test_W2_seed_real_holdings_source_has_no_data_literals():
+        """AST of the function: no numeric constants, no SQL, no tuple/list rows (no replacement / placeholder data)."""
+        src = textwrap.dedent(inspect.getsource(DBM.seed_real_holdings))
+        fn = ast.parse(src).body[0]
+        body = fn.body[1:] if ast.get_docstring(fn) is not None else fn.body
+        code = "\n".join(ast.unparse(n) for n in body)      # prose in the docstring is not code
+        calls = [n.func.attr for n in ast.walk(fn) if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)]
+>       assert not set(calls) & {"execute", "executemany", "executescript", "commit"}, calls
+E       AssertionError: ['isoformat', 'executemany', 'commit', 'fetchone', 'replace', 'execute', ...]
+E       assert not ({'commit', 'execute', 'executemany', 'fetchone', 'isoformat', 'now', ...} & {'commit', 'execute', 'executemany', 'executescript'})
+E        +  where {'commit', 'execute', 'executemany', 'fetchone', 'isoformat', 'now', ...} = set(['isoformat', 'executemany', 'commit', 'fetchone', 'replace', 'execute', ...])
+
+tests/test_def_w1_ca13_wrapup.py:123: AssertionError
+______ test_P1_partial_fills_refuses_official_before_any_statement[path] _______
+
+official = PosixPath('/tmp/pytest-of-box/pytest-946/test_P1_partial_fills_refuses_0/synthetic_formal/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-946/test_P1_partial_fills_refuses_0')
+target = 'path'
+
+    @pytest.mark.parametrize("target", ["path", "hardlink_alias"])
+    def test_P1_partial_fills_refuses_official_before_any_statement(official, tmp_path, target):
+        path = official
+        if target == "hardlink_alias":
+            path = _tmp(tmp_path / "elsewhere/alias.sqlite"); path.parent.mkdir(); os.link(official, path)
+        d0, f0 = dump(official), fstate(official)
+        out, stmts, d, in_tx = _call_pf(path)
+>       assert isinstance(out, OfficialDatabaseForbidden), out
+E       AssertionError: ok
+E       assert False
+E        +  where False = isinstance('ok', OfficialDatabaseForbidden)
+
+tests/test_def_w1_ca13_wrapup.py:156: AssertionError
+_ test_P1_partial_fills_refuses_official_before_any_statement[hardlink_alias] __
+
+official = PosixPath('/tmp/pytest-of-box/pytest-946/test_P1_partial_fills_refuses_1/synthetic_formal/quant-desk/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-946/test_P1_partial_fills_refuses_1')
+target = 'hardlink_alias'
+
+    @pytest.mark.parametrize("target", ["path", "hardlink_alias"])
+    def test_P1_partial_fills_refuses_official_before_any_statement(official, tmp_path, target):
+        path = official
+        if target == "hardlink_alias":
+            path = _tmp(tmp_path / "elsewhere/alias.sqlite"); path.parent.mkdir(); os.link(official, path)
+        d0, f0 = dump(official), fstate(official)
+        out, stmts, d, in_tx = _call_pf(path)
+>       assert isinstance(out, OfficialDatabaseForbidden), out
+E       AssertionError: ok
+E       assert False
+E        +  where False = isinstance('ok', OfficialDatabaseForbidden)
+
+tests/test_def_w1_ca13_wrapup.py:156: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_def_w1_ca13_wrapup.py::test_P7_entries_still_work_through_partial_fills
+FAILED tests/test_def_w1_ca13_wrapup.py::test_W2_seed_real_holdings_source_has_no_data_literals
+FAILED tests/test_def_w1_ca13_wrapup.py::test_P1_partial_fills_refuses_official_before_any_statement[path]
+FAILED tests/test_def_w1_ca13_wrapup.py::test_P1_partial_fills_refuses_official_before_any_statement[hardlink_alias]
+3 failed, 1 passed in 0.53s
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T11:57:31.442Z
+### 时长(秒): 0.71
+### 退出码: 1
