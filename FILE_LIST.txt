@@ -1,7 +1,7 @@
 # archive/phase3-acceptance-20261110 文件清单（不含 FILE_LIST.txt 与 ARCHIVE_SHA256SUMS 自身；upload_reports/ 在第二个提交加入）
 # 文件数 210
 2029	EXCLUSIONS.md
-3032	MANIFEST.md
+3040	MANIFEST.md
 427	phase3_pack/01_git/bundle_verify.txt
 1562	phase3_pack/01_git/code_hashes_sha256_and_blob.txt
 2127	phase3_pack/01_git/commit_chain.txt

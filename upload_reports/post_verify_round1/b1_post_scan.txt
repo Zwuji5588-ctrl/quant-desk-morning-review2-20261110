@@ -1,0 +1,270 @@
+== 目录: /workspace/phase3_6/github_upload/fresh_round1/b1  文件数: 212
+== [1] gitleaks dir
+4:54AM INF scanned ~6653673 bytes (6.65 MB) in 264ms
+4:54AM INF no leaks found
+gitleaks rc=0
+== [2] 路径扫描
+(路径扫描结束)
+== [3] 正则扫描（文件:行号:命中片段，截断120字符）
+/workspace/phase3_6/github_upload/fresh_round1/b1/source_branch_export/patches/0007-phase3-docs-acceptance-report-patch-review-matrix-pr.patch:89:；没有运行正式 Builder；没有 RELEASED；没�
+/workspace/phase3_6/github_upload/fresh_round1/b1/source_branch_export/patches/0007-phase3-docs-acceptance-report-patch-review-matrix-pr.patch:177:a079d7..tip，不含完整历史）、补丁、报告
+/workspace/phase3_6/github_upload/fresh_round1/b1/source_branch_export/patches/0007-phase3-docs-acceptance-report-patch-review-matrix-pr.patch:206:+| DEF-H2 | P1-H | 中 | 链没有密钥、也没有�
+/workspace/phase3_6/github_upload/fresh_round1/b1/source_branch_export/patches/0007-phase3-docs-acceptance-report-patch-review-matrix-pr.patch:275:+| 4. 只检出干净的源码 | sparse-checkout 排�
+/workspace/phase3_6/github_upload/fresh_round1/b1/source_branch_export/patches/0007-phase3-docs-acceptance-report-patch-review-matrix-pr.patch:281:94df0 完整历史的产物，是那份**未清理**�
+/workspace/phase3_6/github_upload/fresh_round1/b1/source_branch_export/patches/0007-phase3-docs-acceptance-report-patch-review-matrix-pr.patch:281:*它：工作树用 sparse-checkout 排除了 real_ho
+/workspace/phase3_6/github_upload/fresh_round1/b1/source_branch_export/patches/0007-phase3-docs-acceptance-report-patch-review-matrix-pr.patch:309:（或最后几条）后剩下的链仍然合法。**
+/workspace/phase3_6/github_upload/fresh_round1/b1/source_branch_export/patches/0007-phase3-docs-acceptance-report-patch-review-matrix-pr.patch:610:交付包增量 bundle → 临时目录；核对 tip/
+/workspace/phase3_6/github_upload/fresh_round1/b1/source_branch_export/patches/0007-phase3-docs-acceptance-report-patch-review-matrix-pr.patch:652:+== 4. sparse checkout without real_holdings/
+/workspace/phase3_6/github_upload/fresh_round1/b1/source_branch_export/patches/0007-phase3-docs-acceptance-report-patch-review-matrix-pr.patch:654:+real_holdings in working tree: absent
+/workspace/phase3_6/github_upload/fresh_round1/b1/source_branch_export/patches/0007-phase3-docs-acceptance-report-patch-review-matrix-pr.patch:6403:+  real_holdings: 5
+/workspace/phase3_6/github_upload/fresh_round1/b1/source_branch_export/patches/0007-phase3-docs-acceptance-report-patch-review-matrix-pr.patch:6535: the tip with sparse-checkout excluding real_holding
+/workspace/phase3_6/github_upload/fresh_round1/b1/source_branch_export/patches/0007-phase3-docs-acceptance-report-patch-review-matrix-pr.patch:6562:+echo "== 4. sparse checkout without real_holdings/"
+/workspace/phase3_6/github_upload/fresh_round1/b1/source_branch_export/patches/0007-phase3-docs-acceptance-report-patch-review-matrix-pr.patch:6563:kout init --no-cone 2>&1; printf '/*\n!/real_holding
+/workspace/phase3_6/github_upload/fresh_round1/b1/source_branch_export/patches/0007-phase3-docs-acceptance-report-patch-review-matrix-pr.patch:6565:cho "HEAD=$(git rev-parse HEAD)"; echo "real_holding
+/workspace/phase3_6/github_upload/fresh_round1/b1/source_branch_export/files/reports/phase3/PHASE3_DEFECTS_AND_RISKS.md:23:| DEF-H2 | P1-H | 中 | 链没有密钥、也没有外部锚点：整份重�
+/workspace/phase3_6/github_upload/fresh_round1/b1/source_branch_export/files/reports/phase3/PHASE3_INDEPENDENT_RESTORE_REPORT.md:10:| 4. 只检出干净的源码 | sparse-checkout 排除 `real_holding
+/workspace/phase3_6/github_upload/fresh_round1/b1/source_branch_export/files/reports/phase3/PHASE3_INDEPENDENT_RESTORE_REPORT.md:16:94df0 完整历史的产物，是那份**未清理**的完整 bundle
+/workspace/phase3_6/github_upload/fresh_round1/b1/source_branch_export/files/reports/phase3/PHASE3_INDEPENDENT_RESTORE_REPORT.md:16:*它：工作树用 sparse-checkout 排除了 real_holdings/，测�
+/workspace/phase3_6/github_upload/fresh_round1/b1/source_branch_export/files/reports/phase3/PHASE3_ACCEPTANCE_REPORT.md:3:；没有运行正式 Builder；没有 RELEASED；没有真实交易，没有�
+/workspace/phase3_6/github_upload/fresh_round1/b1/source_branch_export/files/reports/phase3/PHASE3_ACCEPTANCE_REPORT.md:91:a079d7..tip，不含完整历史）、补丁、报告、证据、改动文件
+/workspace/phase3_6/github_upload/fresh_round1/b1/source_branch_export/files/reports/phase3/PHASE3_PATCH_REVIEW_MATRIX.md:20:（或最后几条）后剩下的链仍然合法。**DEF-H2**（x03，新�
+/workspace/phase3_6/github_upload/fresh_round1/b1/source_branch_export/files/reports/phase3/evidence/wp34_independent_restore_review3_pack.txt:1:交付包增量 bundle → 临时目录；核对 tip/tr
+/workspace/phase3_6/github_upload/fresh_round1/b1/source_branch_export/files/reports/phase3/evidence/wp34_independent_restore_review3_pack.txt:43:== 4. sparse checkout without real_holdings/
+/workspace/phase3_6/github_upload/fresh_round1/b1/source_branch_export/files/reports/phase3/evidence/wp34_independent_restore_review3_pack.txt:45:real_holdings in working tree: absent
+/workspace/phase3_6/github_upload/fresh_round1/b1/source_branch_export/files/reports/phase3/evidence/wp37_desk_readonly_detail_1.txt:17:  real_holdings: 5
+/workspace/phase3_6/github_upload/fresh_round1/b1/source_branch_export/files/scripts/phase3_independent_restore.sh:6: the tip with sparse-checkout excluding real_holdings/ (cleaned sources only in the
+/workspace/phase3_6/github_upload/fresh_round1/b1/source_branch_export/files/scripts/phase3_independent_restore.sh:33:echo "== 4. sparse checkout without real_holdings/"
+/workspace/phase3_6/github_upload/fresh_round1/b1/source_branch_export/files/scripts/phase3_independent_restore.sh:34:kout init --no-cone 2>&1; printf '/*\n!/real_holdings/\n' > .git/info/sparse-check
+/workspace/phase3_6/github_upload/fresh_round1/b1/source_branch_export/files/scripts/phase3_independent_restore.sh:36:cho "HEAD=$(git rev-parse HEAD)"; echo "real_holdings in working tree: $(ls -d rea
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/06_instruction/INSTRUCTION_PHASE3_6_20261110.txt:12:6. 不得索取、读取或保存助记词、私钥、API Secret、验证码。
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/README.md:5:未改动。HOLD 保持（1 条记录，RELEASED 0）。$0，无真实交易，无密钥，无合并，未运行正式 Builder
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/README.md:18:不含 real_holdings、数据库、快照或密钥。gitleaks 扫描见 LOG_PROVENANCE.md。
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/03_reports/PHASE3_DEFECTS_AND_RISKS.md:23:| DEF-H2 | P1-H | 中 | 链没有密钥、也没有外部锚点：整份重新生成、换了状
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/03_reports/PHASE3_INDEPENDENT_RESTORE_REPORT.md:10:| 4. 只检出干净的源码 | sparse-checkout 排除 `real_holdings/` 后检出 | HEA
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/03_reports/PHASE3_INDEPENDENT_RESTORE_REPORT.md:16:94df0 完整历史的产物，是那份**未清理**的完整 bundle（历史里含 rea
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/03_reports/PHASE3_INDEPENDENT_RESTORE_REPORT.md:16:*它：工作树用 sparse-checkout 排除了 real_holdings/，测试结束后整个临
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/03_reports/PHASE3_ACCEPTANCE_REPORT.md:3:；没有运行正式 Builder；没有 RELEASED；没有真实交易，没有用任何密钥；�
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/03_reports/PHASE3_ACCEPTANCE_REPORT.md:91:a079d7..tip，不含完整历史）、补丁、报告、证据、改动文件。不含数据库�
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/03_reports/PHASE3_PATCH_REVIEW_MATRIX.md:20:（或最后几条）后剩下的链仍然合法。**DEF-H2**（x03，新记录）：链没有
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/02_patches/0007-phase3-docs-acceptance-report-patch-review-matrix-pr.patch:89:；没有运行正式 Builder；没有 RELEASED；没有真�
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/02_patches/0007-phase3-docs-acceptance-report-patch-review-matrix-pr.patch:177:a079d7..tip，不含完整历史）、补丁、报告、证
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/02_patches/0007-phase3-docs-acceptance-report-patch-review-matrix-pr.patch:206:+| DEF-H2 | P1-H | 中 | 链没有密钥、也没有外部�
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/02_patches/0007-phase3-docs-acceptance-report-patch-review-matrix-pr.patch:275:+| 4. 只检出干净的源码 | sparse-checkout 排除 `re
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/02_patches/0007-phase3-docs-acceptance-report-patch-review-matrix-pr.patch:281:94df0 完整历史的产物，是那份**未清理**的完�
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/02_patches/0007-phase3-docs-acceptance-report-patch-review-matrix-pr.patch:281:*它：工作树用 sparse-checkout 排除了 real_holdings
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/02_patches/0007-phase3-docs-acceptance-report-patch-review-matrix-pr.patch:309:（或最后几条）后剩下的链仍然合法。**DEF-H2
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/02_patches/0007-phase3-docs-acceptance-report-patch-review-matrix-pr.patch:610:交付包增量 bundle → 临时目录；核对 tip/tree�
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/02_patches/0007-phase3-docs-acceptance-report-patch-review-matrix-pr.patch:652:+== 4. sparse checkout without real_holdings/
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/02_patches/0007-phase3-docs-acceptance-report-patch-review-matrix-pr.patch:654:+real_holdings in working tree: absent
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/02_patches/0007-phase3-docs-acceptance-report-patch-review-matrix-pr.patch:6403:+  real_holdings: 5
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/02_patches/0007-phase3-docs-acceptance-report-patch-review-matrix-pr.patch:6535: the tip with sparse-checkout excluding real_holdings/ (cl
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/02_patches/0007-phase3-docs-acceptance-report-patch-review-matrix-pr.patch:6562:+echo "== 4. sparse checkout without real_holdings/"
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/02_patches/0007-phase3-docs-acceptance-report-patch-review-matrix-pr.patch:6563:kout init --no-cone 2>&1; printf '/*\n!/real_holdings/\n' 
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/02_patches/0007-phase3-docs-acceptance-report-patch-review-matrix-pr.patch:6565:cho "HEAD=$(git rev-parse HEAD)"; echo "real_holdings in w
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/LOG_PROVENANCE.md:8:eaks found；文件名扫描：未发现 sqlite/db/snapshot/real_holdings/env/secret/key 文件。
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/07_restore_check/restore_phase3_bundle_chain_log.txt:27:b715fe7f9f3c1939c38b0c9a75fef2151188fd9 real_holdings: absent
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/07_restore_check/restore_phase3_bundle_chain.sh:3:le (this pack). Sparse checkout without real_holdings/; full suite.
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/07_restore_check/restore_phase3_bundle_chain.sh:16:-checkout init --no-cone; printf '/*\n!/real_holdings/\n' > .git/info/sparse-checkout; 
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/07_restore_check/restore_phase3_bundle_chain.sh:17:echo "HEAD=$(git rev-parse HEAD) real_holdings: $(ls -d real_holdings 2>/dev/null || e
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/04_evidence/wp34_independent_restore_review3_pack.txt:1:交付包增量 bundle → 临时目录；核对 tip/tree；稀疏检出（排除 
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/04_evidence/wp34_independent_restore_review3_pack.txt:43:== 4. sparse checkout without real_holdings/
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/04_evidence/wp34_independent_restore_review3_pack.txt:45:real_holdings in working tree: absent
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/04_evidence/wp37_desk_readonly_detail_1.txt:17:  real_holdings: 5
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/05_code_and_tests/scripts/phase3_independent_restore.sh:6: the tip with sparse-checkout excluding real_holdings/ (cleaned sources only in 
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/05_code_and_tests/scripts/phase3_independent_restore.sh:33:echo "== 4. sparse checkout without real_holdings/"
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/05_code_and_tests/scripts/phase3_independent_restore.sh:34:kout init --no-cone 2>&1; printf '/*\n!/real_holdings/\n' > .git/info/sparse-ch
+/workspace/phase3_6/github_upload/fresh_round1/b1/phase3_pack/05_code_and_tests/scripts/phase3_independent_restore.sh:36:cho "HEAD=$(git rev-parse HEAD)"; echo "real_holdings in working tree: $(ls -d 
+/workspace/phase3_6/github_upload/fresh_round1/b1/MANIFEST.md:17:nt 分支的 git 历史**。来源分支的本地历史未改写，其更早的提交里仍有 `real_holdings/snapshot.json` 和嵌套�
+/workspace/phase3_6/github_upload/fresh_round1/b1/EXCLUSIONS.md:7:rint 分支的 git 历史（所有提交对象） | 本地历史未改写，早期提交含 real_holdings/snapshot.json 与嵌套归�
+/workspace/phase3_6/github_upload/fresh_round1/b1/EXCLUSIONS.md:9:| real_holdings/（目录与 snapshot.json） | 真实账户敏感快照，安全要求禁止 |
+/workspace/phase3_6/github_upload/fresh_round1/b1/EXCLUSIONS.md:9: 不在任何包或导出中；bundle 对象扫描确认无 real_holdings 路径的 blob/tree 对象（仅根树条目名引用，内�
+/workspace/phase3_6/github_upload/fresh_round1/b1/EXCLUSIONS.md:11:| 私钥/助记词/API Secret/验证码/账户凭证 | 禁止；本项目从未获取 | gitleaks + 正则扫描 0 真
+/workspace/phase3_6/github_upload/fresh_round1/b1/EXCLUSIONS.md:15:本分支）：正式 desk.sqlite 的 mode=ro 表行计数，含一行 `real_holdings: 5`，**只是行数，无任何持仓内容**�
+/workspace/phase3_6/github_upload/fresh_round1/b1/EXCLUSIONS.md:16:- 扫描命中的 `助记词/私钥/密钥/验证码/密码/passphrase/api-secret/mnemonic/real_holdings` 均为：禁令文本、run
+/workspace/phase3_6/github_upload/fresh_round1/b1/EXCLUSIONS.md:16:real_trade_guard.py）、sparse-checkout 排除 real_holdings 的脚本与日志。逐条见 verification/pre_upload_sens
+/workspace/phase3_6/github_upload/fresh_round1/b1/EXCLUSIONS.md:17:secret_scan.txt` 的路径名含 secret：是扫描报告本身，不是密钥。
+/workspace/phase3_6/github_upload/fresh_round1/b1/plans/phase3-phase6/PHASE3_6_MASTER_PLAN.md:75:UNT_PERMISSION_CHECKLIST.md` | 不索取/不保存任何密钥；不假设已有交易授权 |
+/workspace/phase3_6/github_upload/fresh_round1/b1/plans/phase3-phase6/PHASE3_6_MASTER_PLAN.md:153:- 不索取、读取或保存助记词、私钥、API Secret、验证码。
+/workspace/phase3_6/github_upload/fresh_round1/b1/plans/phase3-phase6/PHASE3_6_MASTER_PLAN.md:181: 6 | P6-D3 账户权限清单 | 本次进行 | 无 | 同上 | 不碰任何密钥 | 撰写 |
+/workspace/phase3_6/github_upload/fresh_round1/b1/plans/phase3-phase6/INSTRUCTION_UPLOAD_PHASE3_6_20261110.txt:11:三、安全：继续使用私有仓库；不上传 real_holdings、正式数据库、
+/workspace/phase3_6/github_upload/fresh_round1/b1/plans/phase3-phase6/INSTRUCTION_UPLOAD_PHASE3_6_20261110.txt:11:cret、验证码、账户凭证；不上传真实账户敏感快照；不修改正式�
+/workspace/phase3_6/github_upload/fresh_round1/b1/plans/phase3-phase6/INSTRUCTION_UPLOAD_PHASE3_6_20261110.txt:18:- 不推送 sprint 分支本身的 git 历史（本地历史未改写，仍含 real_ho
+/workspace/phase3_6/github_upload/fresh_round1/b1/plans/phase3-phase6/INSTRUCTION_PHASE3_6_20261110.txt:12:6. 不得索取、读取或保存助记词、私钥、API Secret、验证码。
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/bundle_object_scans/phase3_pack__01_git__phase3_incremental_3a079d7..tip.bundle.txt:86:-- 树对象中出现的条目名含 real_holdings
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/bundle_object_scans/phase3_pack__01_git__phase3_incremental_3a079d7..tip.bundle.txt:87:2e8974b5a7cf4463b25935bf559776146da07ee	real_holdi
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/bundle_object_scans/source_branch_export__incremental_3a079d7..3b715fe.bundle.txt:86:-- 树对象中出现的条目名含 real_holdings�
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/bundle_object_scans/source_branch_export__incremental_3a079d7..3b715fe.bundle.txt:87:2e8974b5a7cf4463b25935bf559776146da07ee	real_holding
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:11:-pr.patch:206:+| DEF-H2 | P1-H | 中 | 链没有密钥、也没有外部
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:14:r.patch:281:*它：工作树用 sparse-checkout 排除了 real_holdings/
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:17:atch:652:+== 4. sparse checkout without real_holdings/
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:18:eport-patch-review-matrix-pr.patch:654:+real_holdings in working tree: absent
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:19:rt-patch-review-matrix-pr.patch:6403:+  real_holdings: 5
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:20: the tip with sparse-checkout excluding real_holdings/ (cle
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:21:62:+echo "== 4. sparse checkout without real_holdings/"
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:22:kout init --no-cone 2>&1; printf '/*\n!/real_holdings/\n' >
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:23:cho "HEAD=$(git rev-parse HEAD)"; echo "real_holdings in wo
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:24:ND_RISKS.md:23:| DEF-H2 | P1-H | 中 | 链没有密钥、也没有外部锚点：整份重新生成
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:25::10:| 4. 只检出干净的源码 | sparse-checkout 排除 `real_holdings/` 后
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:27:EPORT.md:16:*它：工作树用 sparse-checkout 排除了 real_holdings/，测试结束
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:32:ck.txt:43:== 4. sparse checkout without real_holdings/
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:33:independent_restore_review3_pack.txt:45:real_holdings in working tree: absent
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:34:ce/wp37_desk_readonly_detail_1.txt:17:  real_holdings: 5
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:35: the tip with sparse-checkout excluding real_holdings/ (cleaned sources only in the workin
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:36::33:echo "== 4. sparse checkout without real_holdings/"
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:37:kout init --no-cone 2>&1; printf '/*\n!/real_holdings/\n' > .git/info/sparse-checkout
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:38:cho "HEAD=$(git rev-parse HEAD)"; echo "real_holdings in working tree: $(ls -d real_holdi
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:39:N_PHASE3_6_20261110.txt:12:6. 不得索取、读取或保存助记词、私钥、API Secret、验证码�
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:40:未改动。HOLD 保持（1 条记录，RELEASED 0）。$0，无真实交易，无密钥，无合并，�
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:41:ad/stage/b1/phase3_pack/README.md:18:不含 real_holdings、数据库、快照或密钥。gitleaks 扫�
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:42:ND_RISKS.md:23:| DEF-H2 | P1-H | 中 | 链没有密钥、也没有外部锚点：整份重新生成、�
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:43::10:| 4. 只检出干净的源码 | sparse-checkout 排除 `real_holdings/` 后检出 | HEAD = 3a0
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:45:EPORT.md:16:*它：工作树用 sparse-checkout 排除了 real_holdings/，测试结束后整个临时�
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:46:；没有运行正式 Builder；没有 RELEASED；没有真实交易，没有用任何密钥；没有推
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:48:（或最后几条）后剩下的链仍然合法。**DEF-H2**（x03，新记录）：链没有密钥
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:51:-pr.patch:206:+| DEF-H2 | P1-H | 中 | 链没有密钥、也没有外部锚点
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:54:r.patch:281:*它：工作树用 sparse-checkout 排除了 real_holdings/，测
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:57:atch:652:+== 4. sparse checkout without real_holdings/
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:58:eport-patch-review-matrix-pr.patch:654:+real_holdings in working tree: absent
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:59:rt-patch-review-matrix-pr.patch:6403:+  real_holdings: 5
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:60: the tip with sparse-checkout excluding real_holdings/ (cleaned s
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:61:62:+echo "== 4. sparse checkout without real_holdings/"
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:62:kout init --no-cone 2>&1; printf '/*\n!/real_holdings/\n' > .git/
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:63:cho "HEAD=$(git rev-parse HEAD)"; echo "real_holdings in working 
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:64:eaks found；文件名扫描：未发现 sqlite/db/snapshot/real_holdings/env/secret/key 文件。
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:65:b715fe7f9f3c1939c38b0c9a75fef2151188fd9 real_holdings: absent
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:66:le (this pack). Sparse checkout without real_holdings/; full suite.
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:67:-checkout init --no-cone; printf '/*\n!/real_holdings/\n' > .git/info/sparse-checkout; git ch
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:68:.sh:17:echo "HEAD=$(git rev-parse HEAD) real_holdings: $(ls -d real_holdings 2>/dev/null || e
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:70:ck.txt:43:== 4. sparse checkout without real_holdings/
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:71:independent_restore_review3_pack.txt:45:real_holdings in working tree: absent
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:72:ce/wp37_desk_readonly_detail_1.txt:17:  real_holdings: 5
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:73: the tip with sparse-checkout excluding real_holdings/ (cleaned sources only in the wor
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:74::33:echo "== 4. sparse checkout without real_holdings/"
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:75:kout init --no-cone 2>&1; printf '/*\n!/real_holdings/\n' > .git/info/sparse-checkout
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:76:cho "HEAD=$(git rev-parse HEAD)"; echo "real_holdings in working tree: $(ls -d real_ho
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:77:nt 分支的 git 历史**。来源分支的本地历史未改写，其更早的提交里仍有 `real_hol
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:78:rint 分支的 git 历史（所有提交对象） | 本地历史未改写，早期提交含 real_holding
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:79:ithub_upload/stage/b1/EXCLUSIONS.md:9:| real_holdings/（目录与 snapshot.json） | 真实账户敏感
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:80:CLUSIONS.md:9: 不在任何包或导出中；bundle 对象扫描确认无 real_holdings 路径的 blob/t
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:81:thub_upload/stage/b1/EXCLUSIONS.md:11:| 私钥/助记词/API Secret/验证码/账户凭证 | 禁止；�
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:82:本分支）：正式 desk.sqlite 的 mode=ro 表行计数，含一行 `real_holdings: 5`，**只是行�
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:83:load/stage/b1/EXCLUSIONS.md:16:- 扫描命中的 `助记词/私钥/密钥/验证码/密码/passphrase/ap
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:83:onic/real_holdings` 均为：禁令文本、runbook
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:84:real_trade_guard.py）、sparse-checkout 排除 real_holdings 的脚本与日志。逐条见 verificatio
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:85:secret_scan.txt` 的路径名含 secret：是扫描报告本身，不是密钥。
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:86:UNT_PERMISSION_CHECKLIST.md` | 不索取/不保存任何密钥；不假设已有交易授权 |
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:87:/PHASE3_6_MASTER_PLAN.md:153:- 不索取、读取或保存助记词、私钥、API Secret、验证码。
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:88: 6 | P6-D3 账户权限清单 | 本次进行 | 无 | 同上 | 不碰任何密钥 | 撰写 |
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:89:SE3_6_20261110.txt:11:三、安全：继续使用私有仓库；不上传 real_holdings、正式数据�
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:90:ON_UPLOAD_PHASE3_6_20261110.txt:11:cret、验证码、账户凭证；不上传真实账户敏感快照�
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:91:18:- 不推送 sprint 分支本身的 git 历史（本地历史未改写，仍含 real_holdings/
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:92:N_PHASE3_6_20261110.txt:12:6. 不得索取、读取或保存助记词、私钥、API Secret、验证码�
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:93:079d7..tip.bundle.txt:86:-- 树对象中出现的条目名含 real_holdings（仅
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:94:2e8974b5a7cf4463b25935bf559776146da07ee	real_holdings
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:95:7..3b715fe.bundle.txt:86:-- 树对象中出现的条目名含 real_holdings（仅名
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:96:2e8974b5a7cf4463b25935bf559776146da07ee	real_holdings
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:97:-pr.patch:206:+| DEF-H2 | P1-H | 中 | 链没有密钥、也没有外部
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:98:r.patch:281:*它：工作树用 sparse-checkout 排除了 real_holdings/
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:99:atch:652:+== 4. sparse checkout without real_holdings/
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:100:eport-patch-review-matrix-pr.patch:654:+real_holdings in working tree: absent
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:101:rt-patch-review-matrix-pr.patch:6403:+  real_holdings: 5
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:102: the tip with sparse-checkout excluding real_holdings/ (cle
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:103:62:+echo "== 4. sparse checkout without real_holdings/"
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:104:kout init --no-cone 2>&1; printf '/*\n!/real_holdings/\n' >
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:105:cho "HEAD=$(git rev-parse HEAD)"; echo "real_holdings in wo
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:106:ND_RISKS.md:23:| DEF-H2 | P1-H | 中 | 链没有密钥、也没有外部锚点：整份重新生成
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:107::10:| 4. 只检出干净的源码 | sparse-checkout 排除 `real_holdings/` 后
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:108:EPORT.md:16:*它：工作树用 sparse-checkout 排除了 real_holdings/，测试结束
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:109:ck.txt:43:== 4. sparse checkout without real_holdings/
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:110:independent_restore_review3_pack.txt:45:real_holdings in working tree: absent
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:111:ce/wp37_desk_readonly_detail_1.txt:17:  real_holdings: 5
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:112: the tip with sparse-checkout excluding real_holdings/ (cleaned sources only in the workin
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:113::33:echo "== 4. sparse checkout without real_holdings/"
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:114:kout init --no-cone 2>&1; printf '/*\n!/real_holdings/\n' > .git/info/sparse-checkout
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:115:cho "HEAD=$(git rev-parse HEAD)"; echo "real_holdings in working tree: $(ls -d real_holdi
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:116:N_PHASE3_6_20261110.txt:12:6. 不得索取、读取或保存助记词、私钥、API Secret、验证码
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:117:未改动。HOLD 保持（1 条记录，RELEASED 0）。$0，无真实交易，无密钥，无合并，
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:118:ad/stage/b1/phase3_pack/README.md:18:不含 real_holdings、数据库、快照或密钥。gitleaks 扫�
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:119:ND_RISKS.md:23:| DEF-H2 | P1-H | 中 | 链没有密钥、也没有外部锚点：整份重新生成、�
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:120::10:| 4. 只检出干净的源码 | sparse-checkout 排除 `real_holdings/` 后检出 | HEAD = 3a0
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:121:EPORT.md:16:*它：工作树用 sparse-checkout 排除了 real_holdings/，测试结束后整个临时�
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:122:；没有运行正式 Builder；没有 RELEASED；没有真实交易，没有用任何密钥；没有�
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:123:（或最后几条）后剩下的链仍然合法。**DEF-H2**（x03，新记录）：链没有密钥
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:124:-pr.patch:206:+| DEF-H2 | P1-H | 中 | 链没有密钥、也没有外部锚点
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:125:r.patch:281:*它：工作树用 sparse-checkout 排除了 real_holdings/，测
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:126:atch:652:+== 4. sparse checkout without real_holdings/
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:127:eport-patch-review-matrix-pr.patch:654:+real_holdings in working tree: absent
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:128:rt-patch-review-matrix-pr.patch:6403:+  real_holdings: 5
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:129: the tip with sparse-checkout excluding real_holdings/ (cleaned s
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:130:62:+echo "== 4. sparse checkout without real_holdings/"
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:131:kout init --no-cone 2>&1; printf '/*\n!/real_holdings/\n' > .git/
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:132:cho "HEAD=$(git rev-parse HEAD)"; echo "real_holdings in working 
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:133:eaks found；文件名扫描：未发现 sqlite/db/snapshot/real_holdings/env/secret/key 文件。
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:134:b715fe7f9f3c1939c38b0c9a75fef2151188fd9 real_holdings: absent
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:135:le (this pack). Sparse checkout without real_holdings/; full suite.
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:136:-checkout init --no-cone; printf '/*\n!/real_holdings/\n' > .git/info/sparse-checkout; git ch
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:137:.sh:17:echo "HEAD=$(git rev-parse HEAD) real_holdings: $(ls -d real_holdings 2>/dev/null || e
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:138:ck.txt:43:== 4. sparse checkout without real_holdings/
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:139:independent_restore_review3_pack.txt:45:real_holdings in working tree: absent
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:140:ce/wp37_desk_readonly_detail_1.txt:17:  real_holdings: 5
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:141: the tip with sparse-checkout excluding real_holdings/ (cleaned sources only in the wor
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:142::33:echo "== 4. sparse checkout without real_holdings/"
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:143:kout init --no-cone 2>&1; printf '/*\n!/real_holdings/\n' > .git/info/sparse-checkout
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:144:cho "HEAD=$(git rev-parse HEAD)"; echo "real_holdings in working tree: $(ls -d real_ho
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:145:UNT_PERMISSION_CHECKLIST.md` | 不索取/不保存任何密钥；不假设已有交易授权 |
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:146:/PHASE3_6_MASTER_PLAN.md:153:- 不索取、读取或保存助记词、私钥、API Secret、验证码�
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:147: 6 | P6-D3 账户权限清单 | 本次进行 | 无 | 同上 | 不碰任何密钥 | 撰写 |
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:148:SE3_6_20261110.txt:11:三、安全：继续使用私有仓库；不上传 real_holdings、正式数据�
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:149:ON_UPLOAD_PHASE3_6_20261110.txt:11:cret、验证码、账户凭证；不上传真实账户敏感快照�
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:150:18:- 不推送 sprint 分支本身的 git 历史（本地历史未改写，仍含 real_holdings/
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:151:N_PHASE3_6_20261110.txt:12:6. 不得索取、读取或保存助记词、私钥、API Secret、验证码
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:152:cation/pre_upload_sensitive_scan.txt:94:passphrase: 命中文件数 0
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:153:cation/pre_upload_sensitive_scan.txt:96:mnemonic: 命中文件数 0
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:154:cation/pre_upload_sensitive_scan.txt:97:seed phrase: 命中文件数 0
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:155:cation/pre_upload_sensitive_scan.txt:98:助记词: 命中文件数 4
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:156:cation/pre_upload_sensitive_scan.txt:99:私钥: 命中文件数 4
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:157:ation/pre_upload_sensitive_scan.txt:100:密钥: 命中文件数 10
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:158:ation/pre_upload_sensitive_scan.txt:101:验证码: 命中文件数 4
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:159:ation/pre_upload_sensitive_scan.txt:102:密码: 命中文件数 0
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:160:ation/pre_upload_sensitive_scan.txt:103:口令: 命中文件数 0
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:161:ation/pre_upload_sensitive_scan.txt:104:真实持仓: 命中文件数 0
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:162:ation/pre_upload_sensitive_scan.txt:105:身份证: 命中文件数 0
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:163:ation/pre_upload_sensitive_scan.txt:106:银行卡: 命中文件数 0
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:164:ation/pre_upload_sensitive_scan.txt:107:real_holdings: 命中文件数 17
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:175:passphrase: 命中文件数 2
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:177:mnemonic: 命中文件数 2
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:178:seed phrase: 命中文件数 1
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:179:助记词: 命中文件数 6
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:180:私钥: 命中文件数 6
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:181:密钥: 命中文件数 12
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:182:验证码: 命中文件数 6
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:183:密码: 命中文件数 2
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:184:口令: 命中文件数 1
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:185:真实持仓: 命中文件数 1
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:186:身份证: 命中文件数 1
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:187:银行卡: 命中文件数 1
+/workspace/phase3_6/github_upload/fresh_round1/b1/verification/pre_upload_sensitive_scan.txt:188:real_holdings: 命中文件数 22
+== [4] 正则命中按关键词统计
+PRIVATE KEY: 命中文件数 1
+ghp_: 命中文件数 1
+gho_: 命中文件数 1
+github_pat_: 命中文件数 1
+sk-[A-Za-z0-9]{20,}: 命中文件数 0
+AKIA: 命中文件数 1
+xox: 命中文件数 1
+api[_-]?secret: 命中文件数 2
+secret[_-]?key: 命中文件数 0
+passphrase: 命中文件数 2
+password\s*[=:]: 命中文件数 0
+mnemonic: 命中文件数 2
+seed phrase: 命中文件数 1
+助记词: 命中文件数 6
+私钥: 命中文件数 6
+密钥: 命中文件数 12
+验证码: 命中文件数 6
+密码: 命中文件数 2
+口令: 命中文件数 1
+真实持仓: 命中文件数 1
+身份证: 命中文件数 1
+银行卡: 命中文件数 1
+real_holdings: 命中文件数 22
