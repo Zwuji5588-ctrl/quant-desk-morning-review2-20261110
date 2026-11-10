@@ -1,0 +1,25 @@
+### 归档源码交叉核对（GitHub 归档 bundle 重建 tip vs 归档逐文件导出 vs 本地 worktree）
+### 命令: bash xcheck.sh
+### 工作目录: /workspace/remediation_design/work
+### 环境: PYTHONDONTWRITEBYTECODE=1 
+### 开始(UTC): 2026-11-10T05:09:42.151Z
+### ---- 原始输出（未过滤）----
+remote heads:
+02eded9308f6cd4cadded4f1eb4458885f4fa5cb	HEAD
+02eded9308f6cd4cadded4f1eb4458885f4fa5cb	refs/heads/archive/morning-review2-20261110
+23a6785e1a98b8b8606a3894bd536d02141ccbdb	refs/heads/archive/phase3-acceptance-20261110
+a44fcfd4872c8d64b1ee1e0e69f2ef117c8813f3	refs/heads/archive/phase4-forward-sim-prep-20261110
+4651f873ad66d25e34251a5fdeed2c70df9ab213	refs/heads/archive/phase5-phase6-deliverables-20261110
+phase3-acceptance-20261110 export vs bundle tip 3b715fe: identical=77 differ=0
+  local worktree /workspace/quant-desk-phase3 HEAD=3b715fe7f9f3c1939c38b0c9a75fef2151188fd9 MATCH; dirty files: 0
+phase4-forward-sim-prep-20261110 export vs bundle tip 6ca4125: identical=10 differ=0
+  local worktree /workspace/quant-desk-phase4 HEAD=6ca412546f2981203323d6e367927a91dc122859 MATCH; dirty files: 0
+phase5-phase6-deliverables-20261110 export vs bundle tip 2d4c19d: identical=24 differ=0
+  local worktree /workspace/quant-desk-phase5 HEAD=2d4c19d5dd8895a3173df8a23b713db695516e1f MATCH; dirty files: 0
+phase5-phase6-deliverables-20261110 export vs bundle tip 14b86f6: identical=13 differ=0
+  local worktree /workspace/quant-desk-phase6 HEAD=14b86f61a379ce206af84d82b2e2f6b445cbd230 MATCH; dirty files: 0
+formal /workspace/quant-desk HEAD=7c3e4b7f86b3a1ddeea3d8718d5bb06b7f5cd853 branch=master dirty-tracked=20
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T05:09:43.235Z
+### 时长(秒): 1.08
+### 退出码: 0

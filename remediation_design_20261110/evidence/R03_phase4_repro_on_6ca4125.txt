@@ -1,0 +1,429 @@
+### 第四阶段缺陷复现（当前行为）@6ca4125 临时副本（合成临时库）
+### 命令: bash /workspace/quant-desk-remediation-design/design/remediation_20261110/repro/run_repro.sh 6ca412546f2981203323d6e367927a91dc122859 test_repro_phase4_current_behavior.py
+### 工作目录: /tmp
+### 环境: PYTHONDONTWRITEBYTECODE=1 
+### 开始(UTC): 2026-11-10T05:14:16.621Z
+### ---- 原始输出（未过滤）----
+TMP=/tmp/remed_repro.3tT9 REV=6ca412546f2981203323d6e367927a91dc122859
+test file sha256: 2839baddf7a1ad14f431acb1065f96a812aeabd13f75a11c506e63c9ef0ac5e8
+.........                                                                [100%]
+==================================== PASSES ====================================
+_______________ test_cur_f2_non_tip_order_hash_tamper_undetected _______________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 05:14:17,112 [INFO] quant_desk.paper_engine: FILL crypto buy ETH qty=0.026246000000000005 px=3003.170923
+2026-11-10 05:14:17,141 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=0.726676 px=99.666564
+2026-11-10 05:14:17,169 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=0.220972 px=497.200241
+2026-11-10 05:14:17,175 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.1438248 px=503.877382
+2026-11-10 05:14:17,192 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.35943168000000003 px=503.877382
+2026-11-10 05:14:17,199 [INFO] quant_desk.paper_engine: FILL us buy MSFT qty=0.626056 px=299.620364
+2026-11-10 05:14:17,204 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.135112 px=498.338501
+2026-11-10 05:14:17,211 [INFO] quant_desk.paper_engine: FILL crypto buy BTC qty=0.005237 px=50503.454638
+2026-11-10 05:14:17,219 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=1.493561 px=101.021276
+2026-11-10 05:14:17,238 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=1.1852816000000002 px=100.077711
+2026-11-10 05:14:17,279 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=0.9726896 px=99.576310
+2026-11-10 05:14:17,318 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=0.1123748 px=402.783925
+2026-11-10 05:14:17,331 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=1.553643 px=100.267224
+2026-11-10 05:14:17,363 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=0.1827508 px=398.494653
+2026-11-10 05:14:17,379 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.1443876 px=502.781196
+2026-11-10 05:14:17,396 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.36083795999999996 px=502.781196
+2026-11-10 05:14:17,401 [INFO] quant_desk.paper_engine: FILL us buy MSFT qty=0.968976 px=301.386523
+2026-11-10 05:14:17,405 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=0.259452 px=502.606383
+2026-11-10 05:14:17,412 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.0659088 px=502.823634
+2026-11-10 05:14:17,425 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.16471248 px=502.823634
+2026-11-10 05:14:17,434 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.136125 px=495.570112
+2026-11-10 05:14:17,490 [INFO] quant_desk.paper_engine: FILL crypto buy ETH qty=0.0175652 px=3026.224753
+2026-11-10 05:14:17,500 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=1.1208036000000001 px=99.498864
+2026-11-10 05:14:17,509 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=2.80100016 px=99.498864
+2026-11-10 05:14:17,514 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.23607200000000003 px=496.087477
+2026-11-10 05:14:17,523 [INFO] quant_desk.paper_engine: FILL crypto buy ETH qty=0.023999200000000002 px=2995.646558
+2026-11-10 05:14:17,546 [INFO] quant_desk.paper_engine: FILL crypto buy ETH qty=0.025468000000000005 px=3011.665261
+2026-11-10 05:14:17,559 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=0.62303 px=402.475340
+2026-11-10 05:14:17,564 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.20476760000000002 px=497.427782
+2026-11-10 05:14:17,592 [INFO] quant_desk.paper_engine: FILL crypto buy ETH qty=0.033741 px=3011.787571
+2026-11-10 05:14:17,599 [INFO] quant_desk.paper_engine: FILL crypto buy ETH qty=0.033026400000000004 px=3004.919396
+2026-11-10 05:14:17,617 [INFO] quant_desk.paper_engine: FILL crypto buy BTC qty=0.00132 px=50354.418426
+2026-11-10 05:14:17,629 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.0572048 px=504.945542
+2026-11-10 05:14:17,642 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.22144240000000004 px=500.592228
+2026-11-10 05:14:17,672 [INFO] quant_desk.paper_engine: FILL crypto buy BTC qty=0.0016356 px=49736.174007
+2026-11-10 05:14:17,682 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=0.052958000000000005 px=397.482547
+2026-11-10 05:14:17,704 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=0.20292759999999999 px=403.051786
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy ETH qty=0.026246000000000005 px=3003.170923
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=0.726676 px=99.666564
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=0.220972 px=497.200241
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.1438248 px=503.877382
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.35943168000000003 px=503.877382
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy MSFT qty=0.626056 px=299.620364
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.135112 px=498.338501
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BTC qty=0.005237 px=50503.454638
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=1.493561 px=101.021276
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=1.1852816000000002 px=100.077711
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=0.9726896 px=99.576310
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy QQQ qty=0.1123748 px=402.783925
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=1.553643 px=100.267224
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy QQQ qty=0.1827508 px=398.494653
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.1443876 px=502.781196
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.36083795999999996 px=502.781196
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy MSFT qty=0.968976 px=301.386523
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=0.259452 px=502.606383
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.0659088 px=502.823634
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.16471248 px=502.823634
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.136125 px=495.570112
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy ETH qty=0.0175652 px=3026.224753
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=1.1208036000000001 px=99.498864
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=2.80100016 px=99.498864
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.23607200000000003 px=496.087477
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy ETH qty=0.023999200000000002 px=2995.646558
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy ETH qty=0.025468000000000005 px=3011.665261
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy QQQ qty=0.62303 px=402.475340
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.20476760000000002 px=497.427782
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy ETH qty=0.033741 px=3011.787571
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy ETH qty=0.033026400000000004 px=3004.919396
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BTC qty=0.00132 px=50354.418426
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.0572048 px=504.945542
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.22144240000000004 px=500.592228
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BTC qty=0.0016356 px=49736.174007
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy QQQ qty=0.052958000000000005 px=397.482547
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy QQQ qty=0.20292759999999999 px=403.051786
+__ test_cur_f2_account_event_chain_tamper_undetected_by_report[modify_middle] __
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 05:14:17,845 [INFO] quant_desk.paper_engine: FILL crypto buy ETH qty=0.026246000000000005 px=3003.170923
+2026-11-10 05:14:17,882 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=0.726676 px=99.666564
+2026-11-10 05:14:17,902 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=0.220972 px=497.200241
+2026-11-10 05:14:17,909 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.1438248 px=503.877382
+2026-11-10 05:14:17,925 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.35943168000000003 px=503.877382
+2026-11-10 05:14:17,932 [INFO] quant_desk.paper_engine: FILL us buy MSFT qty=0.626056 px=299.620364
+2026-11-10 05:14:17,939 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.135112 px=498.338501
+2026-11-10 05:14:17,946 [INFO] quant_desk.paper_engine: FILL crypto buy BTC qty=0.005237 px=50503.454638
+2026-11-10 05:14:17,958 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=1.493561 px=101.021276
+2026-11-10 05:14:17,978 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=1.1852816000000002 px=100.077711
+2026-11-10 05:14:18,011 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=0.9726896 px=99.576310
+2026-11-10 05:14:18,043 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=0.1123748 px=402.783925
+2026-11-10 05:14:18,057 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=1.553643 px=100.267224
+2026-11-10 05:14:18,089 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=0.1827508 px=398.494653
+2026-11-10 05:14:18,102 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.1443876 px=502.781196
+2026-11-10 05:14:18,118 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.36083795999999996 px=502.781196
+2026-11-10 05:14:18,123 [INFO] quant_desk.paper_engine: FILL us buy MSFT qty=0.968976 px=301.386523
+2026-11-10 05:14:18,127 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=0.259452 px=502.606383
+2026-11-10 05:14:18,133 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.0659088 px=502.823634
+2026-11-10 05:14:18,144 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.16471248 px=502.823634
+2026-11-10 05:14:18,152 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.136125 px=495.570112
+2026-11-10 05:14:18,199 [INFO] quant_desk.paper_engine: FILL crypto buy ETH qty=0.0175652 px=3026.224753
+2026-11-10 05:14:18,208 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=1.1208036000000001 px=99.498864
+2026-11-10 05:14:18,217 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=2.80100016 px=99.498864
+2026-11-10 05:14:18,222 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.23607200000000003 px=496.087477
+2026-11-10 05:14:18,231 [INFO] quant_desk.paper_engine: FILL crypto buy ETH qty=0.023999200000000002 px=2995.646558
+2026-11-10 05:14:18,256 [INFO] quant_desk.paper_engine: FILL crypto buy ETH qty=0.025468000000000005 px=3011.665261
+2026-11-10 05:14:18,269 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=0.62303 px=402.475340
+2026-11-10 05:14:18,273 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.20476760000000002 px=497.427782
+2026-11-10 05:14:18,301 [INFO] quant_desk.paper_engine: FILL crypto buy ETH qty=0.033741 px=3011.787571
+2026-11-10 05:14:18,309 [INFO] quant_desk.paper_engine: FILL crypto buy ETH qty=0.033026400000000004 px=3004.919396
+2026-11-10 05:14:18,328 [INFO] quant_desk.paper_engine: FILL crypto buy BTC qty=0.00132 px=50354.418426
+2026-11-10 05:14:18,340 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.0572048 px=504.945542
+2026-11-10 05:14:18,354 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.22144240000000004 px=500.592228
+2026-11-10 05:14:18,385 [INFO] quant_desk.paper_engine: FILL crypto buy BTC qty=0.0016356 px=49736.174007
+2026-11-10 05:14:18,395 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=0.052958000000000005 px=397.482547
+2026-11-10 05:14:18,418 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=0.20292759999999999 px=403.051786
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy ETH qty=0.026246000000000005 px=3003.170923
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=0.726676 px=99.666564
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=0.220972 px=497.200241
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.1438248 px=503.877382
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.35943168000000003 px=503.877382
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy MSFT qty=0.626056 px=299.620364
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.135112 px=498.338501
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BTC qty=0.005237 px=50503.454638
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=1.493561 px=101.021276
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=1.1852816000000002 px=100.077711
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=0.9726896 px=99.576310
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy QQQ qty=0.1123748 px=402.783925
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=1.553643 px=100.267224
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy QQQ qty=0.1827508 px=398.494653
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.1443876 px=502.781196
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.36083795999999996 px=502.781196
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy MSFT qty=0.968976 px=301.386523
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=0.259452 px=502.606383
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.0659088 px=502.823634
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.16471248 px=502.823634
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.136125 px=495.570112
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy ETH qty=0.0175652 px=3026.224753
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=1.1208036000000001 px=99.498864
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=2.80100016 px=99.498864
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.23607200000000003 px=496.087477
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy ETH qty=0.023999200000000002 px=2995.646558
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy ETH qty=0.025468000000000005 px=3011.665261
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy QQQ qty=0.62303 px=402.475340
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.20476760000000002 px=497.427782
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy ETH qty=0.033741 px=3011.787571
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy ETH qty=0.033026400000000004 px=3004.919396
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BTC qty=0.00132 px=50354.418426
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.0572048 px=504.945542
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.22144240000000004 px=500.592228
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BTC qty=0.0016356 px=49736.174007
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy QQQ qty=0.052958000000000005 px=397.482547
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy QQQ qty=0.20292759999999999 px=403.051786
+__ test_cur_f2_account_event_chain_tamper_undetected_by_report[delete_middle] __
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 05:14:18,535 [INFO] quant_desk.paper_engine: FILL crypto buy ETH qty=0.026246000000000005 px=3003.170923
+2026-11-10 05:14:18,562 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=0.726676 px=99.666564
+2026-11-10 05:14:18,577 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=0.220972 px=497.200241
+2026-11-10 05:14:18,584 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.1438248 px=503.877382
+2026-11-10 05:14:18,599 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.35943168000000003 px=503.877382
+2026-11-10 05:14:18,605 [INFO] quant_desk.paper_engine: FILL us buy MSFT qty=0.626056 px=299.620364
+2026-11-10 05:14:18,612 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.135112 px=498.338501
+2026-11-10 05:14:18,618 [INFO] quant_desk.paper_engine: FILL crypto buy BTC qty=0.005237 px=50503.454638
+2026-11-10 05:14:18,629 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=1.493561 px=101.021276
+2026-11-10 05:14:18,645 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=1.1852816000000002 px=100.077711
+2026-11-10 05:14:18,680 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=0.9726896 px=99.576310
+2026-11-10 05:14:18,711 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=0.1123748 px=402.783925
+2026-11-10 05:14:18,723 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=1.553643 px=100.267224
+2026-11-10 05:14:18,751 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=0.1827508 px=398.494653
+2026-11-10 05:14:18,762 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.1443876 px=502.781196
+2026-11-10 05:14:18,775 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.36083795999999996 px=502.781196
+2026-11-10 05:14:18,779 [INFO] quant_desk.paper_engine: FILL us buy MSFT qty=0.968976 px=301.386523
+2026-11-10 05:14:18,783 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=0.259452 px=502.606383
+2026-11-10 05:14:18,789 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.0659088 px=502.823634
+2026-11-10 05:14:18,800 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.16471248 px=502.823634
+2026-11-10 05:14:18,807 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.136125 px=495.570112
+2026-11-10 05:14:18,832 [INFO] quant_desk.paper_engine: FILL crypto buy ETH qty=0.0175652 px=3026.224753
+2026-11-10 05:14:18,841 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=1.1208036000000001 px=99.498864
+2026-11-10 05:14:18,849 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=2.80100016 px=99.498864
+2026-11-10 05:14:18,854 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.23607200000000003 px=496.087477
+2026-11-10 05:14:18,863 [INFO] quant_desk.paper_engine: FILL crypto buy ETH qty=0.023999200000000002 px=2995.646558
+2026-11-10 05:14:18,886 [INFO] quant_desk.paper_engine: FILL crypto buy ETH qty=0.025468000000000005 px=3011.665261
+2026-11-10 05:14:18,900 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=0.62303 px=402.475340
+2026-11-10 05:14:18,905 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.20476760000000002 px=497.427782
+2026-11-10 05:14:18,932 [INFO] quant_desk.paper_engine: FILL crypto buy ETH qty=0.033741 px=3011.787571
+2026-11-10 05:14:18,940 [INFO] quant_desk.paper_engine: FILL crypto buy ETH qty=0.033026400000000004 px=3004.919396
+2026-11-10 05:14:18,957 [INFO] quant_desk.paper_engine: FILL crypto buy BTC qty=0.00132 px=50354.418426
+2026-11-10 05:14:18,969 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.0572048 px=504.945542
+2026-11-10 05:14:18,982 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.22144240000000004 px=500.592228
+2026-11-10 05:14:19,012 [INFO] quant_desk.paper_engine: FILL crypto buy BTC qty=0.0016356 px=49736.174007
+2026-11-10 05:14:19,022 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=0.052958000000000005 px=397.482547
+2026-11-10 05:14:19,045 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=0.20292759999999999 px=403.051786
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy ETH qty=0.026246000000000005 px=3003.170923
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=0.726676 px=99.666564
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=0.220972 px=497.200241
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.1438248 px=503.877382
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.35943168000000003 px=503.877382
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy MSFT qty=0.626056 px=299.620364
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.135112 px=498.338501
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BTC qty=0.005237 px=50503.454638
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=1.493561 px=101.021276
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=1.1852816000000002 px=100.077711
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=0.9726896 px=99.576310
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy QQQ qty=0.1123748 px=402.783925
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=1.553643 px=100.267224
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy QQQ qty=0.1827508 px=398.494653
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.1443876 px=502.781196
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.36083795999999996 px=502.781196
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy MSFT qty=0.968976 px=301.386523
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=0.259452 px=502.606383
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.0659088 px=502.823634
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.16471248 px=502.823634
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.136125 px=495.570112
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy ETH qty=0.0175652 px=3026.224753
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=1.1208036000000001 px=99.498864
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=2.80100016 px=99.498864
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.23607200000000003 px=496.087477
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy ETH qty=0.023999200000000002 px=2995.646558
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy ETH qty=0.025468000000000005 px=3011.665261
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy QQQ qty=0.62303 px=402.475340
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.20476760000000002 px=497.427782
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy ETH qty=0.033741 px=3011.787571
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy ETH qty=0.033026400000000004 px=3004.919396
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BTC qty=0.00132 px=50354.418426
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.0572048 px=504.945542
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.22144240000000004 px=500.592228
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BTC qty=0.0016356 px=49736.174007
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy QQQ qty=0.052958000000000005 px=397.482547
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy QQQ qty=0.20292759999999999 px=403.051786
+_ test_cur_f2_account_event_chain_tamper_undetected_by_report[duplicate_middle] _
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 05:14:19,147 [INFO] quant_desk.paper_engine: FILL crypto buy ETH qty=0.026246000000000005 px=3003.170923
+2026-11-10 05:14:19,169 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=0.726676 px=99.666564
+2026-11-10 05:14:19,183 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=0.220972 px=497.200241
+2026-11-10 05:14:19,189 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.1438248 px=503.877382
+2026-11-10 05:14:19,205 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.35943168000000003 px=503.877382
+2026-11-10 05:14:19,212 [INFO] quant_desk.paper_engine: FILL us buy MSFT qty=0.626056 px=299.620364
+2026-11-10 05:14:19,218 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.135112 px=498.338501
+2026-11-10 05:14:19,224 [INFO] quant_desk.paper_engine: FILL crypto buy BTC qty=0.005237 px=50503.454638
+2026-11-10 05:14:19,232 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=1.493561 px=101.021276
+2026-11-10 05:14:19,249 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=1.1852816000000002 px=100.077711
+2026-11-10 05:14:19,276 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=0.9726896 px=99.576310
+2026-11-10 05:14:19,303 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=0.1123748 px=402.783925
+2026-11-10 05:14:19,314 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=1.553643 px=100.267224
+2026-11-10 05:14:19,344 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=0.1827508 px=398.494653
+2026-11-10 05:14:19,359 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.1443876 px=502.781196
+2026-11-10 05:14:19,374 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.36083795999999996 px=502.781196
+2026-11-10 05:14:19,379 [INFO] quant_desk.paper_engine: FILL us buy MSFT qty=0.968976 px=301.386523
+2026-11-10 05:14:19,383 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=0.259452 px=502.606383
+2026-11-10 05:14:19,391 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.0659088 px=502.823634
+2026-11-10 05:14:19,402 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.16471248 px=502.823634
+2026-11-10 05:14:19,410 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.136125 px=495.570112
+2026-11-10 05:14:19,434 [INFO] quant_desk.paper_engine: FILL crypto buy ETH qty=0.0175652 px=3026.224753
+2026-11-10 05:14:19,443 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=1.1208036000000001 px=99.498864
+2026-11-10 05:14:19,452 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=2.80100016 px=99.498864
+2026-11-10 05:14:19,456 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.23607200000000003 px=496.087477
+2026-11-10 05:14:19,464 [INFO] quant_desk.paper_engine: FILL crypto buy ETH qty=0.023999200000000002 px=2995.646558
+2026-11-10 05:14:19,487 [INFO] quant_desk.paper_engine: FILL crypto buy ETH qty=0.025468000000000005 px=3011.665261
+2026-11-10 05:14:19,500 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=0.62303 px=402.475340
+2026-11-10 05:14:19,504 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.20476760000000002 px=497.427782
+2026-11-10 05:14:19,532 [INFO] quant_desk.paper_engine: FILL crypto buy ETH qty=0.033741 px=3011.787571
+2026-11-10 05:14:19,539 [INFO] quant_desk.paper_engine: FILL crypto buy ETH qty=0.033026400000000004 px=3004.919396
+2026-11-10 05:14:19,557 [INFO] quant_desk.paper_engine: FILL crypto buy BTC qty=0.00132 px=50354.418426
+2026-11-10 05:14:19,568 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.0572048 px=504.945542
+2026-11-10 05:14:19,580 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.22144240000000004 px=500.592228
+2026-11-10 05:14:19,611 [INFO] quant_desk.paper_engine: FILL crypto buy BTC qty=0.0016356 px=49736.174007
+2026-11-10 05:14:19,621 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=0.052958000000000005 px=397.482547
+2026-11-10 05:14:19,642 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=0.20292759999999999 px=403.051786
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy ETH qty=0.026246000000000005 px=3003.170923
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=0.726676 px=99.666564
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=0.220972 px=497.200241
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.1438248 px=503.877382
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.35943168000000003 px=503.877382
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy MSFT qty=0.626056 px=299.620364
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.135112 px=498.338501
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BTC qty=0.005237 px=50503.454638
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=1.493561 px=101.021276
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=1.1852816000000002 px=100.077711
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=0.9726896 px=99.576310
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy QQQ qty=0.1123748 px=402.783925
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=1.553643 px=100.267224
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy QQQ qty=0.1827508 px=398.494653
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.1443876 px=502.781196
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.36083795999999996 px=502.781196
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy MSFT qty=0.968976 px=301.386523
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=0.259452 px=502.606383
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.0659088 px=502.823634
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.16471248 px=502.823634
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.136125 px=495.570112
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy ETH qty=0.0175652 px=3026.224753
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=1.1208036000000001 px=99.498864
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=2.80100016 px=99.498864
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.23607200000000003 px=496.087477
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy ETH qty=0.023999200000000002 px=2995.646558
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy ETH qty=0.025468000000000005 px=3011.665261
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy QQQ qty=0.62303 px=402.475340
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.20476760000000002 px=497.427782
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy ETH qty=0.033741 px=3011.787571
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy ETH qty=0.033026400000000004 px=3004.919396
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BTC qty=0.00132 px=50354.418426
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.0572048 px=504.945542
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.22144240000000004 px=500.592228
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BTC qty=0.0016356 px=49736.174007
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy QQQ qty=0.052958000000000005 px=397.482547
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy QQQ qty=0.20292759999999999 px=403.051786
+___ test_cur_f2_account_event_chain_tamper_undetected_by_report[swap_order] ____
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 05:14:19,740 [INFO] quant_desk.paper_engine: FILL crypto buy ETH qty=0.026246000000000005 px=3003.170923
+2026-11-10 05:14:19,766 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=0.726676 px=99.666564
+2026-11-10 05:14:19,779 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=0.220972 px=497.200241
+2026-11-10 05:14:19,783 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.1438248 px=503.877382
+2026-11-10 05:14:19,797 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.35943168000000003 px=503.877382
+2026-11-10 05:14:19,803 [INFO] quant_desk.paper_engine: FILL us buy MSFT qty=0.626056 px=299.620364
+2026-11-10 05:14:19,809 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.135112 px=498.338501
+2026-11-10 05:14:19,815 [INFO] quant_desk.paper_engine: FILL crypto buy BTC qty=0.005237 px=50503.454638
+2026-11-10 05:14:19,825 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=1.493561 px=101.021276
+2026-11-10 05:14:19,845 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=1.1852816000000002 px=100.077711
+2026-11-10 05:14:19,881 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=0.9726896 px=99.576310
+2026-11-10 05:14:19,913 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=0.1123748 px=402.783925
+2026-11-10 05:14:19,924 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=1.553643 px=100.267224
+2026-11-10 05:14:19,959 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=0.1827508 px=398.494653
+2026-11-10 05:14:19,973 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.1443876 px=502.781196
+2026-11-10 05:14:19,987 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.36083795999999996 px=502.781196
+2026-11-10 05:14:19,992 [INFO] quant_desk.paper_engine: FILL us buy MSFT qty=0.968976 px=301.386523
+2026-11-10 05:14:19,996 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=0.259452 px=502.606383
+2026-11-10 05:14:20,003 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.0659088 px=502.823634
+2026-11-10 05:14:20,014 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.16471248 px=502.823634
+2026-11-10 05:14:20,023 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.136125 px=495.570112
+2026-11-10 05:14:20,050 [INFO] quant_desk.paper_engine: FILL crypto buy ETH qty=0.0175652 px=3026.224753
+2026-11-10 05:14:20,059 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=1.1208036000000001 px=99.498864
+2026-11-10 05:14:20,068 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=2.80100016 px=99.498864
+2026-11-10 05:14:20,073 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.23607200000000003 px=496.087477
+2026-11-10 05:14:20,082 [INFO] quant_desk.paper_engine: FILL crypto buy ETH qty=0.023999200000000002 px=2995.646558
+2026-11-10 05:14:20,103 [INFO] quant_desk.paper_engine: FILL crypto buy ETH qty=0.025468000000000005 px=3011.665261
+2026-11-10 05:14:20,115 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=0.62303 px=402.475340
+2026-11-10 05:14:20,120 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.20476760000000002 px=497.427782
+2026-11-10 05:14:20,147 [INFO] quant_desk.paper_engine: FILL crypto buy ETH qty=0.033741 px=3011.787571
+2026-11-10 05:14:20,154 [INFO] quant_desk.paper_engine: FILL crypto buy ETH qty=0.033026400000000004 px=3004.919396
+2026-11-10 05:14:20,171 [INFO] quant_desk.paper_engine: FILL crypto buy BTC qty=0.00132 px=50354.418426
+2026-11-10 05:14:20,182 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.0572048 px=504.945542
+2026-11-10 05:14:20,210 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.22144240000000004 px=500.592228
+2026-11-10 05:14:20,241 [INFO] quant_desk.paper_engine: FILL crypto buy BTC qty=0.0016356 px=49736.174007
+2026-11-10 05:14:20,251 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=0.052958000000000005 px=397.482547
+2026-11-10 05:14:20,273 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=0.20292759999999999 px=403.051786
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy ETH qty=0.026246000000000005 px=3003.170923
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=0.726676 px=99.666564
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=0.220972 px=497.200241
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.1438248 px=503.877382
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.35943168000000003 px=503.877382
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy MSFT qty=0.626056 px=299.620364
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.135112 px=498.338501
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BTC qty=0.005237 px=50503.454638
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=1.493561 px=101.021276
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=1.1852816000000002 px=100.077711
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=0.9726896 px=99.576310
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy QQQ qty=0.1123748 px=402.783925
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=1.553643 px=100.267224
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy QQQ qty=0.1827508 px=398.494653
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.1443876 px=502.781196
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.36083795999999996 px=502.781196
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy MSFT qty=0.968976 px=301.386523
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=0.259452 px=502.606383
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.0659088 px=502.823634
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.16471248 px=502.823634
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.136125 px=495.570112
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy ETH qty=0.0175652 px=3026.224753
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=1.1208036000000001 px=99.498864
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=2.80100016 px=99.498864
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.23607200000000003 px=496.087477
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy ETH qty=0.023999200000000002 px=2995.646558
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy ETH qty=0.025468000000000005 px=3011.665261
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy QQQ qty=0.62303 px=402.475340
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.20476760000000002 px=497.427782
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy ETH qty=0.033741 px=3011.787571
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy ETH qty=0.033026400000000004 px=3004.919396
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BTC qty=0.00132 px=50354.418426
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.0572048 px=504.945542
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BNB qty=0.22144240000000004 px=500.592228
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL crypto buy BTC qty=0.0016356 px=49736.174007
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy QQQ qty=0.052958000000000005 px=397.482547
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy QQQ qty=0.20292759999999999 px=403.051786
+__________ test_cur_f1_resubmit_partially_filled_creates_new_sim_fill __________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 05:14:20,365 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=0.8 px=100.060000
+2026-11-10 05:14:20,370 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=1.28 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=0.8 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=1.28 px=100.060000
+______________ test_cur_f1_same_coid_different_content_conflicts _______________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 05:14:20,416 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=0.8 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=0.8 px=100.060000
+_______ test_cur_f1_fill_event_id_reuse_with_different_content_rejected ________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 05:14:20,457 [INFO] quant_desk.paper_engine: FILL us buy NVDA qty=0.8 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy NVDA qty=0.8 px=100.060000
+=========================== short test summary info ============================
+PASSED design/remediation_20261110/repro/test_repro_phase4_current_behavior.py::test_cur_f2_non_tip_order_hash_tamper_undetected
+PASSED design/remediation_20261110/repro/test_repro_phase4_current_behavior.py::test_cur_f2_account_event_chain_tamper_undetected_by_report[modify_middle]
+PASSED design/remediation_20261110/repro/test_repro_phase4_current_behavior.py::test_cur_f2_account_event_chain_tamper_undetected_by_report[delete_middle]
+PASSED design/remediation_20261110/repro/test_repro_phase4_current_behavior.py::test_cur_f2_account_event_chain_tamper_undetected_by_report[duplicate_middle]
+PASSED design/remediation_20261110/repro/test_repro_phase4_current_behavior.py::test_cur_f2_account_event_chain_tamper_undetected_by_report[swap_order]
+PASSED design/remediation_20261110/repro/test_repro_phase4_current_behavior.py::test_cur_f2_independent_verifier_only_in_tests
+PASSED design/remediation_20261110/repro/test_repro_phase4_current_behavior.py::test_cur_f1_resubmit_partially_filled_creates_new_sim_fill
+PASSED design/remediation_20261110/repro/test_repro_phase4_current_behavior.py::test_cur_f1_same_coid_different_content_conflicts
+PASSED design/remediation_20261110/repro/test_repro_phase4_current_behavior.py::test_cur_f1_fill_event_id_reuse_with_different_content_rejected
+9 passed in 3.48s
+removed /tmp/remed_repro.3tT9
+pytest exit=0
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T05:14:20.565Z
+### 时长(秒): 3.94
+### 退出码: 0

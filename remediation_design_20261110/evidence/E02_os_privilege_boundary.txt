@@ -1,0 +1,12 @@
+## sudo -n -l（只列权限，不执行任何 sudo 命令）
+Matching Defaults entries for box on grok-bot-vm-527078458:
+    env_reset, mail_badpass,
+    secure_path=/usr/local/sbin\:/usr/local/bin\:/usr/sbin\:/usr/bin\:/sbin\:/bin,
+    use_pty
+
+User box may run the following commands on grok-bot-vm-527078458:
+    (ALL : ALL) NOPASSWD: ALL
+## id
+uid=1000(box) gid=1000(box) groups=1000(box)
+## 正式 .pth 是否存在
+-rw-r--r-- 1 box box 328 Nov  5 22:41 /workspace/quant-desk/.venv/lib/python3.13/site-packages/qd_ledger_guard.pth

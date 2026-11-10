@@ -1,0 +1,31 @@
+### 对照：3b715fe 全量测试（同一方法） | archive=3b715fe overlays=[] tmp=/tmp/p3_3b715fe.Ktbm
+### 命令: /workspace/quant-desk/.venv/bin/python -m pytest tests -q -rfE -p no:cacheprovider
+### 工作目录: /tmp/p3_3b715fe.Ktbm
+### 环境: PYTHONDONTWRITEBYTECODE=1 GIT_DIR=/workspace/quant-desk/.git
+### 开始(UTC): 2026-11-10T05:27:20.799Z
+### ---- 原始输出（未过滤）----
+........................................................................ [ 18%]
+........................................................................ [ 36%]
+........................................................................ [ 54%]
+...............xxx...................................................... [ 72%]
+........................................................................ [ 90%]
+......................................                                   [100%]
+=============================== warnings summary ===============================
+tests/test_morning1110_data_gates.py::test_u01_msft_intraday_bar_fetched_1506_et_rejected
+tests/test_morning1110_data_gates.py::test_u01_msft_intraday_bar_fetched_1506_et_rejected
+tests/test_morning1110_data_gates.py::test_u01_msft_intraday_bar_fetched_1506_et_rejected
+tests/test_morning1110_data_gates.py::test_u01_msft_intraday_bar_fetched_1506_et_rejected
+tests/test_morning1110_review2.py::test_s04_stale_vs_now_no_normal_market_finding_us
+tests/test_morning1110_review2.py::test_s04_stale_vs_now_no_normal_market_finding_us
+tests/test_morning1110_review2.py::test_s04_stale_vs_now_no_normal_market_finding_us
+tests/test_morning1110_review2.py::test_s04_stale_vs_now_no_normal_market_finding_us
+  /workspace/quant-desk/.venv/lib/python3.13/site-packages/pandas/core/series.py:848: Pandas4Warning: Series.values returning an ndarray that drops timezone information for DatetimeTZDtype is deprecated. In a future version, this will return the underlying DatetimeArray instead. Use 'Series.dt.tz_convert(None).to_numpy()' to get a NumPy array of UTC values, or 'Series.array' to get the ExtensionArray.
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#whatsnew-310-deprecations-values for more details.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+395 passed, 3 xfailed, 8 warnings in 36.78s
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T05:27:57.863Z
+### 时长(秒): 37.06
+### 退出码: 0

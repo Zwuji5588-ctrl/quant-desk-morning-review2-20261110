@@ -1,0 +1,23 @@
+### 设计分支工作区全量测试（tests/ 与 3b715fe 相同；design/ 不被收集）
+### 命令: bash /tmp/fullsuite_design.sh
+### 工作目录: /tmp
+### 环境: PYTHONDONTWRITEBYTECODE=1 
+### 开始(UTC): 2026-11-10T05:25:20.490Z
+### ---- 原始输出（未过滤）----
+TMP=/tmp/remed_full.j3zQ
+file count: 1449
+tests/ tree vs 3b715fe:
+identical (git diff --quiet exit 0)
+=========================== short test summary info ============================
+FAILED tests/test_morning1110_data_gates.py::test_h01_registered_gate_files_unchanged_from_baseline
+FAILED tests/test_morning1110_review2.py::test_g01_registered_gate_files_unchanged_from_baseline
+FAILED tests/test_morning1110_review3.py::test_p1f13_order_lifecycle_modules_unchanged_from_round2
+3 failed, 392 passed, 3 xfailed, 8 warnings in 35.89s
+removed /tmp/remed_full.j3zQ
+pytest exit=1
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T05:25:56.965Z
+### 时长(秒): 36.47
+### 退出码: 1
+
+### 作废说明（追加）：此次运行把工作区 tar 进临时目录，没有 git 元数据；h01/g01/p1f13 这 3 项测试需要用 git 读取基线 blob，因此失败。这是测试环境问题，不是代码问题。改用 phase3_archive_pytest.sh（git archive，GIT_DIR 只读指向共享对象库）在提交后的 tip 上重跑，见 T01_full_suite_on_design_tip.txt。

@@ -1,0 +1,19 @@
+## PRE-UPLOAD  2026-11-10T05:29:36Z  dir=/workspace/remediation_design/upload/tree
+### gitleaks dir
+5:29AM INF scanned ~225714 bytes (225.71 KB) in 19.5ms
+5:29AM INF no leaks found
+### 路径扫描（sqlite|db|wal|shm|real_holdings|snapshot|.env|pem|key|credential|secret）
+无命中
+### 内容正则（令牌/私钥/密钥赋值）
+grep: /workspace/remediation_design/upload/tree/upload_checks/pre_upload_scan.txt: input file is also the output
+无命中
+### real_holdings 内容出现位置（仅文字提及应为说明性文本）
+/workspace/remediation_design/upload/tree/remediation_design_20261110/PHASE5_REPRODUCIBILITY_PLAN.md:23:- **禁止**上传 real_holdings、数据库、快照（指令的上传约束）。原始行情�
+/workspace/remediation_design/upload/tree/MANIFEST.md:6:- 本地 sprint 历史**没有**推送：它含有未改写的 real_holdings 历史。本分支是孤儿提交，与仓库其他分支没有共�
+/workspace/remediation_design/upload/tree/MANIFEST.md:8:- 不含 sqlite / WAL / SHM / real_holdings / 快照 / 数据库 / 凭证；上传前后都做了 gitleaks 加路径和正则扫描（见 `uploa
+/workspace/remediation_design/upload/tree/upload_checks/pre_upload_scan.txt:5:### 路径扫描（sqlite|db|wal|shm|real_holdings|snapshot|.env|pem|key|credential|secret）
+/workspace/remediation_design/upload/tree/upload_checks/pre_upload_scan.txt:10:### real_holdings 内容出现位置（仅文字提及应为说明性文本）
+### SQLite 文件头魔数检查
+无 SQLite 文件
+### 大小
+336K	/workspace/remediation_design/upload/tree

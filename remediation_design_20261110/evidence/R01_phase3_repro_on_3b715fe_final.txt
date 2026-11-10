@@ -1,0 +1,48 @@
+### 第三阶段缺陷复现（当前行为）@3b715fe 临时副本（最终版复现文件）
+### 命令: bash /workspace/quant-desk-remediation-design/design/remediation_20261110/repro/run_repro.sh 3b715fe7f9f3c1939c38b0c9a75fef2151188fd9 test_repro_phase3_current_behavior.py
+### 工作目录: /tmp
+### 环境: PYTHONDONTWRITEBYTECODE=1 
+### 开始(UTC): 2026-11-10T05:14:12.368Z
+### ---- 原始输出（未过滤）----
+TMP=/tmp/remed_repro.tMZS REV=3b715fe7f9f3c1939c38b0c9a75fef2151188fd9
+test file sha256: dc53ae513fe7a2e506ab272d0d9d1e7543a4b2844c9c19406eb653fd7f8d1e82
+....................                                                     [100%]
+=============================== warnings summary ===============================
+design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_a3_sim_clock_written_as_fetch_time
+design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_a3_sim_clock_written_as_fetch_time
+design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_a3_sim_clock_written_as_fetch_time
+design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_a3_sim_clock_written_as_fetch_time
+  /workspace/quant-desk/.venv/lib/python3.13/site-packages/pandas/core/series.py:848: Pandas4Warning: Series.values returning an ndarray that drops timezone information for DatetimeTZDtype is deprecated. In a future version, this will return the underlying DatetimeArray instead. Use 'Series.dt.tz_convert(None).to_numpy()' to get a NumPy array of UTC values, or 'Series.array' to get the ExtensionArray.
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#whatsnew-310-deprecations-values for more details.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_b1_lookup_passes_non_consistent[INCONSISTENT]
+PASSED design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_b1_lookup_passes_non_consistent[NOT_VERIFIED]
+PASSED design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_b1_legacy_record_without_consistency_passes
+PASSED design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_b1_registry_chain_not_verified_by_lookup
+PASSED design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_b1_corrupt_registry_crashes
+PASSED design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_b1_missing_registry_exit1
+PASSED design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_b1_latest_record_wins_even_if_older_was_consistent
+PASSED design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_b2_save_brief_exit0_on_not_verified_and_retry_makes_v2
+PASSED design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_b2_morning_brief_main_has_no_exit_status
+PASSED design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_a2_any_run_id_and_free_text_date_accepted[../../../../tmp/evil-2026-11-09]
+PASSED design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_a2_any_run_id_and_free_text_date_accepted[totally-made-up-yesterday]
+PASSED design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_a2_any_run_id_and_free_text_date_accepted[scheduled-20261109T224241Z-c72ed7-not-a-date]
+PASSED design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_b3_morning_brief_overwrites_daily_file
+PASSED design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_b3_write_text_semantics_truncate
+PASSED design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_h1_tail_truncation_restores_old_state
+PASSED design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_h2_full_regeneration_accepted
+PASSED design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_h3_gated_entry_does_not_verify_chain
+PASSED design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_h_missing_or_corrupt_registry_is_hold_at_entry
+PASSED design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_a3_sim_clock_written_as_fetch_time
+PASSED design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_a3_run_gate_forces_test_run_type
+20 passed, 4 warnings in 2.31s
+removed /tmp/remed_repro.tMZS
+pytest exit=0
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T05:14:15.271Z
+### 时长(秒): 2.90
+### 退出码: 0

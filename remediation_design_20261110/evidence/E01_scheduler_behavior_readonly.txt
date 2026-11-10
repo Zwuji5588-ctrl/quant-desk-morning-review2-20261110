@@ -1,0 +1,61 @@
+### DEF-B2 调度器行为证据（正式库 immutable 只读 + 文件只读）
+### 命令: /workspace/quant-desk/.venv/bin/python /workspace/quant-desk-remediation-design/design/remediation_20261110/repro/scheduler_evidence_readonly.py
+### 工作目录: /tmp
+### 环境: PYTHONDONTWRITEBYTECODE=1 
+### 开始(UTC): 2026-11-10T05:14:38.737Z
+### ---- 原始输出（未过滤）----
+desk.sqlite sha256 before: ce27d1dfd45f728a1e14e5b4bb84e6802a0b5187da050b3d924464bbcded46ce
+
+## job_runs 按 job/status 汇总
+  ('builder_paper', 'ok', 6, '2026-11-03T16:51:38+00:00', '2026-11-09T22:42:41+00:00')
+  ('collectors', 'ok', 21, '2026-11-03T16:49:35+00:00', '2026-11-10T04:08:54+00:00')
+  ('morning_brief', 'ok', 3, '2026-11-03T16:51:38+00:00', '2026-11-03T23:15:31+00:00')
+  ('quant_auditor', 'ok', 4, '2026-11-03T19:13:26+00:00', '2026-11-09T19:00:49+00:00')
+  ('scout', 'ok', 3, '2026-11-03T20:00:19+00:00', '2026-11-06T04:03:18+00:00')
+  ('weekly_review', 'ok', 1, '2026-11-03T23:59:56+00:00', '2026-11-03T23:59:56+00:00')
+
+## status!='ok' 的行数: 0
+
+## 同一 job 在 30 分钟内重复启动（可能的重试）:
+  id 1 -> 2 collectors 间隔 35s
+  id 3 -> 5 morning_brief 间隔 720s
+
+## morning_brief job_runs:
+  (3, '2026-11-03T16:51:38+00:00', 'ok', '/workspace/quant-desk/reports/brief_2026-11-04.md')
+  (5, '2026-11-03T17:03:38+00:00', 'ok', '/workspace/quant-desk/reports/brief_2026-11-04.md')
+  (10, '2026-11-03T23:15:31+00:00', 'ok', '/workspace/quant-desk/reports/brief_2026-11-04.md')
+
+## builder_paper job_runs:
+  (4, '2026-11-03T16:51:38+00:00', '2026-11-03T16:51:38+00:00', 'ok', 'promoted=0')
+  (9, '2026-11-03T21:08:35+00:00', '2026-11-03T21:08:35+00:00', 'ok', 'promoted=0')
+  (12, '2026-11-03T23:59:56+00:00', '2026-11-03T23:59:56+00:00', 'ok', 'promoted=0 flat=True')
+  (20, '2026-11-04T22:38:43+00:00', '2026-11-04T22:38:45+00:00', 'ok', 'promoted=0 flat=True run_id=scheduled-20261104T223843Z-a57164 all_ledgers_ok=False')
+  (28, '2026-11-05T22:41:11+00:00', '2026-11-05T22:41:12+00:00', 'ok', 'promoted=0 flat=True run_id=scheduled-20261105T224111Z-ae5772 all_ledgers_ok=False')
+  (36, '2026-11-09T22:42:41+00:00', '2026-11-09T22:42:43+00:00', 'ok', 'promoted=0 flat=True run_id=scheduled-20261109T224241Z-c72ed7 all_ledgers_ok=False')
+
+## reports/brief_* 文件
+  brief_2026-11-04.md 7400B mtime=1793865126.7544687
+  brief_2026-11-04_sent.md 226B mtime=1793865126.7064679
+  brief_2026-11-06.md 11951B mtime=1793920665.1984746
+  brief_2026-11-10.md 6339B mtime=1794265999.3945873
+  brief_registry.jsonl 1077B mtime=1794265999.3945873
+
+## brief_registry.jsonl 记录（字段键与 consistency 是否存在）
+  0 reports/brief_2026-11-06.md scheduled-20261105T224111Z-ae5772 2026-11-05 version 1 has_consistency False ['bytes', 'data_date', 'generated_at_bj', 'generated_at_utc', 'hash', 'path', 'prev_hash', 'run_id', 'seq', 'sha256', 'ts_utc', 'version']
+  1 reports/brief_2026-11-10.md scheduled-20261109T224241Z-c72ed7 2026-11-09 version 1 has_consistency False ['bytes', 'data_date', 'generated_at_bj', 'generated_at_utc', 'hash', 'path', 'prev_hash', 'run_id', 'seq', 'sha256', 'ts_utc', 'version']
+
+## Builder 例程运行后的 operator 记录（例程代理写入，仓库外调度器行为的唯一落地证据）
+  scheduled-20261105T224111Z-ae5772 {'routine': 'Builder + 模拟交易（北京时间06:30）', 'beijing_wall': '2026-11-06 ~06:40 CST (fired 2026-11-05T22:39:57.790Z)', 'command': 'cd /workspace/quant-desk && .venv/bin/python scripts/run_builder_gated.py', 'exit_code': None}
+  scheduled-20261109T224241Z-c72ed7 {'routine': 'Builder + 模拟交易（北京时间06:30）', 'beijing_wall': '2026-11-10 ~06:42 CST (fired 2026-11-09T22:41:56.694Z)', 'command': 'cd /workspace/quant-desk && .venv/bin/python scripts/run_builder_gated.py', 'exit_code': 0}
+  builder_status keys scheduled-20261104T223843Z-a57164 ['cross_check', 'crypto', 'disclaimer', 'flat', 'forward_chain_ok', 'forward_ledger', 'frozen_lock', 'gated_run', 'halted_versions', 'health', 'note', 'orders_placed', 'promoted', 'promoted_count', 'refetch', 'risk1_tracking', 'run_id', 'run_manifest', 'run_type', 'us'] has orders: False has fill_events: False
+  builder_status keys scheduled-20261105T224111Z-ae5772 ['cross_check', 'crypto', 'disclaimer', 'flat', 'forward_chain_ok', 'forward_ledger', 'frozen_lock', 'gated_run', 'halted_versions', 'health', 'note', 'orders_placed', 'promoted', 'promoted_count', 'refetch', 'risk1_tracking', 'run_id', 'run_manifest', 'run_type', 'us'] has orders: False has fill_events: False
+  builder_status keys scheduled-20261109T224241Z-c72ed7 ['cross_check', 'crypto', 'disclaimer', 'flat', 'forward_chain_ok', 'forward_ledger', 'frozen_lock', 'gated_run', 'halted_versions', 'health', 'note', 'orders_placed', 'promoted', 'promoted_count', 'refetch', 'risk1_tracking', 'run_id', 'run_manifest', 'run_type', 'us'] has orders: False has fill_events: False
+
+## 例程定义目录（本机可见部分）:
+  /home/box/sand-data/agents/4E02ED53-3CA1-4047-8BB7-EBFADC855B87/automations entries: 0
+
+desk.sqlite sha256 after: ce27d1dfd45f728a1e14e5b4bb84e6802a0b5187da050b3d924464bbcded46ce db dir unchanged by this script: True
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T05:14:38.788Z
+### 时长(秒): 0.05
+### 退出码: 0

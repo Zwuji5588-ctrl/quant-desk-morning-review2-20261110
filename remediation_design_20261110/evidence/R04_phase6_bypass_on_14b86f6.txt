@@ -1,0 +1,23 @@
+### 第六阶段进程内阻断绕过路径（本地检查，无网络）@14b86f6 临时副本
+### 命令: bash /workspace/quant-desk-remediation-design/design/remediation_20261110/repro/run_repro.sh 14b86f61a379ce206af84d82b2e2f6b445cbd230 test_repro_phase6_bypass_paths.py
+### 工作目录: /tmp
+### 环境: PYTHONDONTWRITEBYTECODE=1 
+### 开始(UTC): 2026-11-10T05:15:25.382Z
+### ---- 原始输出（未过滤）----
+TMP=/tmp/remed_repro.dS6W REV=14b86f61a379ce206af84d82b2e2f6b445cbd230
+test file sha256: fbad60322b5dd38dfe33c157ffac8478714bcc316fe28142317bb98feefce696
+.....                                                                    [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED design/remediation_20261110/repro/test_repro_phase6_bypass_paths.py::test_cur_guard_patches_only_requests_session
+PASSED design/remediation_20261110/repro/test_repro_phase6_bypass_paths.py::test_cur_guard_blocks_exchange_post_before_network
+PASSED design/remediation_20261110/repro/test_repro_phase6_bypass_paths.py::test_cur_separate_process_does_not_inherit_guard
+PASSED design/remediation_20261110/repro/test_repro_phase6_bypass_paths.py::test_cur_python_dash_S_skips_site_pth
+PASSED design/remediation_20261110/repro/test_repro_phase6_bypass_paths.py::test_cur_guard_has_no_allow_path
+5 passed in 0.23s
+removed /tmp/remed_repro.dS6W
+pytest exit=0
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T05:15:26.096Z
+### 时长(秒): 0.71
+### 退出码: 0

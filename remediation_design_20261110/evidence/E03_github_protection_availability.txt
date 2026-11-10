@@ -1,0 +1,9 @@
+## 2026-11-10T05:17:17Z GitHub 只读查询（GET）：账户套餐与私有仓库分支保护可用性
+$ gh api user --jq '{login,plan:.plan.name}'
+{"login":"Zwuji5588-ctrl","plan":null}
+$ gh api repos/Zwuji5588-ctrl/quant-desk-morning-review2-20261110/rulesets
+{"message":"Upgrade to GitHub Pro or make this repository public to enable this feature.","documentation_url":"https://docs.github.com/rest/repos/rules#get-all-repository-rulesets","status":"403"}gh: Upgrade to GitHub Pro or make this repository public to enable this feature. (HTTP 403)
+$ gh api repos/Zwuji5588-ctrl/quant-desk-morning-review2-20261110/branches/archive%2Fmorning-review2-20261110/protection
+{"message":"Upgrade to GitHub Pro or make this repository public to enable this feature.","documentation_url":"https://docs.github.com/rest/branches/branch-protection#get-branch-protection","status":"403"}gh: Upgrade to GitHub Pro or make this repository public to enable this feature. (HTTP 403)
+$ gh api repos/... --jq '{private,visibility}'
+{"permissions":{"admin":true,"maintain":true,"pull":true,"push":true,"triage":true},"private":true,"visibility":"private"}
