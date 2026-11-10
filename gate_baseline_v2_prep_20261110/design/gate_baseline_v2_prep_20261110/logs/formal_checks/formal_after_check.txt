@@ -1,0 +1,10 @@
+# formal after-check (no DB open)  time_utc=2026-11-10T08:43:01Z  before=2026-11-10T08:20:54Z
+HEAD 7c3e4b7f86b3a1ddeea3d8718d5bb06b7f5cd853 (before 7c3e4b7f86b3a1ddeea3d8718d5bb06b7f5cd853)
+20 modified files: ALL OK
+/workspace/quant-desk/reports/phase3k/hold_registry.jsonl: OK
+/workspace/quant-desk/reports/phase3j/gate_registry.jsonl: OK
+/workspace/quant-desk/reports/phase3k/entry_restriction_registry.jsonl: OK
+32 ledgers: ALL OK
+db/ listing identical (desk.sqlite, -shm, -wal size+mtime)
+porcelain identical (96 lines)
+HOLD tail state: HOLD

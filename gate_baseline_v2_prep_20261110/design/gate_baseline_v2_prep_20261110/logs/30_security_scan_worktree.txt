@@ -1,0 +1,79 @@
+## worktree + git range 61b014b..HEAD (local)  2026-11-10T08:45:50Z  dir=/workspace/quant-desk-gbv2  gitleaks=8.30.1
+### gitleaks dir
+8:45AM INF scanned ~42475596 bytes (42.48 MB) in 1.36s
+8:45AM INF no leaks found
+gitleaks dir exit=0
+### gitleaks git 61b014be78166d23f6c4680a7d81c37a5d40cde8..HEAD
+8:45AM INF scanned ~69155 bytes (69.15 KB) in 166ms
+8:45AM INF no leaks found
+gitleaks git exit=0
+### 敏感路径（sqlite|db|wal|shm|real_holdings|snapshot|.env|pem|key|credential|secret）
+/workspace/quant-desk-gbv2/data/snapshots/20261104/crypto_BTC_1d.csv
+/workspace/quant-desk-gbv2/data/snapshots/20261104/crypto_ETH_1d.csv
+/workspace/quant-desk-gbv2/data/snapshots/20261104/crypto_BNB_1d.csv
+/workspace/quant-desk-gbv2/data/snapshots/20261104/us_SPY_1d.csv
+/workspace/quant-desk-gbv2/data/snapshots/20261104/us_NVDA_1d.csv
+/workspace/quant-desk-gbv2/data/snapshots/20261104/us_MSFT_1d.csv
+/workspace/quant-desk-gbv2/data/snapshots/20261104/us_QQQ_1d.csv
+/workspace/quant-desk-gbv2/data/snapshots/20261106/crypto_BTC_1d.csv
+/workspace/quant-desk-gbv2/data/snapshots/20261106/crypto_ETH_1d.csv
+/workspace/quant-desk-gbv2/data/snapshots/20261106/crypto_BNB_1d.csv
+/workspace/quant-desk-gbv2/data/snapshots/20261106/us_SPY_1d.csv
+/workspace/quant-desk-gbv2/data/snapshots/20261106/us_NVDA_1d.csv
+/workspace/quant-desk-gbv2/data/snapshots/20261106/us_MSFT_1d.csv
+/workspace/quant-desk-gbv2/data/snapshots/20261106/us_QQQ_1d.csv
+/workspace/quant-desk-gbv2/reports/phase3_wpm/evidence/M0_formal_readonly_snapshot.json
+/workspace/quant-desk-gbv2/reports/phase3_wpf_i/third_special_evidence/official_snapshot_before.json
+/workspace/quant-desk-gbv2/reports/phase3_wpf_i/third_special_evidence/official_snapshot_diff.json
+/workspace/quant-desk-gbv2/reports/phase3_wpf_i/third_special_evidence/official_snapshot_after.json
+/workspace/quant-desk-gbv2/reports/phase3_stress/raw_20261105/snapshot_20261105_crypto_BTC_1d.csv
+/workspace/quant-desk-gbv2/reports/phase3_stress/raw_20261105/snapshot_20261105_us_SPY_1d.csv
+/workspace/quant-desk-gbv2/reports/phase3_stress/raw_20261105/snapshot_20261105_us_QQQ_1d.csv
+/workspace/quant-desk-gbv2/reports/phase3_stress/raw_20261105/snapshot_20261105_crypto_ETH_1d.csv
+/workspace/quant-desk-gbv2/reports/phase3_stress/raw_20261105/snapshot_20261105_us_NVDA_1d.csv
+/workspace/quant-desk-gbv2/real_holdings/snapshot.json
+### 内容正则（令牌 / 私钥 / 密钥赋值 / 助记词字样）
+无命中
+### SQLite 文件（按文件头 'SQLite format 3\0' 判断）
+design/gate_baseline_v2_prep_20261110/tools/gbv2_security_scan.sh: line 14: warning: command substitution: ignored null byte in input
+design/gate_baseline_v2_prep_20261110/tools/gbv2_security_scan.sh: line 14: warning: command substitution: ignored null byte in input
+无 SQLite 文件
+### real_holdings 文字出现位置（应只是说明性文本）
+src/common/db.py
+src/common/paths.py
+RULES.md
+reports/phase3/PHASE3_INDEPENDENT_RESTORE_REPORT.md
+reports/phase3/PHASE3_ACCEPTANCE_REPORT.md
+reports/phase3/evidence/wp34_independent_restore_review3_pack.txt
+reports/phase3/evidence/wp37_desk_readonly_detail_1.txt
+reports/PHASE1_STATUS.json
+reports/phase3_handoff/FINAL_INDEPENDENT_HANDOFF_REPORT.json
+reports/phase3_handoff/DATA_BACKUP.md
+reports/phase3_handoff/wpC_acceptance_20261105T165724.json
+reports/phase3_handoff/wpE2E_evidence/synth_crypto_collect/src/common/db.py
+reports/phase3_handoff/wpE2E_evidence/synth_crypto_collect/src/common/paths.py
+reports/phase3_handoff/wpC_acceptance_20261105T165724.md
+reports/phase3_handoff/FINAL_INDEPENDENT_HANDOFF_REPORT.md
+reports/phase3_handoff/inventory_20261105T165242.json
+reports/phase3_handoff/wpC_evidence_20261106T005500/static_checks.json
+docs/ARCHITECTURE.md
+README.md
+scripts/init_desk.py
+scripts/phase3_independent_restore.sh
+scripts/paper_smoke.py
+scripts/validate_paper_engine.py
+design/gate_baseline_v2_prep_20261110/tools/gbv2_security_scan.sh
+design/def_h3_20261110/DEF_H3_SECURITY_SCAN.md
+design/def_h3_20261110/logs/80_security_scan_local.log
+design/def_h3_20261110/tools/h3_security_scan.sh
+design/def_h3_test_contract_20261110/logs/31_security_scan_upload_stage.txt
+design/def_h3_test_contract_20261110/logs/30_security_scan_worktree.txt
+design/def_h3_test_contract_20261110/H3_SECURITY_SCAN.md
+design/def_h3_test_contract_20261110/tools/h3_security_scan.sh
+design/remediation_20261110/PHASE5_REPRODUCIBILITY_PLAN.md
+### 入口代码检查: /workspace/quant-desk-gbv2/scripts/run_builder_gated.py
+绕过开关 / argv: 0 处
+网络/子进程模块: 0 处
+hold_state 返回 RELEASED 的语句: 0 处
+### 大小
+71M	/workspace/quant-desk-gbv2

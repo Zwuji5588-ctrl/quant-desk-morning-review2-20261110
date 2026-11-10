@@ -1,0 +1,17 @@
+## staged upload file set (pre-commit)  2026-11-10T08:46:01Z  dir=/tmp/gbv2_stage  gitleaks=8.30.1
+### gitleaks dir
+8:46AM INF scanned ~631129 bytes (631.13 KB) in 68.4ms
+8:46AM INF no leaks found
+gitleaks dir exit=0
+### 敏感路径（sqlite|db|wal|shm|real_holdings|snapshot|.env|pem|key|credential|secret）
+无命中
+### 内容正则（令牌 / 私钥 / 密钥赋值 / 助记词字样）
+无命中
+### SQLite 文件（按文件头 'SQLite format 3\0' 判断）
+无 SQLite 文件
+### real_holdings 文字出现位置（应只是说明性文本）
+INSTRUCTION_GATE_BASELINE_V2_PREP_20261110.txt
+design/gate_baseline_v2_prep_20261110/logs/30_security_scan_worktree.txt
+design/gate_baseline_v2_prep_20261110/tools/gbv2_security_scan.sh
+### 大小
+752K	/tmp/gbv2_stage

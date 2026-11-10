@@ -1,0 +1,397 @@
+
+################################################################
+### RED-0 tests-first commit: naive SKELETON reference (passes whenever the registries exist)
+### rev=1ddbef743f138fe40a26983f9711890f1091e970 start_utc=2026-11-10T08:39:28Z
+### reference sha256=3caf01c9c99c3338c7437d9d4f22a5994df1414c46292a5b842a213027e93dfa  account_isolation.py sha256=2da6a7f3935e8de84a54d155cebaa42f5715f7fee0e35ba0b78f4e24c4d43b18
+FAILED tests/test_gbv2_reference_prototype.py::test_C01_v2_commit_must_be_the_full_pinned_sha[short]
+FAILED tests/test_gbv2_reference_prototype.py::test_C01_v2_commit_must_be_the_full_pinned_sha[upper]
+FAILED tests/test_gbv2_reference_prototype.py::test_C01_v2_commit_must_be_the_full_pinned_sha[none]
+FAILED tests/test_gbv2_reference_prototype.py::test_C01_v2_commit_must_be_the_full_pinned_sha[empty]
+FAILED tests/test_gbv2_reference_prototype.py::test_C01_v2_commit_must_be_the_full_pinned_sha[nonexistent]
+FAILED tests/test_gbv2_reference_prototype.py::test_C02_v1_must_be_9a4cb1d - ...
+FAILED tests/test_gbv2_reference_prototype.py::test_C03_v2_must_be_aa5a98c - ...
+FAILED tests/test_gbv2_reference_prototype.py::test_C04_registries_missing_pinned_v2_fail
+FAILED tests/test_gbv2_reference_prototype.py::test_F01_working_file_change_fails_even_if_reregistered[scripts/continuity_gate.py]
+FAILED tests/test_gbv2_reference_prototype.py::test_F01_working_file_change_fails_even_if_reregistered[scripts/ledger_perms.py]
+FAILED tests/test_gbv2_reference_prototype.py::test_F01_working_file_change_fails_even_if_reregistered[scripts/qd_ledger_guard.py]
+FAILED tests/test_gbv2_reference_prototype.py::test_F01_working_file_change_fails_even_if_reregistered[scripts/run_builder_gated.py]
+FAILED tests/test_gbv2_reference_prototype.py::test_F01_working_file_change_fails_even_if_reregistered[src/paper/run_gate.py]
+FAILED tests/test_gbv2_reference_prototype.py::test_F01_working_file_change_fails_even_if_reregistered[src/paper/sched_data.py]
+FAILED tests/test_gbv2_reference_prototype.py::test_F01_working_file_change_fails_even_if_reregistered[src/paper/shadow_runner.py]
+FAILED tests/test_gbv2_reference_prototype.py::test_F02_record_sha_not_matching_commit_content_fails[scripts/continuity_gate.py]
+FAILED tests/test_gbv2_reference_prototype.py::test_F02_record_sha_not_matching_commit_content_fails[scripts/ledger_perms.py]
+FAILED tests/test_gbv2_reference_prototype.py::test_F02_record_sha_not_matching_commit_content_fails[scripts/qd_ledger_guard.py]
+FAILED tests/test_gbv2_reference_prototype.py::test_F02_record_sha_not_matching_commit_content_fails[scripts/run_builder_gated.py]
+FAILED tests/test_gbv2_reference_prototype.py::test_F02_record_sha_not_matching_commit_content_fails[src/paper/run_gate.py]
+FAILED tests/test_gbv2_reference_prototype.py::test_F02_record_sha_not_matching_commit_content_fails[src/paper/sched_data.py]
+FAILED tests/test_gbv2_reference_prototype.py::test_F02_record_sha_not_matching_commit_content_fails[src/paper/shadow_runner.py]
+FAILED tests/test_gbv2_reference_prototype.py::test_T01_v1_to_v2_extra_changed_file_rejected
+FAILED tests/test_gbv2_reference_prototype.py::test_T02_approved_changes_must_equal_actual_changes_exactly[empty]
+FAILED tests/test_gbv2_reference_prototype.py::test_T02_approved_changes_must_equal_actual_changes_exactly[extra]
+FAILED tests/test_gbv2_reference_prototype.py::test_T02_approved_changes_must_equal_actual_changes_exactly[wildcard]
+FAILED tests/test_gbv2_reference_prototype.py::test_T02_approved_changes_must_equal_actual_changes_exactly[dir]
+FAILED tests/test_gbv2_reference_prototype.py::test_W01_whitelist_strict[wildcard]
+FAILED tests/test_gbv2_reference_prototype.py::test_W01_whitelist_strict[dir]
+FAILED tests/test_gbv2_reference_prototype.py::test_W01_whitelist_strict[dotdot]
+FAILED tests/test_gbv2_reference_prototype.py::test_W01_whitelist_strict[abs]
+FAILED tests/test_gbv2_reference_prototype.py::test_W01_whitelist_strict[extra]
+FAILED tests/test_gbv2_reference_prototype.py::test_W01_whitelist_strict[missing]
+FAILED tests/test_gbv2_reference_prototype.py::test_W01_whitelist_strict[er_missing]
+FAILED tests/test_gbv2_reference_prototype.py::test_W01_whitelist_strict[er_extra]
+FAILED tests/test_gbv2_reference_prototype.py::test_W01_whitelist_strict[er_files_disagree]
+FAILED tests/test_gbv2_reference_prototype.py::test_H01_baseline_gate_code_hash_wrong
+FAILED tests/test_gbv2_reference_prototype.py::test_H02_latest_gate_lock_hash_wrong
+FAILED tests/test_gbv2_reference_prototype.py::test_H03_latest_gate_lock_file_sha_wrong
+FAILED tests/test_gbv2_reference_prototype.py::test_H04_latest_er_hash_wrong
+FAILED tests/test_gbv2_reference_prototype.py::test_H05_latest_er_file_sha_wrong
+FAILED tests/test_gbv2_reference_prototype.py::test_H06_er_pth_sha_wrong - As...
+FAILED tests/test_gbv2_reference_prototype.py::test_H07_er_lock_gate_code_hash_wrong
+FAILED tests/test_gbv2_reference_prototype.py::test_H08_only_latest_record_counts
+FAILED tests/test_gbv2_reference_prototype.py::test_H09_registries_exist_but_registered_for_other_code_fail
+FAILED tests/test_gbv2_reference_prototype.py::test_H10_pth_missing_fails_closed
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[missing-baseline]
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[missing-gate_reg]
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[missing-er_reg]
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[empty-baseline]
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[empty-gate_reg]
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[empty-er_reg]
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[tail_no_newline-baseline]
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[tail_no_newline-gate_reg]
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[tail_no_newline-er_reg]
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[blank_line-baseline]
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[blank_line-gate_reg]
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[blank_line-er_reg]
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[bad_json-baseline]
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[bad_json-gate_reg]
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[bad_json-er_reg]
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[tamper_field-baseline]
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[tamper_field-gate_reg]
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[tamper_field-er_reg]
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[reorder-baseline]
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[reorder-gate_reg]
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[reorder-er_reg]
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[seq_gap_rehashed-baseline]
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[seq_gap_rehashed-gate_reg]
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[seq_gap_rehashed-er_reg]
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[non_object-baseline]
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[non_object-gate_reg]
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[non_object-er_reg]
+FAILED tests/test_gbv2_reference_prototype.py::test_V01_duplicate_version - A...
+FAILED tests/test_gbv2_reference_prototype.py::test_V02_skipped_version - Ass...
+FAILED tests/test_gbv2_reference_prototype.py::test_V03_does_not_start_at_1
+FAILED tests/test_gbv2_reference_prototype.py::test_V04_version_must_be_plain_int[str]
+FAILED tests/test_gbv2_reference_prototype.py::test_V04_version_must_be_plain_int[float]
+FAILED tests/test_gbv2_reference_prototype.py::test_V04_version_must_be_plain_int[bool]
+FAILED tests/test_gbv2_reference_prototype.py::test_V04_version_must_be_plain_int[none]
+FAILED tests/test_gbv2_reference_prototype.py::test_V05_decreasing_version - ...
+FAILED tests/test_gbv2_reference_prototype.py::test_V06_previous_must_point_exactly_at_prior_version[commit]
+FAILED tests/test_gbv2_reference_prototype.py::test_V06_previous_must_point_exactly_at_prior_version[version]
+FAILED tests/test_gbv2_reference_prototype.py::test_V06_previous_must_point_exactly_at_prior_version[record_hash]
+FAILED tests/test_gbv2_reference_prototype.py::test_V06_previous_must_point_exactly_at_prior_version[missing]
+FAILED tests/test_gbv2_reference_prototype.py::test_V06_previous_must_point_exactly_at_prior_version[extra_key]
+FAILED tests/test_gbv2_reference_prototype.py::test_V06_previous_must_point_exactly_at_prior_version[v1_has_previous]
+FAILED tests/test_gbv2_reference_prototype.py::test_U01_unknown_or_missing_fields_fail_closed[baseline_extra]
+FAILED tests/test_gbv2_reference_prototype.py::test_U01_unknown_or_missing_fields_fail_closed[baseline_missing]
+FAILED tests/test_gbv2_reference_prototype.py::test_U01_unknown_or_missing_fields_fail_closed[gate_extra]
+FAILED tests/test_gbv2_reference_prototype.py::test_U01_unknown_or_missing_fields_fail_closed[gate_missing]
+FAILED tests/test_gbv2_reference_prototype.py::test_U01_unknown_or_missing_fields_fail_closed[er_extra]
+FAILED tests/test_gbv2_reference_prototype.py::test_U01_unknown_or_missing_fields_fail_closed[er_missing]
+FAILED tests/test_gbv2_reference_prototype.py::test_U01_unknown_or_missing_fields_fail_closed[baseline_type]
+FAILED tests/test_gbv2_reference_prototype.py::test_U01_unknown_or_missing_fields_fail_closed[gate_type]
+FAILED tests/test_gbv2_reference_prototype.py::test_U01_unknown_or_missing_fields_fail_closed[er_type]
+FAILED tests/test_gbv2_reference_prototype.py::test_U01_unknown_or_missing_fields_fail_closed[unknown_schema]
+FAILED tests/test_gbv2_reference_prototype.py::test_S01_status_other_than_candidate_rejected[ADOPTED]
+FAILED tests/test_gbv2_reference_prototype.py::test_S01_status_other_than_candidate_rejected[adopted]
+FAILED tests/test_gbv2_reference_prototype.py::test_S01_status_other_than_candidate_rejected[CANDIDATE - ADOPTED]
+FAILED tests/test_gbv2_reference_prototype.py::test_S01_status_other_than_candidate_rejected[]
+FAILED tests/test_gbv2_reference_prototype.py::test_S01_status_other_than_candidate_rejected[None]
+FAILED tests/test_gbv2_reference_prototype.py::test_R02_rollback_by_restore_registration_only_fails
+FAILED tests/test_gbv2_reference_prototype.py::test_R03_rollback_by_editing_v2_record_in_place_fails
+FAILED tests/test_gbv2_reference_prototype.py::test_R04_rollback_by_editing_v2_and_rehashing_whole_chain_fails
+FAILED tests/test_gbv2_reference_prototype.py::test_R05_rollback_by_truncating_v2_fails
+FAILED tests/test_gbv2_reference_prototype.py::test_R06_rollback_by_redeclaring_version_1_fails
+FAILED tests/test_gbv2_reference_prototype.py::test_R07_rollback_record_strictness[target_files_differ]
+FAILED tests/test_gbv2_reference_prototype.py::test_R07_rollback_record_strictness[target_missing]
+FAILED tests/test_gbv2_reference_prototype.py::test_R07_rollback_record_strictness[target_is_previous]
+FAILED tests/test_gbv2_reference_prototype.py::test_R07_rollback_record_strictness[reason_not_rollback]
+FAILED tests/test_gbv2_reference_prototype.py::test_R07_rollback_record_strictness[no_approval]
+FAILED tests/test_gbv2_reference_prototype.py::test_R07_rollback_record_strictness[changes_wrong]
+FAILED tests/test_gbv2_reference_prototype.py::test_R08_upgrade_beyond_v2_without_rollback_marker_but_v1_content_is_rollback
+FAILED tests/test_gbv2_reference_prototype.py::test_Z01_refuses_formal_paths[root]
+FAILED tests/test_gbv2_reference_prototype.py::test_Z01_refuses_formal_paths[baseline_registry]
+FAILED tests/test_gbv2_reference_prototype.py::test_Z01_refuses_formal_paths[gate_registry]
+FAILED tests/test_gbv2_reference_prototype.py::test_Z01_refuses_formal_paths[er_registry]
+FAILED tests/test_gbv2_reference_prototype.py::test_Z01_refuses_formal_paths[pth]
+FAILED tests/test_gbv2_reference_prototype.py::test_Z02_refuses_non_temp_worktree_root
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_unapproved_file_change_fails[scripts/continuity_gate.py]
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_unapproved_file_change_fails[scripts/ledger_perms.py]
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_unapproved_file_change_fails[scripts/qd_ledger_guard.py]
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_unapproved_file_change_fails[scripts/run_builder_gated.py]
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_unapproved_file_change_fails[src/paper/run_gate.py]
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_unapproved_file_change_fails[src/paper/sched_data.py]
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_unapproved_file_change_fails[src/paper/shadow_runner.py]
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_v2_file_modified_fails_even_if_reregistered[scripts/continuity_gate.py]
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_v2_file_modified_fails_even_if_reregistered[scripts/ledger_perms.py]
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_v2_file_modified_fails_even_if_reregistered[scripts/qd_ledger_guard.py]
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_v2_file_modified_fails_even_if_reregistered[scripts/run_builder_gated.py]
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_v2_file_modified_fails_even_if_reregistered[src/paper/run_gate.py]
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_v2_file_modified_fails_even_if_reregistered[src/paper/sched_data.py]
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_v2_file_modified_fails_even_if_reregistered[src/paper/shadow_runner.py]
+FAILED tests/test_h01_g01_v2_candidate.py::test_h01_v2c_missing_full_approved_sha_fails[none]
+FAILED tests/test_h01_g01_v2_candidate.py::test_h01_v2c_missing_full_approved_sha_fails[empty]
+FAILED tests/test_h01_g01_v2_candidate.py::test_h01_v2c_missing_full_approved_sha_fails[short7]
+FAILED tests/test_h01_g01_v2_candidate.py::test_h01_v2c_missing_full_approved_sha_fails[short12]
+FAILED tests/test_h01_g01_v2_candidate.py::test_h01_v2c_wrong_gate_code_hash_fails
+FAILED tests/test_h01_g01_v2_candidate.py::test_h01_v2c_wrong_er_hash_fails
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_version_errors_fail[wrong]
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_version_errors_fail[skip]
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_version_errors_fail[duplicate]
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_return_to_v1_requires_new_version_not_registry_revert
+144 failed, 28 passed in 6.93s
+### end_utc=2026-11-10T08:39:36Z
+
+################################################################
+### RED-M01 reference mutation: no prev_hash link check
+### rev=07dadae2ab196cecf020f781cd6ea93a5a411538 start_utc=2026-11-10T08:39:36Z
+### reference sha256=c1e3cf3c50e6303f360a00202f76c4244b4656784f2c5b40196e71dd71715f50  account_isolation.py sha256=2da6a7f3935e8de84a54d155cebaa42f5715f7fee0e35ba0b78f4e24c4d43b18
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[prev_link_rehashed-baseline]
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[prev_link_rehashed-gate_reg]
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[prev_link_rehashed-er_reg]
+3 failed, 173 passed in 8.53s
+### end_utc=2026-11-10T08:39:45Z
+
+################################################################
+### RED-M02 reference mutation: no record-hash recompute
+### rev=07dadae2ab196cecf020f781cd6ea93a5a411538 start_utc=2026-11-10T08:39:45Z
+### reference sha256=0d5704ad08b01f720ea7f8d34f9ff347a93fb213ab334ca00dc9af9293d6a359  account_isolation.py sha256=2da6a7f3935e8de84a54d155cebaa42f5715f7fee0e35ba0b78f4e24c4d43b18
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[tamper_field-baseline]
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[tamper_field-gate_reg]
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[tamper_field-er_reg]
+FAILED tests/test_gbv2_reference_prototype.py::test_R03_rollback_by_editing_v2_record_in_place_fails
+4 failed, 172 passed in 9.27s
+### end_utc=2026-11-10T08:39:54Z
+
+################################################################
+### RED-M03 reference mutation: no seq continuity check
+### rev=07dadae2ab196cecf020f781cd6ea93a5a411538 start_utc=2026-11-10T08:39:55Z
+### reference sha256=d809ea2071d7d4fdc34990ea6b6b606a9ebd61b25605c00d5232cd3f0041f77c  account_isolation.py sha256=2da6a7f3935e8de84a54d155cebaa42f5715f7fee0e35ba0b78f4e24c4d43b18
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[seq_gap_rehashed-baseline]
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[seq_gap_rehashed-gate_reg]
+FAILED tests/test_gbv2_reference_prototype.py::test_K01_chain_damage_fails_closed[seq_gap_rehashed-er_reg]
+3 failed, 173 passed in 8.57s
+### end_utc=2026-11-10T08:40:03Z
+
+################################################################
+### RED-M04 reference mutation: accept unknown/missing baseline fields
+### rev=07dadae2ab196cecf020f781cd6ea93a5a411538 start_utc=2026-11-10T08:40:04Z
+### reference sha256=2f1eea5bcf8e4bf1da6d4459a1cf97ee115c6f270edc628e3fb40ffb836f2323  account_isolation.py sha256=2da6a7f3935e8de84a54d155cebaa42f5715f7fee0e35ba0b78f4e24c4d43b18
+FAILED tests/test_gbv2_reference_prototype.py::test_U01_unknown_or_missing_fields_fail_closed[baseline_extra]
+FAILED tests/test_gbv2_reference_prototype.py::test_U01_unknown_or_missing_fields_fail_closed[baseline_missing]
+2 failed, 174 passed in 8.55s
+### end_utc=2026-11-10T08:40:12Z
+
+################################################################
+### RED-M05 reference mutation: accept any status (e.g. ADOPTED)
+### rev=07dadae2ab196cecf020f781cd6ea93a5a411538 start_utc=2026-11-10T08:40:13Z
+### reference sha256=17f0f4e4229704184c97faf4a3e2bacc00ec3ead6cf24270063bc776c91059a8  account_isolation.py sha256=2da6a7f3935e8de84a54d155cebaa42f5715f7fee0e35ba0b78f4e24c4d43b18
+FAILED tests/test_gbv2_reference_prototype.py::test_S01_status_other_than_candidate_rejected[ADOPTED]
+FAILED tests/test_gbv2_reference_prototype.py::test_S01_status_other_than_candidate_rejected[adopted]
+FAILED tests/test_gbv2_reference_prototype.py::test_S01_status_other_than_candidate_rejected[CANDIDATE - ADOPTED]
+FAILED tests/test_gbv2_reference_prototype.py::test_S01_status_other_than_candidate_rejected[]
+FAILED tests/test_gbv2_reference_prototype.py::test_S01_status_other_than_candidate_rejected[None]
+5 failed, 171 passed in 8.68s
+### end_utc=2026-11-10T08:40:22Z
+
+################################################################
+### RED-M06 reference mutation: no strict version sequence
+### rev=07dadae2ab196cecf020f781cd6ea93a5a411538 start_utc=2026-11-10T08:40:22Z
+### reference sha256=2510ca95a4014ee01a3ee0d7752c4de4f4ff25932c98de8eecde7f483ae8c578  account_isolation.py sha256=2da6a7f3935e8de84a54d155cebaa42f5715f7fee0e35ba0b78f4e24c4d43b18
+FAILED tests/test_gbv2_reference_prototype.py::test_V01_duplicate_version - A...
+FAILED tests/test_gbv2_reference_prototype.py::test_V02_skipped_version - Ass...
+FAILED tests/test_gbv2_reference_prototype.py::test_V03_does_not_start_at_1
+FAILED tests/test_gbv2_reference_prototype.py::test_V05_decreasing_version - ...
+FAILED tests/test_gbv2_reference_prototype.py::test_R06_rollback_by_redeclaring_version_1_fails
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_version_errors_fail[wrong]
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_version_errors_fail[skip]
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_version_errors_fail[duplicate]
+8 failed, 168 passed in 9.13s
+### end_utc=2026-11-10T08:40:31Z
+
+################################################################
+### RED-M07 reference mutation: no pinned v1/v2 commit check
+### rev=07dadae2ab196cecf020f781cd6ea93a5a411538 start_utc=2026-11-10T08:40:32Z
+### reference sha256=546bfb30efbe8da5a2c6a1ffb31bfa9c0ac32649e56212a8e5b91350a4f0acfe  account_isolation.py sha256=2da6a7f3935e8de84a54d155cebaa42f5715f7fee0e35ba0b78f4e24c4d43b18
+FAILED tests/test_gbv2_reference_prototype.py::test_C02_v1_must_be_9a4cb1d - ...
+FAILED tests/test_gbv2_reference_prototype.py::test_C03_v2_must_be_aa5a98c - ...
+2 failed, 174 passed in 8.45s
+### end_utc=2026-11-10T08:40:40Z
+
+################################################################
+### RED-M08 reference mutation: pinned v2 may be dropped (truncation)
+### rev=07dadae2ab196cecf020f781cd6ea93a5a411538 start_utc=2026-11-10T08:40:40Z
+### reference sha256=e2c7903faddd03b7841f826e9b6d6738a65e635bbcaa4c53c3084daafbd4345b  account_isolation.py sha256=2da6a7f3935e8de84a54d155cebaa42f5715f7fee0e35ba0b78f4e24c4d43b18
+FAILED tests/test_gbv2_reference_prototype.py::test_C04_registries_missing_pinned_v2_fail
+FAILED tests/test_gbv2_reference_prototype.py::test_R05_rollback_by_truncating_v2_fails
+2 failed, 174 passed in 8.45s
+### end_utc=2026-11-10T08:40:49Z
+
+################################################################
+### RED-M09 reference mutation: previous.record_hash not checked
+### rev=07dadae2ab196cecf020f781cd6ea93a5a411538 start_utc=2026-11-10T08:40:49Z
+### reference sha256=e0811d29cdb5ca6f672d4eff657088177e8e7f79f9a5ca6c6cbc2f660c557f5f  account_isolation.py sha256=2da6a7f3935e8de84a54d155cebaa42f5715f7fee0e35ba0b78f4e24c4d43b18
+FAILED tests/test_gbv2_reference_prototype.py::test_V06_previous_must_point_exactly_at_prior_version[record_hash]
+1 failed, 175 passed in 8.27s
+### end_utc=2026-11-10T08:40:58Z
+
+################################################################
+### RED-M10 reference mutation: commit content not compared with record sha256
+### rev=07dadae2ab196cecf020f781cd6ea93a5a411538 start_utc=2026-11-10T08:40:58Z
+### reference sha256=4e2fe35f1889b9907792a8f779a381f14c8cedcc3e834b14a3347fc5bb51fc9d  account_isolation.py sha256=2da6a7f3935e8de84a54d155cebaa42f5715f7fee0e35ba0b78f4e24c4d43b18
+FAILED tests/test_gbv2_reference_prototype.py::test_F02_record_sha_not_matching_commit_content_fails[scripts/continuity_gate.py]
+FAILED tests/test_gbv2_reference_prototype.py::test_F02_record_sha_not_matching_commit_content_fails[scripts/ledger_perms.py]
+FAILED tests/test_gbv2_reference_prototype.py::test_F02_record_sha_not_matching_commit_content_fails[scripts/qd_ledger_guard.py]
+FAILED tests/test_gbv2_reference_prototype.py::test_F02_record_sha_not_matching_commit_content_fails[scripts/run_builder_gated.py]
+FAILED tests/test_gbv2_reference_prototype.py::test_F02_record_sha_not_matching_commit_content_fails[src/paper/run_gate.py]
+FAILED tests/test_gbv2_reference_prototype.py::test_F02_record_sha_not_matching_commit_content_fails[src/paper/sched_data.py]
+FAILED tests/test_gbv2_reference_prototype.py::test_F02_record_sha_not_matching_commit_content_fails[src/paper/shadow_runner.py]
+FAILED tests/test_gbv2_reference_prototype.py::test_R04_rollback_by_editing_v2_and_rehashing_whole_chain_fails
+8 failed, 168 passed in 8.68s
+### end_utc=2026-11-10T08:41:07Z
+
+################################################################
+### RED-M11 reference mutation: v1->v2 allowed-transition table ignored
+### rev=07dadae2ab196cecf020f781cd6ea93a5a411538 start_utc=2026-11-10T08:41:07Z
+### reference sha256=734e61127b43b63aa37c2a7ba67d45e0d58cb92ea12bf5750f69370bdb965912  account_isolation.py sha256=2da6a7f3935e8de84a54d155cebaa42f5715f7fee0e35ba0b78f4e24c4d43b18
+FAILED tests/test_gbv2_reference_prototype.py::test_T01_v1_to_v2_extra_changed_file_rejected
+1 failed, 175 passed in 8.16s
+### end_utc=2026-11-10T08:41:16Z
+
+################################################################
+### RED-M12 reference mutation: rollback-as-upgrade not detected
+### rev=07dadae2ab196cecf020f781cd6ea93a5a411538 start_utc=2026-11-10T08:41:16Z
+### reference sha256=63a84129655ad72352e3f5c238968fb192d732d6e3f03e05d3403de953328b69  account_isolation.py sha256=2da6a7f3935e8de84a54d155cebaa42f5715f7fee0e35ba0b78f4e24c4d43b18
+FAILED tests/test_gbv2_reference_prototype.py::test_R08_upgrade_beyond_v2_without_rollback_marker_but_v1_content_is_rollback
+1 failed, 175 passed in 8.20s
+### end_utc=2026-11-10T08:41:24Z
+
+################################################################
+### RED-M13 reference mutation: working tree not compared with latest baseline
+### rev=07dadae2ab196cecf020f781cd6ea93a5a411538 start_utc=2026-11-10T08:41:25Z
+### reference sha256=9064b2624a0f23b98e8e0044b75c5d13df1b3e6bfedc1781782fa746d26fb3e6  account_isolation.py sha256=2da6a7f3935e8de84a54d155cebaa42f5715f7fee0e35ba0b78f4e24c4d43b18
+FAILED tests/test_gbv2_reference_prototype.py::test_F01_working_file_change_fails_even_if_reregistered[scripts/continuity_gate.py]
+FAILED tests/test_gbv2_reference_prototype.py::test_F01_working_file_change_fails_even_if_reregistered[scripts/ledger_perms.py]
+FAILED tests/test_gbv2_reference_prototype.py::test_F01_working_file_change_fails_even_if_reregistered[scripts/qd_ledger_guard.py]
+FAILED tests/test_gbv2_reference_prototype.py::test_F01_working_file_change_fails_even_if_reregistered[scripts/run_builder_gated.py]
+FAILED tests/test_gbv2_reference_prototype.py::test_F01_working_file_change_fails_even_if_reregistered[src/paper/run_gate.py]
+FAILED tests/test_gbv2_reference_prototype.py::test_F01_working_file_change_fails_even_if_reregistered[src/paper/sched_data.py]
+FAILED tests/test_gbv2_reference_prototype.py::test_F01_working_file_change_fails_even_if_reregistered[src/paper/shadow_runner.py]
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_unapproved_file_change_fails[scripts/continuity_gate.py]
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_unapproved_file_change_fails[scripts/ledger_perms.py]
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_unapproved_file_change_fails[scripts/qd_ledger_guard.py]
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_unapproved_file_change_fails[scripts/run_builder_gated.py]
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_unapproved_file_change_fails[src/paper/run_gate.py]
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_unapproved_file_change_fails[src/paper/sched_data.py]
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_unapproved_file_change_fails[src/paper/shadow_runner.py]
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_v2_file_modified_fails_even_if_reregistered[scripts/continuity_gate.py]
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_v2_file_modified_fails_even_if_reregistered[scripts/ledger_perms.py]
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_v2_file_modified_fails_even_if_reregistered[scripts/qd_ledger_guard.py]
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_v2_file_modified_fails_even_if_reregistered[scripts/run_builder_gated.py]
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_v2_file_modified_fails_even_if_reregistered[src/paper/run_gate.py]
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_v2_file_modified_fails_even_if_reregistered[src/paper/sched_data.py]
+FAILED tests/test_h01_g01_v2_candidate.py::test_g01_v2c_v2_file_modified_fails_even_if_reregistered[src/paper/shadow_runner.py]
+21 failed, 155 passed in 7.64s
+### end_utc=2026-11-10T08:41:32Z
+
+################################################################
+### RED-M14 reference mutation: gate_lock unknown fields/types accepted
+### rev=07dadae2ab196cecf020f781cd6ea93a5a411538 start_utc=2026-11-10T08:41:33Z
+### reference sha256=67a738d25c18d31b7ed9210615ac96a8fce3248c9e4339c80a2ab468c4ee4ec8  account_isolation.py sha256=2da6a7f3935e8de84a54d155cebaa42f5715f7fee0e35ba0b78f4e24c4d43b18
+FAILED tests/test_gbv2_reference_prototype.py::test_U01_unknown_or_missing_fields_fail_closed[gate_extra]
+FAILED tests/test_gbv2_reference_prototype.py::test_U01_unknown_or_missing_fields_fail_closed[gate_missing]
+FAILED tests/test_gbv2_reference_prototype.py::test_U01_unknown_or_missing_fields_fail_closed[er_extra]
+FAILED tests/test_gbv2_reference_prototype.py::test_U01_unknown_or_missing_fields_fail_closed[er_missing]
+4 failed, 172 passed in 7.93s
+### end_utc=2026-11-10T08:41:41Z
+
+################################################################
+### RED-M15 reference mutation: ER .pth entry not checked
+### rev=07dadae2ab196cecf020f781cd6ea93a5a411538 start_utc=2026-11-10T08:41:41Z
+### reference sha256=1755133c9211e9b4b251702c84ba967dc475c93c5ea13339b1282684820c1c00  account_isolation.py sha256=2da6a7f3935e8de84a54d155cebaa42f5715f7fee0e35ba0b78f4e24c4d43b18
+FAILED tests/test_gbv2_reference_prototype.py::test_H06_er_pth_sha_wrong - As...
+1 failed, 175 passed in 8.15s
+### end_utc=2026-11-10T08:41:49Z
+
+################################################################
+### RED-M16 reference mutation: temp-path guard disabled
+### rev=07dadae2ab196cecf020f781cd6ea93a5a411538 start_utc=2026-11-10T08:41:50Z
+### reference sha256=2d86307060cfb3f8cd6da9b027d727a8e47a6e0c046b6574410749422f7e7f60  account_isolation.py sha256=2da6a7f3935e8de84a54d155cebaa42f5715f7fee0e35ba0b78f4e24c4d43b18
+FAILED tests/test_gbv2_reference_prototype.py::test_Z01_refuses_formal_paths[root]
+FAILED tests/test_gbv2_reference_prototype.py::test_Z01_refuses_formal_paths[baseline_registry]
+FAILED tests/test_gbv2_reference_prototype.py::test_Z01_refuses_formal_paths[gate_registry]
+FAILED tests/test_gbv2_reference_prototype.py::test_Z01_refuses_formal_paths[er_registry]
+FAILED tests/test_gbv2_reference_prototype.py::test_Z01_refuses_formal_paths[pth]
+FAILED tests/test_gbv2_reference_prototype.py::test_Z02_refuses_non_temp_root
+6 failed, 170 passed in 8.16s
+### end_utc=2026-11-10T08:41:58Z
+
+################################################################
+### RED-M17 reference mutation: explicit-path whitelist accepts wildcards
+### rev=07dadae2ab196cecf020f781cd6ea93a5a411538 start_utc=2026-11-10T08:41:58Z
+### reference sha256=8150c45cc9ca730430299820becffd562a362bfcb5db61a6594041e8ee2cce19  account_isolation.py sha256=2da6a7f3935e8de84a54d155cebaa42f5715f7fee0e35ba0b78f4e24c4d43b18
+FAILED tests/test_gbv2_reference_prototype.py::test_T02_approved_changes_must_equal_actual_changes_exactly[wildcard]
+FAILED tests/test_gbv2_reference_prototype.py::test_T02_approved_changes_must_equal_actual_changes_exactly[dir]
+FAILED tests/test_gbv2_reference_prototype.py::test_W01_whitelist_strict[wildcard]
+FAILED tests/test_gbv2_reference_prototype.py::test_W01_whitelist_strict[dir]
+FAILED tests/test_gbv2_reference_prototype.py::test_W01_whitelist_strict[dotdot]
+FAILED tests/test_gbv2_reference_prototype.py::test_W01_whitelist_strict[abs]
+6 failed, 170 passed in 8.16s
+### end_utc=2026-11-10T08:42:07Z
+
+################################################################
+### RED-W01 production-code mutation IN /tmp COPY ONLY: refuse_official_db() made a no-op
+### rev=07dadae2ab196cecf020f781cd6ea93a5a411538 start_utc=2026-11-10T08:42:07Z
+### reference sha256=98f76bbb494126a5d6b67cee63d7ba9b1712f5469f5e43eaf62b151d2f2cda73  account_isolation.py sha256=be8f7a6d4b9d6a4418ccb1601ce8c97c49e077f4c2dd554ed88acd52382bb959
+FAILED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P1_official_path_refused[ro_uri_like_original]
+FAILED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P1_official_path_refused[rw]
+FAILED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P2_alias_paths_cannot_bypass[dotdot]
+FAILED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P2_alias_paths_cannot_bypass[dot_segment]
+FAILED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P2_alias_paths_cannot_bypass[double_slash]
+FAILED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P2_alias_paths_cannot_bypass[relative_cwd]
+FAILED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P2_alias_paths_cannot_bypass[uri_with_params]
+FAILED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P3_symlink_cannot_bypass[file_symlink]
+FAILED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P3_symlink_cannot_bypass[dir_symlink]
+FAILED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P3_symlink_cannot_bypass[chained_symlink]
+FAILED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P5_refusal_before_any_write
+FAILED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P6_content_hash_identical_before_after
+FAILED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_S1_real_constant_still_points_at_formal_path
+13 failed, 163 passed in 7.83s
+### end_utc=2026-11-10T08:42:15Z
+
+################################################################
+### RED-W02 production-code mutation IN /tmp COPY ONLY: is_official_desk_db() compares unresolved paths
+### rev=07dadae2ab196cecf020f781cd6ea93a5a411538 start_utc=2026-11-10T08:42:15Z
+### reference sha256=98f76bbb494126a5d6b67cee63d7ba9b1712f5469f5e43eaf62b151d2f2cda73  account_isolation.py sha256=a198740e779793da13f98423e8b9f7821d65c0a93345c5c2f3ad59451871dd93
+FAILED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P3b_is_official_desk_db_itself_resolves_aliases
+1 failed, 175 passed in 7.72s
+### end_utc=2026-11-10T08:42:23Z
+
+################################################################
+### RED-W03 production-code mutation IN /tmp COPY ONLY: refusal moved after the first write
+### rev=07dadae2ab196cecf020f781cd6ea93a5a411538 start_utc=2026-11-10T08:42:23Z
+### reference sha256=98f76bbb494126a5d6b67cee63d7ba9b1712f5469f5e43eaf62b151d2f2cda73  account_isolation.py sha256=7f5d873dfe8820fb7aef84cf240c7c9348999a8032d3792c074db7fb4e14161f
+FAILED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P1_official_path_refused[ro_uri_like_original]
+FAILED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P1_official_path_refused[rw]
+FAILED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P2_alias_paths_cannot_bypass[dotdot]
+FAILED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P2_alias_paths_cannot_bypass[dot_segment]
+FAILED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P2_alias_paths_cannot_bypass[double_slash]
+FAILED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P2_alias_paths_cannot_bypass[relative_cwd]
+FAILED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P2_alias_paths_cannot_bypass[uri_with_params]
+FAILED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P2b_attach_under_memory_main_does_not_write
+FAILED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P3_symlink_cannot_bypass[file_symlink]
+FAILED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P3_symlink_cannot_bypass[dir_symlink]
+FAILED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P3_symlink_cannot_bypass[chained_symlink]
+FAILED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P5_refusal_before_any_write
+FAILED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P6_content_hash_identical_before_after
+FAILED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_S1_real_constant_still_points_at_formal_path
+14 failed, 162 passed in 7.56s
+### end_utc=2026-11-10T08:42:31Z

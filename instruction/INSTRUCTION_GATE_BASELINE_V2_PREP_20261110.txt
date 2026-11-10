@@ -1,0 +1,202 @@
+下一工作包：Gate Baseline v2 集成准备与合成 DB 补测
+
+一、当前基线
+
+DEF-H3 修复：
+
+* 本地：sprint/def-h3-fail-closed-20261110
+* tip：aa5a98c331fa413487ef0ff0f4fef736ded00564
+* 归档：archive/def-h3-fix-20261110
+* 归档 tip：1e25f78c4f45e4a7fa253381f92cabf986e792e0
+
+H3 测试契约：
+
+* 本地：sprint/def-h3-test-contract-20261110
+* tip：61b014be78166d23f6c4680a7d81c37a5d40cde8
+* 归档：archive/def-h3-test-contract-20261110
+* 归档 tip：88d261802f13b1722b5590a95ad2b52cf9a9d485
+
+本地工作包与远端归档必须先核对一致。
+
+二、用户决策边界
+
+ChatGPT 的审阅建议：
+
+* 推荐 B：版本化 gate-baseline。
+* 不批准正式登记。
+* 不批准合并。
+* 不批准修改正式闸门。
+* 建议为 wpr/wpo 补纯合成 SQLite 覆盖。
+* 旧正向 RELEASED 场景暂时保留为历史证据，不删除。
+
+本轮授权仅限：
+
+1. 设计 B 的正式集成接口与迁移步骤。
+2. 使用隔离副本验证 B 的集成原型。
+3. 为 wpr/wpo 创建纯合成数据库测试。
+4. 编写 H01/G01 的版本化替代测试候选。
+5. 生成证据和归档。
+
+不得把 B 候选清单改成 ADOPTED，不得写正式登记。
+
+三、Gate Baseline v2 集成准备
+
+从现有候选文件：
+tests/fixtures_h3_contract/B_gate_baseline_v2.candidate.json
+
+设计并实现一个仅在隔离副本运行的参考集成原型。
+
+要求：
+
+1. v1 固定为：
+    9a4cb1db8b84df4bbb8f5a5bdd171b50e64e44c7
+2. v2 对应：
+    aa5a98c331fa413487ef0ff0f4fef736ded00564
+3. 五个 gate 文件逐一核验 SHA256。
+4. 四个 ER 文件逐一核验 SHA256。
+5. v1→v2 只允许：
+    scripts/run_builder_gated.py
+    不同。
+6. 必须核验：
+    * 完整提交 SHA；
+    * 文件路径白名单；
+    * 每个文件的 SHA256；
+    * gate_code_hash；
+    * ER hash；
+    * gate_registry 整条链；
+    * entry_restriction_registry 整条链；
+    * 登记最新记录；
+    * 版本号严格递增；
+    * previous commit 与上一版本准确对应。
+7. 所有缺失、损坏、重复版本、跳号、哈希不一致、未知字段策略不明确等情况必须失败关闭。
+8. 不得只因为登记存在就判定通过。
+9. 回滚旧版本必须产生新版本记录，不允许通过修改旧记录或简单追加一条恢复登记绕过版本检查。
+10. 只在临时目录和合成登记文件中运行。
+11. 参考原型必须与未来生产实现分开，不能声称已完成正式登记集成。
+
+四、H01/G01 版本化替代测试
+
+新增候选测试，不修改原始 H01/G01。
+
+要求：
+
+* v1 历史基线检查仍然保留。
+* v2 检查所有 gate 和 ER 文件。
+* v1→v2 只有 run_builder_gated.py 变化。
+* 未批准文件变化必须失败。
+* v2 文件被修改后即使重新登记也失败。
+* 缺少完整批准提交 SHA 必须失败。
+* 错误 gate_code_hash 和 ER hash 必须失败。
+* 错误版本号、跳号、重复版本必须失败。
+* 退回 v1 必须生成新版本，而不是直接改回 v1 的登记状态。
+* 不能把原始 H01/G01 直接改成恒通过。
+
+测试完成后，给出 H01/G01 未来如何迁移到新契约的建议，但不修改原测试。
+
+五、wpr/wpo 合成数据库覆盖
+
+目标测试：
+
+* test_wpr_official_path_refused
+* test_wpo_official_db_refused
+
+禁止运行原始两项测试。
+
+要求：
+
+1. 阅读测试源码，确认原测试真正要验证的拒绝属性。
+2. 从零创建合成 SQLite 数据库。
+3. 不复制正式数据库。
+4. 不从正式数据库读取任何表、行或 schema。
+5. 合成数据只包含覆盖拒绝路径所需的最小字段。
+6. 测试应验证：
+    * 正式路径被拒绝；
+    * 非允许的数据库路径不能绕过；
+    * 路径符号链接不能绕过；
+    * 临时目录中的合成 DB 可以被识别为合成测试对象；
+    * 拒绝发生在任何写操作之前；
+    * 数据库内容前后 hash 一致。
+7. 如果某个原测试的安全属性无法在纯合成环境复现，标记 NOT_VERIFIED，不得伪造 PASS。
+8. 每个测试记录使用的合成 DB 路径、schema、SHA256、执行结果。
+9. 不得打开正式 desk.sqlite，哪怕只读。
+
+六、旧正向 RELEASED 测试
+
+本轮不修改旧脚本，不删除10个失效场景。
+
+只新增一份清单：
+LEGACY_RELEASED_SCENARIOS_RETIREMENT_PLAN.md
+
+逐项列出：
+
+* 原脚本位置；
+* 旧测试预期；
+* 为什么在 H3 下失效；
+* 新负向测试对应关系；
+* 尚未复现的数据侧细节；
+* 将来 H1/H2 完成后是否需要重新设计正向场景。
+
+不得新增正向 RELEASED 放行测试。
+
+七、测试与审计
+
+必须：
+
+* 新增测试先红灯；
+* 参考原型修复后绿灯；
+* 运行新测试；
+* 运行隔离环境全量回归；
+* 不运行正式数据库测试；
+* 原有 H01/G01 仍然保留，不得删除、跳过或弱化；
+* 记录所有预期失败和已有 xfail；
+* 确认正式工作区20个修改文件哈希不变；
+* 确认正式 HOLD、gate、ER、账本不变；
+* 不运行正式 Builder。
+
+至少生成：
+
+1. GATE_BASELINE_V2_INTEGRATION_DESIGN.md
+2. GATE_BASELINE_V2_REFERENCE_IMPLEMENTATION.md
+3. GATE_BASELINE_V2_TEST_MATRIX.md
+4. H01_G01_V2_MIGRATION_PLAN.md
+5. WPR_WPO_SYNTHETIC_DB_TEST_REPORT.md
+6. WPR_WPO_SYNTHETIC_FIXTURE_SCHEMA.md
+7. LEGACY_RELEASED_SCENARIOS_RETIREMENT_PLAN.md
+8. FULL_REGRESSION.log
+9. SECURITY_SCAN.md
+10. SHA256SUMS
+
+八、提交与归档
+
+新建独立分支：
+sprint/gate-baseline-v2-prep-20261110
+
+私有归档分支：
+archive/gate-baseline-v2-prep-20261110
+
+上传前后：
+
+* gitleaks；
+* 敏感路径扫描；
+* SQLite 文件扫描；
+* SHA256逐文件核对；
+* 重新克隆远端核验。
+
+不得上传正式数据库、WAL/SHM、real_holdings、凭证或敏感资产快照。
+
+九、停止条件
+
+任何时候发现：
+
+* 必须修改正式闸门；
+* 必须写正式登记；
+* 必须访问正式数据库；
+* 必须运行正式 Builder；
+* 必须改变 HOLD；
+* 必须增加 RELEASED 放行路径；
+
+立即停止并报告。
+
+完成后停止，等待 ChatGPT 独立审阅。
+
+本工作包完成不代表 B 已正式采用，不代表 H3 已部署，不代表第三阶段验收通过。

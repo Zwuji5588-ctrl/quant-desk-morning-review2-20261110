@@ -1,0 +1,46 @@
+# invariants  HEAD=07dadae2ab196cecf020f781cd6ea93a5a411538  base=61b014be78166d23f6c4680a7d81c37a5d40cde8  time_utc=2026-11-10T08:42:53Z
+## 1 committed diff vs base
+A	reference/gate_baseline_v2/README.md
+A	reference/gate_baseline_v2/gbv2_reference.py
+A	tests/gbv2_support.py
+A	tests/test_gbv2_reference_prototype.py
+A	tests/test_h01_g01_v2_candidate.py
+A	tests/test_wpr_wpo_synthetic_db.py
+## 2 anything not 'A' or outside allowed new paths (must be empty)
+(end)
+## 3 production code unchanged
+scripts/ src/: no diff vs 61b014be78166d23f6c4680a7d81c37a5d40cde8 (and vs aa5a98c: no diff)
+d342c4ad0184d54b737cbba150b755502d56339adfa16184cec74fa79f0047e5  scripts/run_builder_gated.py
+2da6a7f3935e8de84a54d155cebaa42f5715f7fee0e35ba0b78f4e24c4d43b18  src/paper/account_isolation.py
+## 4 pre-existing tests byte-identical (all tracked files under tests/ at base)
+identical 35 / changed 0
+## 5 old scripts unchanged
+5 legacy scripts: no diff
+## 6 B candidate manifest unchanged + status
+fixtures_h3_contract: no diff
+CANDIDATE - NOT ADOPTED. The user has no
+## 7 skip/xfail markers
+61b014be78166d23f6c4680a7d81c37a5d40cde8: 5
+HEAD: 5
+## 7b markers inside new files (pytest.skip call sites)
+none
+## 8 test files / def test_
+61b014be78166d23f6c4680a7d81c37a5d40cde8: files=27 def_test=442 tracked_tests=35
+HEAD: files=30 def_test=507 tracked_tests=39
+## 9 no sqlite/WAL/SHM committed; no sqlite header in tracked new files
+no db-like filenames
+(sqlite header scan done)
+## 10 RELEASED in new code (positive paths)
+HEAD:tests/test_gbv2_reference_prototype.py:3:只在 tmp 沙箱 + 合成登记上运行；方案 B 仍为 CANDIDATE；不写正式登记、不修改正式闸门；没有任何 RELEASED 放行。
+HEAD:tests/test_gbv2_reference_prototype.py:427:    assert "RELEASED" not in src and "hold_registry" not in src
+0
+## 11 new files referencing the formal DB path
+HEAD:tests/test_wpr_wpo_synthetic_db.py:7:（wpr）正式库 mtime 不变。两者都会打开正式 desk.sqlite，本轮禁止。
+HEAD:tests/test_wpr_wpo_synthetic_db.py:28:REAL_FORMAL_DB = "/workspace/quant-desk/db/desk.sqlite"
+HEAD:tests/test_wpr_wpo_synthetic_db.py:57:    off = tmp_path / "synthetic_formal_root/quant-desk/db/desk.sqlite"
+HEAD:tests/test_wpr_wpo_synthetic_db.py:152:        p = f"{d}/../db/desk.sqlite"
+HEAD:tests/test_wpr_wpo_synthetic_db.py:154:        p = f"{d}/./desk.sqlite"
+HEAD:tests/test_wpr_wpo_synthetic_db.py:156:        p = d.replace("/db", "//db") + "//desk.sqlite"
+HEAD:tests/test_wpr_wpo_synthetic_db.py:158:        monkeypatch.chdir(db.parent.parent); p = "db/desk.sqlite"
+HEAD:tests/test_wpr_wpo_synthetic_db.py:197:        (L / "dbdir").symlink_to(db.parent, target_is_directory=True); p = L / "dbdir/desk.sqlite"
+HEAD:tests/test_wpr_wpo_synthetic_db.py:209:    aliases = {"symlink": L / "alias.sqlite", "dotdot": Path(f"{db.parent}/../db/desk.sqlite"), "dot": Path(f"{db.parent}/./desk.sqlite")}

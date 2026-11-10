@@ -1,0 +1,96 @@
+ M data/metadata/calendar_CALENDAR_event.json
+ M data/metadata/crypto_BNB_1d.json
+ M data/metadata/crypto_BNB_8h.json
+ M data/metadata/crypto_BTC_1d.json
+ M data/metadata/crypto_BTC_8h.json
+ M data/metadata/crypto_ETH_1d.json
+ M data/metadata/crypto_ETH_8h.json
+ M data/metadata/us_MSFT_1d.json
+ M data/metadata/us_NVDA_1d.json
+ M data/metadata/us_QQQ_1d.json
+ M data/metadata/us_SPY_1d.json
+ M data/raw/calendar/calendar.json
+ M reports/brief_2026-11-04.md
+ M reports/experiment_registry.jsonl
+ M reports/phase3i/nasdaq_publish_probe.jsonl
+ M reports/phase3k/guard_blocks.jsonl
+ M reports/phase3l/data_watch.jsonl
+ M reports/phase3l/watch_nohup.out
+ M strategies/crypto/strategy_db.jsonl
+ M strategies/us/strategy_db.jsonl
+?? data/.locks/
+?? data/raw_archive/
+?? data/snapshots/20261105/
+?? data/snapshots/20261110/
+?? findings/findings_20261104T041200+0000.jsonl
+?? findings/findings_20261104T080500+0000.jsonl
+?? findings/findings_20261104T121200+0000.jsonl
+?? findings/findings_20261104T160600+0000.jsonl
+?? findings/findings_20261104T201200+0000.jsonl
+?? findings/findings_20261105T000800+0000.jsonl
+?? findings/findings_20261105T040500+0000.jsonl
+?? findings/findings_20261105T081000+0000.jsonl
+?? findings/findings_20261105T121200+0000.jsonl
+?? findings/findings_20261105T161400+0000.jsonl
+?? findings/findings_20261105T200500+0000.jsonl
+?? findings/findings_20261106T000807+0000.jsonl
+?? findings/findings_20261106T040318+0000.jsonl
+?? findings/findings_20261106T081400+0000.jsonl
+?? findings/findings_20261109T200712+0000.jsonl
+?? findings/findings_20261110T000642+0000.jsonl
+?? findings/findings_20261110T040911+0000.jsonl
+?? findings/findings_20261110T080236+0000.jsonl
+?? logs/
+?? reports/brief_2026-11-04_sent.md
+?? reports/brief_2026-11-06.md
+?? reports/brief_2026-11-10.md
+?? reports/brief_registry.jsonl
+?? reports/builder_paper_20261104.json
+?? reports/builder_paper_20261105.json
+?? reports/builder_paper_20261109.json
+?? reports/phase3_handoff/bundles/quant-desk_final_20261106T010247.git.bundle
+?? reports/phase3_handoff/bundles/quant-desk_final_20261106T010247.tar.gz
+?? reports/phase3_wpf_i/
+?? reports/phase3d/provenance/
+?? reports/phase3e/runs/
+?? reports/phase3e/runs_index.jsonl
+?? reports/phase3i/nasdaq_probe_raw/NVDA_20261105T015001Z.body
+?? reports/phase3i/nasdaq_probe_raw/NVDA_20261105T020628Z.body
+?? reports/phase3i/nasdaq_probe_raw/NVDA_20261105T023225Z.body
+?? reports/phase3i/nasdaq_probe_raw/NVDA_20261105T024727Z.body
+?? reports/phase3i/nasdaq_probe_raw/NVDA_20261105T034701Z.body
+?? reports/phase3i/nasdaq_probe_raw/NVDA_20261105T041607Z.body
+?? reports/phase3i/nasdaq_probe_raw/SPY_20261105T015001Z.body
+?? reports/phase3i/nasdaq_probe_raw/SPY_20261105T020628Z.body
+?? reports/phase3i/nasdaq_probe_raw/SPY_20261105T023225Z.body
+?? reports/phase3i/nasdaq_probe_raw/SPY_20261105T024727Z.body
+?? reports/phase3i/nasdaq_probe_raw/SPY_20261105T034701Z.body
+?? reports/phase3i/nasdaq_probe_raw/SPY_20261105T041607Z.body
+?? reports/phase3l/nov4_readiness.json
+?? reports/phase3l/raw/nasdaq_NVDA_20261105T023116Z.body
+?? reports/phase3l/raw/nasdaq_NVDA_20261105T024620Z.body
+?? reports/phase3l/raw/nasdaq_NVDA_20261105T034554Z.body
+?? reports/phase3l/raw/nasdaq_NVDA_20261105T041500Z.body
+?? reports/phase3l/raw/nasdaq_SPY_20261105T023117Z.body
+?? reports/phase3l/raw/nasdaq_SPY_20261105T024620Z.body
+?? reports/phase3l/raw/nasdaq_SPY_20261105T034554Z.body
+?? reports/phase3l/raw/nasdaq_SPY_20261105T041500Z.body
+?? reports/phase3l/raw/yfinance_NVDA_20261105T023116Z.body
+?? reports/phase3l/raw/yfinance_NVDA_20261105T023116Z_history.csv
+?? reports/phase3l/raw/yfinance_NVDA_20261105T024620Z.body
+?? reports/phase3l/raw/yfinance_NVDA_20261105T024620Z_history.csv
+?? reports/phase3l/raw/yfinance_NVDA_20261105T034554Z.body
+?? reports/phase3l/raw/yfinance_NVDA_20261105T034554Z_history.csv
+?? reports/phase3l/raw/yfinance_NVDA_20261105T041500Z.body
+?? reports/phase3l/raw/yfinance_NVDA_20261105T041500Z_history.csv
+?? reports/phase3l/raw/yfinance_SPY_20261105T023120Z.body
+?? reports/phase3l/raw/yfinance_SPY_20261105T023120Z_history.csv
+?? reports/phase3l/raw/yfinance_SPY_20261105T024620Z.body
+?? reports/phase3l/raw/yfinance_SPY_20261105T024620Z_history.csv
+?? reports/phase3l/raw/yfinance_SPY_20261105T034554Z.body
+?? reports/phase3l/raw/yfinance_SPY_20261105T034554Z_history.csv
+?? reports/phase3l/raw/yfinance_SPY_20261105T041503Z.body
+?? reports/phase3l/raw/yfinance_SPY_20261105T041503Z_history.csv
+?? reports/quant_nightly/20261110.json
+?? reports/quant_nightly/20261110.md
+?? reports/quant_nightly/20261110.run.log
