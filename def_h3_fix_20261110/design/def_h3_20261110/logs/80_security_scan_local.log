@@ -1,0 +1,23 @@
+## DEF-H3 local branch content scan (design/def_h3_20261110 + H3 test + entry)  2026-11-10T05:57:04Z  dir=<scan>  gitleaks=8.30.1
+### gitleaks dir
+5:57AM INF scanned ~947286 bytes (947.29 KB) in 66.8ms
+5:57AM INF no leaks found
+gitleaks dir exit=0
+### gitleaks git e04428e2d32291d75948f265b075e90bd8793770..HEAD
+5:57AM INF scanned ~969202 bytes (969.20 KB) in 181ms
+5:57AM INF no leaks found
+gitleaks git exit=0
+### 敏感路径（sqlite|db|wal|shm|real_holdings|snapshot|.env|pem|key|credential|secret）
+无命中
+### 内容正则（令牌 / 私钥 / 密钥赋值 / 助记词字样）
+无命中
+### SQLite 文件（按文件头 'SQLite format 3\0' 判断）
+无 SQLite 文件
+### real_holdings 文字出现位置（应只是说明性文本）
+design/def_h3_20261110/tools/h3_security_scan.sh
+### 入口代码检查: <scan>/scripts/run_builder_gated.py
+绕过开关 / argv: 0 处
+网络/子进程模块: 0 处
+hold_state 返回 RELEASED 的语句: 0 处
+### 大小
+1.1M	<scan>

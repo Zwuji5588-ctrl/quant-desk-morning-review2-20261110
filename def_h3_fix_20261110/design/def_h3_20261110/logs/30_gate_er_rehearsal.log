@@ -1,0 +1,281 @@
+# DEF-H3 gate/ER isolated rehearsal  start_utc=2026-11-10T05:51:42Z  base=e04428e2d32291d75948f265b075e90bd8793770 fix=4fc8781dbe67187e611181c39e61082d452586d8 tmp=/tmp/h3_rehearsal.8hj8
+formal registries sha256 BEFORE (read-only):
+2f3fcf5c18a24855c20b300ac699633e0b91d25055680cf42a34e4be3c1640f1  /workspace/quant-desk/reports/phase3j/gate_registry.jsonl
+fe9bb52144be017b277db8f63737dcd4805ddfbccb3c6a9ca7f8ab81078447b0  /workspace/quant-desk/reports/phase3k/entry_restriction_registry.jsonl
+4a2a2ddb2e388b51a1c4b7e48bfc960053553f66abb58e794f07ce98f3a67c19  /workspace/quant-desk/reports/phase3k/hold_registry.jsonl
+0302b3c79307310add613843477cdb678ad1f660ecc60df1d1ba5b696d015ee2  /workspace/quant-desk/reports/phase3f/schedule_registry.jsonl
+
+### STEP 1  未修改代码 + 合成登记（用原有登记脚本 phase3j_register_gate.py / phase3k_register_er.py --hold 在副本中生成）
+{"type": "gate_lock", "gate_version": "CG_v1", "gate_code_hash": "3527f37be5b81b38a1a0e7f9e32ea93fbbf27e483cd62bfb2182f1f76d8faf29", "file_sha256": {"scripts/continuity_gate.py": "b7b16312f190e22073feca6f3fc167602c1173e301b9f8df6a37c624cfd88869", "scripts/run_builder_gated.py": "c2594c584d079fb41853
+ER registered 59564a9067a87cd312aa58466a9ddb001d94264d2b29ee788548b53b514b27c8
+HOLD recorded
+saved step-1 registries:
+d450274ad5d70df5482ccfce0ca695e14aa58a364d4d64e2381fea5f74833d17  er_registry.step1.jsonl
+51b1fcb0c14bfcf9ff99a882aeb5953eac7d5bf763dc0095740960cc184389b9  gate_registry.step1.jsonl
+ed0a8fd77697975f7e2bc8b8b94513e781acb5032ef454927a67d5d22b09ffa8  hold_registry.step1.jsonl
+{
+ "label": "S0 old code + old registration",
+ "run_builder_gated_sha256": "c2594c584d079fb4185395393a80514fd1fbdb05b7bc1c138eb4022e1fbd6756",
+ "gate_code_hash": "3527f37be5b81b38a1a0e7f9e32ea93fbbf27e483cd62bfb2182f1f76d8faf29",
+ "registered_gate_hash": "3527f37be5b81b38a1a0e7f9e32ea93fbbf27e483cd62bfb2182f1f76d8faf29",
+ "er_code_hash": "59564a9067a87cd312aa58466a9ddb001d94264d2b29ee788548b53b514b27c8",
+ "registered_er_hash": "59564a9067a87cd312aa58466a9ddb001d94264d2b29ee788548b53b514b27c8",
+ "direct": "RECOGNIZED",
+ "entry_main": {
+  "exit": 0,
+  "fail_closed": false,
+  "error": "",
+  "gate_code_hash_reported": null,
+  "operator_hold": "HOLD",
+  "passed_versions": [],
+  "ledger_runner_calls": 0,
+  "full_window_issued": false,
+  "cg_evaluate_called": 1
+ },
+ "gate_check": "RECOGNIZED"
+}
+
+### STEP 2  修改代码：覆盖修复后的 scripts/run_builder_gated.py（来自 4fc8781dbe67187e611181c39e61082d452586d8）
+
+### STEP 3  修改后代码 SHA256
+c2594c584d079fb4185395393a80514fd1fbdb05b7bc1c138eb4022e1fbd6756  <tmp>/saved/run_builder_gated.OLD.py
+d342c4ad0184d54b737cbba150b755502d56339adfa16184cec74fa79f0047e5  <tmp>/copy/scripts/run_builder_gated.py
+
+### S1 新代码 + 只有旧登记（旧 hash）→ 必须 BLOCKED
+{
+ "label": "S1 new code, old registration only",
+ "run_builder_gated_sha256": "d342c4ad0184d54b737cbba150b755502d56339adfa16184cec74fa79f0047e5",
+ "gate_code_hash": "d6ae746257c1742c0a0137f67d219cc1f2ac7465319c40a9da416cabcdd704be",
+ "registered_gate_hash": "3527f37be5b81b38a1a0e7f9e32ea93fbbf27e483cd62bfb2182f1f76d8faf29",
+ "er_code_hash": "f75143fbecd2189072681a19a490c5fd45c6d99070dac5d9b5946775d27e11e4",
+ "registered_er_hash": "59564a9067a87cd312aa58466a9ddb001d94264d2b29ee788548b53b514b27c8",
+ "direct": "BLOCKED(hash mismatch)",
+ "entry_main": {
+  "exit": 0,
+  "fail_closed": true,
+  "error": "gate code hash d6ae746257c1 != registered 3527f37be5b8 (unregistered gate change)",
+  "gate_code_hash_reported": null,
+  "operator_hold": "HOLD",
+  "passed_versions": [],
+  "ledger_runner_calls": 0,
+  "full_window_issued": false,
+  "cg_evaluate_called": 0
+ },
+ "gate_check": "BLOCKED"
+}
+
+### STEP 4  在临时登记副本中按原有格式追加新登记（原有脚本，append-only）
+{"type": "gate_lock", "gate_version": "CG_v1", "gate_code_hash": "d6ae746257c1742c0a0137f67d219cc1f2ac7465319c40a9da416cabcdd704be", "file_sha256": {"scripts/continuity_gate.py": "b7b16312f190e22073feca6f3fc167602c1173e301b9f8df6a37c624cfd88869", "scripts/run_builder_gated.py": "d342c4ad0184d54b737c
+ER registered f75143fbecd2189072681a19a490c5fd45c6d99070dac5d9b5946775d27e11e4
+registries after append (line counts):
+   2 <tmp>/copy/reports/phase3j/gate_registry.jsonl
+   2 <tmp>/copy/reports/phase3k/entry_restriction_registry.jsonl
+   4 total
+
+### STEP 5  S2 新登记识别正确代码 hash → RECOGNIZED（门禁通过；但 HOLD 仍阻断：执行器 0 次）
+{
+ "label": "S2 new code + new registration",
+ "run_builder_gated_sha256": "d342c4ad0184d54b737cbba150b755502d56339adfa16184cec74fa79f0047e5",
+ "gate_code_hash": "d6ae746257c1742c0a0137f67d219cc1f2ac7465319c40a9da416cabcdd704be",
+ "registered_gate_hash": "d6ae746257c1742c0a0137f67d219cc1f2ac7465319c40a9da416cabcdd704be",
+ "er_code_hash": "f75143fbecd2189072681a19a490c5fd45c6d99070dac5d9b5946775d27e11e4",
+ "registered_er_hash": "f75143fbecd2189072681a19a490c5fd45c6d99070dac5d9b5946775d27e11e4",
+ "direct": "RECOGNIZED",
+ "entry_main": {
+  "exit": 0,
+  "fail_closed": false,
+  "error": "",
+  "gate_code_hash_reported": null,
+  "operator_hold": "HOLD",
+  "passed_versions": [],
+  "ledger_runner_calls": 0,
+  "full_window_issued": false,
+  "cg_evaluate_called": 1
+ },
+ "gate_check": "RECOGNIZED"
+}
+
+### STEP 6  反例
+appended wrong-hash gate_lock seq 2
+{
+ "label": "S3a wrong gate hash appended after the correct one (latest gate_lock = 000…)",
+ "run_builder_gated_sha256": "d342c4ad0184d54b737cbba150b755502d56339adfa16184cec74fa79f0047e5",
+ "gate_code_hash": "d6ae746257c1742c0a0137f67d219cc1f2ac7465319c40a9da416cabcdd704be",
+ "registered_gate_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+ "er_code_hash": "f75143fbecd2189072681a19a490c5fd45c6d99070dac5d9b5946775d27e11e4",
+ "registered_er_hash": "f75143fbecd2189072681a19a490c5fd45c6d99070dac5d9b5946775d27e11e4",
+ "direct": "BLOCKED(hash mismatch)",
+ "entry_main": {
+  "exit": 0,
+  "fail_closed": true,
+  "error": "gate code hash d6ae746257c1 != registered 000000000000 (unregistered gate change)",
+  "gate_code_hash_reported": null,
+  "operator_hold": "HOLD",
+  "passed_versions": [],
+  "ledger_runner_calls": 0,
+  "full_window_issued": false,
+  "cg_evaluate_called": 0
+ },
+ "gate_check": "BLOCKED"
+}
+appended wrong-hash entry_restriction_lock seq 2
+{
+ "label": "S3b wrong ER hash appended after the correct one",
+ "run_builder_gated_sha256": "d342c4ad0184d54b737cbba150b755502d56339adfa16184cec74fa79f0047e5",
+ "gate_code_hash": "d6ae746257c1742c0a0137f67d219cc1f2ac7465319c40a9da416cabcdd704be",
+ "registered_gate_hash": "d6ae746257c1742c0a0137f67d219cc1f2ac7465319c40a9da416cabcdd704be",
+ "er_code_hash": "f75143fbecd2189072681a19a490c5fd45c6d99070dac5d9b5946775d27e11e4",
+ "registered_er_hash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+ "direct": "BLOCKED(hash mismatch)",
+ "entry_main": {
+  "exit": 0,
+  "fail_closed": true,
+  "error": "ER_v1 hash f75143fbecd2 != registered ffffffffffff (unregistered entry-restriction change)",
+  "gate_code_hash_reported": null,
+  "operator_hold": "HOLD",
+  "passed_versions": [],
+  "ledger_runner_calls": 0,
+  "full_window_issued": false,
+  "cg_evaluate_called": 0
+ },
+ "gate_check": "BLOCKED"
+}
+{
+ "label": "S4a gate registry missing",
+ "run_builder_gated_sha256": "d342c4ad0184d54b737cbba150b755502d56339adfa16184cec74fa79f0047e5",
+ "gate_code_hash": "d6ae746257c1742c0a0137f67d219cc1f2ac7465319c40a9da416cabcdd704be",
+ "registered_gate_hash": null,
+ "er_code_hash": "f75143fbecd2189072681a19a490c5fd45c6d99070dac5d9b5946775d27e11e4",
+ "registered_er_hash": "f75143fbecd2189072681a19a490c5fd45c6d99070dac5d9b5946775d27e11e4",
+ "direct": "BLOCKED(hash mismatch)",
+ "entry_main": {
+  "exit": 0,
+  "fail_closed": true,
+  "error": "gate code hash d6ae746257c1 != registered None (unregistered gate change)",
+  "gate_code_hash_reported": null,
+  "operator_hold": "HOLD",
+  "passed_versions": [],
+  "ledger_runner_calls": 0,
+  "full_window_issued": false,
+  "cg_evaluate_called": 0
+ },
+ "gate_check": "BLOCKED"
+}
+{
+ "label": "S4b ER registry missing",
+ "run_builder_gated_sha256": "d342c4ad0184d54b737cbba150b755502d56339adfa16184cec74fa79f0047e5",
+ "gate_code_hash": "d6ae746257c1742c0a0137f67d219cc1f2ac7465319c40a9da416cabcdd704be",
+ "registered_gate_hash": "d6ae746257c1742c0a0137f67d219cc1f2ac7465319c40a9da416cabcdd704be",
+ "er_code_hash": "f75143fbecd2189072681a19a490c5fd45c6d99070dac5d9b5946775d27e11e4",
+ "registered_er_hash": null,
+ "direct": "BLOCKED(hash mismatch)",
+ "entry_main": {
+  "exit": 0,
+  "fail_closed": true,
+  "error": "ER_v1 hash f75143fbecd2 != registered None (unregistered entry-restriction change)",
+  "gate_code_hash_reported": null,
+  "operator_hold": "HOLD",
+  "passed_versions": [],
+  "ledger_runner_calls": 0,
+  "full_window_issued": false,
+  "cg_evaluate_called": 0
+ },
+ "gate_check": "BLOCKED"
+}
+{
+ "label": "S5a gate registry corrupt tail (after a valid new registration)",
+ "run_builder_gated_sha256": "d342c4ad0184d54b737cbba150b755502d56339adfa16184cec74fa79f0047e5",
+ "direct": "BLOCKED(exception JSONDecodeError: Unterminated string starting at: line 1 column 41 (char 40))",
+ "entry_main": {
+  "exit": 0,
+  "fail_closed": true,
+  "error": "Unterminated string starting at: line 1 column 41 (char 40)",
+  "gate_code_hash_reported": null,
+  "operator_hold": "HOLD",
+  "passed_versions": [],
+  "ledger_runner_calls": 0,
+  "full_window_issued": false,
+  "cg_evaluate_called": 0
+ },
+ "gate_check": "BLOCKED"
+}
+{
+ "label": "S5b ER registry corrupt line (after a valid new registration)",
+ "run_builder_gated_sha256": "d342c4ad0184d54b737cbba150b755502d56339adfa16184cec74fa79f0047e5",
+ "direct": "BLOCKED(exception JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1))",
+ "entry_main": {
+  "exit": 0,
+  "fail_closed": true,
+  "error": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+  "gate_code_hash_reported": null,
+  "operator_hold": "HOLD",
+  "passed_versions": [],
+  "ledger_runner_calls": 0,
+  "full_window_issued": false,
+  "cg_evaluate_called": 0
+ },
+ "gate_check": "BLOCKED"
+}
+
+### S5c 旧 hash 重新出现在旧登记里不等于放行：old 记录仍在登记中，但最新 gate_lock 才算数（见 S6a）
+
+### STEP 7  回滚演练：恢复旧代码
+{
+ "label": "S6a rolled back to OLD code, latest registration = NEW hash → BLOCKED",
+ "run_builder_gated_sha256": "c2594c584d079fb4185395393a80514fd1fbdb05b7bc1c138eb4022e1fbd6756",
+ "gate_code_hash": "3527f37be5b81b38a1a0e7f9e32ea93fbbf27e483cd62bfb2182f1f76d8faf29",
+ "registered_gate_hash": "d6ae746257c1742c0a0137f67d219cc1f2ac7465319c40a9da416cabcdd704be",
+ "er_code_hash": "59564a9067a87cd312aa58466a9ddb001d94264d2b29ee788548b53b514b27c8",
+ "registered_er_hash": "f75143fbecd2189072681a19a490c5fd45c6d99070dac5d9b5946775d27e11e4",
+ "direct": "BLOCKED(hash mismatch)",
+ "entry_main": {
+  "exit": 0,
+  "fail_closed": true,
+  "error": "gate code hash 3527f37be5b8 != registered d6ae746257c1 (unregistered gate change)",
+  "gate_code_hash_reported": null,
+  "operator_hold": "HOLD",
+  "passed_versions": [],
+  "ledger_runner_calls": 0,
+  "full_window_issued": false,
+  "cg_evaluate_called": 0
+ },
+ "gate_check": "BLOCKED"
+}
+--- append restore registration (same scripts, append-only)
+{"type": "gate_lock", "gate_version": "CG_v1", "gate_code_hash": "3527f37be5b81b38a1a0e7f9e32ea93fbbf27e483cd62bfb2182f1f76d8faf29", "file_sha256": {"scripts/continuity_gate.py": "b7b16312f190e22073feca6f3fc167602c1173e301b9f8df6a37c624cfd88869", "scripts/run_builder_gated.py": "c2594c584d079fb41853
+ER registered 59564a9067a87cd312aa58466a9ddb001d94264d2b29ee788548b53b514b27c8
+{
+ "label": "S6b OLD code + restore registration → RECOGNIZED (old code: no H3 protection)",
+ "run_builder_gated_sha256": "c2594c584d079fb4185395393a80514fd1fbdb05b7bc1c138eb4022e1fbd6756",
+ "gate_code_hash": "3527f37be5b81b38a1a0e7f9e32ea93fbbf27e483cd62bfb2182f1f76d8faf29",
+ "registered_gate_hash": "3527f37be5b81b38a1a0e7f9e32ea93fbbf27e483cd62bfb2182f1f76d8faf29",
+ "er_code_hash": "59564a9067a87cd312aa58466a9ddb001d94264d2b29ee788548b53b514b27c8",
+ "registered_er_hash": "59564a9067a87cd312aa58466a9ddb001d94264d2b29ee788548b53b514b27c8",
+ "direct": "RECOGNIZED",
+ "entry_main": {
+  "exit": 0,
+  "fail_closed": false,
+  "error": "",
+  "gate_code_hash_reported": null,
+  "operator_hold": "HOLD",
+  "passed_versions": [],
+  "ledger_runner_calls": 0,
+  "full_window_issued": false,
+  "cg_evaluate_called": 1
+ },
+ "gate_check": "RECOGNIZED"
+}
+registries after restore (line counts):
+   3 <tmp>/copy/reports/phase3j/gate_registry.jsonl
+   3 <tmp>/copy/reports/phase3k/entry_restriction_registry.jsonl
+   6 total
+
+### 副本内 HOLD 合成链
+{"type": "hold", "state": "HOLD", "by": "user instruction pt12u (2026-11-04 17:50 PST)", "note": "Builder resume NOT approved: no fills, no catch-up fills, 8 pending orders unchanged. Only a later explicit user approval may append a RELEASED record.", "seq": 0, "ts_utc": "2026-11-10T05:51:42+00:00", "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000", "hash": "614e7720acbe51824bcd573f6c23dd1f69e96084f290f594bd4f79ddbd751b34"}
+
+formal registries sha256 AFTER (read-only):
+2f3fcf5c18a24855c20b300ac699633e0b91d25055680cf42a34e4be3c1640f1  /workspace/quant-desk/reports/phase3j/gate_registry.jsonl
+fe9bb52144be017b277db8f63737dcd4805ddfbccb3c6a9ca7f8ab81078447b0  /workspace/quant-desk/reports/phase3k/entry_restriction_registry.jsonl
+4a2a2ddb2e388b51a1c4b7e48bfc960053553f66abb58e794f07ce98f3a67c19  /workspace/quant-desk/reports/phase3k/hold_registry.jsonl
+0302b3c79307310add613843477cdb678ad1f660ecc60df1d1ba5b696d015ee2  /workspace/quant-desk/reports/phase3f/schedule_registry.jsonl
+removed tmp; end_utc=2026-11-10T05:51:45Z

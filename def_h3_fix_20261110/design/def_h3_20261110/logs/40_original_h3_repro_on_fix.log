@@ -1,0 +1,74 @@
+### original H3 repro (test_repro_phase3_current_behavior.py, asserts BUGGY behaviour) on FIX 4fc8781dbe67187e611181c39e61082d452586d8 — expected: h1/h2/h3 entry assertions now FAIL
+TMP=/tmp/remed_repro.2pd6 REV=4fc8781dbe67187e611181c39e61082d452586d8
+test file sha256: dc53ae513fe7a2e506ab272d0d9d1e7543a4b2844c9c19406eb653fd7f8d1e82
+FFF.                                                                     [100%]
+=================================== FAILURES ===================================
+________________ test_cur_h1_tail_truncation_restores_old_state ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-600/test_cur_h1_tail_truncation_re0')
+
+    def test_cur_h1_tail_truncation_restores_old_state(tmp_path):
+        p = tmp_path / "hold_registry.jsonl"
+        _hold(p, "HOLD"); _hold(p, "RELEASED"); _hold(p, "HOLD")
+        assert BF is None or BF.hold_state_checked(p) == ("HOLD", None)
+        p.write_text("".join(p.read_text().splitlines(keepends=True)[:-1]))       # 删掉最后一条
+        assert FS.chain_verify(p)["ok"] is True
+        assert BF is None or BF.hold_state_checked(p) == ("RELEASED", None)          # 截断后链依然合法、状态回退为 RELEASED
+        m = _gated_module(); m.HOLD_REGISTRY = p
+>       assert m.hold_state() == "RELEASED"
+E       AssertionError: assert 'HOLD' == 'RELEASED'
+E         
+E         - RELEASED
+E         + HOLD
+
+design/remediation_20261110/repro/test_repro_phase3_current_behavior.py:172: AssertionError
+____________________ test_cur_h2_full_regeneration_accepted ____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-600/test_cur_h2_full_regeneration_0')
+
+    def test_cur_h2_full_regeneration_accepted(tmp_path):
+        p = tmp_path / "hold_registry.jsonl"
+        _hold(p, "HOLD")
+        p.unlink(); _hold(p, "RELEASED")                                              # 整份重新生成（无密钥、无锚点）
+        assert FS.chain_verify(p) == {"ok": True, "records": 1, "tip_hash": json.loads(p.read_text())["hash"]}
+        assert BF is None or BF.hold_state_checked(p) == ("RELEASED", None)
+        m = _gated_module(); m.HOLD_REGISTRY = p
+>       assert m.hold_state() == "RELEASED"
+E       AssertionError: assert 'HOLD' == 'RELEASED'
+E         
+E         - RELEASED
+E         + HOLD
+
+design/remediation_20261110/repro/test_repro_phase3_current_behavior.py:182: AssertionError
+________________ test_cur_h3_gated_entry_does_not_verify_chain _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-600/test_cur_h3_gated_entry_does_n0')
+
+    def test_cur_h3_gated_entry_does_not_verify_chain(tmp_path):
+        """新发现（设计阶段）：Builder 唯一入口 run_builder_gated.hold_state() 只读最后一条 type=hold 记录，不校验哈希链。
+        在合法 HOLD 链后追加一行未链接的 RELEASED，brief_facts 判为不可验证，而 Builder 入口判为 RELEASED。"""
+        p = tmp_path / "hold_registry.jsonl"
+        _hold(p, "HOLD")
+        with p.open("a") as f:
+            f.write(json.dumps({"type": "hold", "state": "RELEASED"}) + "\n")
+        assert FS.chain_verify(p)["ok"] is False
+        if BF is not None:
+            st, why = BF.hold_state_checked(p)
+            assert st is None and "verification failed" in why
+        m = _gated_module(); m.HOLD_REGISTRY = p
+>       assert m.hold_state() == "RELEASED"
+E       AssertionError: assert 'HOLD' == 'RELEASED'
+E         
+E         - RELEASED
+E         + HOLD
+
+design/remediation_20261110/repro/test_repro_phase3_current_behavior.py:197: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_h_missing_or_corrupt_registry_is_hold_at_entry
+FAILED design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_h1_tail_truncation_restores_old_state
+FAILED design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_h2_full_regeneration_accepted
+FAILED design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_h3_gated_entry_does_not_verify_chain
+3 failed, 1 passed, 16 deselected in 0.46s
+removed /tmp/remed_repro.2pd6
+pytest exit=1

@@ -1,0 +1,41 @@
+# DEF-H3 static checks  2026-11-10T05:52:43Z  tools: ruff 0.17.4, pyflakes 4.1.0, bandit 1.9.4 (separate /tmp venv; formal .venv untouched)
+
+## py_compile base
+OK
+## ruff check (default rules) base
+run_builder_gated.py:1:1: EXE001 Shebang is present but file is not executable
+run_builder_gated.py:10:1: I001 [*] Import block is un-sorted or un-formatted
+run_builder_gated.py:46:12: BLE001 Do not catch blind exception: `Exception`
+run_builder_gated.py:94:5: I001 [*] Import block is un-sorted or un-formatted
+run_builder_gated.py:105:5: I001 [*] Import block is un-sorted or un-formatted
+run_builder_gated.py:111:5: I001 [*] Import block is un-sorted or un-formatted
+run_builder_gated.py:136:16: BLE001 Do not catch blind exception: `Exception`
+Found 7 errors.
+[*] 4 fixable with `--fix`.
+ruff exit=1
+## pyflakes base
+pyflakes exit=0
+## bandit base (run_builder_gated.py)
+bandit exit=0
+
+## py_compile fix
+OK
+## ruff check (default rules) fix
+run_builder_gated.py:1:1: EXE001 Shebang is present but file is not executable
+run_builder_gated.py:10:1: I001 [*] Import block is un-sorted or un-formatted
+run_builder_gated.py:148:5: I001 [*] Import block is un-sorted or un-formatted
+run_builder_gated.py:159:5: I001 [*] Import block is un-sorted or un-formatted
+run_builder_gated.py:165:5: I001 [*] Import block is un-sorted or un-formatted
+run_builder_gated.py:190:16: BLE001 Do not catch blind exception: `Exception`
+test_def_h3_hold_chain_fail_closed.py:28:35: RUF100 [*] Unused `noqa` directive (non-enabled: `E402`)
+test_def_h3_hold_chain_fail_closed.py:471:12: RUF059 Unpacked variable `run` is never used
+test_def_h3_hold_chain_fail_closed.py:481:12: RUF059 Unpacked variable `run` is never used
+test_def_h3_hold_chain_fail_closed.py:493:12: RUF059 Unpacked variable `run` is never used
+test_def_h3_hold_chain_fail_closed.py:503:12: RUF059 Unpacked variable `run` is never used
+Found 11 errors.
+[*] 5 fixable with `--fix` (4 unsafe fixes available with `--fix --unsafe-fixes`).
+ruff exit=1
+## pyflakes fix
+pyflakes exit=0
+## bandit fix (run_builder_gated.py)
+bandit exit=0

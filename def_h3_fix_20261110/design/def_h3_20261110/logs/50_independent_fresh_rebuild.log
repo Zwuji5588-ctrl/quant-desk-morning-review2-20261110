@@ -1,0 +1,42 @@
+# DEF-H3 independent fresh rebuild  start_utc=2026-11-10T05:52:33Z  fix=4fc8781dbe67187e611181c39e61082d452586d8  tmp=/tmp/h3_independent.uEy6
+fresh copy run_builder_gated.py sha256: d342c4ad0184d54b737cbba150b755502d56339adfa16184cec74fa79f0047e5
+registries present after cleanup: 0
+
+### 1) H3 tests (fresh copy)
+PASSED lines: 83
+83 passed in 0.39s
+pytest exit=0
+
+### 2) original H3 repro on fresh copy (expect h1/h2/h3 entry assertions FAIL = bug gone)
+            assert st is None and "verification failed" in why
+PASSED design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_h_missing_or_corrupt_registry_is_hold_at_entry
+FAILED design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_h1_tail_truncation_restores_old_state
+FAILED design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_h2_full_regeneration_accepted
+FAILED design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_h3_gated_entry_does_not_verify_chain
+3 failed, 1 passed, 16 deselected in 0.36s
+
+### 3) fresh synthetic registries + recomputed RELEASED chain → entry main()
+synthetic HOLD chain: {'ok': True, 'records': 2, 'tip_hash': '80eacaaaee3883dff78345dd3f18a27567cc25c81a284b9a70e1e1f28206db28'}
+{
+ "label": "INDEPENDENT fresh copy: new registration + valid recomputed RELEASED",
+ "run_builder_gated_sha256": "d342c4ad0184d54b737cbba150b755502d56339adfa16184cec74fa79f0047e5",
+ "gate_code_hash": "d6ae746257c1742c0a0137f67d219cc1f2ac7465319c40a9da416cabcdd704be",
+ "registered_gate_hash": "d6ae746257c1742c0a0137f67d219cc1f2ac7465319c40a9da416cabcdd704be",
+ "er_code_hash": "f75143fbecd2189072681a19a490c5fd45c6d99070dac5d9b5946775d27e11e4",
+ "registered_er_hash": "f75143fbecd2189072681a19a490c5fd45c6d99070dac5d9b5946775d27e11e4",
+ "direct": "RECOGNIZED",
+ "entry_main": {
+  "exit": 0,
+  "fail_closed": false,
+  "error": "",
+  "gate_code_hash_reported": null,
+  "operator_hold": "HOLD",
+  "passed_versions": [],
+  "ledger_runner_calls": 0,
+  "full_window_issued": false,
+  "cg_evaluate_called": 1
+ },
+ "gate_check": "RECOGNIZED"
+}
+hold_chain_status = VALID_RELEASED_UNCONFIRMED | hold_state() = HOLD
+removed /tmp/h3_independent.uEy6; end_utc=2026-11-10T05:52:35Z

@@ -1,0 +1,39 @@
+## full suite: baseline e04428e vs final fix 4fc8781
+base: 396 results {'PASSED': 393, 'XFAIL': 3}
+fix : 479 results {'PASSED': 474, 'XFAIL': 3, 'FAILED': 2}
+tests in base but not in fix (deleted/renamed): 0
+new tests only in fix: 83  outcomes {'PASSED': 83}
+same test, different outcome: 2
+  PASSED -> FAILED  tests/test_morning1110_data_gates.py::test_h01_registered_gate_files_unchanged_from_baseline
+  PASSED -> FAILED  tests/test_morning1110_review2.py::test_g01_registered_gate_files_unchanged_from_baseline
+xfail/xpass set identical: True  (3 vs 3)
+
+## gate/ER/HOLD/DSR guard subset: baseline vs fix
+base: 225 results {'PASSED': 222, 'XFAIL': 3}
+fix : 225 results {'PASSED': 220, 'XFAIL': 3, 'FAILED': 2}
+tests in base but not in fix (deleted/renamed): 0
+new tests only in fix: 0  outcomes {}
+same test, different outcome: 2
+  PASSED -> FAILED  tests/test_morning1110_data_gates.py::test_h01_registered_gate_files_unchanged_from_baseline
+  PASSED -> FAILED  tests/test_morning1110_review2.py::test_g01_registered_gate_files_unchanged_from_baseline
+xfail/xpass set identical: True  (3 vs 3)
+
+## git diff --stat e04428e..4fc8781 (all paths)
+ design/def_h3_20261110/DEF_H3_GREEN_RUN.log        |  170 +++
+ design/def_h3_20261110/DEF_H3_RED_RUN.log          | 1355 ++++++++++++++++++++
+ .../logs/00_baseline_readonly_check.log            |   22 +
+ .../logs/01_formal_hold_readonly_compat_probe.log  |    5 +
+ .../logs/20_mutation_test_f4b7f32.log              |   28 +
+ design/def_h3_20261110/tools/h3_mutation_test.py   |   74 ++
+ scripts/run_builder_gated.py                       |   65 +-
+ tests/test_def_h3_hold_chain_fail_closed.py        |  513 ++++++++
+ 8 files changed, 2227 insertions(+), 5 deletions(-)
+
+## existing test files changed? (tests/ minus new H3 file)
+none
+
+## skip/xfail markers in new H3 test file
+360:    for bad in ("--force", "ignore-hold", "ignore_hold", "skip-chain", "skip_chain", "argparse", "sys.argv", "QD_HOLD", "QD_SKIP"):
+505:    monkeypatch.setattr(sys, "argv", ["run_builder_gated.py", "--force", "--ignore-hold", "--skip-chain-check"])
+## assert statements in new H3 test file: 46  (pytest.raises blocks: 1)
+## test functions: 20  collected test items (GREEN log): 83

@@ -1,0 +1,28 @@
+# DEF-H3 mutation test  rev=4fc8781dbe67187e611181c39e61082d452586d8  start_utc=2026-11-10T05:49:46Z  tmp=/tmp/h3_mut_3wrtvckj
+CONTROL (unmutated) exit=0 :: 83 passed in 0.42s
+M01 hold_state returns RELEASED: KILLED (pytest exit=1) :: 1 failed in 0.14s
+M02 honour a valid RELEASED chain: KILLED (pytest exit=1) :: 1 failed, 14 passed in 0.18s
+M03 honour any non-HOLD verdict: KILLED (pytest exit=1) :: 1 failed, 2 passed in 0.13s
+M04 drop trailing-newline check: KILLED (pytest exit=1) :: 1 failed, 39 passed in 0.23s
+M05 drop line-split consistency check: KILLED (pytest exit=1) :: 1 failed, 53 passed in 0.28s
+M06 drop blank/padded line check: KILLED (pytest exit=1) :: 1 failed, 48 passed in 0.27s
+M07 allow unknown extra fields: KILLED (pytest exit=1) :: 1 failed, 50 passed in 0.29s
+M08 allow missing fields: KILLED (pytest exit=1) :: 1 failed, 30 passed in 0.21s
+M09 drop type check: KILLED (pytest exit=1) :: 1 failed, 51 passed in 0.28s
+M10 accept unknown states: KILLED (pytest exit=1) :: 1 failed, 41 passed in 0.28s
+M11 drop seq check: KILLED (pytest exit=1) :: 1 failed, 34 passed in 0.24s
+M12 drop prev_hash check: KILLED (pytest exit=1) :: 1 failed, 33 passed in 0.24s
+M13 drop record-hash check: KILLED (pytest exit=1) :: 1 failed, 31 passed in 0.22s
+M14 wrong genesis prev: KILLED (pytest exit=1) :: 1 failed, 28 passed in 0.21s
+M15 drop failstop ok check: KILLED (pytest exit=1) :: 1 failed, 61 passed in 0.34s
+M16 drop failstop record-count check: KILLED (pytest exit=1) :: 1 failed, 62 passed in 0.33s
+M17 drop failstop tip check: KILLED (pytest exit=1) :: 1 failed, 60 passed in 0.31s
+M18 drop failstop call entirely: KILLED (pytest exit=1) :: 1 failed, 58 passed in 0.32s
+M19 swap HOLD/RELEASED verdicts: KILLED (pytest exit=1) :: 1 failed, 28 passed in 0.21s
+M20 exception => VALID: KILLED (pytest exit=1) :: 1 failed, 38 passed in 0.24s
+M21 empty file check removed: KILLED (pytest exit=1) :: 1 failed, 37 passed in 0.24s
+M22 entry ignores HOLD (gated): KILLED (pytest exit=1) :: 1 failed, 67 passed in 0.33s
+M23 entry compares to wrong literal: KILLED (pytest exit=1) :: 1 failed, 67 passed in 0.39s
+M24 LG.issue verify drops hold_state: KILLED (pytest exit=1) :: 1 failed, 79 passed in 0.38s
+SUMMARY mutants=24 killed=24 survived=0  end_utc=2026-11-10T05:50:07Z
+exit=0

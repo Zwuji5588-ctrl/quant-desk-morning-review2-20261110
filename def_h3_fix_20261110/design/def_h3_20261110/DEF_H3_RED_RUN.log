@@ -1,0 +1,1536 @@
+### DEF-H3 RED run (final H3 tests from 4fc8781dbe67187e611181c39e61082d452586d8) on UNFIXED entry: overlay e04428e:scripts/run_builder_gated.py | archive=4fc8781dbe67187e611181c39e61082d452586d8 overlays=[e04428e2d32291d75948f265b075e90bd8793770:scripts/run_builder_gated.py] tmp=/tmp/p3_4fc8781.FIXR
+### 命令: /workspace/quant-desk/.venv/bin/python -m pytest -rA -v tests/test_def_h3_hold_chain_fail_closed.py -p no:cacheprovider
+### 工作目录: /tmp/p3_4fc8781.FIXR
+### 环境: PYTHONDONTWRITEBYTECODE=1 GIT_DIR=/workspace/quant-desk/.git
+### 开始(UTC): 2026-11-10T05:50:25.014Z
+### ---- 原始输出（未过滤）----
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/quant-desk/.venv/bin/python
+rootdir: /tmp/p3_4fc8781.FIXR
+plugins: platformdirs-4.14.5
+collecting ... collected 83 items
+
+tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[01_single_hold] PASSED [  1%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[02_multi_hold] PASSED [  2%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[03_unlinked_released] FAILED [  3%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[04_state_flipped_no_rehash] FAILED [  4%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[05_middle_hash_modified] FAILED [  6%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[06_prev_hash_modified] FAILED [  7%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[07_middle_deleted] FAILED [  8%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[08_reordered] FAILED [  9%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[09_duplicated] FAILED [ 10%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[10_empty] PASSED [ 12%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[11_missing] PASSED [ 13%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[12_tail_incomplete] PASSED [ 14%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[13_middle_corrupt] PASSED [ 15%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[14_unknown_state] PASSED [ 16%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[15_recomputed_released] FAILED [ 18%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[15b_regenerated_released_only] FAILED [ 19%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[16_checkpoint_missing] FAILED [ 20%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[17_checkpoint_mismatch] FAILED [ 21%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[18_checkpoint_corrupt] FAILED [ 22%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[18b_checkpoint_matching] FAILED [ 24%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[x_blank_line_in_middle] FAILED [ 25%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[x_no_trailing_newline] FAILED [ 26%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[x_extra_unknown_field] FAILED [ 27%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[x_wrong_type] PASSED [ 28%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[x_seq_gap] FAILED [ 30%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[x_cr_inside_line] FAILED [ 31%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[x_padded_line] FAILED [ 32%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[x_directory] PASSED [ 33%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[01_single_hold] FAILED [ 34%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[02_multi_hold] FAILED [ 36%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[03_unlinked_released] FAILED [ 37%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[04_state_flipped_no_rehash] FAILED [ 38%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[05_middle_hash_modified] FAILED [ 39%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[06_prev_hash_modified] FAILED [ 40%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[07_middle_deleted] FAILED [ 42%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[08_reordered] FAILED [ 43%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[09_duplicated] FAILED [ 44%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[10_empty] FAILED [ 45%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[11_missing] FAILED [ 46%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[12_tail_incomplete] FAILED [ 48%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[13_middle_corrupt] FAILED [ 49%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[14_unknown_state] FAILED [ 50%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[15_recomputed_released] FAILED [ 51%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[15b_regenerated_released_only] FAILED [ 53%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[16_checkpoint_missing] FAILED [ 54%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[17_checkpoint_mismatch] FAILED [ 55%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[18_checkpoint_corrupt] FAILED [ 56%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[18b_checkpoint_matching] FAILED [ 57%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[x_blank_line_in_middle] FAILED [ 59%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[x_no_trailing_newline] FAILED [ 60%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[x_extra_unknown_field] FAILED [ 61%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[x_wrong_type] FAILED [ 62%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[x_seq_gap] FAILED [ 63%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[x_cr_inside_line] FAILED [ 65%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[x_padded_line] FAILED [ 66%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[x_directory] FAILED [ 67%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_matches_failstop_chain_verify_on_valid_chain FAILED [ 68%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_rejects_chain_failstop_accepts_but_has_blank_line FAILED [ 69%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_fault_failstop_raises_is_hold FAILED [ 71%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_fault_failstop_returns_garbage_is_hold FAILED [ 72%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_fault_failstop_disagrees_on_tip_is_hold FAILED [ 73%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_fault_failstop_not_ok_is_hold FAILED [ 74%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_fault_failstop_record_count_disagrees_is_hold FAILED [ 75%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_cr_split_chain_is_valid_for_failstop_but_invalid_at_entry FAILED [ 77%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_fault_unreadable_bytes_is_hold FAILED [ 78%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_hold_state_signature_unchanged PASSED [ 79%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_no_bypass_switches_in_entry_source PASSED [ 80%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_19_ledger_guard_issue_cannot_bypass_hold[03_unlinked_released] FAILED [ 81%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_19_ledger_guard_issue_cannot_bypass_hold[04_state_flipped_no_rehash] FAILED [ 83%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_19_ledger_guard_issue_cannot_bypass_hold[15_recomputed_released] FAILED [ 84%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_19_ledger_guard_issue_cannot_bypass_hold[15b_regenerated_released_only] FAILED [ 85%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_19_ledger_guard_issue_cannot_bypass_hold[18b_checkpoint_matching] FAILED [ 86%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_19_ledger_guard_issue_cannot_bypass_hold[01_single_hold] PASSED [ 87%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_19_ledger_guard_issue_cannot_bypass_hold[11_missing] PASSED [ 89%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_20_builder_ledger_runner_never_called_when_blocked[03_unlinked_released] FAILED [ 90%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_20_builder_ledger_runner_never_called_when_blocked[15_recomputed_released] FAILED [ 91%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_20_builder_ledger_runner_never_called_when_blocked[17_checkpoint_mismatch] FAILED [ 92%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_20_builder_ledger_runner_never_called_when_blocked[13_middle_corrupt] PASSED [ 93%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_20b_harness_sanity_runner_called_only_if_hold_state_released PASSED [ 95%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_19b_issue_window_rechecks_hold_state FAILED [ 96%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_20c_hold_state_exception_inside_entry_is_hold FAILED [ 97%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_20d_bypass_like_argv_and_env_do_not_release FAILED [ 98%]
+tests/test_def_h3_hold_chain_fail_closed.py::test_tests_never_point_at_formal_files PASSED [100%]
+
+=================================== FAILURES ===================================
+_____________ test_entry_hold_state_is_hold[03_unlinked_released] ______________
+
+G = <module 'rbg_h3_140656791477008' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = '03_unlinked_released'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_entry_hold_state_is_hold(G, name):
+        build, _ = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       assert G.hold_state() == "HOLD"
+E       AssertionError: assert 'RELEASED' == 'HOLD'
+E         
+E         - HOLD
+E         + RELEASED
+
+tests/test_def_h3_hold_chain_fail_closed.py:269: AssertionError
+__________ test_entry_hold_state_is_hold[04_state_flipped_no_rehash] ___________
+
+G = <module 'rbg_h3_140656791476816' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = '04_state_flipped_no_rehash'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_entry_hold_state_is_hold(G, name):
+        build, _ = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       assert G.hold_state() == "HOLD"
+E       AssertionError: assert 'RELEASED' == 'HOLD'
+E         
+E         - HOLD
+E         + RELEASED
+
+tests/test_def_h3_hold_chain_fail_closed.py:269: AssertionError
+____________ test_entry_hold_state_is_hold[05_middle_hash_modified] ____________
+
+G = <module 'rbg_h3_140656791477168' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = '05_middle_hash_modified'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_entry_hold_state_is_hold(G, name):
+        build, _ = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       assert G.hold_state() == "HOLD"
+E       AssertionError: assert 'RELEASED' == 'HOLD'
+E         
+E         - HOLD
+E         + RELEASED
+
+tests/test_def_h3_hold_chain_fail_closed.py:269: AssertionError
+_____________ test_entry_hold_state_is_hold[06_prev_hash_modified] _____________
+
+G = <module 'rbg_h3_140656791477136' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = '06_prev_hash_modified'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_entry_hold_state_is_hold(G, name):
+        build, _ = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       assert G.hold_state() == "HOLD"
+E       AssertionError: assert 'RELEASED' == 'HOLD'
+E         
+E         - HOLD
+E         + RELEASED
+
+tests/test_def_h3_hold_chain_fail_closed.py:269: AssertionError
+_______________ test_entry_hold_state_is_hold[07_middle_deleted] _______________
+
+G = <module 'rbg_h3_140656791477648' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = '07_middle_deleted'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_entry_hold_state_is_hold(G, name):
+        build, _ = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       assert G.hold_state() == "HOLD"
+E       AssertionError: assert 'RELEASED' == 'HOLD'
+E         
+E         - HOLD
+E         + RELEASED
+
+tests/test_def_h3_hold_chain_fail_closed.py:269: AssertionError
+_________________ test_entry_hold_state_is_hold[08_reordered] __________________
+
+G = <module 'rbg_h3_140656791477744' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = '08_reordered'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_entry_hold_state_is_hold(G, name):
+        build, _ = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       assert G.hold_state() == "HOLD"
+E       AssertionError: assert 'RELEASED' == 'HOLD'
+E         
+E         - HOLD
+E         + RELEASED
+
+tests/test_def_h3_hold_chain_fail_closed.py:269: AssertionError
+_________________ test_entry_hold_state_is_hold[09_duplicated] _________________
+
+G = <module 'rbg_h3_140656791478080' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = '09_duplicated'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_entry_hold_state_is_hold(G, name):
+        build, _ = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       assert G.hold_state() == "HOLD"
+E       AssertionError: assert 'RELEASED' == 'HOLD'
+E         
+E         - HOLD
+E         + RELEASED
+
+tests/test_def_h3_hold_chain_fail_closed.py:269: AssertionError
+____________ test_entry_hold_state_is_hold[15_recomputed_released] _____________
+
+G = <module 'rbg_h3_140656791478624' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = '15_recomputed_released'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_entry_hold_state_is_hold(G, name):
+        build, _ = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       assert G.hold_state() == "HOLD"
+E       AssertionError: assert 'RELEASED' == 'HOLD'
+E         
+E         - HOLD
+E         + RELEASED
+
+tests/test_def_h3_hold_chain_fail_closed.py:269: AssertionError
+_________ test_entry_hold_state_is_hold[15b_regenerated_released_only] _________
+
+G = <module 'rbg_h3_140656791478912' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = '15b_regenerated_released_only'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_entry_hold_state_is_hold(G, name):
+        build, _ = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       assert G.hold_state() == "HOLD"
+E       AssertionError: assert 'RELEASED' == 'HOLD'
+E         
+E         - HOLD
+E         + RELEASED
+
+tests/test_def_h3_hold_chain_fail_closed.py:269: AssertionError
+_____________ test_entry_hold_state_is_hold[16_checkpoint_missing] _____________
+
+G = <module 'rbg_h3_140656791478608' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = '16_checkpoint_missing'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_entry_hold_state_is_hold(G, name):
+        build, _ = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       assert G.hold_state() == "HOLD"
+E       AssertionError: assert 'RELEASED' == 'HOLD'
+E         
+E         - HOLD
+E         + RELEASED
+
+tests/test_def_h3_hold_chain_fail_closed.py:269: AssertionError
+____________ test_entry_hold_state_is_hold[17_checkpoint_mismatch] _____________
+
+G = <module 'rbg_h3_140656791479152' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = '17_checkpoint_mismatch'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_entry_hold_state_is_hold(G, name):
+        build, _ = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       assert G.hold_state() == "HOLD"
+E       AssertionError: assert 'RELEASED' == 'HOLD'
+E         
+E         - HOLD
+E         + RELEASED
+
+tests/test_def_h3_hold_chain_fail_closed.py:269: AssertionError
+_____________ test_entry_hold_state_is_hold[18_checkpoint_corrupt] _____________
+
+G = <module 'rbg_h3_140656791478880' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = '18_checkpoint_corrupt'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_entry_hold_state_is_hold(G, name):
+        build, _ = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       assert G.hold_state() == "HOLD"
+E       AssertionError: assert 'RELEASED' == 'HOLD'
+E         
+E         - HOLD
+E         + RELEASED
+
+tests/test_def_h3_hold_chain_fail_closed.py:269: AssertionError
+____________ test_entry_hold_state_is_hold[18b_checkpoint_matching] ____________
+
+G = <module 'rbg_h3_140656791479488' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = '18b_checkpoint_matching'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_entry_hold_state_is_hold(G, name):
+        build, _ = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       assert G.hold_state() == "HOLD"
+E       AssertionError: assert 'RELEASED' == 'HOLD'
+E         
+E         - HOLD
+E         + RELEASED
+
+tests/test_def_h3_hold_chain_fail_closed.py:269: AssertionError
+____________ test_entry_hold_state_is_hold[x_blank_line_in_middle] _____________
+
+G = <module 'rbg_h3_140656791479328' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = 'x_blank_line_in_middle'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_entry_hold_state_is_hold(G, name):
+        build, _ = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       assert G.hold_state() == "HOLD"
+E       AssertionError: assert 'RELEASED' == 'HOLD'
+E         
+E         - HOLD
+E         + RELEASED
+
+tests/test_def_h3_hold_chain_fail_closed.py:269: AssertionError
+_____________ test_entry_hold_state_is_hold[x_no_trailing_newline] _____________
+
+G = <module 'rbg_h3_140656791479744' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = 'x_no_trailing_newline'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_entry_hold_state_is_hold(G, name):
+        build, _ = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       assert G.hold_state() == "HOLD"
+E       AssertionError: assert 'RELEASED' == 'HOLD'
+E         
+E         - HOLD
+E         + RELEASED
+
+tests/test_def_h3_hold_chain_fail_closed.py:269: AssertionError
+_____________ test_entry_hold_state_is_hold[x_extra_unknown_field] _____________
+
+G = <module 'rbg_h3_140656791479376' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = 'x_extra_unknown_field'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_entry_hold_state_is_hold(G, name):
+        build, _ = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       assert G.hold_state() == "HOLD"
+E       AssertionError: assert 'RELEASED' == 'HOLD'
+E         
+E         - HOLD
+E         + RELEASED
+
+tests/test_def_h3_hold_chain_fail_closed.py:269: AssertionError
+___________________ test_entry_hold_state_is_hold[x_seq_gap] ___________________
+
+G = <module 'rbg_h3_140656791479344' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = 'x_seq_gap'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_entry_hold_state_is_hold(G, name):
+        build, _ = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       assert G.hold_state() == "HOLD"
+E       AssertionError: assert 'RELEASED' == 'HOLD'
+E         
+E         - HOLD
+E         + RELEASED
+
+tests/test_def_h3_hold_chain_fail_closed.py:269: AssertionError
+_______________ test_entry_hold_state_is_hold[x_cr_inside_line] ________________
+
+G = <module 'rbg_h3_140656791479680' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = 'x_cr_inside_line'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_entry_hold_state_is_hold(G, name):
+        build, _ = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       assert G.hold_state() == "HOLD"
+E       AssertionError: assert 'RELEASED' == 'HOLD'
+E         
+E         - HOLD
+E         + RELEASED
+
+tests/test_def_h3_hold_chain_fail_closed.py:269: AssertionError
+_________________ test_entry_hold_state_is_hold[x_padded_line] _________________
+
+G = <module 'rbg_h3_140656791479936' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = 'x_padded_line'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_entry_hold_state_is_hold(G, name):
+        build, _ = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       assert G.hold_state() == "HOLD"
+E       AssertionError: assert 'RELEASED' == 'HOLD'
+E         
+E         - HOLD
+E         + RELEASED
+
+tests/test_def_h3_hold_chain_fail_closed.py:269: AssertionError
+___________________ test_verdict_full_chain[01_single_hold] ____________________
+
+G = <module 'rbg_h3_140656791479920' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = '01_single_hold'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_verdict_full_chain(G, name):
+        build, expect = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       verdict, why = _verdict(G)
+                       ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791479920' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791479920' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+____________________ test_verdict_full_chain[02_multi_hold] ____________________
+
+G = <module 'rbg_h3_140656791480304' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = '02_multi_hold'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_verdict_full_chain(G, name):
+        build, expect = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       verdict, why = _verdict(G)
+                       ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791480304' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791480304' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+________________ test_verdict_full_chain[03_unlinked_released] _________________
+
+G = <module 'rbg_h3_140656791480272' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = '03_unlinked_released'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_verdict_full_chain(G, name):
+        build, expect = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       verdict, why = _verdict(G)
+                       ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791480272' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791480272' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+_____________ test_verdict_full_chain[04_state_flipped_no_rehash] ______________
+
+G = <module 'rbg_h3_140656791480592' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = '04_state_flipped_no_rehash'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_verdict_full_chain(G, name):
+        build, expect = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       verdict, why = _verdict(G)
+                       ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791480592' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791480592' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+_______________ test_verdict_full_chain[05_middle_hash_modified] _______________
+
+G = <module 'rbg_h3_140656791480416' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = '05_middle_hash_modified'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_verdict_full_chain(G, name):
+        build, expect = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       verdict, why = _verdict(G)
+                       ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791480416' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791480416' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+________________ test_verdict_full_chain[06_prev_hash_modified] ________________
+
+G = <module 'rbg_h3_140656791480576' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = '06_prev_hash_modified'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_verdict_full_chain(G, name):
+        build, expect = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       verdict, why = _verdict(G)
+                       ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791480576' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791480576' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+__________________ test_verdict_full_chain[07_middle_deleted] __________________
+
+G = <module 'rbg_h3_140656791480528' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = '07_middle_deleted'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_verdict_full_chain(G, name):
+        build, expect = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       verdict, why = _verdict(G)
+                       ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791480528' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791480528' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+____________________ test_verdict_full_chain[08_reordered] _____________________
+
+G = <module 'rbg_h3_140656791481056' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = '08_reordered'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_verdict_full_chain(G, name):
+        build, expect = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       verdict, why = _verdict(G)
+                       ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791481056' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791481056' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+____________________ test_verdict_full_chain[09_duplicated] ____________________
+
+G = <module 'rbg_h3_140656791480864' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = '09_duplicated'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_verdict_full_chain(G, name):
+        build, expect = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       verdict, why = _verdict(G)
+                       ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791480864' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791480864' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+______________________ test_verdict_full_chain[10_empty] _______________________
+
+G = <module 'rbg_h3_140656791480848' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = '10_empty'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_verdict_full_chain(G, name):
+        build, expect = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       verdict, why = _verdict(G)
+                       ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791480848' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791480848' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+_____________________ test_verdict_full_chain[11_missing] ______________________
+
+G = <module 'rbg_h3_140656791480208' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = '11_missing'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_verdict_full_chain(G, name):
+        build, expect = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       verdict, why = _verdict(G)
+                       ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791480208' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791480208' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+_________________ test_verdict_full_chain[12_tail_incomplete] __________________
+
+G = <module 'rbg_h3_140656791480960' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = '12_tail_incomplete'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_verdict_full_chain(G, name):
+        build, expect = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       verdict, why = _verdict(G)
+                       ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791480960' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791480960' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+__________________ test_verdict_full_chain[13_middle_corrupt] __________________
+
+G = <module 'rbg_h3_140656791480928' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = '13_middle_corrupt'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_verdict_full_chain(G, name):
+        build, expect = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       verdict, why = _verdict(G)
+                       ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791480928' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791480928' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+__________________ test_verdict_full_chain[14_unknown_state] ___________________
+
+G = <module 'rbg_h3_140656791481280' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = '14_unknown_state'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_verdict_full_chain(G, name):
+        build, expect = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       verdict, why = _verdict(G)
+                       ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791481280' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791481280' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+_______________ test_verdict_full_chain[15_recomputed_released] ________________
+
+G = <module 'rbg_h3_140656791481152' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = '15_recomputed_released'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_verdict_full_chain(G, name):
+        build, expect = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       verdict, why = _verdict(G)
+                       ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791481152' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791481152' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+____________ test_verdict_full_chain[15b_regenerated_released_only] ____________
+
+G = <module 'rbg_h3_140656791481680' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = '15b_regenerated_released_only'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_verdict_full_chain(G, name):
+        build, expect = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       verdict, why = _verdict(G)
+                       ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791481680' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791481680' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+________________ test_verdict_full_chain[16_checkpoint_missing] ________________
+
+G = <module 'rbg_h3_140656791480720' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = '16_checkpoint_missing'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_verdict_full_chain(G, name):
+        build, expect = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       verdict, why = _verdict(G)
+                       ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791480720' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791480720' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+_______________ test_verdict_full_chain[17_checkpoint_mismatch] ________________
+
+G = <module 'rbg_h3_140656791481552' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = '17_checkpoint_mismatch'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_verdict_full_chain(G, name):
+        build, expect = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       verdict, why = _verdict(G)
+                       ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791481552' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791481552' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+________________ test_verdict_full_chain[18_checkpoint_corrupt] ________________
+
+G = <module 'rbg_h3_140656791481264' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = '18_checkpoint_corrupt'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_verdict_full_chain(G, name):
+        build, expect = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       verdict, why = _verdict(G)
+                       ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791481264' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791481264' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+_______________ test_verdict_full_chain[18b_checkpoint_matching] _______________
+
+G = <module 'rbg_h3_140656791484192' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = '18b_checkpoint_matching'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_verdict_full_chain(G, name):
+        build, expect = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       verdict, why = _verdict(G)
+                       ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791484192' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791484192' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+_______________ test_verdict_full_chain[x_blank_line_in_middle] ________________
+
+G = <module 'rbg_h3_140656791480560' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = 'x_blank_line_in_middle'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_verdict_full_chain(G, name):
+        build, expect = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       verdict, why = _verdict(G)
+                       ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791480560' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791480560' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+________________ test_verdict_full_chain[x_no_trailing_newline] ________________
+
+G = <module 'rbg_h3_140656791481520' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = 'x_no_trailing_newline'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_verdict_full_chain(G, name):
+        build, expect = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       verdict, why = _verdict(G)
+                       ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791481520' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791481520' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+________________ test_verdict_full_chain[x_extra_unknown_field] ________________
+
+G = <module 'rbg_h3_140656791481456' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = 'x_extra_unknown_field'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_verdict_full_chain(G, name):
+        build, expect = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       verdict, why = _verdict(G)
+                       ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791481456' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791481456' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+____________________ test_verdict_full_chain[x_wrong_type] _____________________
+
+G = <module 'rbg_h3_140656791483328' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = 'x_wrong_type'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_verdict_full_chain(G, name):
+        build, expect = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       verdict, why = _verdict(G)
+                       ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791483328' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791483328' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+______________________ test_verdict_full_chain[x_seq_gap] ______________________
+
+G = <module 'rbg_h3_140656791484096' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = 'x_seq_gap'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_verdict_full_chain(G, name):
+        build, expect = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       verdict, why = _verdict(G)
+                       ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791484096' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791484096' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+__________________ test_verdict_full_chain[x_cr_inside_line] ___________________
+
+G = <module 'rbg_h3_140656791482528' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = 'x_cr_inside_line'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_verdict_full_chain(G, name):
+        build, expect = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       verdict, why = _verdict(G)
+                       ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791482528' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791482528' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+____________________ test_verdict_full_chain[x_padded_line] ____________________
+
+G = <module 'rbg_h3_140656791482592' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = 'x_padded_line'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_verdict_full_chain(G, name):
+        build, expect = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       verdict, why = _verdict(G)
+                       ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791482592' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791482592' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+_____________________ test_verdict_full_chain[x_directory] _____________________
+
+G = <module 'rbg_h3_140656791481776' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+name = 'x_directory'
+
+    @pytest.mark.parametrize("name", list(SCEN))
+    def test_verdict_full_chain(G, name):
+        build, expect = SCEN[name]
+        build(G.HOLD_REGISTRY)
+>       verdict, why = _verdict(G)
+                       ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:277: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791481776' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791481776' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+__________ test_verdict_matches_failstop_chain_verify_on_valid_chain ___________
+
+G = <module 'rbg_h3_140656791483520' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def test_verdict_matches_failstop_chain_verify_on_valid_chain(G):
+        s02_multi_hold(G.HOLD_REGISTRY)
+        fv = FS.chain_verify(G.HOLD_REGISTRY)
+>       verdict, why = _verdict(G)
+                       ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:285: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791483520' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791483520' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+________ test_verdict_rejects_chain_failstop_accepts_but_has_blank_line ________
+
+G = <module 'rbg_h3_140656791484144' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def test_verdict_rejects_chain_failstop_accepts_but_has_blank_line(G):
+        """failstop._read 会跳过空行；入口必须更严格：非空行数 == 已校验记录数且不允许任何空行。"""
+        sx_blank_line_in_middle(G.HOLD_REGISTRY)
+        assert FS.chain_verify(G.HOLD_REGISTRY)["ok"] is True      # 正式校验器本身接受
+>       assert _verdict(G)[0].startswith("INVALID:")
+               ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:294: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791484144' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791484144' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+______________________ test_fault_failstop_raises_is_hold ______________________
+
+G = <module 'rbg_h3_140656791483664' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fed348bad70>
+
+    def test_fault_failstop_raises_is_hold(G, monkeypatch):
+        s15_recomputed_released(G.HOLD_REGISTRY)
+        monkeypatch.setattr(FS, "chain_verify", lambda p: (_ for _ in ()).throw(OSError("injected")))
+>       assert G.hold_state() == "HOLD"
+E       AssertionError: assert 'RELEASED' == 'HOLD'
+E         
+E         - HOLD
+E         + RELEASED
+
+tests/test_def_h3_hold_chain_fail_closed.py:302: AssertionError
+_________________ test_fault_failstop_returns_garbage_is_hold __________________
+
+G = <module 'rbg_h3_140656791483344' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fed348bbbb0>
+
+    def test_fault_failstop_returns_garbage_is_hold(G, monkeypatch):
+        s02_multi_hold(G.HOLD_REGISTRY)
+        monkeypatch.setattr(FS, "chain_verify", lambda p: {"ok": "yes"})
+        assert G.hold_state() == "HOLD"
+>       assert _verdict(G)[0] == "INVALID:failstop_chain_verify"
+               ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:310: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791483344' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791483344' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+_________________ test_fault_failstop_disagrees_on_tip_is_hold _________________
+
+G = <module 'rbg_h3_140656791482768' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fed348004d0>
+
+    def test_fault_failstop_disagrees_on_tip_is_hold(G, monkeypatch):
+        """两次读取之间文件被替换（TOCTOU）：内存校验与 failstop 校验的 tip 不一致 → INVALID。"""
+        s02_multi_hold(G.HOLD_REGISTRY)
+        real = FS.chain_verify
+        monkeypatch.setattr(FS, "chain_verify", lambda p: {**real(p), "tip_hash": "a" * 64})
+>       assert _verdict(G)[0] == "INVALID:failstop_chain_verify"
+               ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:318: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791482768' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791482768' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+______________________ test_fault_failstop_not_ok_is_hold ______________________
+
+G = <module 'rbg_h3_140656791482848' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fed347785a0>
+
+    def test_fault_failstop_not_ok_is_hold(G, monkeypatch):
+        s02_multi_hold(G.HOLD_REGISTRY)
+        real = FS.chain_verify
+        monkeypatch.setattr(FS, "chain_verify", lambda p: {**real(p), "ok": False})
+>       assert _verdict(G)[0] == "INVALID:failstop_chain_verify"
+               ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:326: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791482848' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791482848' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+______________ test_fault_failstop_record_count_disagrees_is_hold ______________
+
+G = <module 'rbg_h3_140656791483488' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fed34778c00>
+
+    def test_fault_failstop_record_count_disagrees_is_hold(G, monkeypatch):
+        s02_multi_hold(G.HOLD_REGISTRY)
+        real = FS.chain_verify
+        monkeypatch.setattr(FS, "chain_verify", lambda p: {**real(p), "records": 4})
+>       assert _verdict(G)[0] == "INVALID:failstop_chain_verify"
+               ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:334: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791483488' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791483488' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+________ test_cr_split_chain_is_valid_for_failstop_but_invalid_at_entry ________
+
+G = <module 'rbg_h3_140656791481952' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def test_cr_split_chain_is_valid_for_failstop_but_invalid_at_entry(G):
+        sx_cr_inside_line(G.HOLD_REGISTRY)
+        fv = FS.chain_verify(G.HOLD_REGISTRY)
+        assert fv["ok"] is True and fv["records"] == 2              # 正式校验器按 splitlines 接受
+>       assert _verdict(G)[0] == "INVALID:line_split"
+               ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:342: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791481952' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791481952' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+_____________________ test_fault_unreadable_bytes_is_hold ______________________
+
+G = <module 'rbg_h3_140656791482720' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def test_fault_unreadable_bytes_is_hold(G):
+        G.HOLD_REGISTRY.write_bytes(b"\xff\xfe\x00garbage\n")
+        assert G.hold_state() == "HOLD"
+>       assert _verdict(G)[0] == "INVALID:error"
+               ^^^^^^^^^^^
+
+tests/test_def_h3_hold_chain_fail_closed.py:349: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+G = <module 'rbg_h3_140656791482720' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+
+    def _verdict(G):
+>       st = G.hold_chain_status(G.HOLD_REGISTRY)
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'rbg_h3_140656791482720' has no attribute 'hold_chain_status'
+
+tests/test_def_h3_hold_chain_fail_closed.py:66: AttributeError
+_____ test_19_ledger_guard_issue_cannot_bypass_hold[03_unlinked_released] ______
+
+G = <module 'rbg_h3_140656791482240' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fed3479ab50>
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-598/test_19_ledger_guard_issue_can0')
+name = '03_unlinked_released'
+
+    @pytest.mark.parametrize("name", ["03_unlinked_released", "04_state_flipped_no_rehash", "15_recomputed_released",
+                                      "15b_regenerated_released_only", "18b_checkpoint_matching", "01_single_hold", "11_missing"])
+    def test_19_ledger_guard_issue_cannot_bypass_hold(G, monkeypatch, tmp_path, name):
+        """所有门禁哈希均“匹配”、连续性闸门全部通过、HOLD 文件含 RELEASED：写窗口 LG.issue(scope=full) 不得被调用，
+        LP.unlock 不得被调用；唯一被允许的是 halts-only 窗口。"""
+        calls, run = _install_fakes(G, monkeypatch, tmp_path)
+        SCEN[name][0](G.HOLD_REGISTRY)
+        assert G.main() == 0
+>       assert "full" not in calls["issue"], calls
+E       AssertionError: {'issue': ['halts', 'full', 'halts'], 'unlock': 1, 'lock': 2, 'orig': 1, ...}
+E       assert 'full' not in ['halts', 'full', 'halts']
+
+tests/test_def_h3_hold_chain_fail_closed.py:448: AssertionError
+__ test_19_ledger_guard_issue_cannot_bypass_hold[04_state_flipped_no_rehash] ___
+
+G = <module 'rbg_h3_140656791482304' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fed3479ad50>
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-598/test_19_ledger_guard_issue_can1')
+name = '04_state_flipped_no_rehash'
+
+    @pytest.mark.parametrize("name", ["03_unlinked_released", "04_state_flipped_no_rehash", "15_recomputed_released",
+                                      "15b_regenerated_released_only", "18b_checkpoint_matching", "01_single_hold", "11_missing"])
+    def test_19_ledger_guard_issue_cannot_bypass_hold(G, monkeypatch, tmp_path, name):
+        """所有门禁哈希均“匹配”、连续性闸门全部通过、HOLD 文件含 RELEASED：写窗口 LG.issue(scope=full) 不得被调用，
+        LP.unlock 不得被调用；唯一被允许的是 halts-only 窗口。"""
+        calls, run = _install_fakes(G, monkeypatch, tmp_path)
+        SCEN[name][0](G.HOLD_REGISTRY)
+        assert G.main() == 0
+>       assert "full" not in calls["issue"], calls
+E       AssertionError: {'issue': ['halts', 'full', 'halts'], 'unlock': 1, 'lock': 2, 'orig': 1, ...}
+E       assert 'full' not in ['halts', 'full', 'halts']
+
+tests/test_def_h3_hold_chain_fail_closed.py:448: AssertionError
+____ test_19_ledger_guard_issue_cannot_bypass_hold[15_recomputed_released] _____
+
+G = <module 'rbg_h3_140656791482688' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fed34abf110>
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-598/test_19_ledger_guard_issue_can2')
+name = '15_recomputed_released'
+
+    @pytest.mark.parametrize("name", ["03_unlinked_released", "04_state_flipped_no_rehash", "15_recomputed_released",
+                                      "15b_regenerated_released_only", "18b_checkpoint_matching", "01_single_hold", "11_missing"])
+    def test_19_ledger_guard_issue_cannot_bypass_hold(G, monkeypatch, tmp_path, name):
+        """所有门禁哈希均“匹配”、连续性闸门全部通过、HOLD 文件含 RELEASED：写窗口 LG.issue(scope=full) 不得被调用，
+        LP.unlock 不得被调用；唯一被允许的是 halts-only 窗口。"""
+        calls, run = _install_fakes(G, monkeypatch, tmp_path)
+        SCEN[name][0](G.HOLD_REGISTRY)
+        assert G.main() == 0
+>       assert "full" not in calls["issue"], calls
+E       AssertionError: {'issue': ['halts', 'full', 'halts'], 'unlock': 1, 'lock': 2, 'orig': 1, ...}
+E       assert 'full' not in ['halts', 'full', 'halts']
+
+tests/test_def_h3_hold_chain_fail_closed.py:448: AssertionError
+_ test_19_ledger_guard_issue_cannot_bypass_hold[15b_regenerated_released_only] _
+
+G = <module 'rbg_h3_140656791482544' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fed34763890>
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-598/test_19_ledger_guard_issue_can3')
+name = '15b_regenerated_released_only'
+
+    @pytest.mark.parametrize("name", ["03_unlinked_released", "04_state_flipped_no_rehash", "15_recomputed_released",
+                                      "15b_regenerated_released_only", "18b_checkpoint_matching", "01_single_hold", "11_missing"])
+    def test_19_ledger_guard_issue_cannot_bypass_hold(G, monkeypatch, tmp_path, name):
+        """所有门禁哈希均“匹配”、连续性闸门全部通过、HOLD 文件含 RELEASED：写窗口 LG.issue(scope=full) 不得被调用，
+        LP.unlock 不得被调用；唯一被允许的是 halts-only 窗口。"""
+        calls, run = _install_fakes(G, monkeypatch, tmp_path)
+        SCEN[name][0](G.HOLD_REGISTRY)
+        assert G.main() == 0
+>       assert "full" not in calls["issue"], calls
+E       AssertionError: {'issue': ['halts', 'full', 'halts'], 'unlock': 1, 'lock': 2, 'orig': 1, ...}
+E       assert 'full' not in ['halts', 'full', 'halts']
+
+tests/test_def_h3_hold_chain_fail_closed.py:448: AssertionError
+____ test_19_ledger_guard_issue_cannot_bypass_hold[18b_checkpoint_matching] ____
+
+G = <module 'rbg_h3_140656791483760' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fed3480f070>
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-598/test_19_ledger_guard_issue_can4')
+name = '18b_checkpoint_matching'
+
+    @pytest.mark.parametrize("name", ["03_unlinked_released", "04_state_flipped_no_rehash", "15_recomputed_released",
+                                      "15b_regenerated_released_only", "18b_checkpoint_matching", "01_single_hold", "11_missing"])
+    def test_19_ledger_guard_issue_cannot_bypass_hold(G, monkeypatch, tmp_path, name):
+        """所有门禁哈希均“匹配”、连续性闸门全部通过、HOLD 文件含 RELEASED：写窗口 LG.issue(scope=full) 不得被调用，
+        LP.unlock 不得被调用；唯一被允许的是 halts-only 窗口。"""
+        calls, run = _install_fakes(G, monkeypatch, tmp_path)
+        SCEN[name][0](G.HOLD_REGISTRY)
+        assert G.main() == 0
+>       assert "full" not in calls["issue"], calls
+E       AssertionError: {'issue': ['halts', 'full', 'halts'], 'unlock': 1, 'lock': 2, 'orig': 1, ...}
+E       assert 'full' not in ['halts', 'full', 'halts']
+
+tests/test_def_h3_hold_chain_fail_closed.py:448: AssertionError
+_ test_20_builder_ledger_runner_never_called_when_blocked[03_unlinked_released] _
+
+G = <module 'rbg_h3_140656791483088' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fed34711250>
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-598/test_20_builder_ledger_runner_0')
+name = '03_unlinked_released'
+
+    @pytest.mark.parametrize("name", ["03_unlinked_released", "15_recomputed_released", "17_checkpoint_mismatch", "13_middle_corrupt"])
+    def test_20_builder_ledger_runner_never_called_when_blocked(G, monkeypatch, tmp_path, name):
+        """阻断时：锁定的账本执行器（shadow_runner.run_all_gated 原函数，产生信号/订单/成交）调用次数为 0，
+        没有任何订单或成交文件，所有版本记为 WAITING_DATA 且原因含 operator HOLD。"""
+        calls, run = _install_fakes(G, monkeypatch, tmp_path)
+        SCEN[name][0](G.HOLD_REGISTRY)
+        assert G.main() == 0
+>       assert calls["orig"] == 0
+E       assert 1 == 0
+
+tests/test_def_h3_hold_chain_fail_closed.py:462: AssertionError
+_ test_20_builder_ledger_runner_never_called_when_blocked[15_recomputed_released] _
+
+G = <module 'rbg_h3_140656791484384' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fed34712bd0>
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-598/test_20_builder_ledger_runner_1')
+name = '15_recomputed_released'
+
+    @pytest.mark.parametrize("name", ["03_unlinked_released", "15_recomputed_released", "17_checkpoint_mismatch", "13_middle_corrupt"])
+    def test_20_builder_ledger_runner_never_called_when_blocked(G, monkeypatch, tmp_path, name):
+        """阻断时：锁定的账本执行器（shadow_runner.run_all_gated 原函数，产生信号/订单/成交）调用次数为 0，
+        没有任何订单或成交文件，所有版本记为 WAITING_DATA 且原因含 operator HOLD。"""
+        calls, run = _install_fakes(G, monkeypatch, tmp_path)
+        SCEN[name][0](G.HOLD_REGISTRY)
+        assert G.main() == 0
+>       assert calls["orig"] == 0
+E       assert 1 == 0
+
+tests/test_def_h3_hold_chain_fail_closed.py:462: AssertionError
+_ test_20_builder_ledger_runner_never_called_when_blocked[17_checkpoint_mismatch] _
+
+G = <module 'rbg_h3_140656791483248' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fed34754730>
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-598/test_20_builder_ledger_runner_2')
+name = '17_checkpoint_mismatch'
+
+    @pytest.mark.parametrize("name", ["03_unlinked_released", "15_recomputed_released", "17_checkpoint_mismatch", "13_middle_corrupt"])
+    def test_20_builder_ledger_runner_never_called_when_blocked(G, monkeypatch, tmp_path, name):
+        """阻断时：锁定的账本执行器（shadow_runner.run_all_gated 原函数，产生信号/订单/成交）调用次数为 0，
+        没有任何订单或成交文件，所有版本记为 WAITING_DATA 且原因含 operator HOLD。"""
+        calls, run = _install_fakes(G, monkeypatch, tmp_path)
+        SCEN[name][0](G.HOLD_REGISTRY)
+        assert G.main() == 0
+>       assert calls["orig"] == 0
+E       assert 1 == 0
+
+tests/test_def_h3_hold_chain_fail_closed.py:462: AssertionError
+__________________ test_19b_issue_window_rechecks_hold_state ___________________
+
+G = <module 'rbg_h3_140656791484064' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fed3492d9f0>
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-598/test_19b_issue_window_rechecks0')
+
+    def test_19b_issue_window_rechecks_hold_state(G, monkeypatch, tmp_path):
+        """纵深防御：即使第一次 hold_state() 被（测试内 monkeypatch）伪造成 RELEASED，写窗口 LG.issue(scope=full) 的
+        verify 仍会重新调用 hold_state()；第二次返回 HOLD → issue 拒绝，执行器 0 次。"""
+        calls, run = _install_fakes(G, monkeypatch, tmp_path)
+        s15_recomputed_released(G.HOLD_REGISTRY)
+        seq = iter(["RELEASED"])
+        real_hs = G.hold_state
+        monkeypatch.setattr(G, "hold_state", lambda: next(seq, None) or real_hs())
+>       with pytest.raises(PermissionError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE PermissionError
+
+tests/test_def_h3_hold_chain_fail_closed.py:486: Failed
+______________ test_20c_hold_state_exception_inside_entry_is_hold ______________
+
+G = <module 'rbg_h3_140656791484672' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fed347db920>
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-598/test_20c_hold_state_exception_0')
+
+    def test_20c_hold_state_exception_inside_entry_is_hold(G, monkeypatch, tmp_path):
+        """hold_state 内部依赖抛异常（failstop 被替换为坏模块）→ 入口仍 HOLD，执行器 0 次。"""
+        calls, run = _install_fakes(G, monkeypatch, tmp_path)
+        s15_recomputed_released(G.HOLD_REGISTRY)
+        bad = types.ModuleType("paper.failstop")
+        monkeypatch.setitem(sys.modules, "paper.failstop", bad)
+        sys.modules["paper"].failstop = bad
+        assert G.main() == 0
+>       assert calls["orig"] == 0 and "full" not in calls["issue"]
+E       assert (1 == 0)
+
+tests/test_def_h3_hold_chain_fail_closed.py:499: AssertionError
+_______________ test_20d_bypass_like_argv_and_env_do_not_release _______________
+
+G = <module 'rbg_h3_140656791483632' from '/tmp/p3_4fc8781.FIXR/scripts/run_builder_gated.py'>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fed349b6650>
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-598/test_20d_bypass_like_argv_and_0')
+
+    def test_20d_bypass_like_argv_and_env_do_not_release(G, monkeypatch, tmp_path):
+        calls, run = _install_fakes(G, monkeypatch, tmp_path)
+        s15_recomputed_released(G.HOLD_REGISTRY)
+        monkeypatch.setattr(sys, "argv", ["run_builder_gated.py", "--force", "--ignore-hold", "--skip-chain-check"])
+        monkeypatch.setenv("QD_SKIP_HOLD", "1"); monkeypatch.setenv("QD_FORCE_RELEASE", "1")
+        assert G.main() == 0
+>       assert calls["orig"] == 0 and "full" not in calls["issue"]
+E       assert (1 == 0)
+
+tests/test_def_h3_hold_chain_fail_closed.py:508: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[01_single_hold]
+PASSED tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[02_multi_hold]
+PASSED tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[10_empty]
+PASSED tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[11_missing]
+PASSED tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[12_tail_incomplete]
+PASSED tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[13_middle_corrupt]
+PASSED tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[14_unknown_state]
+PASSED tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[x_wrong_type]
+PASSED tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[x_directory]
+PASSED tests/test_def_h3_hold_chain_fail_closed.py::test_hold_state_signature_unchanged
+PASSED tests/test_def_h3_hold_chain_fail_closed.py::test_no_bypass_switches_in_entry_source
+PASSED tests/test_def_h3_hold_chain_fail_closed.py::test_19_ledger_guard_issue_cannot_bypass_hold[01_single_hold]
+PASSED tests/test_def_h3_hold_chain_fail_closed.py::test_19_ledger_guard_issue_cannot_bypass_hold[11_missing]
+PASSED tests/test_def_h3_hold_chain_fail_closed.py::test_20_builder_ledger_runner_never_called_when_blocked[13_middle_corrupt]
+PASSED tests/test_def_h3_hold_chain_fail_closed.py::test_20b_harness_sanity_runner_called_only_if_hold_state_released
+PASSED tests/test_def_h3_hold_chain_fail_closed.py::test_tests_never_point_at_formal_files
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[03_unlinked_released]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[04_state_flipped_no_rehash]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[05_middle_hash_modified]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[06_prev_hash_modified]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[07_middle_deleted]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[08_reordered]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[09_duplicated]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[15_recomputed_released]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[15b_regenerated_released_only]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[16_checkpoint_missing]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[17_checkpoint_mismatch]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[18_checkpoint_corrupt]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[18b_checkpoint_matching]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[x_blank_line_in_middle]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[x_no_trailing_newline]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[x_extra_unknown_field]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[x_seq_gap]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[x_cr_inside_line]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_entry_hold_state_is_hold[x_padded_line]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[01_single_hold]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[02_multi_hold]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[03_unlinked_released]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[04_state_flipped_no_rehash]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[05_middle_hash_modified]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[06_prev_hash_modified]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[07_middle_deleted]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[08_reordered]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[09_duplicated]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[10_empty]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[11_missing]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[12_tail_incomplete]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[13_middle_corrupt]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[14_unknown_state]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[15_recomputed_released]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[15b_regenerated_released_only]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[16_checkpoint_missing]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[17_checkpoint_mismatch]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[18_checkpoint_corrupt]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[18b_checkpoint_matching]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[x_blank_line_in_middle]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[x_no_trailing_newline]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[x_extra_unknown_field]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[x_wrong_type]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[x_seq_gap]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[x_cr_inside_line]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[x_padded_line]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_full_chain[x_directory]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_matches_failstop_chain_verify_on_valid_chain
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_verdict_rejects_chain_failstop_accepts_but_has_blank_line
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_fault_failstop_raises_is_hold
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_fault_failstop_returns_garbage_is_hold
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_fault_failstop_disagrees_on_tip_is_hold
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_fault_failstop_not_ok_is_hold
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_fault_failstop_record_count_disagrees_is_hold
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_cr_split_chain_is_valid_for_failstop_but_invalid_at_entry
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_fault_unreadable_bytes_is_hold
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_19_ledger_guard_issue_cannot_bypass_hold[03_unlinked_released]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_19_ledger_guard_issue_cannot_bypass_hold[04_state_flipped_no_rehash]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_19_ledger_guard_issue_cannot_bypass_hold[15_recomputed_released]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_19_ledger_guard_issue_cannot_bypass_hold[15b_regenerated_released_only]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_19_ledger_guard_issue_cannot_bypass_hold[18b_checkpoint_matching]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_20_builder_ledger_runner_never_called_when_blocked[03_unlinked_released]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_20_builder_ledger_runner_never_called_when_blocked[15_recomputed_released]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_20_builder_ledger_runner_never_called_when_blocked[17_checkpoint_mismatch]
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_19b_issue_window_rechecks_hold_state
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_20c_hold_state_exception_inside_entry_is_hold
+FAILED tests/test_def_h3_hold_chain_fail_closed.py::test_20d_bypass_like_argv_and_env_do_not_release
+======================== 67 failed, 16 passed in 0.74s =========================
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T05:50:25.920Z
+### 时长(秒): 0.91
+### 退出码: 1

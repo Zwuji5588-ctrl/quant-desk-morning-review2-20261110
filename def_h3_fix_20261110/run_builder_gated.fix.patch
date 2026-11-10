@@ -1,0 +1,85 @@
+diff --git a/scripts/run_builder_gated.py b/scripts/run_builder_gated.py
+index 509e3ee..4e10674 100644
+--- a/scripts/run_builder_gated.py
++++ b/scripts/run_builder_gated.py
+@@ -38,13 +38,67 @@ def _latest(path: Path, typ: str):
+     return recs[-1] if recs else None
+ 
+ 
++_HOLD_REQUIRED = ("type", "state", "by", "seq", "ts_utc", "prev_hash", "hash")
++_HOLD_ALLOWED = frozenset(_HOLD_REQUIRED + ("note",))
++_HOLD_KNOWN_STATES = ("HOLD", "RELEASED")
++LAST_HOLD_CHAIN: tuple[str, str] = ("INVALID:not_checked", "")
++
++
++def hold_chain_status(path: Path) -> tuple[str, str]:
++    """DEF-H3: verify the WHOLE operator-HOLD hash chain from genesis. Diagnostic only, never a release decision.
++    Returns (verdict, detail); verdict is VALID_HOLD, VALID_RELEASED_UNCONFIRMED or INVALID:<reason>.
++    Strict: every line must be one complete JSON record ending in a newline (no blank, partial or extra lines); each record
++    must have exactly the hold-record fields, type=hold, a known state, seq == position, prev_hash == previous hash and
++    hash == failstop._sha(record without hash). The same file must also pass the formal failstop.chain_verify with the
++    same record count and tip hash. Any error => INVALID."""
++    try:
++        from paper import failstop as FS
++        raw = Path(path).read_bytes()
++        if not raw:
++            return "INVALID:empty", str(path)
++        text = raw.decode("utf-8")
++        if not text.endswith("\n"):
++            return "INVALID:incomplete_tail", "last line has no terminating newline"
++        lines = text[:-1].split("\n")
++        if len(text.splitlines()) != len(lines):
++            return "INVALID:line_split", "line separators other than \\n"
++        prev = "0" * 64
++        for i, line in enumerate(lines):
++            if not line.strip() or line != line.strip():
++                return "INVALID:blank_or_padded_line", f"line {i + 1}"
++            r = json.loads(line)
++            if not isinstance(r, dict) or set(r) - _HOLD_ALLOWED or any(k not in r for k in _HOLD_REQUIRED):
++                return "INVALID:fields", f"line {i + 1}"
++            if r["type"] != "hold" or r["state"] not in _HOLD_KNOWN_STATES:
++                return "INVALID:type_or_state", f"line {i + 1}: {str(r.get('type'))[:20]}/{str(r.get('state'))[:20]}"
++            if type(r["seq"]) is not int or r["seq"] != i:
++                return "INVALID:seq", f"line {i + 1}"
++            if r["prev_hash"] != prev:
++                return "INVALID:prev_hash", f"line {i + 1}"
++            if r["hash"] != FS._sha({k: v for k, v in r.items() if k != "hash"}):
++                return "INVALID:hash", f"line {i + 1}"
++            prev = r["hash"]
++        fv = FS.chain_verify(Path(path))
++        if not (isinstance(fv, dict) and fv.get("ok") is True and fv.get("records") == len(lines) and fv.get("tip_hash") == prev):
++            return "INVALID:failstop_chain_verify", str(fv)[:200]
++        last = r["state"]
++        detail = f"records={len(lines)} tip={prev}"
++        return ("VALID_HOLD" if last == "HOLD" else "VALID_RELEASED_UNCONFIRMED"), detail
++    except Exception as e:  # noqa: BLE001 - fail closed on anything
++        return "INVALID:error", f"{type(e).__name__}: {str(e)[:200]}"
++
++
+ def hold_state() -> str:
+-    """HOLD unless the latest hold record says RELEASED (missing/unreadable registry = HOLD)."""
++    """Operator HOLD at the Builder entry (DEF-H3, U-05). Fail closed: ALWAYS "HOLD" in this build.
++    A valid chain whose last record is RELEASED is NOT honoured: a locally recomputed hash chain cannot prove user
++    approval and no offline checkpoint (DEF-H1/H2) is implemented. Broken/missing/unknown chains are HOLD as well.
++    hold_chain_status() is evaluated for diagnostics only; its result can never turn this into RELEASED."""
++    global LAST_HOLD_CHAIN
+     try:
+-        r = _latest(HOLD_REGISTRY, "hold")
+-        return "RELEASED" if r and r.get("state") == "RELEASED" else "HOLD"
+-    except Exception:
+-        return "HOLD"
++        LAST_HOLD_CHAIN = hold_chain_status(HOLD_REGISTRY)
++    except Exception as e:  # noqa: BLE001
++        LAST_HOLD_CHAIN = ("INVALID:error", f"{type(e).__name__}")
++    return "HOLD"
+ 
+ 
+ 
+@@ -138,6 +192,7 @@ def main() -> int:
+         res["gate_code_hash"] = gate_code_hash() if all((ROOT / f).exists() for f in GATE_FILES) else None
+         led = res["ledgers"]
+         hs = hold_state(); res["operator_hold"] = hs
++        run.log.info("OPERATOR_HOLD %s (DEF-H3: entry is always HOLD) hold_chain=%s %s", hs, *LAST_HOLD_CHAIN)
+         if hs != "RELEASED":
+             for v in led.values():
+                 v["pass"] = False

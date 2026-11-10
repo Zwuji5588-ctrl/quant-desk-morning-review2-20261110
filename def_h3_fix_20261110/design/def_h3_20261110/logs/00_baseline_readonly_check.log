@@ -1,0 +1,22 @@
+## baseline readonly check 2026-11-10T05:42:30Z
+e04428e2d32291d75948f265b075e90bd8793770 design(remediation-20261110): design review report, evidence index, formal read-only recheck, SHA256SUMS
+3b715fe7f9f3c1939c38b0c9a75fef2151188fd9 phase3(evidence): final formal read-only recheck before packing; regenerated log index
+7c3e4b7f86b3a1ddeea3d8718d5bb06b7f5cd853 docs(handoff): FINAL_INDEPENDENT_HANDOFF_REPORT
+worktree HEAD e04428e2d32291d75948f265b075e90bd8793770 branch sprint/def-h3-fail-closed-20261110 porcelain=1
+diff 3b715fe..e04428e src/scripts/tests/config: 0 files
+--- 3b715fe run_builder_gated.py sha256 c2594c584d079fb4185395393a80514fd1fbdb05b7bc1c138eb4022e1fbd6756
+33:def _latest(path: Path, typ: str):
+41:def hold_state() -> str:
+105:    import qd_ledger_guard as LG, ledger_perms as LP
+140:        hs = hold_state(); res["operator_hold"] = hs
+153:            LG.issue(ROOT, scope="full", verify=lambda: gate_code_hash() == registered_hash() and er_hash() == (_latest(ER_REGISTRY, "entry_restriction_lock") or {}).get("er_code_hash") and hold_state() == "RELEASED")
+--- 7c3e4b7 run_builder_gated.py sha256 2ef2fdea7ff12728c930a6d6b31dad13f7bb3f80ce2360e7b4189789c4cb089c
+33:def _latest(path: Path, typ: str):
+41:def hold_state() -> str:
+70:    import qd_ledger_guard as LG, ledger_perms as LP
+105:        hs = hold_state(); res["operator_hold"] = hs
+118:            LG.issue(ROOT, scope="full", verify=lambda: gate_code_hash() == registered_hash() and er_hash() == (_latest(ER_REGISTRY, "entry_restriction_lock") or {}).get("er_code_hash") and hold_state() == "RELEASED")
+--- line map entries:
+42:| DEF-H3（新） | 3b715fe:scripts/run_builder_gated.py:33-38,41-47 | `_latest` 与 `hold_state`：只取最后一条 type=hold 记录，**不校验哈希链** |
+43:| DEF-H3（新） | 3b715fe:scripts/run_builder_gated.py:140-144,153 | Builder 唯一入口用 hold_state() 决定是否放行，也用作写窗口 LG.issue 的验证条件 |
+44:| DEF-H3（新） | 7c3e4b7:scripts/run_builder_gated.py:33,41,105,118 | 正式代码相同 |

@@ -1,0 +1,24 @@
+## PRE-UPLOAD (upload tree)  2026-11-10T05:57:44Z  dir=<tree>  gitleaks=8.30.1
+### gitleaks dir
+5:57AM INF scanned ~983389 bytes (983.39 KB) in 67.3ms
+5:57AM INF no leaks found
+gitleaks dir exit=0
+### 敏感路径（sqlite|db|wal|shm|real_holdings|snapshot|.env|pem|key|credential|secret）
+无命中
+### 内容正则（令牌 / 私钥 / 密钥赋值 / 助记词字样）
+无命中
+### SQLite 文件（按文件头 'SQLite format 3\0' 判断）
+无 SQLite 文件
+### real_holdings 文字出现位置（应只是说明性文本）
+instruction/INSTRUCTION_DEF_H3_20261110.txt
+def_h3_fix_20261110/design/def_h3_20261110/DEF_H3_SECURITY_SCAN.md
+def_h3_fix_20261110/design/def_h3_20261110/logs/80_security_scan_local.log
+def_h3_fix_20261110/design/def_h3_20261110/tools/h3_security_scan.sh
+MANIFEST.md
+upload_checks/scan.sh
+### 入口代码检查: <tree>/def_h3_fix_20261110/scripts/run_builder_gated.py
+绕过开关 / argv: 0 处
+网络/子进程模块: 0 处
+hold_state 返回 RELEASED 的语句: 0 处
+### 大小
+1.1M	<tree>

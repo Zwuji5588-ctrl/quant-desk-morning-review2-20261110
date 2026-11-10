@@ -1,0 +1,13 @@
+### same repro on baseline e04428e — expected: all PASS (bug present)
+TMP=/tmp/remed_repro.MpMz REV=e04428e2d32291d75948f265b075e90bd8793770
+test file sha256: dc53ae513fe7a2e506ab272d0d9d1e7543a4b2844c9c19406eb653fd7f8d1e82
+....                                                                     [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_h1_tail_truncation_restores_old_state
+PASSED design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_h2_full_regeneration_accepted
+PASSED design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_h3_gated_entry_does_not_verify_chain
+PASSED design/remediation_20261110/repro/test_repro_phase3_current_behavior.py::test_cur_h_missing_or_corrupt_registry_is_hold_at_entry
+4 passed, 16 deselected in 0.38s
+removed /tmp/remed_repro.MpMz
+pytest exit=0
