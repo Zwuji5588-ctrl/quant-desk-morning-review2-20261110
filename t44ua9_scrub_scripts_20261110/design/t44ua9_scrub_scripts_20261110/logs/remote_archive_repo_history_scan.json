@@ -1,0 +1,88 @@
+{
+ "git_dir": "/tmp/ua9_remote.26HF/r",
+ "revs": [
+  "--all",
+  "--reflog"
+ ],
+ "commits_scanned": 16,
+ "commits_with_sensitive_content": 0,
+ "unique_blobs_scanned": 718,
+ "sensitive_blobs": 0,
+ "db_like_paths_not_read": [],
+ "sensitive_paths_commit_counts": {},
+ "refs": {
+  "refs/remotes/o/archive/def-h3-fix-20261110": {
+   "tip": "1e25f78c4f45e4a7fa253381f92cabf986e792e0",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 1,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/remotes/o/archive/def-h3-test-contract-20261110": {
+   "tip": "88d261802f13b1722b5590a95ad2b52cf9a9d485",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 1,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/remotes/o/archive/def-w1-ca13-wrapup-20261110": {
+   "tip": "f60e6326935a9be7157d9f7387d3ed8b1a30217a",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 1,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/remotes/o/archive/def-w1-hardlink-protection-20261110": {
+   "tip": "123e549fad6a069fcfa9e3a4ce1372783a104a1a",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 1,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/remotes/o/archive/def-w1-r2-caller-audit-20261110": {
+   "tip": "4db1a939cf4dc9c8dcf6b4b8501390d12714a111",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 1,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/remotes/o/archive/def-w1-r2-hardening-20261110": {
+   "tip": "cdab7efeb3ba2b102af856fc424b272a804f7ef1",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 1,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/remotes/o/archive/gate-baseline-v2-prep-20261110": {
+   "tip": "bc629f8b4a6aa1d1c48f3f46bbf5f1dc0a193b90",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 1,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/remotes/o/archive/morning-review2-20261110": {
+   "tip": "02eded9308f6cd4cadded4f1eb4458885f4fa5cb",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 2,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/remotes/o/archive/phase3-acceptance-20261110": {
+   "tip": "23a6785e1a98b8b8606a3894bd536d02141ccbdb",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 2,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/remotes/o/archive/phase4-forward-sim-prep-20261110": {
+   "tip": "a44fcfd4872c8d64b1ee1e0e69f2ef117c8813f3",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 2,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/remotes/o/archive/phase5-phase6-deliverables-20261110": {
+   "tip": "4651f873ad66d25e34251a5fdeed2c70df9ab213",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 2,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/remotes/o/archive/remediation-design-20261110": {
+   "tip": "58992fb6fa9888d97d568a45250b558510414a6d",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 1,
+   "reachable_sensitive_commits": 0
+  }
+ },
+ "commit_hits": {}
+}

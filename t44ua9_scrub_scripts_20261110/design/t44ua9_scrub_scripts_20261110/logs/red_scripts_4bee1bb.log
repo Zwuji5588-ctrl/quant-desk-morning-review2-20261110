@@ -1,0 +1,1661 @@
+### t44ua9 red | archive=4bee1bb overlays=[] tmp=/tmp/p3_4bee1bb.8RSQ
+### 命令: /workspace/quant-desk/.venv/bin/python -m pytest -rA -q tests/test_t44ua9_scripts_sim_db.py -p no:cacheprovider
+### 工作目录: /tmp/p3_4bee1bb.8RSQ
+### 环境: PYTHONDONTWRITEBYTECODE=1 GIT_DIR=/workspace/quant-desk/.git
+### 开始(UTC): 2026-11-10T12:29:04.644Z
+### ---- 原始输出（未过滤）----
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF                              [100%]
+=================================== FAILURES ===================================
+______ test_S1_no_seed_real_holdings_no_snapshot_no_default_db[init_desk] ______
+
+name = 'init_desk'
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    def test_S1_no_seed_real_holdings_no_snapshot_no_default_db(name):
+        src = (ROOT / "scripts" / f"{name}.py").read_text(encoding="utf-8")
+        tree = ast.parse(src)
+        names = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)} | \
+                {a.name for n in ast.walk(tree) if isinstance(n, (ast.Import, ast.ImportFrom)) for a in n.names}
+>       assert "seed_real_holdings" not in names and "seed_real_holdings" not in src
+E       AssertionError: assert ('seed_real_holdings' not in {'DESK_ROOT', 'PATHS', 'Path', 'ROOT', '__file__', '__name__', ...})
+
+tests/test_t44ua9_scripts_sim_db.py:114: AssertionError
+_____ test_S1_no_seed_real_holdings_no_snapshot_no_default_db[paper_smoke] _____
+
+name = 'paper_smoke'
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    def test_S1_no_seed_real_holdings_no_snapshot_no_default_db(name):
+        src = (ROOT / "scripts" / f"{name}.py").read_text(encoding="utf-8")
+        tree = ast.parse(src)
+        names = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)} | \
+                {a.name for n in ast.walk(tree) if isinstance(n, (ast.Import, ast.ImportFrom)) for a in n.names}
+>       assert "seed_real_holdings" not in names and "seed_real_holdings" not in src
+E       AssertionError: assert ('seed_real_holdings' not in {'PaperEngine', 'Path', 'ROOT', '__file__', '__name__', 'annotations', ...})
+
+tests/test_t44ua9_scripts_sim_db.py:114: AssertionError
+_ test_S1_no_seed_real_holdings_no_snapshot_no_default_db[validate_paper_engine] _
+
+name = 'validate_paper_engine'
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    def test_S1_no_seed_real_holdings_no_snapshot_no_default_db(name):
+        src = (ROOT / "scripts" / f"{name}.py").read_text(encoding="utf-8")
+        tree = ast.parse(src)
+        names = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)} | \
+                {a.name for n in ast.walk(tree) if isinstance(n, (ast.Import, ast.ImportFrom)) for a in n.names}
+>       assert "seed_real_holdings" not in names and "seed_real_holdings" not in src
+E       AssertionError: assert ('seed_real_holdings' not in {'PATHS', 'PaperEngine', 'Path', 'ROOT', 'SystemExit', '__file__', ...})
+
+tests/test_t44ua9_scripts_sim_db.py:114: AssertionError
+___________ test_R1_missing_sim_db_exits_with_clear_error[init_desk] ___________
+
+name = 'init_desk'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_R1_missing_sim_db_exits_w0')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c4a1dc2f0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a04dba0>
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    def test_R1_missing_sim_db_exits_with_clear_error(name, tmp_path, capsys, monkeypatch):
+        monkeypatch.chdir(tmp_path)
+        mod = load(name)
+        before = tree_state(tmp_path)
+        with pytest.raises(SystemExit) as e:
+>           run(mod, [], monkeypatch)
+
+/tmp/p3_4bee1bb.8RSQ/tests/test_t44ua9_scripts_sim_db.py:134: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_init_desk' from '/tmp/p3_4bee1bb.8RSQ/scripts/init_desk.py'>
+argv = []
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a04dba0>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+/tmp/p3_4bee1bb.8RSQ/tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+__________ test_R1_missing_sim_db_exits_with_clear_error[paper_smoke] __________
+
+name = 'paper_smoke'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_R1_missing_sim_db_exits_w1')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c49fc9bd0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a04e650>
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    def test_R1_missing_sim_db_exits_with_clear_error(name, tmp_path, capsys, monkeypatch):
+        monkeypatch.chdir(tmp_path)
+        mod = load(name)
+        before = tree_state(tmp_path)
+        with pytest.raises(SystemExit) as e:
+>           run(mod, [], monkeypatch)
+
+/tmp/p3_4bee1bb.8RSQ/tests/test_t44ua9_scripts_sim_db.py:134: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_paper_smoke' from '/tmp/p3_4bee1bb.8RSQ/scripts/paper_smoke.py'>
+argv = []
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a04e650>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+/tmp/p3_4bee1bb.8RSQ/tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+_____ test_R1_missing_sim_db_exits_with_clear_error[validate_paper_engine] _____
+
+name = 'validate_paper_engine'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_R1_missing_sim_db_exits_w2')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c49fcae90>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a1b5250>
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    def test_R1_missing_sim_db_exits_with_clear_error(name, tmp_path, capsys, monkeypatch):
+        monkeypatch.chdir(tmp_path)
+        mod = load(name)
+        before = tree_state(tmp_path)
+        with pytest.raises(SystemExit) as e:
+>           run(mod, [], monkeypatch)
+
+/tmp/p3_4bee1bb.8RSQ/tests/test_t44ua9_scripts_sim_db.py:134: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_validate_paper_engine' from '/tmp/p3_4bee1bb.8RSQ/scripts/validate_paper_engine.py'>
+argv = []
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a1b5250>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+/tmp/p3_4bee1bb.8RSQ/tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+_ test_R2_formal_or_default_locations_refused_before_open[formal_path-init_desk] _
+
+name = 'init_desk', case = 'formal_path'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_R2_formal_or_default_loca0')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c4a04eb10>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49e40270>
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    @pytest.mark.parametrize("case", ["formal_path", "formal_dir_new_name", "repo_default_db_dir", "empty"])
+    def test_R2_formal_or_default_locations_refused_before_open(name, case, tmp_path, capsys, monkeypatch):
+        mod = load(name)
+        target = {"formal_path": FORMAL, "formal_dir_new_name": FORMAL_DIR + "/t44ua9_should_never_exist.sqlite",
+                  "repo_default_db_dir": str(ROOT / "db" / "t44ua9_should_never_exist.sqlite"), "empty": ""}[case]
+        default_dir = ROOT / "db"
+        d0 = tree_state(default_dir) if default_dir.is_dir() else None
+        with pytest.raises(SystemExit) as e:
+>           run(mod, ["--sim-db", target], monkeypatch)
+
+tests/test_t44ua9_scripts_sim_db.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_init_desk' from '/tmp/p3_4bee1bb.8RSQ/scripts/init_desk.py'>
+argv = ['--sim-db', '/workspace/quant-desk/db/desk.sqlite']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49e40270>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+_ test_R2_formal_or_default_locations_refused_before_open[formal_path-paper_smoke] _
+
+name = 'paper_smoke', case = 'formal_path'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_R2_formal_or_default_loca1')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c4a04efd0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49e40490>
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    @pytest.mark.parametrize("case", ["formal_path", "formal_dir_new_name", "repo_default_db_dir", "empty"])
+    def test_R2_formal_or_default_locations_refused_before_open(name, case, tmp_path, capsys, monkeypatch):
+        mod = load(name)
+        target = {"formal_path": FORMAL, "formal_dir_new_name": FORMAL_DIR + "/t44ua9_should_never_exist.sqlite",
+                  "repo_default_db_dir": str(ROOT / "db" / "t44ua9_should_never_exist.sqlite"), "empty": ""}[case]
+        default_dir = ROOT / "db"
+        d0 = tree_state(default_dir) if default_dir.is_dir() else None
+        with pytest.raises(SystemExit) as e:
+>           run(mod, ["--sim-db", target], monkeypatch)
+
+tests/test_t44ua9_scripts_sim_db.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_paper_smoke' from '/tmp/p3_4bee1bb.8RSQ/scripts/paper_smoke.py'>
+argv = ['--sim-db', '/workspace/quant-desk/db/desk.sqlite']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49e40490>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+_ test_R2_formal_or_default_locations_refused_before_open[formal_path-validate_paper_engine] _
+
+name = 'validate_paper_engine', case = 'formal_path'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_R2_formal_or_default_loca2')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c4a1b60f0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a00bd50>
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    @pytest.mark.parametrize("case", ["formal_path", "formal_dir_new_name", "repo_default_db_dir", "empty"])
+    def test_R2_formal_or_default_locations_refused_before_open(name, case, tmp_path, capsys, monkeypatch):
+        mod = load(name)
+        target = {"formal_path": FORMAL, "formal_dir_new_name": FORMAL_DIR + "/t44ua9_should_never_exist.sqlite",
+                  "repo_default_db_dir": str(ROOT / "db" / "t44ua9_should_never_exist.sqlite"), "empty": ""}[case]
+        default_dir = ROOT / "db"
+        d0 = tree_state(default_dir) if default_dir.is_dir() else None
+        with pytest.raises(SystemExit) as e:
+>           run(mod, ["--sim-db", target], monkeypatch)
+
+tests/test_t44ua9_scripts_sim_db.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_validate_paper_engine' from '/tmp/p3_4bee1bb.8RSQ/scripts/validate_paper_engine.py'>
+argv = ['--sim-db', '/workspace/quant-desk/db/desk.sqlite']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a00bd50>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+_ test_R2_formal_or_default_locations_refused_before_open[formal_dir_new_name-init_desk] _
+
+name = 'init_desk', case = 'formal_dir_new_name'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_R2_formal_or_default_loca3')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c49e40c00>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49ea0350>
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    @pytest.mark.parametrize("case", ["formal_path", "formal_dir_new_name", "repo_default_db_dir", "empty"])
+    def test_R2_formal_or_default_locations_refused_before_open(name, case, tmp_path, capsys, monkeypatch):
+        mod = load(name)
+        target = {"formal_path": FORMAL, "formal_dir_new_name": FORMAL_DIR + "/t44ua9_should_never_exist.sqlite",
+                  "repo_default_db_dir": str(ROOT / "db" / "t44ua9_should_never_exist.sqlite"), "empty": ""}[case]
+        default_dir = ROOT / "db"
+        d0 = tree_state(default_dir) if default_dir.is_dir() else None
+        with pytest.raises(SystemExit) as e:
+>           run(mod, ["--sim-db", target], monkeypatch)
+
+tests/test_t44ua9_scripts_sim_db.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_init_desk' from '/tmp/p3_4bee1bb.8RSQ/scripts/init_desk.py'>
+argv = ['--sim-db', '/workspace/quant-desk/db/t44ua9_should_never_exist.sqlite']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49ea0350>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+_ test_R2_formal_or_default_locations_refused_before_open[formal_dir_new_name-paper_smoke] _
+
+name = 'paper_smoke', case = 'formal_dir_new_name'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_R2_formal_or_default_loca4')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c49e40e20>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49e37d40>
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    @pytest.mark.parametrize("case", ["formal_path", "formal_dir_new_name", "repo_default_db_dir", "empty"])
+    def test_R2_formal_or_default_locations_refused_before_open(name, case, tmp_path, capsys, monkeypatch):
+        mod = load(name)
+        target = {"formal_path": FORMAL, "formal_dir_new_name": FORMAL_DIR + "/t44ua9_should_never_exist.sqlite",
+                  "repo_default_db_dir": str(ROOT / "db" / "t44ua9_should_never_exist.sqlite"), "empty": ""}[case]
+        default_dir = ROOT / "db"
+        d0 = tree_state(default_dir) if default_dir.is_dir() else None
+        with pytest.raises(SystemExit) as e:
+>           run(mod, ["--sim-db", target], monkeypatch)
+
+tests/test_t44ua9_scripts_sim_db.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_paper_smoke' from '/tmp/p3_4bee1bb.8RSQ/scripts/paper_smoke.py'>
+argv = ['--sim-db', '/workspace/quant-desk/db/t44ua9_should_never_exist.sqlite']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49e37d40>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+_ test_R2_formal_or_default_locations_refused_before_open[formal_dir_new_name-validate_paper_engine] _
+
+name = 'validate_paper_engine', case = 'formal_dir_new_name'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_R2_formal_or_default_loca5')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c49ea0b50>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49e587d0>
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    @pytest.mark.parametrize("case", ["formal_path", "formal_dir_new_name", "repo_default_db_dir", "empty"])
+    def test_R2_formal_or_default_locations_refused_before_open(name, case, tmp_path, capsys, monkeypatch):
+        mod = load(name)
+        target = {"formal_path": FORMAL, "formal_dir_new_name": FORMAL_DIR + "/t44ua9_should_never_exist.sqlite",
+                  "repo_default_db_dir": str(ROOT / "db" / "t44ua9_should_never_exist.sqlite"), "empty": ""}[case]
+        default_dir = ROOT / "db"
+        d0 = tree_state(default_dir) if default_dir.is_dir() else None
+        with pytest.raises(SystemExit) as e:
+>           run(mod, ["--sim-db", target], monkeypatch)
+
+tests/test_t44ua9_scripts_sim_db.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_validate_paper_engine' from '/tmp/p3_4bee1bb.8RSQ/scripts/validate_paper_engine.py'>
+argv = ['--sim-db', '/workspace/quant-desk/db/t44ua9_should_never_exist.sqlite']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49e587d0>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+_ test_R2_formal_or_default_locations_refused_before_open[repo_default_db_dir-init_desk] _
+
+name = 'init_desk', case = 'repo_default_db_dir'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_R2_formal_or_default_loca6')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c49ea0e50>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49e71470>
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    @pytest.mark.parametrize("case", ["formal_path", "formal_dir_new_name", "repo_default_db_dir", "empty"])
+    def test_R2_formal_or_default_locations_refused_before_open(name, case, tmp_path, capsys, monkeypatch):
+        mod = load(name)
+        target = {"formal_path": FORMAL, "formal_dir_new_name": FORMAL_DIR + "/t44ua9_should_never_exist.sqlite",
+                  "repo_default_db_dir": str(ROOT / "db" / "t44ua9_should_never_exist.sqlite"), "empty": ""}[case]
+        default_dir = ROOT / "db"
+        d0 = tree_state(default_dir) if default_dir.is_dir() else None
+        with pytest.raises(SystemExit) as e:
+>           run(mod, ["--sim-db", target], monkeypatch)
+
+tests/test_t44ua9_scripts_sim_db.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_init_desk' from '/tmp/p3_4bee1bb.8RSQ/scripts/init_desk.py'>
+argv = ['--sim-db', '/tmp/p3_4bee1bb.8RSQ/db/t44ua9_should_never_exist.sqlite']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49e71470>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+_ test_R2_formal_or_default_locations_refused_before_open[repo_default_db_dir-paper_smoke] _
+
+name = 'paper_smoke', case = 'repo_default_db_dir'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_R2_formal_or_default_loca7')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c49e37890>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a0cfa10>
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    @pytest.mark.parametrize("case", ["formal_path", "formal_dir_new_name", "repo_default_db_dir", "empty"])
+    def test_R2_formal_or_default_locations_refused_before_open(name, case, tmp_path, capsys, monkeypatch):
+        mod = load(name)
+        target = {"formal_path": FORMAL, "formal_dir_new_name": FORMAL_DIR + "/t44ua9_should_never_exist.sqlite",
+                  "repo_default_db_dir": str(ROOT / "db" / "t44ua9_should_never_exist.sqlite"), "empty": ""}[case]
+        default_dir = ROOT / "db"
+        d0 = tree_state(default_dir) if default_dir.is_dir() else None
+        with pytest.raises(SystemExit) as e:
+>           run(mod, ["--sim-db", target], monkeypatch)
+
+tests/test_t44ua9_scripts_sim_db.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_paper_smoke' from '/tmp/p3_4bee1bb.8RSQ/scripts/paper_smoke.py'>
+argv = ['--sim-db', '/tmp/p3_4bee1bb.8RSQ/db/t44ua9_should_never_exist.sqlite']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a0cfa10>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+_ test_R2_formal_or_default_locations_refused_before_open[repo_default_db_dir-validate_paper_engine] _
+
+name = 'validate_paper_engine', case = 'repo_default_db_dir'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_R2_formal_or_default_loca8')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c49e36c60>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49f60600>
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    @pytest.mark.parametrize("case", ["formal_path", "formal_dir_new_name", "repo_default_db_dir", "empty"])
+    def test_R2_formal_or_default_locations_refused_before_open(name, case, tmp_path, capsys, monkeypatch):
+        mod = load(name)
+        target = {"formal_path": FORMAL, "formal_dir_new_name": FORMAL_DIR + "/t44ua9_should_never_exist.sqlite",
+                  "repo_default_db_dir": str(ROOT / "db" / "t44ua9_should_never_exist.sqlite"), "empty": ""}[case]
+        default_dir = ROOT / "db"
+        d0 = tree_state(default_dir) if default_dir.is_dir() else None
+        with pytest.raises(SystemExit) as e:
+>           run(mod, ["--sim-db", target], monkeypatch)
+
+tests/test_t44ua9_scripts_sim_db.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_validate_paper_engine' from '/tmp/p3_4bee1bb.8RSQ/scripts/validate_paper_engine.py'>
+argv = ['--sim-db', '/tmp/p3_4bee1bb.8RSQ/db/t44ua9_should_never_exist.sqlite']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49f60600>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+___ test_R2_formal_or_default_locations_refused_before_open[empty-init_desk] ___
+
+name = 'init_desk', case = 'empty'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_R2_formal_or_default_loca9')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c4a0ccbb0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49f53590>
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    @pytest.mark.parametrize("case", ["formal_path", "formal_dir_new_name", "repo_default_db_dir", "empty"])
+    def test_R2_formal_or_default_locations_refused_before_open(name, case, tmp_path, capsys, monkeypatch):
+        mod = load(name)
+        target = {"formal_path": FORMAL, "formal_dir_new_name": FORMAL_DIR + "/t44ua9_should_never_exist.sqlite",
+                  "repo_default_db_dir": str(ROOT / "db" / "t44ua9_should_never_exist.sqlite"), "empty": ""}[case]
+        default_dir = ROOT / "db"
+        d0 = tree_state(default_dir) if default_dir.is_dir() else None
+        with pytest.raises(SystemExit) as e:
+>           run(mod, ["--sim-db", target], monkeypatch)
+
+tests/test_t44ua9_scripts_sim_db.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_init_desk' from '/tmp/p3_4bee1bb.8RSQ/scripts/init_desk.py'>
+argv = ['--sim-db', '']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49f53590>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+__ test_R2_formal_or_default_locations_refused_before_open[empty-paper_smoke] __
+
+name = 'paper_smoke', case = 'empty'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_R2_formal_or_default_loca10')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c4a0ce510>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49f53950>
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    @pytest.mark.parametrize("case", ["formal_path", "formal_dir_new_name", "repo_default_db_dir", "empty"])
+    def test_R2_formal_or_default_locations_refused_before_open(name, case, tmp_path, capsys, monkeypatch):
+        mod = load(name)
+        target = {"formal_path": FORMAL, "formal_dir_new_name": FORMAL_DIR + "/t44ua9_should_never_exist.sqlite",
+                  "repo_default_db_dir": str(ROOT / "db" / "t44ua9_should_never_exist.sqlite"), "empty": ""}[case]
+        default_dir = ROOT / "db"
+        d0 = tree_state(default_dir) if default_dir.is_dir() else None
+        with pytest.raises(SystemExit) as e:
+>           run(mod, ["--sim-db", target], monkeypatch)
+
+tests/test_t44ua9_scripts_sim_db.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_paper_smoke' from '/tmp/p3_4bee1bb.8RSQ/scripts/paper_smoke.py'>
+argv = ['--sim-db', '']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49f53950>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+_ test_R2_formal_or_default_locations_refused_before_open[empty-validate_paper_engine] _
+
+name = 'validate_paper_engine', case = 'empty'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_R2_formal_or_default_loca11')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c4a0d5300>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49e49de0>
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    @pytest.mark.parametrize("case", ["formal_path", "formal_dir_new_name", "repo_default_db_dir", "empty"])
+    def test_R2_formal_or_default_locations_refused_before_open(name, case, tmp_path, capsys, monkeypatch):
+        mod = load(name)
+        target = {"formal_path": FORMAL, "formal_dir_new_name": FORMAL_DIR + "/t44ua9_should_never_exist.sqlite",
+                  "repo_default_db_dir": str(ROOT / "db" / "t44ua9_should_never_exist.sqlite"), "empty": ""}[case]
+        default_dir = ROOT / "db"
+        d0 = tree_state(default_dir) if default_dir.is_dir() else None
+        with pytest.raises(SystemExit) as e:
+>           run(mod, ["--sim-db", target], monkeypatch)
+
+tests/test_t44ua9_scripts_sim_db.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_validate_paper_engine' from '/tmp/p3_4bee1bb.8RSQ/scripts/validate_paper_engine.py'>
+argv = ['--sim-db', '']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49e49de0>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+____ test_R3_identity_existing_and_sidecar_refusals[standin_path-init_desk] ____
+
+name = 'init_desk', case = 'standin_path'
+standin = PosixPath('/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_0/synthetic_formal/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_0')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c49f52750>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49e4a2b0>
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    @pytest.mark.parametrize("case", ["standin_path", "hardlink_alias", "new_name_next_to_official_wal_link", "existing_sim_db",
+                                      "parent_missing"])
+    def test_R3_identity_existing_and_sidecar_refusals(name, case, standin, tmp_path, capsys, monkeypatch):
+        mod = load(name)
+        work = tmp_path / "work"; work.mkdir()
+        target = work / "sim.sqlite"
+        if case == "standin_path":
+            target = standin
+        elif case == "hardlink_alias":
+            os.link(standin, target)
+        elif case == "new_name_next_to_official_wal_link":
+            h = sqlite3.connect(standin); h.execute("PRAGMA journal_mode=WAL"); h.execute("PRAGMA wal_autocheckpoint=0")
+            h.execute("INSERT INTO marker VALUES (2)"); h.commit()
+            os.link(str(standin) + "-wal", str(target) + "-wal")
+        elif case == "existing_sim_db":
+            c = sqlite3.connect(target); c.execute("CREATE TABLE keep(x)"); c.commit(); c.close()
+        elif case == "parent_missing":
+            target = work / "nope" / "sim.sqlite"
+        s0 = {p: sha(p) for p in (standin, str(standin) + "-wal", target)}
+        w0 = tree_state(work)
+        try:
+            with pytest.raises(SystemExit) as e:
+>               run(mod, ["--sim-db", str(target)], monkeypatch)
+
+tests/test_t44ua9_scripts_sim_db.py:180: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_init_desk' from '/tmp/p3_4bee1bb.8RSQ/scripts/init_desk.py'>
+argv = ['--sim-db', '/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_0/synthetic_formal/db/desk.sqlite']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49e4a2b0>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+___ test_R3_identity_existing_and_sidecar_refusals[standin_path-paper_smoke] ___
+
+name = 'paper_smoke', case = 'standin_path'
+standin = PosixPath('/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_1/synthetic_formal/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_1')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c49f53650>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a0dc5f0>
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    @pytest.mark.parametrize("case", ["standin_path", "hardlink_alias", "new_name_next_to_official_wal_link", "existing_sim_db",
+                                      "parent_missing"])
+    def test_R3_identity_existing_and_sidecar_refusals(name, case, standin, tmp_path, capsys, monkeypatch):
+        mod = load(name)
+        work = tmp_path / "work"; work.mkdir()
+        target = work / "sim.sqlite"
+        if case == "standin_path":
+            target = standin
+        elif case == "hardlink_alias":
+            os.link(standin, target)
+        elif case == "new_name_next_to_official_wal_link":
+            h = sqlite3.connect(standin); h.execute("PRAGMA journal_mode=WAL"); h.execute("PRAGMA wal_autocheckpoint=0")
+            h.execute("INSERT INTO marker VALUES (2)"); h.commit()
+            os.link(str(standin) + "-wal", str(target) + "-wal")
+        elif case == "existing_sim_db":
+            c = sqlite3.connect(target); c.execute("CREATE TABLE keep(x)"); c.commit(); c.close()
+        elif case == "parent_missing":
+            target = work / "nope" / "sim.sqlite"
+        s0 = {p: sha(p) for p in (standin, str(standin) + "-wal", target)}
+        w0 = tree_state(work)
+        try:
+            with pytest.raises(SystemExit) as e:
+>               run(mod, ["--sim-db", str(target)], monkeypatch)
+
+tests/test_t44ua9_scripts_sim_db.py:180: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_paper_smoke' from '/tmp/p3_4bee1bb.8RSQ/scripts/paper_smoke.py'>
+argv = ['--sim-db', '/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_1/synthetic_formal/db/desk.sqlite']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a0dc5f0>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+_ test_R3_identity_existing_and_sidecar_refusals[standin_path-validate_paper_engine] _
+
+name = 'validate_paper_engine', case = 'standin_path'
+standin = PosixPath('/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_2/synthetic_formal/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_2')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c49e4aba0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a0dcd70>
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    @pytest.mark.parametrize("case", ["standin_path", "hardlink_alias", "new_name_next_to_official_wal_link", "existing_sim_db",
+                                      "parent_missing"])
+    def test_R3_identity_existing_and_sidecar_refusals(name, case, standin, tmp_path, capsys, monkeypatch):
+        mod = load(name)
+        work = tmp_path / "work"; work.mkdir()
+        target = work / "sim.sqlite"
+        if case == "standin_path":
+            target = standin
+        elif case == "hardlink_alias":
+            os.link(standin, target)
+        elif case == "new_name_next_to_official_wal_link":
+            h = sqlite3.connect(standin); h.execute("PRAGMA journal_mode=WAL"); h.execute("PRAGMA wal_autocheckpoint=0")
+            h.execute("INSERT INTO marker VALUES (2)"); h.commit()
+            os.link(str(standin) + "-wal", str(target) + "-wal")
+        elif case == "existing_sim_db":
+            c = sqlite3.connect(target); c.execute("CREATE TABLE keep(x)"); c.commit(); c.close()
+        elif case == "parent_missing":
+            target = work / "nope" / "sim.sqlite"
+        s0 = {p: sha(p) for p in (standin, str(standin) + "-wal", target)}
+        w0 = tree_state(work)
+        try:
+            with pytest.raises(SystemExit) as e:
+>               run(mod, ["--sim-db", str(target)], monkeypatch)
+
+tests/test_t44ua9_scripts_sim_db.py:180: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_validate_paper_engine' from '/tmp/p3_4bee1bb.8RSQ/scripts/validate_paper_engine.py'>
+argv = ['--sim-db', '/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_2/synthetic_formal/db/desk.sqlite']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a0dcd70>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+___ test_R3_identity_existing_and_sidecar_refusals[hardlink_alias-init_desk] ___
+
+name = 'init_desk', case = 'hardlink_alias'
+standin = PosixPath('/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_3/synthetic_formal/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_3')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c49e4afc0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a0fc680>
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    @pytest.mark.parametrize("case", ["standin_path", "hardlink_alias", "new_name_next_to_official_wal_link", "existing_sim_db",
+                                      "parent_missing"])
+    def test_R3_identity_existing_and_sidecar_refusals(name, case, standin, tmp_path, capsys, monkeypatch):
+        mod = load(name)
+        work = tmp_path / "work"; work.mkdir()
+        target = work / "sim.sqlite"
+        if case == "standin_path":
+            target = standin
+        elif case == "hardlink_alias":
+            os.link(standin, target)
+        elif case == "new_name_next_to_official_wal_link":
+            h = sqlite3.connect(standin); h.execute("PRAGMA journal_mode=WAL"); h.execute("PRAGMA wal_autocheckpoint=0")
+            h.execute("INSERT INTO marker VALUES (2)"); h.commit()
+            os.link(str(standin) + "-wal", str(target) + "-wal")
+        elif case == "existing_sim_db":
+            c = sqlite3.connect(target); c.execute("CREATE TABLE keep(x)"); c.commit(); c.close()
+        elif case == "parent_missing":
+            target = work / "nope" / "sim.sqlite"
+        s0 = {p: sha(p) for p in (standin, str(standin) + "-wal", target)}
+        w0 = tree_state(work)
+        try:
+            with pytest.raises(SystemExit) as e:
+>               run(mod, ["--sim-db", str(target)], monkeypatch)
+
+tests/test_t44ua9_scripts_sim_db.py:180: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_init_desk' from '/tmp/p3_4bee1bb.8RSQ/scripts/init_desk.py'>
+argv = ['--sim-db', '/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_3/work/sim.sqlite']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a0fc680>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+__ test_R3_identity_existing_and_sidecar_refusals[hardlink_alias-paper_smoke] __
+
+name = 'paper_smoke', case = 'hardlink_alias'
+standin = PosixPath('/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_4/synthetic_formal/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_4')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c4a0de5d0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a030b50>
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    @pytest.mark.parametrize("case", ["standin_path", "hardlink_alias", "new_name_next_to_official_wal_link", "existing_sim_db",
+                                      "parent_missing"])
+    def test_R3_identity_existing_and_sidecar_refusals(name, case, standin, tmp_path, capsys, monkeypatch):
+        mod = load(name)
+        work = tmp_path / "work"; work.mkdir()
+        target = work / "sim.sqlite"
+        if case == "standin_path":
+            target = standin
+        elif case == "hardlink_alias":
+            os.link(standin, target)
+        elif case == "new_name_next_to_official_wal_link":
+            h = sqlite3.connect(standin); h.execute("PRAGMA journal_mode=WAL"); h.execute("PRAGMA wal_autocheckpoint=0")
+            h.execute("INSERT INTO marker VALUES (2)"); h.commit()
+            os.link(str(standin) + "-wal", str(target) + "-wal")
+        elif case == "existing_sim_db":
+            c = sqlite3.connect(target); c.execute("CREATE TABLE keep(x)"); c.commit(); c.close()
+        elif case == "parent_missing":
+            target = work / "nope" / "sim.sqlite"
+        s0 = {p: sha(p) for p in (standin, str(standin) + "-wal", target)}
+        w0 = tree_state(work)
+        try:
+            with pytest.raises(SystemExit) as e:
+>               run(mod, ["--sim-db", str(target)], monkeypatch)
+
+tests/test_t44ua9_scripts_sim_db.py:180: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_paper_smoke' from '/tmp/p3_4bee1bb.8RSQ/scripts/paper_smoke.py'>
+argv = ['--sim-db', '/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_4/work/sim.sqlite']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a030b50>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+_ test_R3_identity_existing_and_sidecar_refusals[hardlink_alias-validate_paper_engine] _
+
+name = 'validate_paper_engine', case = 'hardlink_alias'
+standin = PosixPath('/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_5/synthetic_formal/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_5')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c4a0de990>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a1d6450>
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    @pytest.mark.parametrize("case", ["standin_path", "hardlink_alias", "new_name_next_to_official_wal_link", "existing_sim_db",
+                                      "parent_missing"])
+    def test_R3_identity_existing_and_sidecar_refusals(name, case, standin, tmp_path, capsys, monkeypatch):
+        mod = load(name)
+        work = tmp_path / "work"; work.mkdir()
+        target = work / "sim.sqlite"
+        if case == "standin_path":
+            target = standin
+        elif case == "hardlink_alias":
+            os.link(standin, target)
+        elif case == "new_name_next_to_official_wal_link":
+            h = sqlite3.connect(standin); h.execute("PRAGMA journal_mode=WAL"); h.execute("PRAGMA wal_autocheckpoint=0")
+            h.execute("INSERT INTO marker VALUES (2)"); h.commit()
+            os.link(str(standin) + "-wal", str(target) + "-wal")
+        elif case == "existing_sim_db":
+            c = sqlite3.connect(target); c.execute("CREATE TABLE keep(x)"); c.commit(); c.close()
+        elif case == "parent_missing":
+            target = work / "nope" / "sim.sqlite"
+        s0 = {p: sha(p) for p in (standin, str(standin) + "-wal", target)}
+        w0 = tree_state(work)
+        try:
+            with pytest.raises(SystemExit) as e:
+>               run(mod, ["--sim-db", str(target)], monkeypatch)
+
+tests/test_t44ua9_scripts_sim_db.py:180: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_validate_paper_engine' from '/tmp/p3_4bee1bb.8RSQ/scripts/validate_paper_engine.py'>
+argv = ['--sim-db', '/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_5/work/sim.sqlite']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a1d6450>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+_ test_R3_identity_existing_and_sidecar_refusals[new_name_next_to_official_wal_link-init_desk] _
+
+name = 'init_desk', case = 'new_name_next_to_official_wal_link'
+standin = PosixPath('/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_6/synthetic_formal/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_6')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c4a0ff530>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a0e4a60>
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    @pytest.mark.parametrize("case", ["standin_path", "hardlink_alias", "new_name_next_to_official_wal_link", "existing_sim_db",
+                                      "parent_missing"])
+    def test_R3_identity_existing_and_sidecar_refusals(name, case, standin, tmp_path, capsys, monkeypatch):
+        mod = load(name)
+        work = tmp_path / "work"; work.mkdir()
+        target = work / "sim.sqlite"
+        if case == "standin_path":
+            target = standin
+        elif case == "hardlink_alias":
+            os.link(standin, target)
+        elif case == "new_name_next_to_official_wal_link":
+            h = sqlite3.connect(standin); h.execute("PRAGMA journal_mode=WAL"); h.execute("PRAGMA wal_autocheckpoint=0")
+            h.execute("INSERT INTO marker VALUES (2)"); h.commit()
+            os.link(str(standin) + "-wal", str(target) + "-wal")
+        elif case == "existing_sim_db":
+            c = sqlite3.connect(target); c.execute("CREATE TABLE keep(x)"); c.commit(); c.close()
+        elif case == "parent_missing":
+            target = work / "nope" / "sim.sqlite"
+        s0 = {p: sha(p) for p in (standin, str(standin) + "-wal", target)}
+        w0 = tree_state(work)
+        try:
+            with pytest.raises(SystemExit) as e:
+>               run(mod, ["--sim-db", str(target)], monkeypatch)
+
+tests/test_t44ua9_scripts_sim_db.py:180: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_init_desk' from '/tmp/p3_4bee1bb.8RSQ/scripts/init_desk.py'>
+argv = ['--sim-db', '/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_6/work/sim.sqlite']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a0e4a60>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+_ test_R3_identity_existing_and_sidecar_refusals[new_name_next_to_official_wal_link-paper_smoke] _
+
+name = 'paper_smoke', case = 'new_name_next_to_official_wal_link'
+standin = PosixPath('/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_7/synthetic_formal/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_7')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c4a1d5dd0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49e57700>
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    @pytest.mark.parametrize("case", ["standin_path", "hardlink_alias", "new_name_next_to_official_wal_link", "existing_sim_db",
+                                      "parent_missing"])
+    def test_R3_identity_existing_and_sidecar_refusals(name, case, standin, tmp_path, capsys, monkeypatch):
+        mod = load(name)
+        work = tmp_path / "work"; work.mkdir()
+        target = work / "sim.sqlite"
+        if case == "standin_path":
+            target = standin
+        elif case == "hardlink_alias":
+            os.link(standin, target)
+        elif case == "new_name_next_to_official_wal_link":
+            h = sqlite3.connect(standin); h.execute("PRAGMA journal_mode=WAL"); h.execute("PRAGMA wal_autocheckpoint=0")
+            h.execute("INSERT INTO marker VALUES (2)"); h.commit()
+            os.link(str(standin) + "-wal", str(target) + "-wal")
+        elif case == "existing_sim_db":
+            c = sqlite3.connect(target); c.execute("CREATE TABLE keep(x)"); c.commit(); c.close()
+        elif case == "parent_missing":
+            target = work / "nope" / "sim.sqlite"
+        s0 = {p: sha(p) for p in (standin, str(standin) + "-wal", target)}
+        w0 = tree_state(work)
+        try:
+            with pytest.raises(SystemExit) as e:
+>               run(mod, ["--sim-db", str(target)], monkeypatch)
+
+tests/test_t44ua9_scripts_sim_db.py:180: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_paper_smoke' from '/tmp/p3_4bee1bb.8RSQ/scripts/paper_smoke.py'>
+argv = ['--sim-db', '/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_7/work/sim.sqlite']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49e57700>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+_ test_R3_identity_existing_and_sidecar_refusals[new_name_next_to_official_wal_link-validate_paper_engine] _
+
+name = 'validate_paper_engine', case = 'new_name_next_to_official_wal_link'
+standin = PosixPath('/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_8/synthetic_formal/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_8')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c4a0a01d0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49e55a90>
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    @pytest.mark.parametrize("case", ["standin_path", "hardlink_alias", "new_name_next_to_official_wal_link", "existing_sim_db",
+                                      "parent_missing"])
+    def test_R3_identity_existing_and_sidecar_refusals(name, case, standin, tmp_path, capsys, monkeypatch):
+        mod = load(name)
+        work = tmp_path / "work"; work.mkdir()
+        target = work / "sim.sqlite"
+        if case == "standin_path":
+            target = standin
+        elif case == "hardlink_alias":
+            os.link(standin, target)
+        elif case == "new_name_next_to_official_wal_link":
+            h = sqlite3.connect(standin); h.execute("PRAGMA journal_mode=WAL"); h.execute("PRAGMA wal_autocheckpoint=0")
+            h.execute("INSERT INTO marker VALUES (2)"); h.commit()
+            os.link(str(standin) + "-wal", str(target) + "-wal")
+        elif case == "existing_sim_db":
+            c = sqlite3.connect(target); c.execute("CREATE TABLE keep(x)"); c.commit(); c.close()
+        elif case == "parent_missing":
+            target = work / "nope" / "sim.sqlite"
+        s0 = {p: sha(p) for p in (standin, str(standin) + "-wal", target)}
+        w0 = tree_state(work)
+        try:
+            with pytest.raises(SystemExit) as e:
+>               run(mod, ["--sim-db", str(target)], monkeypatch)
+
+tests/test_t44ua9_scripts_sim_db.py:180: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_validate_paper_engine' from '/tmp/p3_4bee1bb.8RSQ/scripts/validate_paper_engine.py'>
+argv = ['--sim-db', '/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_8/work/sim.sqlite']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49e55a90>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+__ test_R3_identity_existing_and_sidecar_refusals[existing_sim_db-init_desk] ___
+
+name = 'init_desk', case = 'existing_sim_db'
+standin = PosixPath('/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_9/synthetic_formal/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_9')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c49fe66d0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a0e5550>
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    @pytest.mark.parametrize("case", ["standin_path", "hardlink_alias", "new_name_next_to_official_wal_link", "existing_sim_db",
+                                      "parent_missing"])
+    def test_R3_identity_existing_and_sidecar_refusals(name, case, standin, tmp_path, capsys, monkeypatch):
+        mod = load(name)
+        work = tmp_path / "work"; work.mkdir()
+        target = work / "sim.sqlite"
+        if case == "standin_path":
+            target = standin
+        elif case == "hardlink_alias":
+            os.link(standin, target)
+        elif case == "new_name_next_to_official_wal_link":
+            h = sqlite3.connect(standin); h.execute("PRAGMA journal_mode=WAL"); h.execute("PRAGMA wal_autocheckpoint=0")
+            h.execute("INSERT INTO marker VALUES (2)"); h.commit()
+            os.link(str(standin) + "-wal", str(target) + "-wal")
+        elif case == "existing_sim_db":
+            c = sqlite3.connect(target); c.execute("CREATE TABLE keep(x)"); c.commit(); c.close()
+        elif case == "parent_missing":
+            target = work / "nope" / "sim.sqlite"
+        s0 = {p: sha(p) for p in (standin, str(standin) + "-wal", target)}
+        w0 = tree_state(work)
+        try:
+            with pytest.raises(SystemExit) as e:
+>               run(mod, ["--sim-db", str(target)], monkeypatch)
+
+tests/test_t44ua9_scripts_sim_db.py:180: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_init_desk' from '/tmp/p3_4bee1bb.8RSQ/scripts/init_desk.py'>
+argv = ['--sim-db', '/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_9/work/sim.sqlite']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a0e5550>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+_ test_R3_identity_existing_and_sidecar_refusals[existing_sim_db-paper_smoke] __
+
+name = 'paper_smoke', case = 'existing_sim_db'
+standin = PosixPath('/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_10/synthetic_formal/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_10')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c4a0a1150>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a0e4360>
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    @pytest.mark.parametrize("case", ["standin_path", "hardlink_alias", "new_name_next_to_official_wal_link", "existing_sim_db",
+                                      "parent_missing"])
+    def test_R3_identity_existing_and_sidecar_refusals(name, case, standin, tmp_path, capsys, monkeypatch):
+        mod = load(name)
+        work = tmp_path / "work"; work.mkdir()
+        target = work / "sim.sqlite"
+        if case == "standin_path":
+            target = standin
+        elif case == "hardlink_alias":
+            os.link(standin, target)
+        elif case == "new_name_next_to_official_wal_link":
+            h = sqlite3.connect(standin); h.execute("PRAGMA journal_mode=WAL"); h.execute("PRAGMA wal_autocheckpoint=0")
+            h.execute("INSERT INTO marker VALUES (2)"); h.commit()
+            os.link(str(standin) + "-wal", str(target) + "-wal")
+        elif case == "existing_sim_db":
+            c = sqlite3.connect(target); c.execute("CREATE TABLE keep(x)"); c.commit(); c.close()
+        elif case == "parent_missing":
+            target = work / "nope" / "sim.sqlite"
+        s0 = {p: sha(p) for p in (standin, str(standin) + "-wal", target)}
+        w0 = tree_state(work)
+        try:
+            with pytest.raises(SystemExit) as e:
+>               run(mod, ["--sim-db", str(target)], monkeypatch)
+
+tests/test_t44ua9_scripts_sim_db.py:180: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_paper_smoke' from '/tmp/p3_4bee1bb.8RSQ/scripts/paper_smoke.py'>
+argv = ['--sim-db', '/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_10/work/sim.sqlite']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a0e4360>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+_ test_R3_identity_existing_and_sidecar_refusals[existing_sim_db-validate_paper_engine] _
+
+name = 'validate_paper_engine', case = 'existing_sim_db'
+standin = PosixPath('/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_11/synthetic_formal/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_11')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c4a0a28d0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a0e4ec0>
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    @pytest.mark.parametrize("case", ["standin_path", "hardlink_alias", "new_name_next_to_official_wal_link", "existing_sim_db",
+                                      "parent_missing"])
+    def test_R3_identity_existing_and_sidecar_refusals(name, case, standin, tmp_path, capsys, monkeypatch):
+        mod = load(name)
+        work = tmp_path / "work"; work.mkdir()
+        target = work / "sim.sqlite"
+        if case == "standin_path":
+            target = standin
+        elif case == "hardlink_alias":
+            os.link(standin, target)
+        elif case == "new_name_next_to_official_wal_link":
+            h = sqlite3.connect(standin); h.execute("PRAGMA journal_mode=WAL"); h.execute("PRAGMA wal_autocheckpoint=0")
+            h.execute("INSERT INTO marker VALUES (2)"); h.commit()
+            os.link(str(standin) + "-wal", str(target) + "-wal")
+        elif case == "existing_sim_db":
+            c = sqlite3.connect(target); c.execute("CREATE TABLE keep(x)"); c.commit(); c.close()
+        elif case == "parent_missing":
+            target = work / "nope" / "sim.sqlite"
+        s0 = {p: sha(p) for p in (standin, str(standin) + "-wal", target)}
+        w0 = tree_state(work)
+        try:
+            with pytest.raises(SystemExit) as e:
+>               run(mod, ["--sim-db", str(target)], monkeypatch)
+
+tests/test_t44ua9_scripts_sim_db.py:180: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_validate_paper_engine' from '/tmp/p3_4bee1bb.8RSQ/scripts/validate_paper_engine.py'>
+argv = ['--sim-db', '/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_11/work/sim.sqlite']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a0e4ec0>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+___ test_R3_identity_existing_and_sidecar_refusals[parent_missing-init_desk] ___
+
+name = 'init_desk', case = 'parent_missing'
+standin = PosixPath('/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_12/synthetic_formal/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_12')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c49fe6450>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a0e43d0>
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    @pytest.mark.parametrize("case", ["standin_path", "hardlink_alias", "new_name_next_to_official_wal_link", "existing_sim_db",
+                                      "parent_missing"])
+    def test_R3_identity_existing_and_sidecar_refusals(name, case, standin, tmp_path, capsys, monkeypatch):
+        mod = load(name)
+        work = tmp_path / "work"; work.mkdir()
+        target = work / "sim.sqlite"
+        if case == "standin_path":
+            target = standin
+        elif case == "hardlink_alias":
+            os.link(standin, target)
+        elif case == "new_name_next_to_official_wal_link":
+            h = sqlite3.connect(standin); h.execute("PRAGMA journal_mode=WAL"); h.execute("PRAGMA wal_autocheckpoint=0")
+            h.execute("INSERT INTO marker VALUES (2)"); h.commit()
+            os.link(str(standin) + "-wal", str(target) + "-wal")
+        elif case == "existing_sim_db":
+            c = sqlite3.connect(target); c.execute("CREATE TABLE keep(x)"); c.commit(); c.close()
+        elif case == "parent_missing":
+            target = work / "nope" / "sim.sqlite"
+        s0 = {p: sha(p) for p in (standin, str(standin) + "-wal", target)}
+        w0 = tree_state(work)
+        try:
+            with pytest.raises(SystemExit) as e:
+>               run(mod, ["--sim-db", str(target)], monkeypatch)
+
+tests/test_t44ua9_scripts_sim_db.py:180: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_init_desk' from '/tmp/p3_4bee1bb.8RSQ/scripts/init_desk.py'>
+argv = ['--sim-db', '/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_12/work/nope/sim.sqlite']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a0e43d0>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+__ test_R3_identity_existing_and_sidecar_refusals[parent_missing-paper_smoke] __
+
+name = 'paper_smoke', case = 'parent_missing'
+standin = PosixPath('/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_13/synthetic_formal/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_13')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c49fe6650>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a0e7cb0>
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    @pytest.mark.parametrize("case", ["standin_path", "hardlink_alias", "new_name_next_to_official_wal_link", "existing_sim_db",
+                                      "parent_missing"])
+    def test_R3_identity_existing_and_sidecar_refusals(name, case, standin, tmp_path, capsys, monkeypatch):
+        mod = load(name)
+        work = tmp_path / "work"; work.mkdir()
+        target = work / "sim.sqlite"
+        if case == "standin_path":
+            target = standin
+        elif case == "hardlink_alias":
+            os.link(standin, target)
+        elif case == "new_name_next_to_official_wal_link":
+            h = sqlite3.connect(standin); h.execute("PRAGMA journal_mode=WAL"); h.execute("PRAGMA wal_autocheckpoint=0")
+            h.execute("INSERT INTO marker VALUES (2)"); h.commit()
+            os.link(str(standin) + "-wal", str(target) + "-wal")
+        elif case == "existing_sim_db":
+            c = sqlite3.connect(target); c.execute("CREATE TABLE keep(x)"); c.commit(); c.close()
+        elif case == "parent_missing":
+            target = work / "nope" / "sim.sqlite"
+        s0 = {p: sha(p) for p in (standin, str(standin) + "-wal", target)}
+        w0 = tree_state(work)
+        try:
+            with pytest.raises(SystemExit) as e:
+>               run(mod, ["--sim-db", str(target)], monkeypatch)
+
+tests/test_t44ua9_scripts_sim_db.py:180: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_paper_smoke' from '/tmp/p3_4bee1bb.8RSQ/scripts/paper_smoke.py'>
+argv = ['--sim-db', '/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_13/work/nope/sim.sqlite']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a0e7cb0>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+_ test_R3_identity_existing_and_sidecar_refusals[parent_missing-validate_paper_engine] _
+
+name = 'validate_paper_engine', case = 'parent_missing'
+standin = PosixPath('/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_14/synthetic_formal/db/desk.sqlite')
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_14')
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c49fe5dd0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49e94600>
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    @pytest.mark.parametrize("case", ["standin_path", "hardlink_alias", "new_name_next_to_official_wal_link", "existing_sim_db",
+                                      "parent_missing"])
+    def test_R3_identity_existing_and_sidecar_refusals(name, case, standin, tmp_path, capsys, monkeypatch):
+        mod = load(name)
+        work = tmp_path / "work"; work.mkdir()
+        target = work / "sim.sqlite"
+        if case == "standin_path":
+            target = standin
+        elif case == "hardlink_alias":
+            os.link(standin, target)
+        elif case == "new_name_next_to_official_wal_link":
+            h = sqlite3.connect(standin); h.execute("PRAGMA journal_mode=WAL"); h.execute("PRAGMA wal_autocheckpoint=0")
+            h.execute("INSERT INTO marker VALUES (2)"); h.commit()
+            os.link(str(standin) + "-wal", str(target) + "-wal")
+        elif case == "existing_sim_db":
+            c = sqlite3.connect(target); c.execute("CREATE TABLE keep(x)"); c.commit(); c.close()
+        elif case == "parent_missing":
+            target = work / "nope" / "sim.sqlite"
+        s0 = {p: sha(p) for p in (standin, str(standin) + "-wal", target)}
+        w0 = tree_state(work)
+        try:
+            with pytest.raises(SystemExit) as e:
+>               run(mod, ["--sim-db", str(target)], monkeypatch)
+
+tests/test_t44ua9_scripts_sim_db.py:180: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_validate_paper_engine' from '/tmp/p3_4bee1bb.8RSQ/scripts/validate_paper_engine.py'>
+argv = ['--sim-db', '/tmp/pytest-of-box/pytest-974/test_R3_identity_existing_and_14/work/nope/sim.sqlite']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49e94600>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+_______________ test_G1_init_desk_creates_flat_10k_accounts_only _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_G1_init_desk_creates_flat0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49e94f30>
+
+    def test_G1_init_desk_creates_flat_10k_accounts_only(tmp_path, monkeypatch):
+        mod = load("init_desk")
+        db = tmp_path / "sim" / "desk_sim.sqlite"; db.parent.mkdir()
+>       assert run(mod, ["--sim-db", str(db)], monkeypatch) == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t44ua9_scripts_sim_db.py:199: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_init_desk' from '/tmp/p3_4bee1bb.8RSQ/scripts/init_desk.py'>
+argv = ['--sim-db', '/tmp/pytest-of-box/pytest-974/test_G1_init_desk_creates_flat0/sim/desk_sim.sqlite']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49e94f30>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+______________________ test_G2_paper_smoke_runs_on_sim_db ______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_G2_paper_smoke_runs_on_si0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49e95400>
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c49fe57d0>
+
+    def test_G2_paper_smoke_runs_on_sim_db(tmp_path, monkeypatch, capsys):
+        mod = load("paper_smoke")
+        db = tmp_path / "sim" / "smoke.sqlite"; db.parent.mkdir()
+>       assert run(mod, ["--sim-db", str(db)], monkeypatch) == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t44ua9_scripts_sim_db.py:210: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_paper_smoke' from '/tmp/p3_4bee1bb.8RSQ/scripts/paper_smoke.py'>
+argv = ['--sim-db', '/tmp/pytest-of-box/pytest-974/test_G2_paper_smoke_runs_on_si0/sim/smoke.sqlite']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49e95400>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+_______ test_G3_validate_paper_engine_runs_on_sim_db_reports_next_to_it ________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_G3_validate_paper_engine_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49e969e0>
+
+    def test_G3_validate_paper_engine_runs_on_sim_db_reports_next_to_it(tmp_path, monkeypatch):
+        mod = load("validate_paper_engine")
+        db = tmp_path / "sim" / "val.sqlite"; db.parent.mkdir()
+>       assert run(mod, ["--sim-db", str(db)], monkeypatch) == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t44ua9_scripts_sim_db.py:220: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_validate_paper_engine' from '/tmp/p3_4bee1bb.8RSQ/scripts/validate_paper_engine.py'>
+argv = ['--sim-db', '/tmp/pytest-of-box/pytest-974/test_G3_validate_paper_engine_0/sim/val.sqlite']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49e969e0>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+_______ test_E1_exception_leaves_nothing[init_desk-seed_paper_accounts] ________
+
+name = 'init_desk', attr = 'seed_paper_accounts'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_E1_exception_leaves_nothi0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49e97070>
+
+    @pytest.mark.parametrize("name,attr", [("init_desk", "seed_paper_accounts"), ("paper_smoke", "PaperEngine"),
+                                           ("validate_paper_engine", "submit_with_fill_mode")])
+    def test_E1_exception_leaves_nothing(name, attr, tmp_path, monkeypatch):
+        mod = load(name)
+        db = tmp_path / "sim" / "x.sqlite"; db.parent.mkdir()
+    
+        def boom(*a, **k):
+            raise RuntimeError("injected failure")
+        monkeypatch.setattr(mod, attr, boom)
+        with pytest.raises(RuntimeError, match="injected failure"):
+>           run(mod, ["--sim-db", str(db)], monkeypatch)
+
+tests/test_t44ua9_scripts_sim_db.py:240: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_init_desk' from '/tmp/p3_4bee1bb.8RSQ/scripts/init_desk.py'>
+argv = ['--sim-db', '/tmp/pytest-of-box/pytest-974/test_E1_exception_leaves_nothi0/sim/x.sqlite']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49e97070>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+__________ test_E1_exception_leaves_nothing[paper_smoke-PaperEngine] ___________
+
+name = 'paper_smoke', attr = 'PaperEngine'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_E1_exception_leaves_nothi1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a0e7620>
+
+    @pytest.mark.parametrize("name,attr", [("init_desk", "seed_paper_accounts"), ("paper_smoke", "PaperEngine"),
+                                           ("validate_paper_engine", "submit_with_fill_mode")])
+    def test_E1_exception_leaves_nothing(name, attr, tmp_path, monkeypatch):
+        mod = load(name)
+        db = tmp_path / "sim" / "x.sqlite"; db.parent.mkdir()
+    
+        def boom(*a, **k):
+            raise RuntimeError("injected failure")
+        monkeypatch.setattr(mod, attr, boom)
+        with pytest.raises(RuntimeError, match="injected failure"):
+>           run(mod, ["--sim-db", str(db)], monkeypatch)
+
+tests/test_t44ua9_scripts_sim_db.py:240: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_paper_smoke' from '/tmp/p3_4bee1bb.8RSQ/scripts/paper_smoke.py'>
+argv = ['--sim-db', '/tmp/pytest-of-box/pytest-974/test_E1_exception_leaves_nothi1/sim/x.sqlite']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a0e7620>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+_ test_E1_exception_leaves_nothing[validate_paper_engine-submit_with_fill_mode] _
+
+name = 'validate_paper_engine', attr = 'submit_with_fill_mode'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_E1_exception_leaves_nothi2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a0e40c0>
+
+    @pytest.mark.parametrize("name,attr", [("init_desk", "seed_paper_accounts"), ("paper_smoke", "PaperEngine"),
+                                           ("validate_paper_engine", "submit_with_fill_mode")])
+    def test_E1_exception_leaves_nothing(name, attr, tmp_path, monkeypatch):
+        mod = load(name)
+        db = tmp_path / "sim" / "x.sqlite"; db.parent.mkdir()
+    
+        def boom(*a, **k):
+            raise RuntimeError("injected failure")
+        monkeypatch.setattr(mod, attr, boom)
+        with pytest.raises(RuntimeError, match="injected failure"):
+>           run(mod, ["--sim-db", str(db)], monkeypatch)
+
+tests/test_t44ua9_scripts_sim_db.py:240: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_validate_paper_engine' from '/tmp/p3_4bee1bb.8RSQ/scripts/validate_paper_engine.py'>
+argv = ['--sim-db', '/tmp/pytest-of-box/pytest-974/test_E1_exception_leaves_nothi2/sim/x.sqlite']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a0e40c0>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+_____ test_E2_second_run_on_same_path_refused_and_db_unchanged[init_desk] ______
+
+name = 'init_desk'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_E2_second_run_on_same_pat0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a0e66d0>
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c49e6fad0>
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    def test_E2_second_run_on_same_path_refused_and_db_unchanged(name, tmp_path, monkeypatch, capsys):
+        mod = load(name)
+        db = tmp_path / "sim" / "once.sqlite"; db.parent.mkdir()
+>       assert run(mod, ["--sim-db", str(db)], monkeypatch) == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t44ua9_scripts_sim_db.py:248: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_init_desk' from '/tmp/p3_4bee1bb.8RSQ/scripts/init_desk.py'>
+argv = ['--sim-db', '/tmp/pytest-of-box/pytest-974/test_E2_second_run_on_same_pat0/sim/once.sqlite']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c4a0e66d0>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+____ test_E2_second_run_on_same_path_refused_and_db_unchanged[paper_smoke] _____
+
+name = 'paper_smoke'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_E2_second_run_on_same_pat1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49e57700>
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c49fe5e50>
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    def test_E2_second_run_on_same_path_refused_and_db_unchanged(name, tmp_path, monkeypatch, capsys):
+        mod = load(name)
+        db = tmp_path / "sim" / "once.sqlite"; db.parent.mkdir()
+>       assert run(mod, ["--sim-db", str(db)], monkeypatch) == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t44ua9_scripts_sim_db.py:248: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_paper_smoke' from '/tmp/p3_4bee1bb.8RSQ/scripts/paper_smoke.py'>
+argv = ['--sim-db', '/tmp/pytest-of-box/pytest-974/test_E2_second_run_on_same_pat1/sim/once.sqlite']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49e57700>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+_ test_E2_second_run_on_same_path_refused_and_db_unchanged[validate_paper_engine] _
+
+name = 'validate_paper_engine'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_E2_second_run_on_same_pat2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49e967b0>
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c4a1d6950>
+
+    @pytest.mark.parametrize("name", SCRIPTS)
+    def test_E2_second_run_on_same_path_refused_and_db_unchanged(name, tmp_path, monkeypatch, capsys):
+        mod = load(name)
+        db = tmp_path / "sim" / "once.sqlite"; db.parent.mkdir()
+>       assert run(mod, ["--sim-db", str(db)], monkeypatch) == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_t44ua9_scripts_sim_db.py:248: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mod = <module 't44ua9_validate_paper_engine' from '/tmp/p3_4bee1bb.8RSQ/scripts/validate_paper_engine.py'>
+argv = ['--sim-db', '/tmp/pytest-of-box/pytest-974/test_E2_second_run_on_same_pat2/sim/once.sqlite']
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49e967b0>
+
+    def run(mod, argv, monkeypatch=None):
+        if mod.__name__.endswith("validate_paper_engine") and monkeypatch is not None:
+            class P:  # the nested unit-test run is replaced (it is not what these tests check)
+                returncode, stdout, stderr = 0, "fake nested pytest: skipped in t44ua9 tests", ""
+            monkeypatch.setattr(mod.subprocess, "run", lambda *a, **k: P())
+>       return mod.main(argv)
+               ^^^^^^^^^^^^^^
+E       TypeError: main() takes 0 positional arguments but 1 was given
+
+tests/test_t44ua9_scripts_sim_db.py:104: TypeError
+_________________ test_E3_startup_identity_latch_fails_closed __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-974/test_E3_startup_identity_latch0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5c49e97230>
+capsys = <_pytest.capture.CaptureFixture object at 0x7f5c4a0a01d0>
+
+    def test_E3_startup_identity_latch_fails_closed(tmp_path, monkeypatch, capsys):
+        """If the official identity is uncertain, even a brand-new tmp path is refused (no default, no downgrade)."""
+        mod = load("init_desk")
+>       monkeypatch.setattr(mod, "is_official_desk_db", lambda p: True)
+E       AttributeError: <module 't44ua9_init_desk' from '/tmp/p3_4bee1bb.8RSQ/scripts/init_desk.py'> has no attribute 'is_official_desk_db'
+
+tests/test_t44ua9_scripts_sim_db.py:259: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_S1_no_seed_real_holdings_no_snapshot_no_default_db[init_desk]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_S1_no_seed_real_holdings_no_snapshot_no_default_db[paper_smoke]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_S1_no_seed_real_holdings_no_snapshot_no_default_db[validate_paper_engine]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_R1_missing_sim_db_exits_with_clear_error[init_desk]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_R1_missing_sim_db_exits_with_clear_error[paper_smoke]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_R1_missing_sim_db_exits_with_clear_error[validate_paper_engine]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_R2_formal_or_default_locations_refused_before_open[formal_path-init_desk]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_R2_formal_or_default_locations_refused_before_open[formal_path-paper_smoke]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_R2_formal_or_default_locations_refused_before_open[formal_path-validate_paper_engine]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_R2_formal_or_default_locations_refused_before_open[formal_dir_new_name-init_desk]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_R2_formal_or_default_locations_refused_before_open[formal_dir_new_name-paper_smoke]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_R2_formal_or_default_locations_refused_before_open[formal_dir_new_name-validate_paper_engine]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_R2_formal_or_default_locations_refused_before_open[repo_default_db_dir-init_desk]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_R2_formal_or_default_locations_refused_before_open[repo_default_db_dir-paper_smoke]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_R2_formal_or_default_locations_refused_before_open[repo_default_db_dir-validate_paper_engine]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_R2_formal_or_default_locations_refused_before_open[empty-init_desk]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_R2_formal_or_default_locations_refused_before_open[empty-paper_smoke]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_R2_formal_or_default_locations_refused_before_open[empty-validate_paper_engine]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_R3_identity_existing_and_sidecar_refusals[standin_path-init_desk]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_R3_identity_existing_and_sidecar_refusals[standin_path-paper_smoke]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_R3_identity_existing_and_sidecar_refusals[standin_path-validate_paper_engine]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_R3_identity_existing_and_sidecar_refusals[hardlink_alias-init_desk]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_R3_identity_existing_and_sidecar_refusals[hardlink_alias-paper_smoke]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_R3_identity_existing_and_sidecar_refusals[hardlink_alias-validate_paper_engine]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_R3_identity_existing_and_sidecar_refusals[new_name_next_to_official_wal_link-init_desk]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_R3_identity_existing_and_sidecar_refusals[new_name_next_to_official_wal_link-paper_smoke]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_R3_identity_existing_and_sidecar_refusals[new_name_next_to_official_wal_link-validate_paper_engine]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_R3_identity_existing_and_sidecar_refusals[existing_sim_db-init_desk]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_R3_identity_existing_and_sidecar_refusals[existing_sim_db-paper_smoke]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_R3_identity_existing_and_sidecar_refusals[existing_sim_db-validate_paper_engine]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_R3_identity_existing_and_sidecar_refusals[parent_missing-init_desk]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_R3_identity_existing_and_sidecar_refusals[parent_missing-paper_smoke]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_R3_identity_existing_and_sidecar_refusals[parent_missing-validate_paper_engine]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_G1_init_desk_creates_flat_10k_accounts_only
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_G2_paper_smoke_runs_on_sim_db
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_G3_validate_paper_engine_runs_on_sim_db_reports_next_to_it
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_E1_exception_leaves_nothing[init_desk-seed_paper_accounts]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_E1_exception_leaves_nothing[paper_smoke-PaperEngine]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_E1_exception_leaves_nothing[validate_paper_engine-submit_with_fill_mode]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_E2_second_run_on_same_path_refused_and_db_unchanged[init_desk]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_E2_second_run_on_same_path_refused_and_db_unchanged[paper_smoke]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_E2_second_run_on_same_path_refused_and_db_unchanged[validate_paper_engine]
+FAILED tests/test_t44ua9_scripts_sim_db.py::test_E3_startup_identity_latch_fails_closed
+43 failed in 0.75s
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T12:29:05.576Z
+### 时长(秒): 0.93
+### 退出码: 1

@@ -1,0 +1,201 @@
+{
+ "git_dir": "/workspace/t44ua9/history_mirror/quant-desk-mirror.git",
+ "revs": [
+  "--all"
+ ],
+ "commits_scanned": 202,
+ "commits_with_sensitive_content": 0,
+ "unique_blobs_scanned": 2014,
+ "sensitive_blobs": 0,
+ "db_like_paths_not_read": [],
+ "sensitive_paths_commit_counts": {},
+ "refs": {
+  "refs/heads/master": {
+   "tip": "40fdba3784504c7f678dec014c920d562ef07611",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 51,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/heads/sprint/def-h3-fail-closed-20261110": {
+   "tip": "c71367722843cb66cc1c5b95c865a9e0932eba94",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 120,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/heads/sprint/def-h3-test-contract-20261110": {
+   "tip": "1419aa637e084cb04de972a578a0e2d44626560f",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 124,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/heads/sprint/def-w1-ca1-ca3-remediation-20261110": {
+   "tip": "b9507324c2fddcbd825567d26b03388f497c898d",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 162,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/heads/sprint/def-w1-ca13-wrapup-20261110": {
+   "tip": "e5de5c33abbdac24b55f8787d4aa3d5b0af9fbd2",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 169,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/heads/sprint/def-w1-hardlink-protection-20261110": {
+   "tip": "ddf6b626bd115846e0cd57bcfbf91ede18f909b4",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 138,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/heads/sprint/def-w1-r2-caller-audit-20261110": {
+   "tip": "450da81ff5dc185f4ba9e271fb0fefb6f9ca819d",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 155,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/heads/sprint/def-w1-r2-hardening-20261110": {
+   "tip": "8a44a4ce71584cf92a099178cab78c2a7527a8ea",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 149,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/heads/sprint/gate-baseline-v2-prep-20261110": {
+   "tip": "9bcbc222a61a9aa0981c46d6004a210aa97f4f3f",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 130,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/heads/sprint/morning-20261110-data-gates": {
+   "tip": "852db61eeb47b4b42d73498a172bc813c3329e0f",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 100,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/heads/sprint/morning-20261110-phase3-acceptance": {
+   "tip": "3cdf587e129ee34eae0cbe02bb72252ba7c0d9ed",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 113,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/heads/sprint/morning-20261110-review3-hardening": {
+   "tip": "b35f34c3fabb93e7096946543f833258e5b03d51",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 105,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/heads/sprint/phase4-forward-sim-prep": {
+   "tip": "272b5ffb871b21493dd5ce00a340b310691a0fbb",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 113,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/heads/sprint/phase5-strategy-review": {
+   "tip": "9146bfbaba615bee4f4729d539de70fa908146d2",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 114,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/heads/sprint/phase6-live-readiness": {
+   "tip": "e986b6e8374ab30ffa152bc44f36a315cd290db6",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 113,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/heads/sprint/remediation-design-20261110": {
+   "tip": "07dd58aab1a2d34728266c9327e2400a999b9a2e",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 115,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/heads/sprint/t44ua9-scrub-scripts-20261110": {
+   "tip": "9bc3f90c2f195b8866db554a522877be4469498c",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 174,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/heads/sprint/wpF-I": {
+   "tip": "aea07e9365e51275e63c87b67e8bac679bfe9a0f",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 54,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/heads/sprint/wpJ-hardening": {
+   "tip": "78b430403544639a5fa4b8ed1ab0c4c03c88805d",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 55,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/heads/sprint/wpK-idempotency": {
+   "tip": "26537184aa5f1e69fe50652a1e4cdc0ac65ac081",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 57,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/heads/sprint/wpL-audit": {
+   "tip": "a7238a867b145efeef481977f77437d7d946cc41",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 58,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/heads/sprint/wpM-idempotency-hardening": {
+   "tip": "4deff88ac822f45259630973f484783885bea6d5",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 58,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/heads/sprint/wpN-final-audit": {
+   "tip": "f54683b7fa80a9199cb195141cef5b8a982e4a0e",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 64,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/heads/sprint/wpO-account-isolation": {
+   "tip": "7c25ffaa4d6aa0dfa1a4ea9a1bc1e36faa0adf2d",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 66,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/heads/sprint/wpP-partial-fills": {
+   "tip": "143e0df5b10d112bf0d4bc9c282a0fc5f0f1bafa",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 68,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/heads/sprint/wpR-multiacct-partial-stress": {
+   "tip": "15129fa717201d9d41d79b52fc78ee2d08d27001",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 71,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/heads/sprint/wpS-builder-run-guard": {
+   "tip": "6c549b470a7beaf0c69fc3277fddcd85e60d3e44",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 75,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/heads/sprint/wpT-builder-result-propagation": {
+   "tip": "1ffd7243fe95d6e5baa7b0219fda17d0ea10eea6",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 80,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/heads/sprint/wpU-builder-crash-recovery": {
+   "tip": "7192bce1c8fe347dbf5b9867897a4f1e63826d58",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 85,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/heads/sprint/wpV-us-data-quality": {
+   "tip": "71cd134675f37d7ef75cb745a092049dfb979014",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 91,
+   "reachable_sensitive_commits": 0
+  },
+  "refs/heads/wpB/iss0009-0010-tests": {
+   "tip": "171188413a2e9efb493b67ad5938f2e03fccd396",
+   "tip_sensitive_paths": [],
+   "reachable_commits": 44,
+   "reachable_sensitive_commits": 0
+  }
+ },
+ "commit_hits": {}
+}

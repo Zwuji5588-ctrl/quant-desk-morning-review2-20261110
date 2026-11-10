@@ -1,0 +1,41 @@
+## t44ua9 pre-upload candidate  2026-11-10T12:57:08Z  dir=upload/tree  gitleaks=8.30.1
+### gitleaks dir
+12:57PM INF scanned ~860619 bytes (860.62 KB) in 116ms
+12:57PM INF no leaks found
+gitleaks dir exit=0
+### 敏感路径（sqlite|db|wal|shm|real_holdings|snapshot|.env|pem|key|credential|secret）
+upload/tree/t44ua9_scrub_scripts_20261110/real_holdings/README.md
+### 内容正则（令牌 / 私钥 / 密钥赋值 / 助记词字样）
+无命中
+### SQLite 文件（按文件头 'SQLite format 3\0' 判断）
+无 SQLite 文件
+### real_holdings 文字出现位置（应只是说明性文本）
+t44ua9_scrub_scripts_20261110/instruction/INSTRUCTION_t44ua9_20261110.txt
+t44ua9_scrub_scripts_20261110/RULES.md
+t44ua9_scrub_scripts_20261110/reports/PHASE1_STATUS.json
+t44ua9_scrub_scripts_20261110/reports/phase3_handoff/wpE2E_evidence/synth_crypto_collect/src/common/db.py
+t44ua9_scrub_scripts_20261110/docs/ARCHITECTURE.md
+t44ua9_scrub_scripts_20261110/README.md
+t44ua9_scrub_scripts_20261110/tests/test_t44ua9_scripts_sim_db.py
+t44ua9_scrub_scripts_20261110/scripts/init_desk.py
+t44ua9_scrub_scripts_20261110/real_holdings/README.md
+t44ua9_scrub_scripts_20261110/design/def_w1_ca1_ca3_20261110/14_ARCHIVE_AND_FRESH_CLONE_VERIFY.md
+t44ua9_scrub_scripts_20261110/design/t44ua9_scrub_scripts_20261110/05_TESTS.md
+t44ua9_scrub_scripts_20261110/design/t44ua9_scrub_scripts_20261110/logs/red_scripts_4bee1bb.log
+t44ua9_scrub_scripts_20261110/design/t44ua9_scrub_scripts_20261110/logs/green_scripts_b0b0805.log
+t44ua9_scrub_scripts_20261110/design/t44ua9_scrub_scripts_20261110/logs/full_tip_dfc3ebe.log
+t44ua9_scrub_scripts_20261110/design/t44ua9_scrub_scripts_20261110/logs/inventory_fs_scan_final.txt
+t44ua9_scrub_scripts_20261110/design/t44ua9_scrub_scripts_20261110/logs/red2_final_tests_on_old_scripts.log
+t44ua9_scrub_scripts_20261110/design/t44ua9_scrub_scripts_20261110/logs/filter_repo_stats.json
+t44ua9_scrub_scripts_20261110/design/t44ua9_scrub_scripts_20261110/logs/green_scripts_1b8429f.log
+t44ua9_scrub_scripts_20261110/design/t44ua9_scrub_scripts_20261110/logs/history_scan_shared_repo_pre_dfc3ebe.json
+t44ua9_scrub_scripts_20261110/design/t44ua9_scrub_scripts_20261110/logs/compressed_deep_scan.txt
+t44ua9_scrub_scripts_20261110/design/t44ua9_scrub_scripts_20261110/logs/history_scan_shared_repo_post_dfc3ebe.json
+t44ua9_scrub_scripts_20261110/design/t44ua9_scrub_scripts_20261110/02_GIT_HISTORY_DISTRIBUTION.md
+t44ua9_scrub_scripts_20261110/design/t44ua9_scrub_scripts_20261110/tools/security_scan.sh
+t44ua9_scrub_scripts_20261110/design/t44ua9_scrub_scripts_20261110/01_LOCAL_CLEANUP_INVENTORY.md
+t44ua9_scrub_scripts_20261110/design/t44ua9_scrub_scripts_20261110/04_SCRIPTS_SHA_AND_DESIGN.md
+t44ua9_scrub_scripts_20261110/design/t44ua9_scrub_scripts_20261110/08_DETECTOR_METHOD.md
+t44ua9_scrub_scripts_20261110/design/t44ua9_scrub_scripts_20261110/03_HISTORY_REWRITE_PLAN.md
+### 大小
+1.1M	upload/tree

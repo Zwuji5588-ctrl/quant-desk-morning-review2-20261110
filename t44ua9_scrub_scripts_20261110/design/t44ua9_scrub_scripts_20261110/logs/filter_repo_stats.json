@@ -1,0 +1,15 @@
+{
+ "remove_paths": [
+  "real_holdings/snapshot.json",
+  "reports/phase3_handoff/bundles/handoff_docs_20261106T010305.tar.gz",
+  "reports/phase3_handoff/bundles/quant-desk_final_20261106T010305.git.bundle",
+  "reports/phase3_handoff/bundles/quant-desk_final_20261106T010305.tar.gz",
+  "reports/phase3_handoff/bundles/quant-desk_wpA_20261105T165242.git.bundle",
+  "reports/phase3_handoff/bundles/quant-desk_wpA_20261105T165242.tar.gz",
+  "reports/phase3_wpn/bundles/quant-desk_sprint_wpm_wpn_20261106.git.bundle",
+  "design/def_w1_ca13_wrapup_20261110/tools/redact_holdings.py"
+ ],
+ "blobs_seen": 2024,
+ "blobs_changed": 22,
+ "blobs_still_hit_after": 0
+}

@@ -1,0 +1,14 @@
+# t44ua9 deletion list (recorded before deletion) 2026-11-10T12:42:24Z
+FILE 39b03c229047370f168cba6283cee38a333062cb82125f5362b58befc388e715 248179 /workspace/t44ua7/def_w1_ca1_ca3_remediation_pack_20261110.zip
+FILE 86dfda47c4b1ffa165f0302c8cadbd61906b1d517e185bd52d2346038f92c414 7183 /workspace/t44ua8/work/fix_src_draft.patch
+FILE a2eccd74ff98f91673798727e360922e2b70c21695b3c52edf0c237c19612de0 948 /workspace/t44ua8/tools/redact_holdings.py
+FILE c0bf904bf40d64edd8e2e5afc6aaf913b1a4a56d685601bdf57e91eac8b1ee0a 441 /workspace/t44ua8/tools/holdings_scan.sh
+DIR /workspace/t44ua7/upload/tree files=149 bytes=1664735
+DIR_MANIFEST_SHA 7c33f2b926b5379caa3b7de1a8dfc858ddabef710942e69c44946b6ee61e5d46 (per-file list: work/deleted_t44ua7_upload_tree_manifest.txt, .git excluded)
+DIR_GIT_HEAD 3764bc2 archive: DEF-W1 CA-1/CA-3 limited remediation + CA-2 design (snapshot of local sprint/def-w1-ca1-ca3-remediation-20261110 @6da4b93; not deployed)
+DELETED 2026-11-10T12:42:29Z
+GONE /workspace/t44ua7/def_w1_ca1_ca3_remediation_pack_20261110.zip
+GONE /workspace/t44ua8/work/fix_src_draft.patch
+GONE /workspace/t44ua8/tools/redact_holdings.py
+GONE /workspace/t44ua8/tools/holdings_scan.sh
+GONE /workspace/t44ua7/upload/tree

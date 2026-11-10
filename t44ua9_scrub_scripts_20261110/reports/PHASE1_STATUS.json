@@ -1,0 +1,155 @@
+{
+  "built_at_beijing": "2026-11-04T00:51:38.852633+08:00",
+  "root": "/workspace/quant-desk",
+  "paper_accounts": [
+    {
+      "market": "us",
+      "cash": 10000.0,
+      "equity": 10000.0,
+      "status": "active"
+    },
+    {
+      "market": "crypto",
+      "cash": 10000.0,
+      "equity": 10000.0,
+      "status": "active"
+    }
+  ],
+  "real_holdings_tracking_only": [],
+  "data_summary": {
+    "us_SPY_1d.json": {
+      "source": "yfinance",
+      "rows": 2222,
+      "range": [
+        "2018-01-02",
+        "2026-11-03"
+      ],
+      "delayed": true
+    },
+    "us_MSFT_1d.json": {
+      "source": "yfinance",
+      "rows": 2222,
+      "range": [
+        "2018-01-02",
+        "2026-11-03"
+      ],
+      "delayed": true
+    },
+    "crypto_ETH_1d.json": {
+      "source": "binance_spot_public",
+      "rows": 3229,
+      "range": [
+        "2018-01-01",
+        "2026-11-03"
+      ],
+      "delayed": false
+    },
+    "crypto_BTC_8h.json": {
+      "source": "okx_public_funding",
+      "rows": 277,
+      "range": [
+        "2026-08-03",
+        "2026-11-03"
+      ],
+      "delayed": false
+    },
+    "crypto_BNB_1d.json": {
+      "source": "binance_spot_public",
+      "rows": 3229,
+      "range": [
+        "2018-01-01",
+        "2026-11-03"
+      ],
+      "delayed": false
+    },
+    "us_QQQ_1d.json": {
+      "source": "yfinance",
+      "rows": 2222,
+      "range": [
+        "2018-01-02",
+        "2026-11-03"
+      ],
+      "delayed": true
+    },
+    "us_NVDA_1d.json": {
+      "source": "yfinance",
+      "rows": 2222,
+      "range": [
+        "2018-01-02",
+        "2026-11-03"
+      ],
+      "delayed": true
+    },
+    "calendar_CALENDAR_event.json": {
+      "source": "nager.at + manual_scout_placeholder",
+      "rows": 104,
+      "range": [
+        "2020-01-01",
+        "2026-12-25"
+      ],
+      "delayed": false
+    },
+    "crypto_ETH_8h.json": {
+      "source": "okx_public_funding",
+      "rows": 277,
+      "range": [
+        "2026-08-03",
+        "2026-11-03"
+      ],
+      "delayed": false
+    },
+    "crypto_BTC_1d.json": {
+      "source": "binance_spot_public",
+      "rows": 3229,
+      "range": [
+        "2018-01-01",
+        "2026-11-03"
+      ],
+      "delayed": false
+    },
+    "crypto_BNB_8h.json": {
+      "source": "okx_public_funding",
+      "rows": 277,
+      "range": [
+        "2026-08-03",
+        "2026-11-03"
+      ],
+      "delayed": false
+    }
+  },
+  "recent_jobs": [
+    {
+      "job_name": "builder_paper",
+      "status": "ok",
+      "started_at_utc": "2026-11-03T16:51:38+00:00",
+      "message": "promoted=0"
+    },
+    {
+      "job_name": "morning_brief",
+      "status": "ok",
+      "started_at_utc": "2026-11-03T16:51:38+00:00",
+      "message": "/workspace/quant-desk/reports/brief_2026-11-04.md"
+    },
+    {
+      "job_name": "collectors",
+      "status": "ok",
+      "started_at_utc": "2026-11-03T16:50:10+00:00",
+      "message": "collectors finished"
+    },
+    {
+      "job_name": "collectors",
+      "status": "ok",
+      "started_at_utc": "2026-11-03T16:49:35+00:00",
+      "message": "collectors finished"
+    }
+  ],
+  "notes": [
+    "US OHLCV via yfinance (delayed=true), 2018-01-02→2026-11-03, 2222 rows/symbol",
+    "Crypto OHLCV via Binance spot public, 2018-01-01→2026-11-03, 3229 rows/symbol",
+    "Binance futures funding HTTP 451 from this box; OKX funding fallback (~277 rows, ~2026-08-03→2026-11-03 only)",
+    "Earnings/macro calendar not free-bulk; holidays via nager.at (104 rows 2020-2026)",
+    "Toy sanity backtest forced 淘汰 — do not treat as strategy",
+    "Activate: source /workspace/quant-desk/.venv/bin/activate && source /workspace/quant-desk/env.sh"
+  ],
+  "real_holdings_tracking_only_note": "t44ua9: real-holdings entries removed from this report (personal data); not replaced"
+}

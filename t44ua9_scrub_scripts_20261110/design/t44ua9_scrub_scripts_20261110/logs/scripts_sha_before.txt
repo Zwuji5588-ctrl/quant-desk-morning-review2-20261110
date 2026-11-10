@@ -1,0 +1,3 @@
+7c20fbfa77e23bbb3379868d58f47db70a7e608cb41a261b0e540ff4ce15e33e  scripts/init_desk.py
+505976d490b4c39daec361b755aa682dd2bd5b8a281c48b009825c992974e824  scripts/paper_smoke.py
+3bd537759140fd25bc0ef02014e4ec2f1fb18116ceed4227ed9e7fa66eec7e15  scripts/validate_paper_engine.py

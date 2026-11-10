@@ -1,0 +1,132 @@
+### t44ua9 green | archive=b0b0805 overlays=[] tmp=/tmp/p3_b0b0805.tiWR
+### 命令: /workspace/quant-desk/.venv/bin/python -m pytest -rA -q tests/test_t44ua9_scripts_sim_db.py -p no:cacheprovider
+### 工作目录: /tmp/p3_b0b0805.tiWR
+### 环境: PYTHONDONTWRITEBYTECODE=1 GIT_DIR=/workspace/quant-desk/.git
+### 开始(UTC): 2026-11-10T12:30:47.267Z
+### ---- 原始输出（未过滤）----
+...........................................                              [100%]
+==================================== PASSES ====================================
+_______________ test_G1_init_desk_creates_flat_10k_accounts_only _______________
+----------------------------- Captured stdout call -----------------------------
+Initialized simulated desk DB at /tmp/pytest-of-box/pytest-976/test_G1_init_desk_creates_flat0/sim/desk_sim.sqlite
+______________________ test_G2_paper_smoke_runs_on_sim_db ______________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 12:30:47,676 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=20.0 px=100.060000
+2026-11-10 12:30:47,676 [WARNING] quant_desk.paper_engine: Averaging down blocked for SPY
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:834 FILL us buy SPY qty=20.0 px=100.060000
+WARNING  quant_desk.paper_engine:engine.py:234 Averaging down blocked for SPY
+_______ test_G3_validate_paper_engine_runs_on_sim_db_reports_next_to_it ________
+----------------------------- Captured stdout call -----------------------------
+{
+  "pytest_rc": 0,
+  "accounts": [
+    {
+      "market": "us",
+      "cash": 10000.0,
+      "equity": 10000.0,
+      "status": "active"
+    },
+    {
+      "market": "crypto",
+      "cash": 10000.0,
+      "equity": 10000.0,
+      "status": "active"
+    }
+  ],
+  "orders_after_reset": 0
+}
+fake nested pytest: skipped in t44ua9 tests
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 12:30:47,733 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=20.0 px=100.060000
+2026-11-10 12:30:47,739 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=3.2 px=50.030000
+2026-11-10 12:30:47,745 [INFO] quant_desk.paper_engine: FILL us buy MSFT qty=2.0 px=77.646560
+2026-11-10 12:30:47,765 [INFO] quant_desk.paper_engine: FILL crypto buy BTC qty=0.04 px=50045.000000
+2026-11-10 12:30:47,770 [INFO] quant_desk.paper_engine: FILL crypto buy ETH qty=0.020000000000000004 px=3002.700000
+2026-11-10 12:30:47,775 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.2 px=388.349200
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:834 FILL us buy SPY qty=20.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:834 FILL us buy QQQ qty=3.2 px=50.030000
+INFO     quant_desk.paper_engine:order_txn.py:834 FILL us buy MSFT qty=2.0 px=77.646560
+INFO     quant_desk.paper_engine:order_txn.py:834 FILL crypto buy BTC qty=0.04 px=50045.000000
+INFO     quant_desk.paper_engine:order_txn.py:834 FILL crypto buy ETH qty=0.020000000000000004 px=3002.700000
+INFO     quant_desk.paper_engine:order_txn.py:834 FILL crypto buy BNB qty=0.2 px=388.349200
+_ test_E1_exception_leaves_nothing[validate_paper_engine-submit_with_fill_mode] _
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 12:30:47,849 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=20.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:834 FILL us buy SPY qty=20.0 px=100.060000
+____ test_E2_second_run_on_same_path_refused_and_db_unchanged[paper_smoke] _____
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 12:30:47,897 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=20.0 px=100.060000
+2026-11-10 12:30:47,897 [WARNING] quant_desk.paper_engine: Averaging down blocked for SPY
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:834 FILL us buy SPY qty=20.0 px=100.060000
+WARNING  quant_desk.paper_engine:engine.py:234 Averaging down blocked for SPY
+_ test_E2_second_run_on_same_path_refused_and_db_unchanged[validate_paper_engine] _
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 12:30:47,935 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=20.0 px=100.060000
+2026-11-10 12:30:47,941 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=3.2 px=50.030000
+2026-11-10 12:30:47,948 [INFO] quant_desk.paper_engine: FILL us buy MSFT qty=2.0 px=77.646560
+2026-11-10 12:30:47,973 [INFO] quant_desk.paper_engine: FILL crypto buy BTC qty=0.04 px=50045.000000
+2026-11-10 12:30:47,979 [INFO] quant_desk.paper_engine: FILL crypto buy ETH qty=0.020000000000000004 px=3002.700000
+2026-11-10 12:30:47,984 [INFO] quant_desk.paper_engine: FILL crypto buy BNB qty=0.2 px=388.349200
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:834 FILL us buy SPY qty=20.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:834 FILL us buy QQQ qty=3.2 px=50.030000
+INFO     quant_desk.paper_engine:order_txn.py:834 FILL us buy MSFT qty=2.0 px=77.646560
+INFO     quant_desk.paper_engine:order_txn.py:834 FILL crypto buy BTC qty=0.04 px=50045.000000
+INFO     quant_desk.paper_engine:order_txn.py:834 FILL crypto buy ETH qty=0.020000000000000004 px=3002.700000
+INFO     quant_desk.paper_engine:order_txn.py:834 FILL crypto buy BNB qty=0.2 px=388.349200
+_________________ test_E3_startup_identity_latch_fails_closed __________________
+----------------------------- Captured stderr call -----------------------------
+refusing: --sim-db is (or may be) the official desk database; identity check failed closed
+=========================== short test summary info ============================
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_S1_no_seed_real_holdings_no_snapshot_no_default_db[init_desk]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_S1_no_seed_real_holdings_no_snapshot_no_default_db[paper_smoke]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_S1_no_seed_real_holdings_no_snapshot_no_default_db[validate_paper_engine]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_R1_missing_sim_db_exits_with_clear_error[init_desk]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_R1_missing_sim_db_exits_with_clear_error[paper_smoke]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_R1_missing_sim_db_exits_with_clear_error[validate_paper_engine]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_R2_formal_or_default_locations_refused_before_open[formal_path-init_desk]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_R2_formal_or_default_locations_refused_before_open[formal_path-paper_smoke]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_R2_formal_or_default_locations_refused_before_open[formal_path-validate_paper_engine]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_R2_formal_or_default_locations_refused_before_open[formal_dir_new_name-init_desk]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_R2_formal_or_default_locations_refused_before_open[formal_dir_new_name-paper_smoke]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_R2_formal_or_default_locations_refused_before_open[formal_dir_new_name-validate_paper_engine]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_R2_formal_or_default_locations_refused_before_open[repo_default_db_dir-init_desk]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_R2_formal_or_default_locations_refused_before_open[repo_default_db_dir-paper_smoke]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_R2_formal_or_default_locations_refused_before_open[repo_default_db_dir-validate_paper_engine]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_R2_formal_or_default_locations_refused_before_open[empty-init_desk]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_R2_formal_or_default_locations_refused_before_open[empty-paper_smoke]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_R2_formal_or_default_locations_refused_before_open[empty-validate_paper_engine]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_R3_identity_existing_and_sidecar_refusals[standin_path-init_desk]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_R3_identity_existing_and_sidecar_refusals[standin_path-paper_smoke]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_R3_identity_existing_and_sidecar_refusals[standin_path-validate_paper_engine]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_R3_identity_existing_and_sidecar_refusals[hardlink_alias-init_desk]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_R3_identity_existing_and_sidecar_refusals[hardlink_alias-paper_smoke]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_R3_identity_existing_and_sidecar_refusals[hardlink_alias-validate_paper_engine]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_R3_identity_existing_and_sidecar_refusals[new_name_next_to_official_wal_link-init_desk]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_R3_identity_existing_and_sidecar_refusals[new_name_next_to_official_wal_link-paper_smoke]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_R3_identity_existing_and_sidecar_refusals[new_name_next_to_official_wal_link-validate_paper_engine]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_R3_identity_existing_and_sidecar_refusals[existing_sim_db-init_desk]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_R3_identity_existing_and_sidecar_refusals[existing_sim_db-paper_smoke]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_R3_identity_existing_and_sidecar_refusals[existing_sim_db-validate_paper_engine]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_R3_identity_existing_and_sidecar_refusals[parent_missing-init_desk]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_R3_identity_existing_and_sidecar_refusals[parent_missing-paper_smoke]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_R3_identity_existing_and_sidecar_refusals[parent_missing-validate_paper_engine]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_G1_init_desk_creates_flat_10k_accounts_only
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_G2_paper_smoke_runs_on_sim_db
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_G3_validate_paper_engine_runs_on_sim_db_reports_next_to_it
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_E1_exception_leaves_nothing[init_desk-seed_paper_accounts]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_E1_exception_leaves_nothing[paper_smoke-PaperEngine]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_E1_exception_leaves_nothing[validate_paper_engine-submit_with_fill_mode]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_E2_second_run_on_same_path_refused_and_db_unchanged[init_desk]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_E2_second_run_on_same_path_refused_and_db_unchanged[paper_smoke]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_E2_second_run_on_same_path_refused_and_db_unchanged[validate_paper_engine]
+PASSED tests/test_t44ua9_scripts_sim_db.py::test_E3_startup_identity_latch_fails_closed
+43 passed in 2.25s
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T12:30:49.702Z
+### 时长(秒): 2.44
+### 退出码: 0

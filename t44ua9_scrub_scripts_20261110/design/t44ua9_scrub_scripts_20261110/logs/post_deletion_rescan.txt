@@ -1,0 +1,2 @@
+HIT /workspace/t44ua8/logs/red_on_6b60384_code.log rules=S lines=1
+SUMMARY files_scanned=2074 files_with_hits=1 suppressed_price_coincidence_tokens=57
