@@ -1,0 +1,5 @@
+说明（round1 SUMMARY.txt 的两处读法）：
+1. 时间 "04:54:17 UTC" 即 Asia/Shanghai 12:54:17（UTC+8）。
+2. b1 行 "ARCHIVE_SHA256SUMS: OK=211 FAILED=2" 与 "pack SHA256SUMS ... FAILED=1"：计数脚本当时用 grep -c 'FAILED'，
+   命中的是文件名中含 FAILED 的证据文件（wp33_mutation_review3_36_on_acceptance_HEAD_attempt1_FAILED_env_error.txt），
+   不是校验失败。b1_archive_sha256_check.txt 与 b1_pack_sha256_check.txt 中非 ": OK" 的行数为 0。脚本已改为 grep -c ': FAILED'。

@@ -1,0 +1,161 @@
+./00_plan/EVIDENCE_INDEX.md: OK
+./00_plan/INSTRUCTION_PHASE3_6_20261110.txt: OK
+./00_plan/PHASE3_6_MASTER_PLAN.md: OK
+./00_plan/TASK_BOARD_20261110.md: OK
+./01_formal_readonly_recheck/formal_git_status_AFTER.txt: OK
+./01_formal_readonly_recheck/formal_git_status_BEFORE.txt: OK
+./01_formal_readonly_recheck/formal_recheck.sh: OK
+./01_formal_readonly_recheck/formal_recheck_AFTER.txt: OK
+./01_formal_readonly_recheck/formal_recheck_BEFORE.txt: OK
+./01_formal_readonly_recheck/run_logged.sh: OK
+./01_formal_readonly_recheck/worktree_creation.txt: OK
+./02_git/bundle_verify.txt: OK
+./02_git/phase4_incremental_3a079d7..6ca4125.bundle: OK
+sha256sum: ./02_git/phase5_incremental_3a079d7..2d4c19d.bundle: No such file or directory
+./02_git/phase5_incremental_3a079d7..2d4c19d.bundle: FAILED open or read
+sha256sum: ./02_git/phase6_incremental_3a079d7..14b86f6.bundle: No such file or directory
+./02_git/phase6_incremental_3a079d7..14b86f6.bundle: FAILED open or read
+./03_security_scan/secret_scan.txt: OK
+./README.md: OK
+./phase4/branch_tip.txt: OK
+./phase4/commit_chain.txt: OK
+./phase4/diffstat.txt: OK
+./phase4/files/reports/phase4/P4_B1_RUNBOOK.md: OK
+./phase4/files/reports/phase4/P4_B2_EVENT_LEDGER_SPEC.md: OK
+./phase4/files/reports/phase4/P4_B3_DATA_INTEGRITY.md: OK
+./phase4/files/reports/phase4/P4_B4_EXCEPTION_MATRIX.md: OK
+./phase4/files/reports/phase4/P4_B5_REPORT_TEMPLATES.md: OK
+./phase4/files/reports/phase4/P4_B7_ENTRY_CRITERIA_BLOCKERS.md: OK
+./phase4/files/reports/phase4/P4_PHASE_REPORT.md: OK
+./phase4/files/reports/phase4/logs/P4_B6_synthetic_stress_pytest.log: OK
+./phase4/files/reports/phase4/logs/P4_full_suite_pytest.log: OK
+./phase4/files/tests/test_phase4_synthetic_stress.py: OK
+./phase4/patches/0001-test-phase4-P4-B6-synthetic-stress-account-isolation.patch: OK
+./phase4/patches/0002-docs-phase4-P4-B1-forward-simulation-RUNBOOK-draft-U.patch: OK
+./phase4/patches/0003-docs-phase4-P4-B2-event-ledger-field-spec-with-measu.patch: OK
+./phase4/patches/0004-docs-phase4-P4-B3-daily-data-integrity-checks-and-du.patch: OK
+./phase4/patches/0005-docs-phase4-P4-B4-exception-handling-matrix-E01-E25-.patch: OK
+./phase4/patches/0006-docs-phase4-P4-B5-daily-weekly-forward-sim-report-te.patch: OK
+./phase4/patches/0007-docs-phase4-P4-B7-entry-criteria-and-Phase-3-depende.patch: OK
+./phase4/patches/0008-docs-phase4-phase-report-findings-P4-F1.F3-verdicts.patch: OK
+sha256sum: ./phase5/branch_tip.txt: No such file or directory
+./phase5/branch_tip.txt: FAILED open or read
+sha256sum: ./phase5/commit_chain.txt: No such file or directory
+./phase5/commit_chain.txt: FAILED open or read
+sha256sum: ./phase5/diffstat.txt: No such file or directory
+./phase5/diffstat.txt: FAILED open or read
+sha256sum: ./phase5/files/reports/phase5/P5_C1_DATA_QUALITY_ISSUES.md: No such file or directory
+./phase5/files/reports/phase5/P5_C1_DATA_QUALITY_ISSUES.md: FAILED open or read
+sha256sum: ./phase5/files/reports/phase5/P5_C2_EVIDENCE_TABLE.md: No such file or directory
+./phase5/files/reports/phase5/P5_C2_EVIDENCE_TABLE.md: FAILED open or read
+sha256sum: ./phase5/files/reports/phase5/P5_C3_REPRODUCTION.md: No such file or directory
+./phase5/files/reports/phase5/P5_C3_REPRODUCTION.md: FAILED open or read
+sha256sum: ./phase5/files/reports/phase5/P5_C4_RISK_REPORT.md: No such file or directory
+./phase5/files/reports/phase5/P5_C4_RISK_REPORT.md: FAILED open or read
+sha256sum: ./phase5/files/reports/phase5/P5_C5_COST_SENSITIVITY.md: No such file or directory
+./phase5/files/reports/phase5/P5_C5_COST_SENSITIVITY.md: FAILED open or read
+sha256sum: ./phase5/files/reports/phase5/P5_C6_EVIDENCE_GRADES.md: No such file or directory
+./phase5/files/reports/phase5/P5_C6_EVIDENCE_GRADES.md: FAILED open or read
+sha256sum: ./phase5/files/reports/phase5/P5_C7_PREREGISTERED_HYPOTHESES.md: No such file or directory
+./phase5/files/reports/phase5/P5_C7_PREREGISTERED_HYPOTHESES.md: FAILED open or read
+sha256sum: ./phase5/files/reports/phase5/P5_PHASE_REPORT.md: No such file or directory
+./phase5/files/reports/phase5/P5_PHASE_REPORT.md: FAILED open or read
+sha256sum: ./phase5/files/reports/phase5/data/C1_data_quality.json: No such file or directory
+./phase5/files/reports/phase5/data/C1_data_quality.json: FAILED open or read
+sha256sum: ./phase5/files/reports/phase5/data/C2_evidence_table.csv: No such file or directory
+./phase5/files/reports/phase5/data/C2_evidence_table.csv: FAILED open or read
+sha256sum: ./phase5/files/reports/phase5/data/C2_evidence_table.json: No such file or directory
+./phase5/files/reports/phase5/data/C2_evidence_table.json: FAILED open or read
+sha256sum: ./phase5/files/reports/phase5/data/C3_reproduction.json: No such file or directory
+./phase5/files/reports/phase5/data/C3_reproduction.json: FAILED open or read
+sha256sum: ./phase5/files/reports/phase5/data/C4_corr_crypto.csv: No such file or directory
+./phase5/files/reports/phase5/data/C4_corr_crypto.csv: FAILED open or read
+sha256sum: ./phase5/files/reports/phase5/data/C4_corr_us.csv: No such file or directory
+./phase5/files/reports/phase5/data/C4_corr_us.csv: FAILED open or read
+sha256sum: ./phase5/files/reports/phase5/data/C4_risk.json: No such file or directory
+./phase5/files/reports/phase5/data/C4_risk.json: FAILED open or read
+sha256sum: ./phase5/files/reports/phase5/data/C5_cost_sensitivity.json: No such file or directory
+./phase5/files/reports/phase5/data/C5_cost_sensitivity.json: FAILED open or read
+sha256sum: ./phase5/files/reports/phase5/data/RUN_MANIFEST.json: No such file or directory
+./phase5/files/reports/phase5/data/RUN_MANIFEST.json: FAILED open or read
+sha256sum: ./phase5/files/reports/phase5/logs/P5_full_suite_pytest.log: No such file or directory
+./phase5/files/reports/phase5/logs/P5_full_suite_pytest.log: FAILED open or read
+sha256sum: ./phase5/files/reports/phase5/logs/P5_invariants_pytest.log: No such file or directory
+./phase5/files/reports/phase5/logs/P5_invariants_pytest.log: FAILED open or read
+sha256sum: ./phase5/files/reports/phase5/logs/P5_render_reports.log: No such file or directory
+./phase5/files/reports/phase5/logs/P5_render_reports.log: FAILED open or read
+sha256sum: ./phase5/files/reports/phase5/logs/P5_run_strategy_review.log: No such file or directory
+./phase5/files/reports/phase5/logs/P5_run_strategy_review.log: FAILED open or read
+sha256sum: ./phase5/files/scripts/phase5_render_reports.py: No such file or directory
+./phase5/files/scripts/phase5_render_reports.py: FAILED open or read
+sha256sum: ./phase5/files/scripts/phase5_strategy_review.py: No such file or directory
+./phase5/files/scripts/phase5_strategy_review.py: FAILED open or read
+sha256sum: ./phase5/files/tests/test_phase5_review_invariants.py: No such file or directory
+./phase5/files/tests/test_phase5_review_invariants.py: FAILED open or read
+sha256sum: ./phase5/patches/0001-feat-phase5-read-only-offline-review-report-renderer.patch: No such file or directory
+./phase5/patches/0001-feat-phase5-read-only-offline-review-report-renderer.patch: FAILED open or read
+sha256sum: ./phase5/patches/0002-docs-phase5-P5-C1-data-quality-issue-list-coverage-d.patch: No such file or directory
+./phase5/patches/0002-docs-phase5-P5-C1-data-quality-issue-list-coverage-d.patch: FAILED open or read
+sha256sum: ./phase5/patches/0003-docs-phase5-P5-C2-49-variant-evidence-table-incl.-bu.patch: No such file or directory
+./phase5/patches/0003-docs-phase5-P5-C2-49-variant-evidence-table-incl.-bu.patch: FAILED open or read
+sha256sum: ./phase5/patches/0004-docs-phase5-P5-C3-independent-approximate-reproducti.patch: No such file or directory
+./phase5/patches/0004-docs-phase5-P5-C3-independent-approximate-reproducti.patch: FAILED open or read
+sha256sum: ./phase5/patches/0005-docs-phase5-P5-C4-single-strategy-and-all-variants-e.patch: No such file or directory
+./phase5/patches/0005-docs-phase5-P5-C4-single-strategy-and-all-variants-e.patch: FAILED open or read
+sha256sum: ./phase5/patches/0006-docs-phase5-P5-C5-cost-sensitivity-0x-5x-and-breakev.patch: No such file or directory
+./phase5/patches/0006-docs-phase5-P5-C5-cost-sensitivity-0x-5x-and-breakev.patch: FAILED open or read
+sha256sum: ./phase5/patches/0007-docs-test-phase5-P5-C6-evidence-grades-under-pre-dec.patch: No such file or directory
+./phase5/patches/0007-docs-test-phase5-P5-C6-evidence-grades-under-pre-dec.patch: FAILED open or read
+sha256sum: ./phase5/patches/0008-docs-phase5-P5-C7-pre-registered-follow-up-hypothese.patch: No such file or directory
+./phase5/patches/0008-docs-phase5-P5-C7-pre-registered-follow-up-hypothese.patch: FAILED open or read
+sha256sum: ./phase5/patches/0009-docs-phase5-phase-report-full-suite-log.patch: No such file or directory
+./phase5/patches/0009-docs-phase5-phase-report-full-suite-log.patch: FAILED open or read
+sha256sum: ./phase6/branch_tip.txt: No such file or directory
+./phase6/branch_tip.txt: FAILED open or read
+sha256sum: ./phase6/commit_chain.txt: No such file or directory
+./phase6/commit_chain.txt: FAILED open or read
+sha256sum: ./phase6/diffstat.txt: No such file or directory
+./phase6/diffstat.txt: FAILED open or read
+sha256sum: ./phase6/files/reports/phase6/P6_D1_LIVE_READINESS_RUNBOOK.md: No such file or directory
+./phase6/files/reports/phase6/P6_D1_LIVE_READINESS_RUNBOOK.md: FAILED open or read
+sha256sum: ./phase6/files/reports/phase6/P6_D2_RISK_CONTROL_MATRIX.md: No such file or directory
+./phase6/files/reports/phase6/P6_D2_RISK_CONTROL_MATRIX.md: FAILED open or read
+sha256sum: ./phase6/files/reports/phase6/P6_D3_ACCOUNT_PERMISSION_CHECKLIST.md: No such file or directory
+./phase6/files/reports/phase6/P6_D3_ACCOUNT_PERMISSION_CHECKLIST.md: FAILED open or read
+sha256sum: ./phase6/files/reports/phase6/P6_D4_EMERGENCY_STOP_RECOVERY.md: No such file or directory
+./phase6/files/reports/phase6/P6_D4_EMERGENCY_STOP_RECOVERY.md: FAILED open or read
+sha256sum: ./phase6/files/reports/phase6/P6_D6_AUDIT_CHANGE_CONTROL.md: No such file or directory
+./phase6/files/reports/phase6/P6_D6_AUDIT_CHANGE_CONTROL.md: FAILED open or read
+sha256sum: ./phase6/files/reports/phase6/P6_D7_PRELAUNCH_ACCEPTANCE.md: No such file or directory
+./phase6/files/reports/phase6/P6_D7_PRELAUNCH_ACCEPTANCE.md: FAILED open or read
+sha256sum: ./phase6/files/reports/phase6/P6_PHASE_REPORT.md: No such file or directory
+./phase6/files/reports/phase6/P6_PHASE_REPORT.md: FAILED open or read
+sha256sum: ./phase6/files/reports/phase6/live_gate_conditions.json: No such file or directory
+./phase6/files/reports/phase6/live_gate_conditions.json: FAILED open or read
+sha256sum: ./phase6/files/reports/phase6/logs/P6_D5_guard_pytest.log: No such file or directory
+./phase6/files/reports/phase6/logs/P6_D5_guard_pytest.log: FAILED open or read
+sha256sum: ./phase6/files/reports/phase6/logs/P6_full_suite_pytest.log: No such file or directory
+./phase6/files/reports/phase6/logs/P6_full_suite_pytest.log: FAILED open or read
+sha256sum: ./phase6/files/src/live/__init__.py: No such file or directory
+./phase6/files/src/live/__init__.py: FAILED open or read
+sha256sum: ./phase6/files/src/live/real_trade_guard.py: No such file or directory
+./phase6/files/src/live/real_trade_guard.py: FAILED open or read
+sha256sum: ./phase6/files/tests/test_phase6_real_trade_guard.py: No such file or directory
+./phase6/files/tests/test_phase6_real_trade_guard.py: FAILED open or read
+sha256sum: ./phase6/patches/0001-feat-phase6-P6-D5-real-trade-guard-default-deny-no-a.patch: No such file or directory
+./phase6/patches/0001-feat-phase6-P6-D5-real-trade-guard-default-deny-no-a.patch: FAILED open or read
+sha256sum: ./phase6/patches/0002-docs-phase6-P6-D1-live-readiness-RUNBOOK-draft-accou.patch: No such file or directory
+./phase6/patches/0002-docs-phase6-P6-D1-live-readiness-RUNBOOK-draft-accou.patch: FAILED open or read
+sha256sum: ./phase6/patches/0003-docs-phase6-P6-D2-risk-control-matrix-live-values-pe.patch: No such file or directory
+./phase6/patches/0003-docs-phase6-P6-D2-risk-control-matrix-live-values-pe.patch: FAILED open or read
+sha256sum: ./phase6/patches/0004-docs-phase6-P6-D3-account-least-privilege-permission.patch: No such file or directory
+./phase6/patches/0004-docs-phase6-P6-D3-account-least-privilege-permission.patch: FAILED open or read
+sha256sum: ./phase6/patches/0005-docs-phase6-P6-D4-emergency-stop-recovery-manual.patch: No such file or directory
+./phase6/patches/0005-docs-phase6-P6-D4-emergency-stop-recovery-manual.patch: FAILED open or read
+sha256sum: ./phase6/patches/0006-docs-phase6-P6-D6-audit-log-authorization-change-con.patch: No such file or directory
+./phase6/patches/0006-docs-phase6-P6-D6-audit-log-authorization-change-con.patch: FAILED open or read
+sha256sum: ./phase6/patches/0007-docs-phase6-P6-D7-pre-launch-independent-acceptance-.patch: No such file or directory
+./phase6/patches/0007-docs-phase6-P6-D7-pre-launch-independent-acceptance-.patch: FAILED open or read
+sha256sum: ./phase6/patches/0008-docs-phase6-phase-report-full-suite-log.patch: No such file or directory
+./phase6/patches/0008-docs-phase6-phase-report-full-suite-log.patch: FAILED open or read
+sha256sum: WARNING: 62 listed files could not be read

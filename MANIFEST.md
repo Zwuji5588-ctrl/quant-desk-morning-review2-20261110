@@ -1,7 +1,7 @@
 # MANIFEST — archive/phase4-forward-sim-prep-20261110
 
 仓库：git@github.com:Zwuji5588-ctrl/quant-desk-morning-review2-20261110 (private)
-生成时间：2026-11-10 04:53（Asia/Shanghai）
+生成时间：2026-11-10 12:54（Asia/Shanghai，UTC+8）
 性质：**仅归档**。不是修复、验收或上线授权；HOLD 未解除；未合并任何分支；未启动正式 Builder / 前瞻模拟；无真实交易。
 
 ## 1. 归档提交 → 来源分支 → 来源 tip（完整 SHA）

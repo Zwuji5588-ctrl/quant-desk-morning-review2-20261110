@@ -1,0 +1,37 @@
+fresh clone verification (round1) 2026-11-10 04:54:17 UTC
+repo private=true visibility=private default_branch=archive/morning-review2-20261110
+remote_branch archive/morning-review2-20261110 02eded9308f6cd4cadded4f1eb4458885f4fa5cb
+remote_branch archive/phase3-acceptance-20261110 432cf7d9cedce1baba5741f9155cb83dd12f8a7b
+remote_branch archive/phase4-forward-sim-prep-20261110 44373f2b302e06047d8c6d8450691bca3cfdb9fc
+remote_branch archive/phase5-phase6-deliverables-20261110 6dbd931036438a38d9aac35b7506949c9b8a60b7
+== archive/phase3-acceptance-20261110
+HEAD 432cf7d9cedce1baba5741f9155cb83dd12f8a7b  ls-remote 432cf7d9cedce1baba5741f9155cb83dd12f8a7b  commits_on_branch=1
+tracked_files 212
+files_vs_ARCHIVE_SHA256SUMS: tracked(excl upload_reports, sums)=211 listed=211 diff_lines=0
+ARCHIVE_SHA256SUMS: OK=211 FAILED=2
+pack SHA256SUMS: OK=101 FAILED(含本分支缺省)=1 missing=0
+source_tip 3b715fe7f9f3c1939c38b0c9a75fef2151188fd9 in MANIFEST: 1  bundle list-heads: 2
+commit msg source line: source: sprint/morning-20261110-phase3-acceptance@3b715fe7f9f3c1939c38b0c9a75fef2151188fd9
+worktree_clean: yes
+post scan: 4:54AM INF no leaks found | path hits: 
+== archive/phase4-forward-sim-prep-20261110
+HEAD 44373f2b302e06047d8c6d8450691bca3cfdb9fc  ls-remote 44373f2b302e06047d8c6d8450691bca3cfdb9fc  commits_on_branch=1
+tracked_files 80
+files_vs_ARCHIVE_SHA256SUMS: tracked(excl upload_reports, sums)=79 listed=79 diff_lines=0
+ARCHIVE_SHA256SUMS: OK=79 FAILED=0
+pack SHA256SUMS: OK=36 FAILED(含本分支缺省)=62 missing=62
+source_tip 6ca412546f2981203323d6e367927a91dc122859 in MANIFEST: 1  bundle list-heads: 2
+commit msg source line: source: sprint/phase4-forward-sim-prep@6ca412546f2981203323d6e367927a91dc122859
+worktree_clean: yes
+post scan: 4:54AM INF no leaks found | path hits: phase3_6_pack_20261110/03_security_scan/secret_scan.txt 
+== archive/phase5-phase6-deliverables-20261110
+HEAD 6dbd931036438a38d9aac35b7506949c9b8a60b7  ls-remote 6dbd931036438a38d9aac35b7506949c9b8a60b7  commits_on_branch=1
+tracked_files 167
+files_vs_ARCHIVE_SHA256SUMS: tracked(excl upload_reports, sums)=166 listed=166 diff_lines=0
+ARCHIVE_SHA256SUMS: OK=166 FAILED=0
+pack SHA256SUMS: OK=76 FAILED(含本分支缺省)=22 missing=22
+source_tip 2d4c19d5dd8895a3173df8a23b713db695516e1f in MANIFEST: 1  bundle list-heads: 2
+source_tip 14b86f61a379ce206af84d82b2e2f6b445cbd230 in MANIFEST: 1  bundle list-heads: 2
+commit msg source line: source: sprint/phase5-strategy-review@2d4c19d5dd8895a3173df8a23b713db695516e1f; sprint/phase6-live-readiness@14b86f61a379ce206af84d82b2e2f6b445cbd230
+worktree_clean: yes
+post scan: 4:54AM INF no leaks found | path hits: phase3_6_pack_20261110/03_security_scan/secret_scan.txt 

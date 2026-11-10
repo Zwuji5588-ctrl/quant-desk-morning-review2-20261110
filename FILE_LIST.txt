@@ -1,7 +1,7 @@
 # archive/phase4-forward-sim-prep-20261110 文件清单（不含 FILE_LIST.txt 与 ARCHIVE_SHA256SUMS 自身；upload_reports/ 在第二个提交加入）
 # 文件数 78
 2262	EXCLUSIONS.md
-3290	MANIFEST.md
+3298	MANIFEST.md
 10610	phase3_6_pack_20261110/00_plan/EVIDENCE_INDEX.md
 8122	phase3_6_pack_20261110/00_plan/INSTRUCTION_PHASE3_6_20261110.txt
 17751	phase3_6_pack_20261110/00_plan/PHASE3_6_MASTER_PLAN.md
