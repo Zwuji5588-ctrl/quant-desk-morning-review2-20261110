@@ -1,0 +1,15 @@
+{
+ "R2_files_in_pinned_dir_while_open": [
+  "t.db",
+  "t.db-shm",
+  "t.db-wal"
+ ],
+ "R2_files_in_pinned_dir_after_close": [
+  "t.db"
+ ],
+ "R2_symlink_target_untouched": true,
+ "R2_O_NOFOLLOW_rejects_symlinked_component": "NotADirectoryError",
+ "R4_link_overwrites": false,
+ "R4_rename_replaces_existing_empty_dir": true,
+ "R4_os_has_renameat2_noreplace": false
+}

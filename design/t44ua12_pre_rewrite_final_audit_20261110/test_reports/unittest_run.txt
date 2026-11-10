@@ -1,0 +1,41 @@
+# sha_lookup unittest run  time_utc=2026-11-10T14:21:01Z  python=Python 3.13.5
+# tool sha256 2b2e91e5250059aa4445f93873e7dbe98def5b7b9458ed8b54b455ccd391e043  test sha256 e7c81df11d2efc4e22c9e7dc048a485cbb9804407c8ef89f06fe1d9a881a136a
+# SHA_LOOKUP_MIRROR=/workspace/t45ua2/mirror/mirror_C_preserve.git (isolated preview mirror, not the shared repo)
+test_bad_header_rejected (tests.test_sha_lookup.MapIntegrity.test_bad_header_rejected) ... ok
+test_bad_status_rejected (tests.test_sha_lookup.MapIntegrity.test_bad_status_rejected) ... ok
+test_cli_map_error_exit_2 (tests.test_sha_lookup.MapIntegrity.test_cli_map_error_exit_2) ... ok
+test_duplicate_old_rejected (tests.test_sha_lookup.MapIntegrity.test_duplicate_old_rejected) ... ok
+test_excluded_row_must_not_have_new (tests.test_sha_lookup.MapIntegrity.test_excluded_row_must_not_have_new) ... ok
+test_excluded_row_must_point_to_mapped (tests.test_sha_lookup.MapIntegrity.test_excluded_row_must_point_to_mapped) ... ok
+test_non_injective_new_rejected (tests.test_sha_lookup.MapIntegrity.test_non_injective_new_rejected) ... ok
+test_valid_map_loads (tests.test_sha_lookup.MapIntegrity.test_valid_map_loads) ... ok
+test_anchors_resolve_unambiguously (tests.test_sha_lookup.RealPreviewMap.test_anchors_resolve_unambiguously) ... ok
+test_eight_message_commits_resolve (tests.test_sha_lookup.RealPreviewMap.test_eight_message_commits_resolve) ... ok
+test_old_trees_of_reflog_only_equal_successor_old_trees (tests.test_sha_lookup.RealPreviewMap.test_old_trees_of_reflog_only_equal_successor_old_trees) ... ok
+test_reflog_only_excluded (tests.test_sha_lookup.RealPreviewMap.test_reflog_only_excluded) ... ok
+test_row_counts (tests.test_sha_lookup.RealPreviewMap.test_row_counts) ... ok
+test_verify_against_isolated_mirror (tests.test_sha_lookup.RealPreviewMap.test_verify_against_isolated_mirror) ... ok
+test_ambiguous_prefix_lists_candidates (tests.test_sha_lookup.Resolve.test_ambiguous_prefix_lists_candidates) ... ok
+test_cli_exit_codes (tests.test_sha_lookup.Resolve.test_cli_exit_codes) ... ok
+test_excluded_reflog_only_points_to_successor (tests.test_sha_lookup.Resolve.test_excluded_reflog_only_points_to_successor) ... ok
+test_full_sha (tests.test_sha_lookup.Resolve.test_full_sha) ... ok
+test_longer_prefix_disambiguates (tests.test_sha_lookup.Resolve.test_longer_prefix_disambiguates) ... ok
+test_non_hex_invalid (tests.test_sha_lookup.Resolve.test_non_hex_invalid) ... ok
+test_not_found (tests.test_sha_lookup.Resolve.test_not_found) ... ok
+test_reverse (tests.test_sha_lookup.Resolve.test_reverse) ... ok
+test_short_prefix_7 (tests.test_sha_lookup.Resolve.test_short_prefix_7) ... ok
+test_too_long_invalid (tests.test_sha_lookup.Resolve.test_too_long_invalid) ... ok
+test_too_short_invalid (tests.test_sha_lookup.Resolve.test_too_short_invalid) ... ok
+test_uppercase_normalised (tests.test_sha_lookup.Resolve.test_uppercase_normalised) ... ok
+test_counts (tests.test_sha_lookup.Scan.test_counts) ... ok
+test_scan_does_not_modify_file (tests.test_sha_lookup.Scan.test_scan_does_not_modify_file) ... ok
+test_scan_never_prints_line_content (tests.test_sha_lookup.Scan.test_scan_never_prints_line_content) ... ok
+test_missing_commit (tests.test_sha_lookup.VerifyAgainstGit.test_missing_commit) ... ok
+test_ok (tests.test_sha_lookup.VerifyAgainstGit.test_ok) ... ok
+test_tree_mismatch (tests.test_sha_lookup.VerifyAgainstGit.test_tree_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.448s
+
+OK
+exit=0

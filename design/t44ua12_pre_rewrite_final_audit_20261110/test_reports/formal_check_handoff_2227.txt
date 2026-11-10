@@ -1,0 +1,8 @@
+# t45ua2 formal handoff (metadata + non-DB file hashes; DB never opened; no content-hash snapshot)  time_utc=2026-11-10T14:27:38Z
+HEAD 7c3e4b7f86b3a1ddeea3d8718d5bb06b7f5cd853 branch master
+20 modified files: ALL OK
+32 ledgers: ALL OK
+registries (hold/gate/ER): ALL OK
+db stat identical to t44ua6 baseline (dev/ino/nlink/size/mtime/ctime)
+db/ listing identical to t44ua6 baseline
+HOLD last state: HOLD

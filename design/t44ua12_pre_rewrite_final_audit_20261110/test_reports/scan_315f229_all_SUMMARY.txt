@@ -1,0 +1,3 @@
+{"files": 531, "totals": {"MAPPED": 3780, "EXCLUDED_REFLOG_ONLY": 4, "AMBIGUOUS": 0, "non_commit_hex_tokens": 22944}}
+> design/def_w1_r2_caller_audit_20261110/SHA256SUMS	1	dc00bb19b5e89a9743da8777244d2b5586d3179f
+> tests/test_gbv2_reference_prototype.py	50	aa5a98c331fa413487ef0ff0f4fef736ded00564

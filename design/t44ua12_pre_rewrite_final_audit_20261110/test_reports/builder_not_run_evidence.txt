@@ -1,0 +1,22 @@
+# newest formal files (excl .git/.venv), mtime UTC
+2026-11-10T04:09:05Z ./data/raw/calendar/calendar.json
+2026-11-10T04:09:05Z ./db/desk.sqlite
+2026-11-10T04:09:05Z ./logs/jobs/collector_calendar_20261110.log
+2026-11-10T04:09:11Z ./findings/findings_20261110T040911+0000.jsonl
+2026-11-10T04:27:42Z ./db/desk.sqlite-wal
+2026-11-10T04:36:58Z ./db/desk.sqlite-shm
+2026-11-10T08:02:36Z ./findings/findings_20261110T080236+0000.jsonl
+2026-11-10T12:01:35Z ./findings/findings_20261110T120135+0000.jsonl
+# builder report files
+-rw-r--r-- 1 box box   818 2026-11-05 07:52:06.586466005 +0000 reports/builder_paper_20261103.json
+-rw-r--r-- 1 box box 29619 2026-11-05 07:52:07.106473859 +0000 reports/builder_paper_20261104.json
+-rw-r--r-- 1 box box 20030 2026-11-05 22:41:12.435039692 +0000 reports/builder_paper_20261105.json
+-rw-r--r-- 1 box box 20030 2026-11-09 22:42:43.915396657 +0000 reports/builder_paper_20261109.json
+total 12
+drwxr-xr-x  2 box box 4096 2026-11-05 07:52:07.122474081 +0000 .
+drwxr-xr-x 28 box box 4096 2026-11-09 23:13:19.394587355 +0000 ..
+-rw-r--r--  1 box box 1089 2026-11-05 07:52:07.122474081 +0000 20261104.json
+# processes matching builder
+0
+# crontab
+--: line 1: crontab: command not found

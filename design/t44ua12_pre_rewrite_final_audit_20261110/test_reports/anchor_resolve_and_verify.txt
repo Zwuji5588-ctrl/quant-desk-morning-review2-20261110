@@ -1,0 +1,25 @@
+{"rows": 207, "by_status": {"EXCLUDED_REFLOG_ONLY": 2, "MAPPED": 205}, "injective": true}
+{"token": "9a4cb1d", "status": "MAPPED", "old": "9a4cb1db8b84df4bbb8f5a5bdd171b50e64e44c7", "new": "a6fa71dbc5eaf64fae85e45aff44e2b0e091b938", "new_tree": "c5d1440e8dad256d45760ea27bfc5e7d0ba5738e"}
+{"token": "aa5a98c", "status": "MAPPED", "old": "aa5a98c331fa413487ef0ff0f4fef736ded00564", "new": "3675f69a867609f77a83cb74698cc899c0630ad9", "new_tree": "f73f0e6ac767170184a48d45eca8a4091488169d"}
+{"token": "f4b7f32", "status": "MAPPED", "old": "f4b7f3215db3006862ffda3528246b4522a12a58", "new": "66efcfb18f7e7b78a06157690bac791fe4d8cf45", "new_tree": "8dab729ee3a0ab4320872d117246c23eb30b25b1"}
+{"token": "61b014b", "status": "MAPPED", "old": "61b014be78166d23f6c4680a7d81c37a5d40cde8", "new": "476f8aabdd1eb21e21e7595a0dfcb5a52c987046", "new_tree": "2757b5ab0a29fea89c59e776d81e9578515fe9e1"}
+{"token": "e04428e", "status": "MAPPED", "old": "e04428e2d32291d75948f265b075e90bd8793770", "new": "7d51a7b7d2b6c2adb16a4a61e64e76825d77dbf0", "new_tree": "d2683486f8c6853f7bd1986e62493dba9fd9ccfd"}
+{"token": "7c3e4b7", "status": "MAPPED", "old": "7c3e4b7f86b3a1ddeea3d8718d5bb06b7f5cd853", "new": "af3ed5bb8241fcdfaec3ad6ab1d6a33cda5fddd3", "new_tree": "4fc38f3231371d738dacd1b82619714285276354"}
+{"token": "c194df0", "status": "MAPPED", "old": "c194df06db9febd04367423198268ed0d2e8270a", "new": "a6cbe961e79477a8ffe8c4163584f25c4aa15032", "new_tree": "5ed061a800296797877e23418f7f48bf8e0e9640"}
+{"token": "3a079d7", "status": "MAPPED", "old": "3a079d763d615437fdaaafcdf9956a1feaa3f8ef", "new": "383b3e2e922f9e08c8fa64766d7a4cbfb6872c12", "new_tree": "98998ed3c7113406369d0ae9538a7259d590a889"}
+{"token": "315f229", "status": "MAPPED", "old": "315f22935ce7435f5bd99fbeb2ee064925efbbf0", "new": "a5aa7cc9a27e29b09870f525aa6e8267361530ff", "new_tree": "0ef2239be176c4af70f2577cd5c8aa594dc45317"}
+{"token": "3d4b4de", "status": "MAPPED", "old": "3d4b4de089ed69c7cdd0d022a3eb40af6024d3ff", "new": "57db8d9ca149cfcd277ab9ae80c588b423376662", "new_tree": "604bb1e3d7af564c21bd2efe6ef2b0ea2d2e6612"}
+{"token": "06cf41c", "status": "MAPPED", "old": "06cf41c1e9af5ff0575286c0e0ef385a506e8c59", "new": "530957926a235405b5d1ce2231011f18c29918dd", "new_tree": "311442d733fcae93077b5e58f8cfc7a99a49f922"}
+{"token": "05ff22b", "status": "MAPPED", "old": "05ff22b17c997de1fc192b66e84c488f853ec92e", "new": "1d966655dbd6fc52f3b5b2b36835f199d06d4acf", "new_tree": "deb0c7e49465668fd744756d7626b7a1ac7f76f6"}
+{"token": "4fc8781", "status": "MAPPED", "old": "4fc8781dbe67187e611181c39e61082d452586d8", "new": "f9d4eb3cce961bc486fefbe278282ceeee7ad848", "new_tree": "cd1e93172090765261f38bad358a39ffadfe5893"}
+{"token": "6f69ce2", "status": "MAPPED", "old": "6f69ce2a28a4d848fca2f120653e7e884b78e854", "new": "2a194ca8c9943f186d708a6ba9f29e0096ffea33", "new_tree": "54af0d90f432420b5476cf2a53b2e4daae12a766"}
+{"token": "734cadd", "status": "MAPPED", "old": "734caddb81f9e95cc128ba48a849101f580881b3", "new": "399bf45a1b363050be7effbc8e640e098d060588", "new_tree": "b214e190eea749a1eada166cae5e124406e35a4c"}
+{"token": "7d9fb0b", "status": "MAPPED", "old": "7d9fb0bf8f9bb60bb774f2beb8bacb9cdaa74bfb", "new": "15ab58018cfbe3755856597d2623fe51ce251ac2", "new_tree": "febacc76b635d84120c521188eaaee888dac1ef9"}
+{"token": "b816720", "status": "MAPPED", "old": "b8167203afc26baaa740a604df4281699895978a", "new": "d36a3595021d8631dd8d747742f02814f8fd5dd7", "new_tree": "1be40b7ba58a8101a5a573066b4a3fa4ebc7f78c"}
+{"token": "d0a0f09", "status": "MAPPED", "old": "d0a0f091114a4e945f6b04fc989531c9e3643681", "new": "e96c680ba2962aef57c62e9e8bb102fefebd9726", "new_tree": "08d10ac6845a388dc0e5f3f6aa6cac974910c0b3"}
+{"token": "f5d8b3c", "status": "MAPPED", "old": "f5d8b3c9deef13e793c6d37958285c7aae391490", "new": "6b10ba5dfbdeda7e1ab24a3da2d131857fa9bfc3", "new_tree": "30809e2ea6ebe4d2186026c57ba2527cc2211724"}
+{"token": "0e4b693", "status": "EXCLUDED_REFLOG_ONLY", "old": "0e4b693e89b554cd246368ca65e30104ed0f091d", "new": null, "new_tree": null, "superseded_by_old": "3f9b466476a9aa560a1c00e8eef3535cec626720", "superseded_by_new": "760856d4c087f4f76d87bffe30e4286a63b11756"}
+{"token": "42994b4", "status": "EXCLUDED_REFLOG_ONLY", "old": "42994b47c2399725ad141b21f32340c8d369a4b2", "new": null, "new_tree": null, "superseded_by_old": "31325b8376bfa9ad24f91ba5bd8b1138613cf313", "superseded_by_new": "357e1c8cb8f3fb8cf9114634111805d4e45046e0"}
+resolve_rc=0
+{"checked": 205, "ok": 205, "missing": [], "tree_mismatch": []}
+verify_rc=0

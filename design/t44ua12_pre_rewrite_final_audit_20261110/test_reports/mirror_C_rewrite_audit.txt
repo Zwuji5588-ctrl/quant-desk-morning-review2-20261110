@@ -1,0 +1,20 @@
+1) old202 in C commit-map: 202 / 202  C rows: 205
+   new SHA C == preview B for all common: 204 / 204  extra in C: ['06cf41c']
+   every mapped new SHA exists in C: True  injective: True
+   old SHAs present as objects in C: 0
+2) 0e4b693 tree=8e3862ae6539 successor 3f9b466 tree=8e3862ae6539 equal=True same_parent=True same_msg=True in_commit_map=False object_in_C=False successor_new_tree=14c35853781b
+   diff-name-only (shared repo objects) lines: 0
+2) 42994b4 tree=3ff690cb3437 successor 31325b8 tree=3ff690cb3437 equal=True same_parent=True same_msg=True in_commit_map=False object_in_C=False successor_new_tree=ce5ca9aba3a1
+   diff-name-only (shared repo objects) lines: 0
+3) 3d4b4de parent old=['315f229'] -> new=['a5aa7cc'] maps=['a5aa7cc'] ok=True
+3) 06cf41c parent old=['3d4b4de'] -> new=['57db8d9'] maps=['57db8d9'] ok=True
+3) 315f229 parent old=['dfc3ebe'] -> new=['b141bc4'] maps=['b141bc4'] ok=True
+   315f229 old_tree==new_tree: True  new=a5aa7cc9a27e  branches_containing_new=['sprint/t44ua10-remainder-audit-20261110', 'sprint/t44ua11-a-cleanup-rewrite-design-20261110', 'sprint/t44ua12-pre-rewrite-final-audit-20261110', 'sprint/t44ua9-scrub-scripts-20261110']
+   3d4b4de old_tree==new_tree: True  new=57db8d9ca149  branches_containing_new=['sprint/t44ua10-remainder-audit-20261110', 'sprint/t44ua11-a-cleanup-rewrite-design-20261110', 'sprint/t44ua12-pre-rewrite-final-audit-20261110']
+   06cf41c old_tree==new_tree: True  new=530957926a23  branches_containing_new=['sprint/t44ua11-a-cleanup-rewrite-design-20261110', 'sprint/t44ua12-pre-rewrite-final-audit-20261110']
+   parent-structure preserved for all mapped commits: bad = 0
+4) 31 t44ua9 refs mapped & consistent: 31 / 31  total refs C: 34  extra: ['refs/heads/sprint/t44ua10-remainder-audit-20261110', 'refs/heads/sprint/t44ua11-a-cleanup-rewrite-design-20261110', 'refs/heads/sprint/t44ua12-pre-rewrite-final-audit-20261110']
+   31 refs changed: 31
+5) 8 messages byte-identical (raw commit object message bytes): [('05ff22b', True, 239), ('4fc8781', True, 183), ('6f69ce2', True, 117), ('734cadd', True, 211), ('7d9fb0b', True, 205), ('b816720', True, 183), ('d0a0f09', True, 192), ('f5d8b3c', True, 60)]
+   all messages byte-identical: 205 / 205
+   author/committer/raw dates identical: 205 / 205
