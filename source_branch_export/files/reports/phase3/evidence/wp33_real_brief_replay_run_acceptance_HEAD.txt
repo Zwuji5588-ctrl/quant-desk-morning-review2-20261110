@@ -1,0 +1,11 @@
+### WP3-3 真实 11-10 晨报回放（只读正式文件副本）× 验收分支代码 ad868a3e4f19cbecc813fd941d29cb9616fffc2b | tmp=/tmp/p3_replay.QeSO
+### 命令: /workspace/quant-desk/.venv/bin/python scripts/morning1110_review3_brief_replay.py /workspace/quant-desk-phase3/reports/phase3/evidence/wp33_real_brief_replay_acceptance_HEAD.json
+### 工作目录: /tmp/p3_replay.QeSO
+### 环境: PYTHONDONTWRITEBYTECODE=1 
+### 开始(UTC): 2026-11-10T04:17:52.334Z
+### ---- 原始输出（未过滤）----
+{"status": "INCONSISTENT", "n_problems": 6, "n_not_verified": 14, "n_warnings": 2, "price_statements_checked": 17, "formal_unchanged": true}
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T04:17:54.098Z
+### 时长(秒): 1.76
+### 退出码: 0

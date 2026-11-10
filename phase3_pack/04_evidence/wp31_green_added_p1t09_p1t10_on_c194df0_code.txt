@@ -1,0 +1,81 @@
+### WP3-1 绿灯阶段新增 p1t09/p1t10 跑修复前代码 c194df0 | archive=c194df06db9febd04367423198268ed0d2e8270a overlays=[3a079d7:tests/test_morning1110_review3.py] tmp=/tmp/p3_c194df0.N16p
+### 命令: /workspace/quant-desk/.venv/bin/python -m pytest tests/test_morning1110_review3.py -v -rA -k p1t09 or p1t10 -p no:cacheprovider
+### 工作目录: /tmp/p3_c194df0.N16p
+### 环境: PYTHONDONTWRITEBYTECODE=1 GIT_DIR=/workspace/quant-desk/.git
+### 开始(UTC): 2026-11-10T04:09:02.516Z
+### ---- 原始输出（未过滤）----
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/quant-desk/.venv/bin/python
+rootdir: /tmp/p3_c194df0.N16p
+plugins: platformdirs-4.14.5
+collecting ... collected 44 items / 42 deselected / 2 selected
+
+tests/test_morning1110_review3.py::test_p1t09_close_statement_for_unrecognised_asset_not_verified FAILED [ 50%]
+tests/test_morning1110_review3.py::test_p1t10_labelled_statistics_are_not_prices_but_prices_still_checked FAILED [100%]
+
+=================================== FAILURES ===================================
+________ test_p1t09_close_statement_for_unrecognised_asset_not_verified ________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-343/test_p1t09_close_statement_for0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f257faedcd0>
+
+    def test_p1t09_close_statement_for_unrecognised_asset_not_verified(tmp_path, monkeypatch):
+        """Added in the green phase (not part of the red run): a price statement whose asset cannot be recognised."""
+        c, *_ = _status_of(tmp_path, monkeypatch, "- 标普500 收盘 2026-11-09 = 752.69。\n")
+>       assert c["status"] == "NOT_VERIFIED" and not c["problems"], c
+E       AssertionError: {'status': 'CONSISTENT', 'problems': [], 'not_verified': [], 'warnings': []}
+E       assert ('CONSISTENT' == 'NOT_VERIFIED'
+E         
+E         - NOT_VERIFIED
+E         + CONSISTENT)
+
+tests/test_morning1110_review3.py:364: AssertionError
+----------------------------- Captured stderr call -----------------------------
+usage: __main__.py [-h] --run-id RUN_ID --data-date DATA_DATE [--file FILE]
+                   [--root ROOT] [--now NOW]
+__main__.py: error: the following arguments are required: --run-id, --data-date
+____ test_p1t10_labelled_statistics_are_not_prices_but_prices_still_checked ____
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-343/test_p1t10_labelled_statistics0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f2566eee780>
+
+    def test_p1t10_labelled_statistics_are_not_prices_but_prices_still_checked(tmp_path, monkeypatch):
+        """Added in the green phase: 夏普/DSR numbers next to a symbol are statistics, not price statements."""
+        c, *_ = _status_of(tmp_path, monkeypatch, "- us_trend_sma_20_50@SPY：夏普 0.74，DSR 0.537，5 个回合。\n")
+        assert c["status"] == "CONSISTENT", c
+        (tmp_path / "b").mkdir()
+        c2, *_ = _status_of(tmp_path / "b", monkeypatch, "- SPY：夏普 0.74，收盘 2026-11-09 = 999.99。\n")
+>       assert c2["status"] == "INCONSISTENT", c2
+E       AssertionError: {'status': 'CONSISTENT', 'problems': [], 'not_verified': [], 'warnings': []}
+E       assert 'CONSISTENT' == 'INCONSISTENT'
+E         
+E         - INCONSISTENT
+E         ? --
+E         + CONSISTENT
+
+tests/test_morning1110_review3.py:373: AssertionError
+----------------------------- Captured stderr call -----------------------------
+usage: __main__.py [-h] --run-id RUN_ID --data-date DATA_DATE [--file FILE]
+                   [--root ROOT] [--now NOW]
+__main__.py: error: the following arguments are required: --run-id, --data-date
+usage: __main__.py [-h] --run-id RUN_ID --data-date DATA_DATE [--file FILE]
+                   [--root ROOT] [--now NOW]
+__main__.py: error: the following arguments are required: --run-id, --data-date
+=============================== warnings summary ===============================
+tests/test_morning1110_review3.py::test_p1t09_close_statement_for_unrecognised_asset_not_verified
+tests/test_morning1110_review3.py::test_p1t09_close_statement_for_unrecognised_asset_not_verified
+tests/test_morning1110_review3.py::test_p1t09_close_statement_for_unrecognised_asset_not_verified
+tests/test_morning1110_review3.py::test_p1t09_close_statement_for_unrecognised_asset_not_verified
+  /workspace/quant-desk/.venv/lib/python3.13/site-packages/pandas/core/series.py:848: Pandas4Warning: Series.values returning an ndarray that drops timezone information for DatetimeTZDtype is deprecated. In a future version, this will return the underlying DatetimeArray instead. Use 'Series.dt.tz_convert(None).to_numpy()' to get a NumPy array of UTC values, or 'Series.array' to get the ExtensionArray.
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#whatsnew-310-deprecations-values for more details.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_morning1110_review3.py::test_p1t09_close_statement_for_unrecognised_asset_not_verified
+FAILED tests/test_morning1110_review3.py::test_p1t10_labelled_statistics_are_not_prices_but_prices_still_checked
+================= 2 failed, 42 deselected, 4 warnings in 2.28s =================
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T04:09:05.068Z
+### 时长(秒): 2.55
+### 退出码: 1

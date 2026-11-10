@@ -1,0 +1,11 @@
+# 第三轮报告代码哈希核对（PATCH 5/5 报告 §7 与 tip 3a079d7 的 git 对象比对，只读）
+# 方法：git show 3a079d7:FILE | sha256sum，以及 git rev-parse 3a079d7:FILE 前 8 位，在 MORNING_20261110_THIRD_REVIEW_TEST_EVIDENCE.md 中查找
+MATCH scripts/save_brief.py
+MATCH src/paper/brief_facts.py
+MATCH src/paper/brief_consistency.py
+MATCH src/jobs/morning_brief.py
+MATCH scripts/morning1110_review3_brief_replay.py
+MATCH scripts/morning1110_review3_mutation.py
+MATCH tests/test_morning1110_review3.py
+MATCH tests/test_morning1110_review3_mutation_gaps.py
+MATCH tests/test_morning1110_review2.py

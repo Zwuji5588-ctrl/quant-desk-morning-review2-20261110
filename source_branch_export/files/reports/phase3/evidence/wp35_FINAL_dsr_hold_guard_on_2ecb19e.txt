@@ -1,0 +1,35 @@
+### WP3-5 最终 DSR/HOLD 防护（与第三轮相同选择）× 2ecb19ea12d2ad77198819921d728d98089dd9ed | archive=2ecb19ea12d2ad77198819921d728d98089dd9ed overlays=[] tmp=/tmp/p3_2ecb19e.w0OR
+### 命令: /workspace/quant-desk/.venv/bin/python -m pytest tests/test_morning1110_review2.py tests/test_morning1110_data_gates.py -v -k h01 or h02 or g01 or g02 or n06 or d05 or i10b -p no:cacheprovider
+### 工作目录: /tmp/p3_2ecb19e.w0OR
+### 环境: PYTHONDONTWRITEBYTECODE=1 GIT_DIR=/workspace/quant-desk/.git
+### 开始(UTC): 2026-11-10T04:26:23.893Z
+### ---- 原始输出（未过滤）----
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/quant-desk/.venv/bin/python
+rootdir: /tmp/p3_2ecb19e.w0OR
+plugins: platformdirs-4.14.5
+collecting ... collected 79 items / 72 deselected / 7 selected
+
+tests/test_morning1110_review2.py::test_n06_dsr_gate_unchanged PASSED    [ 14%]
+tests/test_morning1110_review2.py::test_g01_registered_gate_files_unchanged_from_baseline PASSED [ 28%]
+tests/test_morning1110_review2.py::test_g02_new_code_never_touches_hold_or_formal_paths PASSED [ 42%]
+tests/test_morning1110_data_gates.py::test_d05_combine_worst_wins_and_hold_blocks_everything PASSED [ 57%]
+tests/test_morning1110_data_gates.py::test_i10b_all_ok_but_hold_still_blocks PASSED [ 71%]
+tests/test_morning1110_data_gates.py::test_h01_registered_gate_files_unchanged_from_baseline PASSED [ 85%]
+tests/test_morning1110_data_gates.py::test_h02_dsr_threshold_not_lowered PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/test_morning1110_data_gates.py::test_i10b_all_ok_but_hold_still_blocks
+tests/test_morning1110_data_gates.py::test_i10b_all_ok_but_hold_still_blocks
+tests/test_morning1110_data_gates.py::test_i10b_all_ok_but_hold_still_blocks
+tests/test_morning1110_data_gates.py::test_i10b_all_ok_but_hold_still_blocks
+  /workspace/quant-desk/.venv/lib/python3.13/site-packages/pandas/core/series.py:848: Pandas4Warning: Series.values returning an ndarray that drops timezone information for DatetimeTZDtype is deprecated. In a future version, this will return the underlying DatetimeArray instead. Use 'Series.dt.tz_convert(None).to_numpy()' to get a NumPy array of UTC values, or 'Series.array' to get the ExtensionArray.
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#whatsnew-310-deprecations-values for more details.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================= 7 passed, 72 deselected, 4 warnings in 0.55s =================
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T04:26:24.661Z
+### 时长(秒): 0.77
+### 退出码: 0

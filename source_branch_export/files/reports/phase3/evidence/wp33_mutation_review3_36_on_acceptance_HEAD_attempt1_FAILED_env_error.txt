@@ -1,0 +1,63 @@
+### WP3-3 第三轮 36 个变异 × 验收分支 HEAD（git archive HEAD，原脚本不改）
+### 命令: /workspace/quant-desk/.venv/bin/python scripts/morning1110_review3_mutation.py
+### 工作目录: /workspace/quant-desk-phase3
+### 环境: PYTHONDONTWRITEBYTECODE=1 
+### 开始(UTC): 2026-11-10T04:15:20.999Z
+### ---- 原始输出（未过滤）----
+fatal: not a git repository: ''
+fatal: not a git repository: ''
+tar: This does not look like a tar archive
+tar: Exiting with failure status due to previous errors
+tar: This does not look like a tar archive
+fatal: not a git repository: ''
+tar: Exiting with failure status due to previous errors
+tar: This does not look like a tar archive
+tar: Exiting with failure status due to previous errors
+fatal: not a git repository: ''
+tar: This does not look like a tar archive
+tar: Exiting with failure status due to previous errors
+fatal: not a git repository: ''
+tar: This does not look like a tar archive
+tar: Exiting with failure status due to previous errors
+fatal: not a git repository: ''
+tar: This does not look like a tar archive
+tar: Exiting with failure status due to previous errors
+fatal: not a git repository: ''
+fatal: not a git repository: ''
+tar: This does not look like a tar archive
+tar: Exiting with failure status due to previous errors
+fatal: not a git repository: ''
+tar: This does not look like a tar archive
+tar: This does not look like a tar archive
+tar: Exiting with failure status due to previous errors
+tar: Exiting with failure status due to previous errors
+fatal: not a git repository: ''
+tar: This does not look like a tar archive
+tar: Exiting with failure status due to previous errors
+Traceback (most recent call last):
+  File "/workspace/quant-desk-phase3/scripts/morning1110_review3_mutation.py", line 95, in <module>
+    out = list(ex.map(run, allm))
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/workspace/quant-desk-phase3/scripts/morning1110_review3_mutation.py", line 73, in run
+    subprocess.run(f"git -C {BR} archive HEAD | tar -x -C {d}", shell=True, check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command 'git -C /workspace/quant-desk-phase3 archive HEAD | tar -x -C /tmp/mut3_BASE_s6spli0o' returned non-zero exit status 2.
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T04:15:21.057Z
+### 时长(秒): 0.06
+### 退出码: 1

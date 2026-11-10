@@ -1,0 +1,59 @@
+### WP3-3 专项 P1-H HOLD 链 × 验收分支 ad868a3e4f19cbecc813fd941d29cb9616fffc2b | archive=ad868a3e4f19cbecc813fd941d29cb9616fffc2b overlays=[] tmp=/tmp/p3_ad868a3.zdFe
+### 命令: /workspace/quant-desk/.venv/bin/python -m pytest tests/test_morning1110_review3.py tests/test_morning1110_review3_mutation_gaps.py tests/test_phase3_acceptance_defects.py -v -rA -k p1h or x02 or x03 -p no:cacheprovider
+### 工作目录: /tmp/p3_ad868a3.zdFe
+### 环境: PYTHONDONTWRITEBYTECODE=1 GIT_DIR=/workspace/quant-desk/.git
+### 开始(UTC): 2026-11-10T04:16:56.802Z
+### ---- 原始输出（未过滤）----
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/quant-desk/.venv/bin/python
+rootdir: /tmp/p3_ad868a3.zdFe
+plugins: platformdirs-4.14.5
+collecting ... collected 67 items / 56 deselected / 11 selected
+
+tests/test_morning1110_review3.py::test_p1h01_intact_chain_verified PASSED [  9%]
+tests/test_morning1110_review3.py::test_p1h02_tampered_middle_line PASSED [ 18%]
+tests/test_morning1110_review3.py::test_p1h03_tampered_last_line PASSED  [ 27%]
+tests/test_morning1110_review3.py::test_p1h04_deleted_middle_and_first_record PASSED [ 36%]
+tests/test_morning1110_review3.py::test_p1h05_invalid_prev_hash_even_with_valid_own_hash PASSED [ 45%]
+tests/test_morning1110_review3.py::test_p1h06_missing_empty_corrupt_and_unchained PASSED [ 54%]
+tests/test_morning1110_review3.py::test_p1h07_reuses_authoritative_failstop_chain_verify PASSED [ 63%]
+tests/test_morning1110_review3.py::test_p1h08_run_record_and_morning_brief_not_verified_on_tamper_readonly PASSED [ 72%]
+tests/test_morning1110_review3.py::test_p1h09_save_brief_registry_not_verified_on_tampered_hold PASSED [ 81%]
+tests/test_phase3_acceptance_defects.py::test_x02_hold_tail_truncation_detected XFAIL [ 90%]
+tests/test_phase3_acceptance_defects.py::test_x03_hold_registry_regenerated_from_scratch_detected XFAIL [100%]
+
+=============================== warnings summary ===============================
+tests/test_morning1110_review3.py: 12 warnings
+  /workspace/quant-desk/.venv/lib/python3.13/site-packages/pandas/core/series.py:848: Pandas4Warning: Series.values returning an ndarray that drops timezone information for DatetimeTZDtype is deprecated. In a future version, this will return the underlying DatetimeArray instead. Use 'Series.dt.tz_convert(None).to_numpy()' to get a NumPy array of UTC values, or 'Series.array' to get the ExtensionArray.
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#whatsnew-310-deprecations-values for more details.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+___ test_p1h08_run_record_and_morning_brief_not_verified_on_tamper_readonly ____
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:16:57,467 [INFO] quant_desk.morning_brief: US bar refresh: {'attempted': False}
+2026-11-10 04:16:57,667 [INFO] quant_desk.morning_brief: Wrote /tmp/pytest-of-box/pytest-390/test_p1h08_run_record_and_morn0/reports/brief_2026-11-10.md
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.morning_brief:morning_brief.py:148 US bar refresh: {'attempted': False}
+INFO     quant_desk.morning_brief:morning_brief.py:359 Wrote /tmp/pytest-of-box/pytest-390/test_p1h08_run_record_and_morn0/reports/brief_2026-11-10.md
+_________ test_p1h09_save_brief_registry_not_verified_on_tampered_hold _________
+----------------------------- Captured stdout call -----------------------------
+{"path": "reports/brief_2026-11-10.md", "sha256": "4b3aedc42f7c2ab7556f6fccb8c44f642c7a562111ebce0f477b8ab6f1501a3d", "bytes": 771, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "INCONSISTENT", "problems": ["hold: brief=HOLD run=None"], "not_verified": ["HOLD 状态 NOT VERIFIED：HOLD registry hash chain verification failed (at seq 2)"], "warnings": [], "price_statements_checked": 1}}
+=========================== short test summary info ============================
+PASSED tests/test_morning1110_review3.py::test_p1h01_intact_chain_verified
+PASSED tests/test_morning1110_review3.py::test_p1h02_tampered_middle_line
+PASSED tests/test_morning1110_review3.py::test_p1h03_tampered_last_line
+PASSED tests/test_morning1110_review3.py::test_p1h04_deleted_middle_and_first_record
+PASSED tests/test_morning1110_review3.py::test_p1h05_invalid_prev_hash_even_with_valid_own_hash
+PASSED tests/test_morning1110_review3.py::test_p1h06_missing_empty_corrupt_and_unchained
+PASSED tests/test_morning1110_review3.py::test_p1h07_reuses_authoritative_failstop_chain_verify
+PASSED tests/test_morning1110_review3.py::test_p1h08_run_record_and_morning_brief_not_verified_on_tamper_readonly
+PASSED tests/test_morning1110_review3.py::test_p1h09_save_brief_registry_not_verified_on_tampered_hold
+XFAIL tests/test_phase3_acceptance_defects.py::test_x02_hold_tail_truncation_detected - DEF-H1 (open, known R3-3, BLOCKED: needs an external anchor written by the HOLD writer): removing the last HOLD record leaves a valid shorter chain
+XFAIL tests/test_phase3_acceptance_defects.py::test_x03_hold_registry_regenerated_from_scratch_detected - DEF-H2 (open, BLOCKED: same root cause as DEF-H1): the chain has no key or anchor, so a completely regenerated registry with another state verifies
+=========== 9 passed, 56 deselected, 2 xfailed, 12 warnings in 0.94s ===========
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T04:16:57.956Z
+### 时长(秒): 1.15
+### 退出码: 0

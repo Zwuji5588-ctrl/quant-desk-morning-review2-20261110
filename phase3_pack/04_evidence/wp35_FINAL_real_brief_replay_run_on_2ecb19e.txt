@@ -1,0 +1,11 @@
+### WP3-5 真实晨报回放 × 2ecb19ea12d2ad77198819921d728d98089dd9ed | tmp=/tmp/p3_replay.vWPH
+### 命令: /workspace/quant-desk/.venv/bin/python scripts/morning1110_review3_brief_replay.py /workspace/quant-desk-phase3/reports/phase3/evidence/wp35_FINAL_real_brief_replay_on_2ecb19e.json
+### 工作目录: /tmp/p3_replay.vWPH
+### 环境: PYTHONDONTWRITEBYTECODE=1 
+### 开始(UTC): 2026-11-10T04:26:29.184Z
+### ---- 原始输出（未过滤）----
+{"status": "INCONSISTENT", "n_problems": 6, "n_not_verified": 14, "n_warnings": 2, "price_statements_checked": 17, "formal_unchanged": true}
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T04:26:30.897Z
+### 时长(秒): 1.71
+### 退出码: 0

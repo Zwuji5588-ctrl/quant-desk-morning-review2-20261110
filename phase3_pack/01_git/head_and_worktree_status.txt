@@ -1,0 +1,29 @@
+branch=sprint/morning-20261110-phase3-acceptance
+tip=3b715fe7f9f3c1939c38b0c9a75fef2151188fd9
+3a079d7 is ancestor: yes
+review3 branch (audited, unchanged)=3a079d763d615437fdaaafcdf9956a1feaa3f8ef
+formal master=7c3e4b7f86b3a1ddeea3d8718d5bb06b7f5cd853
+remotes configured: 0  (nothing pushed)
+--- git status --porcelain (empty = clean)
+--- worktree list
+/workspace/quant-desk                7c3e4b7 [master]
+/workspace/e2e_copy_20261106T005855  5eed9ee (detached HEAD)
+/workspace/quant-desk-morning1110    c194df0 [sprint/morning-20261110-data-gates]
+/workspace/quant-desk-phase3         3b715fe [sprint/morning-20261110-phase3-acceptance]
+/workspace/quant-desk-phase4         6ca4125 [sprint/phase4-forward-sim-prep]
+/workspace/quant-desk-phase5         2d4c19d [sprint/phase5-strategy-review]
+/workspace/quant-desk-phase6         14b86f6 [sprint/phase6-live-readiness]
+/workspace/quant-desk-review3        3a079d7 [sprint/morning-20261110-review3-hardening]
+/workspace/quant-desk-wpf            650930c [sprint/wpF-I]
+/workspace/quant-desk-wpj            f882104 [sprint/wpJ-hardening]
+/workspace/quant-desk-wpk            734cadd [sprint/wpL-audit]
+/workspace/quant-desk-wpm            05ff22b [sprint/wpM-idempotency-hardening]
+/workspace/quant-desk-wpn            df2ea7c [sprint/wpN-final-audit]
+/workspace/quant-desk-wpo            e2a2732 [sprint/wpO-account-isolation]
+/workspace/quant-desk-wpp            e28c0bf [sprint/wpP-partial-fills]
+/workspace/quant-desk-wpr            1d8242b [sprint/wpR-multiacct-partial-stress]
+/workspace/quant-desk-wps            78c8831 [sprint/wpS-builder-run-guard]
+/workspace/quant-desk-wpt            01039e3 [sprint/wpT-builder-result-propagation]
+/workspace/quant-desk-wpu            f56d92e [sprint/wpU-builder-crash-recovery]
+/workspace/quant-desk-wpv            9a4cb1d [sprint/wpV-us-data-quality]
+/workspace/wpB_copy_20261106T005346  c923bc6 [wpB/iss0009-0010-tests]

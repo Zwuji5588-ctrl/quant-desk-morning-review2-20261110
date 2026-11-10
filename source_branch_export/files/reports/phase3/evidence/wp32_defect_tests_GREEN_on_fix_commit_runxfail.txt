@@ -1,0 +1,151 @@
+### WP3-2 缺陷测试（绿灯，--runxfail：未修复的 x01–x03 预期仍失败）× 修复提交 | archive=ad868a3e4f19cbecc813fd941d29cb9616fffc2b overlays=[] tmp=/tmp/p3_ad868a3.1RKX
+### 命令: /workspace/quant-desk/.venv/bin/python -m pytest tests/test_phase3_acceptance_defects.py -v -rA --runxfail -p no:cacheprovider
+### 工作目录: /tmp/p3_ad868a3.1RKX
+### 环境: PYTHONDONTWRITEBYTECODE=1 GIT_DIR=/workspace/quant-desk/.git
+### 开始(UTC): 2026-11-10T04:15:03.914Z
+### ---- 原始输出（未过滤）----
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/quant-desk/.venv/bin/python
+rootdir: /tmp/p3_ad868a3.1RKX
+plugins: platformdirs-4.14.5
+collecting ... collected 19 items
+
+tests/test_phase3_acceptance_defects.py::test_a01_integer_close_with_date_not_consistent PASSED [  5%]
+tests/test_phase3_acceptance_defects.py::test_a02_integer_crypto_close_not_consistent PASSED [ 10%]
+tests/test_phase3_acceptance_defects.py::test_a03_lowercase_symbol_price_not_consistent PASSED [ 15%]
+tests/test_phase3_acceptance_defects.py::test_a04_trading_pair_symbol_price_not_consistent PASSED [ 21%]
+tests/test_phase3_acceptance_defects.py::test_a05_fullwidth_digits_not_consistent PASSED [ 26%]
+tests/test_phase3_acceptance_defects.py::test_a06_unrecognised_asset_with_price_word_not_verified PASSED [ 31%]
+tests/test_phase3_acceptance_defects.py::test_a07_controls_still_consistent PASSED [ 36%]
+tests/test_phase3_acceptance_defects.py::test_f01_filled_status_without_fill_events_is_conflict PASSED [ 42%]
+tests/test_phase3_acceptance_defects.py::test_f02_overfill_is_conflict PASSED [ 47%]
+tests/test_phase3_acceptance_defects.py::test_f03_non_positive_fill_qty_is_conflict PASSED [ 52%]
+tests/test_phase3_acceptance_defects.py::test_f04_duplicate_order_id_is_conflict PASSED [ 57%]
+tests/test_phase3_acceptance_defects.py::test_f05_order_without_id_not_verified PASSED [ 63%]
+tests/test_phase3_acceptance_defects.py::test_f06_status_lags_fill_events_not_verified PASSED [ 68%]
+tests/test_phase3_acceptance_defects.py::test_f07_controls_partial_then_cancel_and_normal_fills_verified PASSED [ 73%]
+tests/test_phase3_acceptance_defects.py::test_f08_brief_reports_fill_quantity_separately PASSED [ 78%]
+tests/test_phase3_acceptance_defects.py::test_r01_save_brief_checker_code_not_taken_from_root PASSED [ 84%]
+tests/test_phase3_acceptance_defects.py::test_x01_brief_lookup_ignores_consistency_status FAILED [ 89%]
+tests/test_phase3_acceptance_defects.py::test_x02_hold_tail_truncation_detected FAILED [ 94%]
+tests/test_phase3_acceptance_defects.py::test_x03_hold_registry_regenerated_from_scratch_detected FAILED [100%]
+
+=================================== FAILURES ===================================
+_______________ test_x01_brief_lookup_ignores_consistency_status _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-353/test_x01_brief_lookup_ignores_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5979493a70>
+
+    @pytest.mark.xfail(strict=True, reason="DEF-B1 (open, BLOCKED: downstream CLI contract change needs approval): "
+                                           "brief_lookup.py reports 通过/exit 0 for an INCONSISTENT brief (checks sha256 only)")
+    def test_x01_brief_lookup_ignores_consistency_status(tmp_path, monkeypatch):
+        c, saved, body, root = R3._status_of(tmp_path, monkeypatch, "- SPY 收盘 2026-11-09 = 760.00（CC_v1=OK）。\n")
+        assert c["status"] == "INCONSISTENT"
+        p = subprocess.run([sys.executable, str(ROOT / "scripts/brief_lookup.py"), "--root", str(root), "--run-id", R3.RUN_ID],
+                           capture_output=True, text=True)
+        out = json.loads(p.stdout)
+>       assert p.returncode != 0 and out.get("status") != "通过", out
+E       AssertionError: {'path': 'reports/brief_2026-11-10.md', 'sha256': 'f720aa5c222ef7474822ed3d87d57374719c594d7aa72d0973ad254e1affb194', 'bytes': 775, 'generated_at_bj': '2026-11-10T07:13:19+08:00', ...}
+E       assert (0 != 0)
+E        +  where 0 = CompletedProcess(args=['/workspace/quant-desk/.venv/bin/python', '/tmp/p3_ad868a3.1RKX/scripts/brief_lookup.py', '--root', '/tmp/pytest-of-box/pytest-353/test_x01_brief_lookup_ignores_0/desk', '--run-id', 'scheduled-20261109T224241Z-c72ed7'], returncode=0, stdout='{"path": "reports/brief_2026-11-10.md", "sha256": "f720aa5c222ef7474822ed3d87d57374719c594d7aa72d0973ad254e1affb194", "bytes": 775, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "INCONSISTENT", "problems": ["SPY: 正文价格 760.00 与 CC_v1 已验证收盘不符（2026-11-09=752.69）：『- SPY 收盘 2026-11-09 = 760.00(CC_v1=OK)。』"], "not_verified": [], "warnings": [], "price_statements_checked": 1}, "seq": 0, "ts_utc": "2026-11-10T04:15:06+00:00", "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000", "hash": "9b25635025ef65c2f021347cdb905ec81db5a6375dfb09345a8e0062fd7ae666", "abs_path": "/tmp/pytest-of-box/pytest-353/test_x01_brief_lookup_ignores_0/desk/reports/brief_2026-11-10.md", "sha256_ok": true, "status": "通过", "all_versions": ["reports/brief_2026-11-10.md"]}\n', stderr='').returncode
+
+tests/test_phase3_acceptance_defects.py:179: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{"path": "reports/brief_2026-11-10.md", "sha256": "f720aa5c222ef7474822ed3d87d57374719c594d7aa72d0973ad254e1affb194", "bytes": 775, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "INCONSISTENT", "problems": ["SPY: 正文价格 760.00 与 CC_v1 已验证收盘不符（2026-11-09=752.69）：『- SPY 收盘 2026-11-09 = 760.00(CC_v1=OK)。』"], "not_verified": [], "warnings": [], "price_statements_checked": 1}}
+____________________ test_x02_hold_tail_truncation_detected ____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-353/test_x02_hold_tail_truncation_0')
+
+    @pytest.mark.xfail(strict=True, reason="DEF-H1 (open, known R3-3, BLOCKED: needs an external anchor written by the "
+                                           "HOLD writer): removing the last HOLD record leaves a valid shorter chain")
+    def test_x02_hold_tail_truncation_detected(tmp_path):
+        import paper.brief_facts as BF
+        p = R3._hold_chain(tmp_path / "h.jsonl", n=3); r = R3._rows(p); R3._rewrite(p, r[:-1])
+>       assert BF.current_hold_state(p) is None
+E       AssertionError: assert 'HOLD' is None
+E        +  where 'HOLD' = <function current_hold_state at 0x7f5978ff2c00>(PosixPath('/tmp/pytest-of-box/pytest-353/test_x02_hold_tail_truncation_0/h.jsonl'))
+E        +    where <function current_hold_state at 0x7f5978ff2c00> = <module 'paper.brief_facts' from '/tmp/p3_ad868a3.1RKX/src/paper/brief_facts.py'>.current_hold_state
+
+tests/test_phase3_acceptance_defects.py:187: AssertionError
+___________ test_x03_hold_registry_regenerated_from_scratch_detected ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-353/test_x03_hold_registry_regener0')
+
+    @pytest.mark.xfail(strict=True, reason="DEF-H2 (open, BLOCKED: same root cause as DEF-H1): the chain has no key or "
+                                           "anchor, so a completely regenerated registry with another state verifies")
+    def test_x03_hold_registry_regenerated_from_scratch_detected(tmp_path):
+        import paper.brief_facts as BF
+        p = R3._hold_chain(tmp_path / "h.jsonl", n=2)
+        p.unlink()
+        from paper import failstop as FS
+        FS.chain_append(p, {"type": "hold", "state": "TEST_STATE_CHANGED", "by": "TEST FIXTURE (tmp)"})
+>       assert BF.current_hold_state(p) is None
+E       AssertionError: assert 'TEST_STATE_CHANGED' is None
+E        +  where 'TEST_STATE_CHANGED' = <function current_hold_state at 0x7f5978ff2c00>(PosixPath('/tmp/pytest-of-box/pytest-353/test_x03_hold_registry_regener0/h.jsonl'))
+E        +    where <function current_hold_state at 0x7f5978ff2c00> = <module 'paper.brief_facts' from '/tmp/p3_ad868a3.1RKX/src/paper/brief_facts.py'>.current_hold_state
+
+tests/test_phase3_acceptance_defects.py:198: AssertionError
+=============================== warnings summary ===============================
+tests/test_phase3_acceptance_defects.py: 12 warnings
+  /workspace/quant-desk/.venv/lib/python3.13/site-packages/pandas/core/series.py:848: Pandas4Warning: Series.values returning an ndarray that drops timezone information for DatetimeTZDtype is deprecated. In a future version, this will return the underlying DatetimeArray instead. Use 'Series.dt.tz_convert(None).to_numpy()' to get a NumPy array of UTC values, or 'Series.array' to get the ExtensionArray.
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#whatsnew-310-deprecations-values for more details.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+_______________ test_a01_integer_close_with_date_not_consistent ________________
+----------------------------- Captured stdout call -----------------------------
+{"path": "reports/brief_2026-11-10.md", "sha256": "e9aa1edf30508c91565404fa5771b94f3b4bd2f47b97acd7d5faaf004f71c35e", "bytes": 745, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "INCONSISTENT", "problems": ["SPY: 正文价格 999.00 与 CC_v1 已验证收盘不符（2026-11-09=752.69）：『- SPY 收盘 2026-11-09 = 999。』"], "not_verified": [], "warnings": [], "price_statements_checked": 1}}
+_________________ test_a02_integer_crypto_close_not_consistent _________________
+----------------------------- Captured stdout call -----------------------------
+{"path": "reports/brief_2026-11-10.md", "sha256": "9476c054278854fd46e2357c8d0e8e22ddd19fc434f96fab3450246caab901e4", "bytes": 756, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "INCONSISTENT", "problems": ["BTC: 正文价格 104523.00 与 CC_v1 已验证收盘不符（2026-11-08=54018.20）：『- BTC 收盘 2026-11-08 = 104523。』"], "not_verified": [], "warnings": [], "price_statements_checked": 1}}
+________________ test_a03_lowercase_symbol_price_not_consistent ________________
+----------------------------- Captured stdout call -----------------------------
+{"path": "reports/brief_2026-11-10.md", "sha256": "5df1c3cd3d60ce834b5f97fb4e7f4938bb5a90ca2a33636d45158c6650aa745d", "bytes": 726, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "INCONSISTENT", "problems": ["SPY: 正文“最新”价格 999.99 与已验证 2026-11-09=752.69 不符：『- spy 最新价 999.99。』"], "not_verified": [], "warnings": [], "price_statements_checked": 1}}
+______________ test_a04_trading_pair_symbol_price_not_consistent _______________
+----------------------------- Captured stdout call -----------------------------
+{"path": "reports/brief_2026-11-10.md", "sha256": "6dd42f6809edd84283cd476f05f1cf034c48338441e22f9d0520aa165b2da0ef", "bytes": 745, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "INCONSISTENT", "problems": ["BTC: 正文“最新”价格 104523.50 与已验证 2026-11-08=54018.20 不符：『- BTCUSDT 最新价 104523.50。』"], "not_verified": [], "warnings": [], "price_statements_checked": 1}}
+{"path": "reports/brief_2026-11-10.md", "sha256": "f7242436a7ce0b2debc7ddde9df38a646651804cfa56e1585ce9bdc02d5b85e1", "bytes": 755, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "INCONSISTENT", "problems": ["ETH: 正文价格 1.23 与 CC_v1 已验证收盘不符（2026-11-08=38811.75）：『- ETH-USD 收盘 2026-11-08 = 1.23。』"], "not_verified": [], "warnings": [], "price_statements_checked": 1}}
+___________________ test_a05_fullwidth_digits_not_consistent ___________________
+----------------------------- Captured stdout call -----------------------------
+{"path": "reports/brief_2026-11-10.md", "sha256": "cf0756c9f3787bc21a46cc09aef214255d136f3f4464671af042fac76c95110c", "bytes": 763, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "INCONSISTENT", "problems": ["SPY: 正文价格 999.99 与 CC_v1 已验证收盘不符（2026-11-09=752.69）：『- SPY 收盘 2026-11-09 = 999.99。』"], "not_verified": [], "warnings": [], "price_statements_checked": 1}}
+___________ test_a06_unrecognised_asset_with_price_word_not_verified ___________
+----------------------------- Captured stdout call -----------------------------
+{"path": "reports/brief_2026-11-10.md", "sha256": "1d353629aa87777b39e476ebd4d687d9c6ed8cea41b7aad4568e376540424bc8", "bytes": 745, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "NOT_VERIFIED", "problems": [], "not_verified": ["未能识别资产的价格/收盘声明 ['999.99']，无法核验：『- 标普500 最新价 999.99。』"], "warnings": [], "price_statements_checked": 1}}
+{"path": "reports/brief_2026-11-10.md", "sha256": "3964690da9bfa724879f3e76febf54080093f6533bc348354e258f19f6fd1e41", "bytes": 751, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "NOT_VERIFIED", "problems": [], "not_verified": ["未能识别资产的价格/收盘声明 ['999.99']，无法核验：『- 纳指ETF 今日报价 999.99。』"], "warnings": [], "price_statements_checked": 1}}
+______________________ test_a07_controls_still_consistent ______________________
+----------------------------- Captured stdout call -----------------------------
+{"path": "reports/brief_2026-11-10.md", "sha256": "24839c866c3f8cc0d75831876fd9914d4ed389fec8a4b3e1f5c815a490ad29bf", "bytes": 451, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "CONSISTENT", "problems": [], "not_verified": [], "warnings": [], "price_statements_checked": 1}}
+{"path": "reports/brief_2026-11-10.md", "sha256": "2d76ee3e2d44c6838882d6bebd47e592346a5a5601cf1fa238a50123467794a4", "bytes": 369, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "CONSISTENT", "problems": [], "not_verified": [], "warnings": [], "price_statements_checked": 1}}
+_______________ test_f08_brief_reports_fill_quantity_separately ________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:15:05,556 [INFO] quant_desk.morning_brief: US bar refresh: {'attempted': False}
+2026-11-10 04:15:05,665 [INFO] quant_desk.morning_brief: Wrote /tmp/pytest-of-box/pytest-353/test_f08_brief_reports_fill_qu0/reports/brief_2026-11-10.md
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.morning_brief:morning_brief.py:148 US bar refresh: {'attempted': False}
+INFO     quant_desk.morning_brief:morning_brief.py:359 Wrote /tmp/pytest-of-box/pytest-353/test_f08_brief_reports_fill_qu0/reports/brief_2026-11-10.md
+=========================== short test summary info ============================
+PASSED tests/test_phase3_acceptance_defects.py::test_a01_integer_close_with_date_not_consistent
+PASSED tests/test_phase3_acceptance_defects.py::test_a02_integer_crypto_close_not_consistent
+PASSED tests/test_phase3_acceptance_defects.py::test_a03_lowercase_symbol_price_not_consistent
+PASSED tests/test_phase3_acceptance_defects.py::test_a04_trading_pair_symbol_price_not_consistent
+PASSED tests/test_phase3_acceptance_defects.py::test_a05_fullwidth_digits_not_consistent
+PASSED tests/test_phase3_acceptance_defects.py::test_a06_unrecognised_asset_with_price_word_not_verified
+PASSED tests/test_phase3_acceptance_defects.py::test_a07_controls_still_consistent
+PASSED tests/test_phase3_acceptance_defects.py::test_f01_filled_status_without_fill_events_is_conflict
+PASSED tests/test_phase3_acceptance_defects.py::test_f02_overfill_is_conflict
+PASSED tests/test_phase3_acceptance_defects.py::test_f03_non_positive_fill_qty_is_conflict
+PASSED tests/test_phase3_acceptance_defects.py::test_f04_duplicate_order_id_is_conflict
+PASSED tests/test_phase3_acceptance_defects.py::test_f05_order_without_id_not_verified
+PASSED tests/test_phase3_acceptance_defects.py::test_f06_status_lags_fill_events_not_verified
+PASSED tests/test_phase3_acceptance_defects.py::test_f07_controls_partial_then_cancel_and_normal_fills_verified
+PASSED tests/test_phase3_acceptance_defects.py::test_f08_brief_reports_fill_quantity_separately
+PASSED tests/test_phase3_acceptance_defects.py::test_r01_save_brief_checker_code_not_taken_from_root
+FAILED tests/test_phase3_acceptance_defects.py::test_x01_brief_lookup_ignores_consistency_status
+FAILED tests/test_phase3_acceptance_defects.py::test_x02_hold_tail_truncation_detected
+FAILED tests/test_phase3_acceptance_defects.py::test_x03_hold_registry_regenerated_from_scratch_detected
+================== 3 failed, 16 passed, 12 warnings in 2.32s ===================
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T04:15:06.471Z
+### 时长(秒): 2.56
+### 退出码: 1

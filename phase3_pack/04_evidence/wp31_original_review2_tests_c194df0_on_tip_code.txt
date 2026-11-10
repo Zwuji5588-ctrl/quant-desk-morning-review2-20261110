@@ -1,0 +1,367 @@
+### WP3-1 第二轮测试原版（c194df0，未适配）跑 tip 代码 | archive=3a079d763d615437fdaaafcdf9956a1feaa3f8ef overlays=[c194df0:tests/test_morning1110_review2.py] tmp=/tmp/p3_3a079d7.tw3Z
+### 命令: /workspace/quant-desk/.venv/bin/python -m pytest tests/test_morning1110_review2.py -v -rA -p no:cacheprovider
+### 工作目录: /tmp/p3_3a079d7.tw3Z
+### 环境: PYTHONDONTWRITEBYTECODE=1 GIT_DIR=/workspace/quant-desk/.git
+### 开始(UTC): 2026-11-10T04:08:42.401Z
+### ---- 原始输出（未过滤）----
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/quant-desk/.venv/bin/python
+rootdir: /tmp/p3_3a079d7.tw3Z
+plugins: platformdirs-4.14.5
+collecting ... collected 28 items
+
+tests/test_morning1110_review2.py::test_s01_waiting_data_with_nonempty_accepted_frame_never_yields_volume_anomaly PASSED [  3%]
+tests/test_morning1110_review2.py::test_s02_ok_computes_normal_volume_anomaly PASSED [  7%]
+tests/test_morning1110_review2.py::test_s03_data_error_fails_closed PASSED [ 10%]
+tests/test_morning1110_review2.py::test_s04_stale_vs_now_no_normal_market_finding_us PASSED [ 14%]
+tests/test_morning1110_review2.py::test_s05_missing_metadata_not_released PASSED [ 17%]
+tests/test_morning1110_review2.py::test_s06_scout_main_waiting_data_keeps_quality_finding_raw_and_ledgers_unchanged PASSED [ 21%]
+tests/test_morning1110_review2.py::test_n01_effective_verdict_waiting_blocks_pass_and_retire PASSED [ 25%]
+tests/test_morning1110_review2.py::test_n02_market_status_worst_wins_and_banner PASSED [ 28%]
+tests/test_morning1110_review2.py::test_n03_nightly_main_waiting_data_is_historical_reference_only PASSED [ 32%]
+tests/test_morning1110_review2.py::test_n04_nightly_main_ok_positive_control_keeps_raw_verdicts PASSED [ 35%]
+tests/test_morning1110_review2.py::test_n05_nightly_main_data_error_stops_and_records_error PASSED [ 39%]
+tests/test_morning1110_review2.py::test_n06_dsr_gate_unchanged PASSED    [ 42%]
+tests/test_morning1110_review2.py::test_b00_positive_control_complete_data_consistent FAILED [ 46%]
+tests/test_morning1110_review2.py::test_b01_msft_qqq_intraday_labelled_with_fetch_time_never_close PASSED [ 50%]
+tests/test_morning1110_review2.py::test_b02_crypto_unclosed_bar_not_a_close PASSED [ 53%]
+tests/test_morning1110_review2.py::test_b03_stale_cache_marked_waiting_not_close PASSED [ 57%]
+tests/test_morning1110_review2.py::test_b04_waiting_data_summary_prominent FAILED [ 60%]
+tests/test_morning1110_review2.py::test_b05_nasdaq_date_mismatch_with_raw_response_is_loud PASSED [ 64%]
+tests/test_morning1110_review2.py::test_b06_nasdaq_raw_hash_mismatch_is_loud PASSED [ 67%]
+tests/test_morning1110_review2.py::test_b07_outcome_mismatch_with_run_record_is_loud PASSED [ 71%]
+tests/test_morning1110_review2.py::test_b08_hold_mismatch_is_loud PASSED [ 75%]
+tests/test_morning1110_review2.py::test_b09_verifier_crash_is_shown_not_silent PASSED [ 78%]
+tests/test_morning1110_review2.py::test_b10_save_brief_agent_prose_intraday_as_close_is_flagged FAILED [ 82%]
+tests/test_morning1110_review2.py::test_b11_save_brief_correct_facts_saved_verbatim FAILED [ 85%]
+tests/test_morning1110_review2.py::test_b12_save_brief_without_facts_is_not_verified_banner FAILED [ 89%]
+tests/test_morning1110_review2.py::test_b13_save_brief_wrong_outcome_and_close_claim_from_waiting_symbol FAILED [ 92%]
+tests/test_morning1110_review2.py::test_g01_registered_gate_files_unchanged_from_baseline PASSED [ 96%]
+tests/test_morning1110_review2.py::test_g02_new_code_never_touches_hold_or_formal_paths PASSED [100%]
+
+=================================== FAILURES ===================================
+______________ test_b00_positive_control_complete_data_consistent ______________
+
+brief_env = <test_morning1110_review2.brief_env.<locals>.Env object at 0x7fec81493380>
+
+    def test_b00_positive_control_complete_data_consistent(brief_env):
+        e = brief_env
+        _write_market(e.data_root, cr_last="2026-11-08")
+        _write_run(e.reports, nasdaq_dates=_xnys("2026-11-02", "2026-11-09"))
+        text, row = e.run()
+>       assert "一致性检查：CONSISTENT" in text and "⚠️ 晨报一致性检查未通过" not in text
+E       assert ('一致性检查：CONSISTENT' in '# ⚠️ 晨报一致性检查未通过（NOT_VERIFIED）\n\n> 本晨报未通过与运行记录 / CC_v1 收盘判定的一致性检查。以下原文保留，但其中的价格、运行结论、成交、HOLD 状态**不得**按已核实使用。\n\n- ❓ 尚未验证：HOLD 状态 NOT VERIFIED：HOLD registry hash chain verification failed (at seq 0)\n\n---\n\n# Morning Brief — 2026-11-10 (Asia/Shanghai)\nGenerated: 2026-11-10T07:13:19+08:00\n一致性检查：NOT_VERIFIED\n**数据状态：全部 OK（CC_v1）**\n\n## 价格与运行事实（CC_v1 收盘判定 / 本次运行原始记录）\n\n- 最新 Builder 运行 scheduled-20261109T224241Z-c72ed7：outcome=WAITING_DATA（运行目录记录 WAITING_DATA），orders_placed=0（订单数，不是成交），fill_events=0（成交事件数），HOLD=NOT_VERIFIED，被挡版本=[\'A\', \'B\', \'C\', \'NVDA_base\', \'SPY_trend\']\n- 成交统计（运行目录成交事件）：订单 0，成交事件 0，部分成交订单 0，完全成交订单 0，未成交订单 0，撤单 0，UNKNOWN 0，重复 fill_event_id 0\n- Nasdaq NVDA 最新数据日期（本次运行原始响应）：2026-11-09（sha256 校验 通过，HTTP 200）\n- Nasdaq SPY 最新数据日期（本次运行原始响应）：2026-11-09（sha256 校验 通过，HTTP 200）\n- us/NVDA：收盘 2026-11-09 = 178.67（CC_v1=OK，抓取 2026-11-09T22:42:42+00:00）\n- us/SPY：收盘 2026-11-09 = 752.69（CC_v1=OK，抓取 2026-11-09T22:42:42+00:00）\n- us/QQQ：收盘 2026-11-09 = 679.23（CC_v1=OK，抓取 2026-11-09T22:42:42+00:00）\n- us/MSFT：收盘 2026-11-09 = 547.31（CC_v1=OK，抓取 2026-11-09T22:42:42+00:00）\n- crypto/BTC：收盘 2026-11-08 = 74885.32（CC_v1=OK，抓取 2026-11-09T00:05:00+00:00）\n- crypto/ETH：收盘 202...torical]** No recent job_runs with status=error.\n**[historical]** Latest builder outcome=WAITING_DATA (job_runs.status=ok); not a successful trade run.\n\n## 8. Decisions needed\n\n**[inference]** None required for paper research. Real account / payment actions still forbidden without explicit chat approval.\n\n## 9. Recent Scout findings\n\n**[historical]** No findings yet.\n\n## Forward shadow ledger (not the 10k accounts)\n- Chain ok: True\n- Frozen versions: 0\n- Tip: …\n- Label: **[delayed]** / historical paper shadow — not real profit, not 10k fills.\n<!-- BRIEF_FACTS_V1 {"blocked_versions": ["A", "B", "C", "NVDA_base", "SPY_trend"], "closes": {"BNB": {"date": "2026-11-08", "value": 28218.82}, "BTC": {"date": "2026-11-08", "value": 74885.32}, "ETH": {"date": "2026-11-08", "value": 38811.75}, "MSFT": {"date": "2026-11-09", "value": 547.31}, "NVDA": {"date": "2026-11-09", "value": 178.67}, "QQQ": {"date": "2026-11-09", "value": 679.23}, "SPY": {"date": "2026-11-09", "value": 752.69}}, "fills": 0, "hold_state": null, "nasdaq_latest": {"NVDA": "2026-11-09", "SPY": "2026-11-09"}, "orders_placed": 0, "outcome": "WAITING_DATA", "run_id": "scheduled-20261109T224241Z-c72ed7"} -->\n')
+
+tests/test_morning1110_review2.py:437: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:08:54,455 [INFO] quant_desk.morning_brief: US bar refresh: {'attempted': False}
+2026-11-10 04:08:54,592 [INFO] quant_desk.morning_brief: Wrote /tmp/pytest-of-box/pytest-340/test_b00_positive_control_comp0/reports/brief_2026-11-10.md
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.morning_brief:morning_brief.py:148 US bar refresh: {'attempted': False}
+INFO     quant_desk.morning_brief:morning_brief.py:359 Wrote /tmp/pytest-of-box/pytest-340/test_b00_positive_control_comp0/reports/brief_2026-11-10.md
+___________________ test_b04_waiting_data_summary_prominent ____________________
+
+brief_env = <test_morning1110_review2.brief_env.<locals>.Env object at 0x7fec81044050>
+
+    def test_b04_waiting_data_summary_prominent(brief_env):
+        e = brief_env
+        _write_market(e.data_root, us_fetch={"MSFT": "2026-11-09T20:06:52+00:00"}, cr_last="2026-11-08")
+        _write_run(e.reports)
+        text, row = e.run()
+        head = "\n".join(text.splitlines()[:8])
+>       assert "WAITING_DATA" in head and "us/MSFT" in head
+E       AssertionError: assert ('WAITING_DATA' in '# ⚠️ 晨报一致性检查未通过（NOT_VERIFIED）\n\n> 本晨报未通过与运行记录 / CC_v1 收盘判定的一致性检查。以下原文保留，但其中的价格、运行结论、成交、HOLD 状态**不得**按已核实使用。\n\n- ❓ 尚未验证：HOLD 状态 NOT VERIFIED：HOLD registry hash chain verification failed (at seq 0)\n\n---\n')
+
+tests/test_morning1110_review2.py:488: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:08:55,229 [INFO] quant_desk.morning_brief: US bar refresh: {'attempted': False}
+2026-11-10 04:08:55,345 [INFO] quant_desk.morning_brief: Wrote /tmp/pytest-of-box/pytest-340/test_b04_waiting_data_summary_0/reports/brief_2026-11-10.md
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.morning_brief:morning_brief.py:148 US bar refresh: {'attempted': False}
+INFO     quant_desk.morning_brief:morning_brief.py:359 Wrote /tmp/pytest-of-box/pytest-340/test_b04_waiting_data_summary_0/reports/brief_2026-11-10.md
+_________ test_b10_save_brief_agent_prose_intraday_as_close_is_flagged _________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-340/test_b10_save_brief_agent_pros0')
+
+    def test_b10_save_brief_agent_prose_intraday_as_close_is_flagged(tmp_path):
+        root = _save_root(tmp_path)
+        body = "# 研究晨报\n- SPY 收 752.69（前日 735.29），NVDA 178.67。\n- QQQ 679.23（前日 656.10），MSFT 547.31（前日 530.61）。\n"
+>       rec, saved = _save(root, body, tmp_path)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_morning1110_review2.py:565: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/tmp/pytest-of-box/pytest-340/test_b10_save_brief_agent_pros0/desk')
+body = '# 研究晨报\n- SPY 收 752.69（前日 735.29），NVDA 178.67。\n- QQQ 679.23（前日 656.10），MSFT 547.31（前日 530.61）。\n'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-340/test_b10_save_brief_agent_pros0')
+
+    def _save(root, body: str, tmp_path):
+        f = tmp_path / "in.md"; f.write_text(body)
+        p = subprocess.run([sys.executable, str(ROOT / "scripts" / "save_brief.py"), "--root", str(root), "--run-id", RUN_ID,
+                            "--data-date", "2026-11-09", "--file", str(f), "--now", NOW_BRIEF],
+                           capture_output=True, text=True)
+>       assert p.returncode == 0, p.stderr
+E       AssertionError: usage: save_brief.py [-h] --run-id RUN_ID --data-date DATA_DATE [--file FILE]
+E                              [--root ROOT]
+E         save_brief.py: error: unrecognized arguments: --now 2026-11-09T23:13:19Z
+E         
+E       assert 2 == 0
+E        +  where 2 = CompletedProcess(args=['/workspace/quant-desk/.venv/bin/python', '/tmp/p3_3a079d7.tw3Z/scripts/save_brief.py', '--root', '/tmp/pytest-of-box/pytest-340/test_b10_save_brief_agent_pros0/desk', '--run-id', 'scheduled-20261109T224241Z-c72ed7', '--data-date', '2026-11-09', '--file', '/tmp/pytest-of-box/pytest-340/test_b10_save_brief_agent_pros0/in.md', '--now', '2026-11-09T23:13:19Z'], returncode=2, stdout='', stderr='usage: save_brief.py [-h] --run-id RUN_ID --data-date DATA_DATE [--file FILE]\n                     [--root ROOT]\nsave_brief.py: error: unrecognized arguments: --now 2026-11-09T23:13:19Z\n').returncode
+
+tests/test_morning1110_review2.py:557: AssertionError
+_______________ test_b11_save_brief_correct_facts_saved_verbatim _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-340/test_b11_save_brief_correct_fa0')
+
+    def test_b11_save_brief_correct_facts_saved_verbatim(tmp_path):
+        import paper.brief_facts as BF
+        root = _save_root(tmp_path)
+        facts = {"run_id": RUN_ID, "outcome": "WAITING_DATA", "fills": 0, "hold_state": "HOLD",
+                 "blocked_versions": ["A", "B", "C", "NVDA_base", "SPY_trend"],
+                 "closes": {"SPY": {"date": "2026-11-09", "value": 752.69}},
+                 "nasdaq_latest": {"NVDA": "2026-11-06", "SPY": "2026-11-06"}}
+        body = ("# 研究晨报\n- SPY 收盘 752.69。\n- MSFT 547.31（盘中数据，抓取时间 2026-11-09T20:06:52+00:00，非收盘价）。\n"
+                + BF.render_facts_block(facts) + "\n")
+>       rec, saved = _save(root, body, tmp_path)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_morning1110_review2.py:581: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/tmp/pytest-of-box/pytest-340/test_b11_save_brief_correct_fa0/desk')
+body = '# 研究晨报\n- SPY 收盘 752.69。\n- MSFT 547.31（盘中数据，抓取时间 2026-11-09T20:06:52+00:00，非收盘价）。\n<!-- BRIEF_FACTS_V1 {"blocked_ver...": "2026-11-06", "SPY": "2026-11-06"}, "outcome": "WAITING_DATA", "run_id": "scheduled-20261109T224241Z-c72ed7"} -->\n'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-340/test_b11_save_brief_correct_fa0')
+
+    def _save(root, body: str, tmp_path):
+        f = tmp_path / "in.md"; f.write_text(body)
+        p = subprocess.run([sys.executable, str(ROOT / "scripts" / "save_brief.py"), "--root", str(root), "--run-id", RUN_ID,
+                            "--data-date", "2026-11-09", "--file", str(f), "--now", NOW_BRIEF],
+                           capture_output=True, text=True)
+>       assert p.returncode == 0, p.stderr
+E       AssertionError: usage: save_brief.py [-h] --run-id RUN_ID --data-date DATA_DATE [--file FILE]
+E                              [--root ROOT]
+E         save_brief.py: error: unrecognized arguments: --now 2026-11-09T23:13:19Z
+E         
+E       assert 2 == 0
+E        +  where 2 = CompletedProcess(args=['/workspace/quant-desk/.venv/bin/python', '/tmp/p3_3a079d7.tw3Z/scripts/save_brief.py', '--root', '/tmp/pytest-of-box/pytest-340/test_b11_save_brief_correct_fa0/desk', '--run-id', 'scheduled-20261109T224241Z-c72ed7', '--data-date', '2026-11-09', '--file', '/tmp/pytest-of-box/pytest-340/test_b11_save_brief_correct_fa0/in.md', '--now', '2026-11-09T23:13:19Z'], returncode=2, stdout='', stderr='usage: save_brief.py [-h] --run-id RUN_ID --data-date DATA_DATE [--file FILE]\n                     [--root ROOT]\nsave_brief.py: error: unrecognized arguments: --now 2026-11-09T23:13:19Z\n').returncode
+
+tests/test_morning1110_review2.py:557: AssertionError
+___________ test_b12_save_brief_without_facts_is_not_verified_banner ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-340/test_b12_save_brief_without_fa0')
+
+    def test_b12_save_brief_without_facts_is_not_verified_banner(tmp_path):
+        root = _save_root(tmp_path)
+>       rec, saved = _save(root, "# 研究晨报\n- 无价格。\n", tmp_path)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_morning1110_review2.py:587: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/tmp/pytest-of-box/pytest-340/test_b12_save_brief_without_fa0/desk')
+body = '# 研究晨报\n- 无价格。\n'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-340/test_b12_save_brief_without_fa0')
+
+    def _save(root, body: str, tmp_path):
+        f = tmp_path / "in.md"; f.write_text(body)
+        p = subprocess.run([sys.executable, str(ROOT / "scripts" / "save_brief.py"), "--root", str(root), "--run-id", RUN_ID,
+                            "--data-date", "2026-11-09", "--file", str(f), "--now", NOW_BRIEF],
+                           capture_output=True, text=True)
+>       assert p.returncode == 0, p.stderr
+E       AssertionError: usage: save_brief.py [-h] --run-id RUN_ID --data-date DATA_DATE [--file FILE]
+E                              [--root ROOT]
+E         save_brief.py: error: unrecognized arguments: --now 2026-11-09T23:13:19Z
+E         
+E       assert 2 == 0
+E        +  where 2 = CompletedProcess(args=['/workspace/quant-desk/.venv/bin/python', '/tmp/p3_3a079d7.tw3Z/scripts/save_brief.py', '--root', '/tmp/pytest-of-box/pytest-340/test_b12_save_brief_without_fa0/desk', '--run-id', 'scheduled-20261109T224241Z-c72ed7', '--data-date', '2026-11-09', '--file', '/tmp/pytest-of-box/pytest-340/test_b12_save_brief_without_fa0/in.md', '--now', '2026-11-09T23:13:19Z'], returncode=2, stdout='', stderr='usage: save_brief.py [-h] --run-id RUN_ID --data-date DATA_DATE [--file FILE]\n                     [--root ROOT]\nsave_brief.py: error: unrecognized arguments: --now 2026-11-09T23:13:19Z\n').returncode
+
+tests/test_morning1110_review2.py:557: AssertionError
+____ test_b13_save_brief_wrong_outcome_and_close_claim_from_waiting_symbol _____
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-340/test_b13_save_brief_wrong_outc0')
+
+    def test_b13_save_brief_wrong_outcome_and_close_claim_from_waiting_symbol(tmp_path):
+        import paper.brief_facts as BF
+        root = _save_root(tmp_path)
+        facts = {"run_id": RUN_ID, "outcome": "SUCCESS", "fills": 3, "hold_state": "HOLD",
+                 "blocked_versions": ["A", "B", "C", "NVDA_base", "SPY_trend"],
+                 "closes": {"MSFT": {"date": "2026-11-06", "value": 530.61}},
+                 "nasdaq_latest": {"NVDA": "2026-11-02", "SPY": "2026-11-06"}}
+>       rec, saved = _save(root, "# b\n" + BF.render_facts_block(facts) + "\n", tmp_path)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_morning1110_review2.py:598: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+root = PosixPath('/tmp/pytest-of-box/pytest-340/test_b13_save_brief_wrong_outc0/desk')
+body = '# b\n<!-- BRIEF_FACTS_V1 {"blocked_versions": ["A", "B", "C", "NVDA_base", "SPY_trend"], "closes": {"MSFT": {"date": ..."NVDA": "2026-11-02", "SPY": "2026-11-06"}, "outcome": "SUCCESS", "run_id": "scheduled-20261109T224241Z-c72ed7"} -->\n'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-340/test_b13_save_brief_wrong_outc0')
+
+    def _save(root, body: str, tmp_path):
+        f = tmp_path / "in.md"; f.write_text(body)
+        p = subprocess.run([sys.executable, str(ROOT / "scripts" / "save_brief.py"), "--root", str(root), "--run-id", RUN_ID,
+                            "--data-date", "2026-11-09", "--file", str(f), "--now", NOW_BRIEF],
+                           capture_output=True, text=True)
+>       assert p.returncode == 0, p.stderr
+E       AssertionError: usage: save_brief.py [-h] --run-id RUN_ID --data-date DATA_DATE [--file FILE]
+E                              [--root ROOT]
+E         save_brief.py: error: unrecognized arguments: --now 2026-11-09T23:13:19Z
+E         
+E       assert 2 == 0
+E        +  where 2 = CompletedProcess(args=['/workspace/quant-desk/.venv/bin/python', '/tmp/p3_3a079d7.tw3Z/scripts/save_brief.py', '--root', '/tmp/pytest-of-box/pytest-340/test_b13_save_brief_wrong_outc0/desk', '--run-id', 'scheduled-20261109T224241Z-c72ed7', '--data-date', '2026-11-09', '--file', '/tmp/pytest-of-box/pytest-340/test_b13_save_brief_wrong_outc0/in.md', '--now', '2026-11-09T23:13:19Z'], returncode=2, stdout='', stderr='usage: save_brief.py [-h] --run-id RUN_ID --data-date DATA_DATE [--file FILE]\n                     [--root ROOT]\nsave_brief.py: error: unrecognized arguments: --now 2026-11-09T23:13:19Z\n').returncode
+
+tests/test_morning1110_review2.py:557: AssertionError
+=============================== warnings summary ===============================
+tests/test_morning1110_review2.py: 12 warnings
+  /workspace/quant-desk/.venv/lib/python3.13/site-packages/pandas/core/series.py:848: Pandas4Warning: Series.values returning an ndarray that drops timezone information for DatetimeTZDtype is deprecated. In a future version, this will return the underlying DatetimeArray instead. Use 'Series.dt.tz_convert(None).to_numpy()' to get a NumPy array of UTC values, or 'Series.array' to get the ExtensionArray.
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#whatsnew-310-deprecations-values for more details.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+_ test_s06_scout_main_waiting_data_keeps_quality_finding_raw_and_ledgers_unchanged _
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:08:43,200 [INFO] quant_desk.scout: Scout done: 4 findings
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.scout:scout.py:167 Scout done: 4 findings
+_______ test_n03_nightly_main_waiting_data_is_historical_reference_only ________
+----------------------------- Captured stdout call -----------------------------
+{"verdict_counts": {"待验证": 10}, "advance": [], "report": "/tmp/pytest-of-box/pytest-340/test_n03_nightly_main_waiting_0/desk/reports/quant_nightly/20261113.md"}
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:08:45,187 [INFO] quant_desk.quant_nightly: us 20261113-us_mr_z_20_2.0@MSFT → 待验证 20/25 DSR=0.362
+2026-11-10 04:08:45,570 [INFO] quant_desk.quant_nightly: us 20261113-us_mr_z_20_1.5@MSFT → 待验证 19/25 DSR=0.354
+2026-11-10 04:08:45,947 [INFO] quant_desk.quant_nightly: us 20261113-us_mr_z_20_2.0@QQQ → 待验证 19/25 DSR=0.310
+2026-11-10 04:08:46,193 [INFO] quant_desk.quant_nightly: us 20261113-us_volregime_calm_sma2050@MSFT → 待验证 19/25 DSR=0.303
+2026-11-10 04:08:46,584 [INFO] quant_desk.quant_nightly: us 20261113-us_mr_z_20_2.0@SPY → 待验证 16/25 DSR=0.255
+2026-11-10 04:08:46,969 [INFO] quant_desk.quant_nightly: us 20261113-us_mr_z_20_1.5@QQQ → 待验证 18/25 DSR=0.368
+2026-11-10 04:08:47,266 [INFO] quant_desk.quant_nightly: us 20261113-us_trend_sma_20_50@MSFT → 待验证 17/25 DSR=0.135
+2026-11-10 04:08:47,714 [INFO] quant_desk.quant_nightly: crypto 20261113-crypto_mr_z_20_1.5@BNB → 待验证 20/25 DSR=0.333
+2026-11-10 04:08:48,009 [INFO] quant_desk.quant_nightly: crypto 20261113-crypto_volregime_calm_sma2050@BNB → 待验证 18/25 DSR=0.342
+2026-11-10 04:08:48,448 [INFO] quant_desk.quant_nightly: crypto 20261113-crypto_mr_z_20_2.0@BNB → 待验证 18/25 DSR=0.191
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.quant_nightly:nightly_quant_audit.py:501 us 20261113-us_mr_z_20_2.0@MSFT → 待验证 20/25 DSR=0.362
+INFO     quant_desk.quant_nightly:nightly_quant_audit.py:501 us 20261113-us_mr_z_20_1.5@MSFT → 待验证 19/25 DSR=0.354
+INFO     quant_desk.quant_nightly:nightly_quant_audit.py:501 us 20261113-us_mr_z_20_2.0@QQQ → 待验证 19/25 DSR=0.310
+INFO     quant_desk.quant_nightly:nightly_quant_audit.py:501 us 20261113-us_volregime_calm_sma2050@MSFT → 待验证 19/25 DSR=0.303
+INFO     quant_desk.quant_nightly:nightly_quant_audit.py:501 us 20261113-us_mr_z_20_2.0@SPY → 待验证 16/25 DSR=0.255
+INFO     quant_desk.quant_nightly:nightly_quant_audit.py:501 us 20261113-us_mr_z_20_1.5@QQQ → 待验证 18/25 DSR=0.368
+INFO     quant_desk.quant_nightly:nightly_quant_audit.py:501 us 20261113-us_trend_sma_20_50@MSFT → 待验证 17/25 DSR=0.135
+INFO     quant_desk.quant_nightly:nightly_quant_audit.py:501 crypto 20261113-crypto_mr_z_20_1.5@BNB → 待验证 20/25 DSR=0.333
+INFO     quant_desk.quant_nightly:nightly_quant_audit.py:501 crypto 20261113-crypto_volregime_calm_sma2050@BNB → 待验证 18/25 DSR=0.342
+INFO     quant_desk.quant_nightly:nightly_quant_audit.py:501 crypto 20261113-crypto_mr_z_20_2.0@BNB → 待验证 18/25 DSR=0.191
+_________ test_n04_nightly_main_ok_positive_control_keeps_raw_verdicts _________
+----------------------------- Captured stdout call -----------------------------
+{"verdict_counts": {"待验证": 10}, "advance": [], "report": "/tmp/pytest-of-box/pytest-340/test_n04_nightly_main_ok_posit0/desk/reports/quant_nightly/20261110.md"}
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:08:50,360 [INFO] quant_desk.quant_nightly: us 20261110-us_mr_z_20_2.0@MSFT → 待验证 20/25 DSR=0.362
+2026-11-10 04:08:50,750 [INFO] quant_desk.quant_nightly: us 20261110-us_mr_z_20_1.5@MSFT → 待验证 19/25 DSR=0.354
+2026-11-10 04:08:51,150 [INFO] quant_desk.quant_nightly: us 20261110-us_mr_z_20_2.0@QQQ → 待验证 19/25 DSR=0.310
+2026-11-10 04:08:51,442 [INFO] quant_desk.quant_nightly: us 20261110-us_volregime_calm_sma2050@MSFT → 待验证 19/25 DSR=0.303
+2026-11-10 04:08:51,835 [INFO] quant_desk.quant_nightly: us 20261110-us_mr_z_20_2.0@SPY → 待验证 16/25 DSR=0.255
+2026-11-10 04:08:52,224 [INFO] quant_desk.quant_nightly: us 20261110-us_mr_z_20_1.5@QQQ → 待验证 18/25 DSR=0.368
+2026-11-10 04:08:52,534 [INFO] quant_desk.quant_nightly: us 20261110-us_trend_sma_20_50@MSFT → 待验证 17/25 DSR=0.135
+2026-11-10 04:08:52,978 [INFO] quant_desk.quant_nightly: crypto 20261110-crypto_mr_z_20_1.5@BNB → 待验证 20/25 DSR=0.335
+2026-11-10 04:08:53,265 [INFO] quant_desk.quant_nightly: crypto 20261110-crypto_volregime_calm_sma2050@BNB → 待验证 18/25 DSR=0.365
+2026-11-10 04:08:53,697 [INFO] quant_desk.quant_nightly: crypto 20261110-crypto_mr_z_20_2.0@BNB → 待验证 18/25 DSR=0.209
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.quant_nightly:nightly_quant_audit.py:501 us 20261110-us_mr_z_20_2.0@MSFT → 待验证 20/25 DSR=0.362
+INFO     quant_desk.quant_nightly:nightly_quant_audit.py:501 us 20261110-us_mr_z_20_1.5@MSFT → 待验证 19/25 DSR=0.354
+INFO     quant_desk.quant_nightly:nightly_quant_audit.py:501 us 20261110-us_mr_z_20_2.0@QQQ → 待验证 19/25 DSR=0.310
+INFO     quant_desk.quant_nightly:nightly_quant_audit.py:501 us 20261110-us_volregime_calm_sma2050@MSFT → 待验证 19/25 DSR=0.303
+INFO     quant_desk.quant_nightly:nightly_quant_audit.py:501 us 20261110-us_mr_z_20_2.0@SPY → 待验证 16/25 DSR=0.255
+INFO     quant_desk.quant_nightly:nightly_quant_audit.py:501 us 20261110-us_mr_z_20_1.5@QQQ → 待验证 18/25 DSR=0.368
+INFO     quant_desk.quant_nightly:nightly_quant_audit.py:501 us 20261110-us_trend_sma_20_50@MSFT → 待验证 17/25 DSR=0.135
+INFO     quant_desk.quant_nightly:nightly_quant_audit.py:501 crypto 20261110-crypto_mr_z_20_1.5@BNB → 待验证 20/25 DSR=0.335
+INFO     quant_desk.quant_nightly:nightly_quant_audit.py:501 crypto 20261110-crypto_volregime_calm_sma2050@BNB → 待验证 18/25 DSR=0.365
+INFO     quant_desk.quant_nightly:nightly_quant_audit.py:501 crypto 20261110-crypto_mr_z_20_2.0@BNB → 待验证 18/25 DSR=0.209
+_______ test_b01_msft_qqq_intraday_labelled_with_fetch_time_never_close ________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:08:54,676 [INFO] quant_desk.morning_brief: US bar refresh: {'attempted': False}
+2026-11-10 04:08:54,799 [INFO] quant_desk.morning_brief: Wrote /tmp/pytest-of-box/pytest-340/test_b01_msft_qqq_intraday_lab0/reports/brief_2026-11-10.md
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.morning_brief:morning_brief.py:148 US bar refresh: {'attempted': False}
+INFO     quant_desk.morning_brief:morning_brief.py:359 Wrote /tmp/pytest-of-box/pytest-340/test_b01_msft_qqq_intraday_lab0/reports/brief_2026-11-10.md
+___________________ test_b02_crypto_unclosed_bar_not_a_close ___________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:08:54,849 [INFO] quant_desk.morning_brief: US bar refresh: {'attempted': False}
+2026-11-10 04:08:54,986 [INFO] quant_desk.morning_brief: Wrote /tmp/pytest-of-box/pytest-340/test_b02_crypto_unclosed_bar_n0/reports/brief_2026-11-10.md
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.morning_brief:morning_brief.py:148 US bar refresh: {'attempted': False}
+INFO     quant_desk.morning_brief:morning_brief.py:359 Wrote /tmp/pytest-of-box/pytest-340/test_b02_crypto_unclosed_bar_n0/reports/brief_2026-11-10.md
+________________ test_b03_stale_cache_marked_waiting_not_close _________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:08:55,030 [INFO] quant_desk.morning_brief: US bar refresh: {'attempted': False}
+2026-11-10 04:08:55,142 [INFO] quant_desk.morning_brief: Wrote /tmp/pytest-of-box/pytest-340/test_b03_stale_cache_marked_wa0/reports/brief_2026-11-10.md
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.morning_brief:morning_brief.py:148 US bar refresh: {'attempted': False}
+INFO     quant_desk.morning_brief:morning_brief.py:359 Wrote /tmp/pytest-of-box/pytest-340/test_b03_stale_cache_marked_wa0/reports/brief_2026-11-10.md
+___________ test_b05_nasdaq_date_mismatch_with_raw_response_is_loud ____________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:08:55,401 [INFO] quant_desk.morning_brief: US bar refresh: {'attempted': False}
+2026-11-10 04:08:55,514 [INFO] quant_desk.morning_brief: Wrote /tmp/pytest-of-box/pytest-340/test_b05_nasdaq_date_mismatch_0/reports/brief_2026-11-10.md
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.morning_brief:morning_brief.py:148 US bar refresh: {'attempted': False}
+INFO     quant_desk.morning_brief:morning_brief.py:359 Wrote /tmp/pytest-of-box/pytest-340/test_b05_nasdaq_date_mismatch_0/reports/brief_2026-11-10.md
+__________________ test_b06_nasdaq_raw_hash_mismatch_is_loud ___________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:08:55,555 [INFO] quant_desk.morning_brief: US bar refresh: {'attempted': False}
+2026-11-10 04:08:55,668 [INFO] quant_desk.morning_brief: Wrote /tmp/pytest-of-box/pytest-340/test_b06_nasdaq_raw_hash_misma0/reports/brief_2026-11-10.md
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.morning_brief:morning_brief.py:148 US bar refresh: {'attempted': False}
+INFO     quant_desk.morning_brief:morning_brief.py:359 Wrote /tmp/pytest-of-box/pytest-340/test_b06_nasdaq_raw_hash_misma0/reports/brief_2026-11-10.md
+______________ test_b07_outcome_mismatch_with_run_record_is_loud _______________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:08:55,725 [INFO] quant_desk.morning_brief: US bar refresh: {'attempted': False}
+2026-11-10 04:08:55,842 [INFO] quant_desk.morning_brief: Wrote /tmp/pytest-of-box/pytest-340/test_b07_outcome_mismatch_with0/reports/brief_2026-11-10.md
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.morning_brief:morning_brief.py:148 US bar refresh: {'attempted': False}
+INFO     quant_desk.morning_brief:morning_brief.py:359 Wrote /tmp/pytest-of-box/pytest-340/test_b07_outcome_mismatch_with0/reports/brief_2026-11-10.md
+________________________ test_b08_hold_mismatch_is_loud ________________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:08:55,903 [INFO] quant_desk.morning_brief: US bar refresh: {'attempted': False}
+2026-11-10 04:08:56,015 [INFO] quant_desk.morning_brief: Wrote /tmp/pytest-of-box/pytest-340/test_b08_hold_mismatch_is_loud0/reports/brief_2026-11-10.md
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.morning_brief:morning_brief.py:148 US bar refresh: {'attempted': False}
+INFO     quant_desk.morning_brief:morning_brief.py:359 Wrote /tmp/pytest-of-box/pytest-340/test_b08_hold_mismatch_is_loud0/reports/brief_2026-11-10.md
+_________________ test_b09_verifier_crash_is_shown_not_silent __________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:08:56,057 [INFO] quant_desk.morning_brief: US bar refresh: {'attempted': False}
+2026-11-10 04:08:56,174 [INFO] quant_desk.morning_brief: Wrote /tmp/pytest-of-box/pytest-340/test_b09_verifier_crash_is_sho0/reports/brief_2026-11-10.md
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.morning_brief:morning_brief.py:148 US bar refresh: {'attempted': False}
+INFO     quant_desk.morning_brief:morning_brief.py:359 Wrote /tmp/pytest-of-box/pytest-340/test_b09_verifier_crash_is_sho0/reports/brief_2026-11-10.md
+=========================== short test summary info ============================
+PASSED tests/test_morning1110_review2.py::test_s01_waiting_data_with_nonempty_accepted_frame_never_yields_volume_anomaly
+PASSED tests/test_morning1110_review2.py::test_s02_ok_computes_normal_volume_anomaly
+PASSED tests/test_morning1110_review2.py::test_s03_data_error_fails_closed
+PASSED tests/test_morning1110_review2.py::test_s04_stale_vs_now_no_normal_market_finding_us
+PASSED tests/test_morning1110_review2.py::test_s05_missing_metadata_not_released
+PASSED tests/test_morning1110_review2.py::test_s06_scout_main_waiting_data_keeps_quality_finding_raw_and_ledgers_unchanged
+PASSED tests/test_morning1110_review2.py::test_n01_effective_verdict_waiting_blocks_pass_and_retire
+PASSED tests/test_morning1110_review2.py::test_n02_market_status_worst_wins_and_banner
+PASSED tests/test_morning1110_review2.py::test_n03_nightly_main_waiting_data_is_historical_reference_only
+PASSED tests/test_morning1110_review2.py::test_n04_nightly_main_ok_positive_control_keeps_raw_verdicts
+PASSED tests/test_morning1110_review2.py::test_n05_nightly_main_data_error_stops_and_records_error
+PASSED tests/test_morning1110_review2.py::test_n06_dsr_gate_unchanged
+PASSED tests/test_morning1110_review2.py::test_b01_msft_qqq_intraday_labelled_with_fetch_time_never_close
+PASSED tests/test_morning1110_review2.py::test_b02_crypto_unclosed_bar_not_a_close
+PASSED tests/test_morning1110_review2.py::test_b03_stale_cache_marked_waiting_not_close
+PASSED tests/test_morning1110_review2.py::test_b05_nasdaq_date_mismatch_with_raw_response_is_loud
+PASSED tests/test_morning1110_review2.py::test_b06_nasdaq_raw_hash_mismatch_is_loud
+PASSED tests/test_morning1110_review2.py::test_b07_outcome_mismatch_with_run_record_is_loud
+PASSED tests/test_morning1110_review2.py::test_b08_hold_mismatch_is_loud
+PASSED tests/test_morning1110_review2.py::test_b09_verifier_crash_is_shown_not_silent
+PASSED tests/test_morning1110_review2.py::test_g01_registered_gate_files_unchanged_from_baseline
+PASSED tests/test_morning1110_review2.py::test_g02_new_code_never_touches_hold_or_formal_paths
+FAILED tests/test_morning1110_review2.py::test_b00_positive_control_complete_data_consistent
+FAILED tests/test_morning1110_review2.py::test_b04_waiting_data_summary_prominent
+FAILED tests/test_morning1110_review2.py::test_b10_save_brief_agent_prose_intraday_as_close_is_flagged
+FAILED tests/test_morning1110_review2.py::test_b11_save_brief_correct_facts_saved_verbatim
+FAILED tests/test_morning1110_review2.py::test_b12_save_brief_without_facts_is_not_verified_banner
+FAILED tests/test_morning1110_review2.py::test_b13_save_brief_wrong_outcome_and_close_claim_from_waiting_symbol
+================== 6 failed, 22 passed, 12 warnings in 14.13s ==================
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T04:08:56.805Z
+### 时长(秒): 14.40
+### 退出码: 1

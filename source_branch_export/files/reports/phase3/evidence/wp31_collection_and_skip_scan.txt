@@ -1,0 +1,17 @@
+# c194df0..3a079d7 中与测试收集/跳过相关的改动扫描（git diff，只读）
+## 改动文件中是否有 conftest / pytest.ini / setup.cfg / pyproject / tox.ini:
+无
+## 新增行中的 skip/xfail/importorskip/deselect/collect_ignore/pytestmark:
+无
+## 删除行中的 assert（tests/）:
+6:-    assert p.returncode == 0, p.stderr
+## 各提交的测试函数数量（review3 / mutation_gaps / review2）:
+c194df0: 0 / 0 / 28
+3f9b466: 42 / 0 / 28
+a927cea: 44 / 0 / 28
+b703d39: 44 / 0 / 28
+14f573a: 44 / 4 / 28
+3a079d7: 44 / 4 / 28
+## tip 全部 tests/ 中的 skip/xfail 标记:
+3a079d7:tests/test_wpo_account_isolation.py:455:        pytest.skip("official desk.sqlite not present in this environment")
+3a079d7:tests/test_wpr_multiacct_partial_stress.py:655:        pytest.skip("official desk.sqlite not present")

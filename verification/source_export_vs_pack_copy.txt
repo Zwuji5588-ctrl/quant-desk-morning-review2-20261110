@@ -1,0 +1,4 @@
+## sprint/morning-20261110-phase3-acceptance @ 3b715fe7f9f3c1939c38b0c9a75fef2151188fd9
+git archive 导出: source_branch_export/files  vs 包内副本: phase3_pack/05_code_and_tests（reports/phase3/evidence/* 对照 04_evidence/，reports/phase3/*.md 对照 03_reports/）
+相同 77；不同 0；仅在导出中 0；仅在包内副本 0
+

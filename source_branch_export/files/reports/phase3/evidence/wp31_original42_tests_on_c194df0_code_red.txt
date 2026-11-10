@@ -1,0 +1,691 @@
+### WP3-1 原42项测试跑修复前代码 c194df0（独立红灯复现） | archive=c194df06db9febd04367423198268ed0d2e8270a overlays=[3f9b466:tests/test_morning1110_review3.py] tmp=/tmp/p3_c194df0.UGPo
+### 命令: /workspace/quant-desk/.venv/bin/python -m pytest tests/test_morning1110_review3.py -v -rA -p no:cacheprovider
+### 工作目录: /tmp/p3_c194df0.UGPo
+### 环境: PYTHONDONTWRITEBYTECODE=1 GIT_DIR=/workspace/quant-desk/.git
+### 开始(UTC): 2026-11-10T04:08:31.378Z
+### ---- 原始输出（未过滤）----
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/quant-desk/.venv/bin/python
+rootdir: /tmp/p3_c194df0.UGPo
+plugins: platformdirs-4.14.5
+collecting ... collected 42 items
+
+tests/test_morning1110_review3.py::test_p0a01_cli_rejects_now_argument_nothing_saved FAILED [  2%]
+tests/test_morning1110_review3.py::test_p0a02_no_time_override_surface_in_source_or_help FAILED [  4%]
+tests/test_morning1110_review3.py::test_p0a03_stale_at_real_clock_never_consistent_even_with_past_time_attempts PASSED [  7%]
+tests/test_morning1110_review3.py::test_p0a04_positive_control_same_brief_consistent_only_when_clock_injected_in_test PASSED [  9%]
+tests/test_morning1110_review3.py::test_p0a05_failure_keeps_original_body_under_not_verified_banner_subprocess PASSED [ 11%]
+tests/test_morning1110_review3.py::test_p0b01_nasdaq_prose_date_mismatch_only_is_not_verified_save_brief FAILED [ 14%]
+tests/test_morning1110_review3.py::test_p0b02_positive_control_matching_nasdaq_prose_date_consistent PASSED [ 16%]
+tests/test_morning1110_review3.py::test_p0b03_morning_brief_nasdaq_prose_mismatch_only_not_ok FAILED [ 19%]
+tests/test_morning1110_review3.py::test_p0b04_morning_brief_positive_control_matching_nasdaq_prose_ok PASSED [ 21%]
+tests/test_morning1110_review3.py::test_p0b05_status_three_states_warning_only_is_not_verified FAILED [ 23%]
+tests/test_morning1110_review3.py::test_p1t01_correct_facts_wrong_prose_price FAILED [ 26%]
+tests/test_morning1110_review3.py::test_p1t02_correct_facts_stale_history_as_latest_close FAILED [ 28%]
+tests/test_morning1110_review3.py::test_p1t02b_waiting_data_history_written_as_latest_close FAILED [ 30%]
+tests/test_morning1110_review3.py::test_p1t03_correct_facts_wrong_date FAILED [ 33%]
+tests/test_morning1110_review3.py::test_p1t04_correct_facts_unlabelled_intraday PASSED [ 35%]
+tests/test_morning1110_review3.py::test_p1t04b_intraday_labelled_but_no_fetch_time FAILED [ 38%]
+tests/test_morning1110_review3.py::test_p1t05_positive_control_fully_correct_prose_and_facts PASSED [ 40%]
+tests/test_morning1110_review3.py::test_p1t06_unbound_or_dateless_price_is_not_verified FAILED [ 42%]
+tests/test_morning1110_review3.py::test_p1t07_morning_brief_visible_text_checked_not_only_facts_block FAILED [ 45%]
+tests/test_morning1110_review3.py::test_p1t08_morning_brief_machine_text_passes_free_text_scan PASSED [ 47%]
+tests/test_morning1110_review3.py::test_p1h01_intact_chain_verified PASSED [ 50%]
+tests/test_morning1110_review3.py::test_p1h02_tampered_middle_line FAILED [ 52%]
+tests/test_morning1110_review3.py::test_p1h03_tampered_last_line FAILED  [ 54%]
+tests/test_morning1110_review3.py::test_p1h04_deleted_middle_and_first_record FAILED [ 57%]
+tests/test_morning1110_review3.py::test_p1h05_invalid_prev_hash_even_with_valid_own_hash FAILED [ 59%]
+tests/test_morning1110_review3.py::test_p1h06_missing_empty_corrupt_and_unchained FAILED [ 61%]
+tests/test_morning1110_review3.py::test_p1h07_reuses_authoritative_failstop_chain_verify FAILED [ 64%]
+tests/test_morning1110_review3.py::test_p1h08_run_record_and_morning_brief_not_verified_on_tamper_readonly FAILED [ 66%]
+tests/test_morning1110_review3.py::test_p1h09_save_brief_registry_not_verified_on_tampered_hold PASSED [ 69%]
+tests/test_morning1110_review3.py::test_p1f01_orders_placed_are_not_fills FAILED [ 71%]
+tests/test_morning1110_review3.py::test_p1f02_partial_fill FAILED        [ 73%]
+tests/test_morning1110_review3.py::test_p1f03_consecutive_fills_complete_order FAILED [ 76%]
+tests/test_morning1110_review3.py::test_p1f04_duplicate_fill_event_id FAILED [ 78%]
+tests/test_morning1110_review3.py::test_p1f05_order_submitted_not_filled FAILED [ 80%]
+tests/test_morning1110_review3.py::test_p1f06_cancelled_and_partial_then_cancelled FAILED [ 83%]
+tests/test_morning1110_review3.py::test_p1f07_unknown_order_keeps_fills_not_verified FAILED [ 85%]
+tests/test_morning1110_review3.py::test_p1f08_fill_without_event_id_not_verified FAILED [ 88%]
+tests/test_morning1110_review3.py::test_p1f09_zero_activity_run_fills_zero_verified FAILED [ 90%]
+tests/test_morning1110_review3.py::test_p1f10_processed_bars_without_fill_records_not_verified FAILED [ 92%]
+tests/test_morning1110_review3.py::test_p1f11_brief_claiming_orders_as_fills_is_inconsistent_save_brief FAILED [ 95%]
+tests/test_morning1110_review3.py::test_p1f12_morning_brief_shows_orders_and_fills_separately FAILED [ 97%]
+tests/test_morning1110_review3.py::test_p1f13_order_lifecycle_modules_unchanged_from_round2 PASSED [100%]
+
+=================================== FAILURES ===================================
+______________ test_p0a01_cli_rejects_now_argument_nothing_saved _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-339/test_p0a01_cli_rejects_now_arg0')
+
+    def test_p0a01_cli_rejects_now_argument_nothing_saved(tmp_path):
+        root = _save_root(tmp_path, fresh_past=True)
+        p = _subprocess_save(root, _past_brief(root), tmp_path, "--now", PAST_NOW)
+>       assert p.returncode == 2 and "unrecognized arguments" in p.stderr and "--now" in p.stderr
+E       assert (0 == 2)
+E        +  where 0 = CompletedProcess(args=['/workspace/quant-desk/.venv/bin/python', '/tmp/p3_c194df0.UGPo/scripts/save_brief.py', '--root', '/tmp/pytest-of-box/pytest-339/test_p0a01_cli_rejects_now_arg0/desk', '--run-id', 'scheduled-20261109T224241Z-c72ed7', '--data-date', '2026-11-09', '--file', '/tmp/pytest-of-box/pytest-339/test_p0a01_cli_rejects_now_arg0/in.md', '--now', '2026-10-31T01:00:00Z'], returncode=0, stdout='{"path": "reports/brief_2026-11-10.md", "sha256": "8922b71c0d1526195e01816f641aeb095e1ee7ac6b8384ed9987ebef360465c4", "bytes": 383, "generated_at_bj": "2026-11-10T12:08:32.493001+08:00", "generated_at_utc": "2026-11-10T04:08:32.493001+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "CONSISTENT", "problems": [], "not_verified": [], "warnings": []}}\n', stderr='').returncode
+
+tests/test_morning1110_review3.py:161: AssertionError
+____________ test_p0a02_no_time_override_surface_in_source_or_help _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-339/test_p0a02_no_time_override_su0')
+
+    def test_p0a02_no_time_override_surface_in_source_or_help(tmp_path):
+        src = (ROOT / "scripts/save_brief.py").read_text()
+>       assert "--now" not in src and "add_argument(\"--now\"" not in src
+E       assert ('--now' not in '#!/usr/bin/...ii=False))\n'
+E         
+E         '--now' is contained here:
+E           #!/usr/bin/env python3
+E           """Phase 3i: save a morning brief without ever overwriting. Writes reports/brief_YYYY-MM-DD.md (Beijing date),
+E           or _v2/_v3... if taken, then appends {path, sha256, generated_at_bj/utc, run_id, data_date} to reports/brief_registry.jsonl
+E           (hash-chained). Usage: save_brief.py --run-id ID --data-date YYYY-MM-DD [--file BRIEF.md | < BRIEF.md] [--root DESK] [--now ISO]
+E         ?                                                                                                                       +++++...
+E         
+E         ...Full output truncated, use '-vv' to show)
+
+tests/test_morning1110_review3.py:167: AssertionError
+____ test_p0b01_nasdaq_prose_date_mismatch_only_is_not_verified_save_brief _____
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-339/test_p0b01_nasdaq_prose_date_m0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fee707f6c40>
+
+    def test_p0b01_nasdaq_prose_date_mismatch_only_is_not_verified_save_brief(tmp_path, monkeypatch):
+        import paper.brief_facts as BF
+        root = _save_root(tmp_path)
+        body = ("# 研究晨报\n- SPY 收盘 2026-11-09 = 752.69（CC_v1=OK）。\n" + _nq_prose("2026-11-02")
+                + BF.render_facts_block(_facts()) + "\n")
+        rec, saved = _save_inproc(root, body, tmp_path, monkeypatch)
+        c = rec["consistency"]
+>       assert c["status"] == "NOT_VERIFIED" and not c["problems"] and c["warnings"], c
+E       AssertionError: {'status': 'CONSISTENT', 'problems': [], 'not_verified': [], 'warnings': ["Nasdaq 日期声明 2026-11-02 与本次运行原始响应最新日期 ['2026-11-06'] 不一致（需人工核对）：『- Nasdaq 最新数据日期 2026-11-02』"]}
+E       assert ('CONSISTENT' == 'NOT_VERIFIED'
+E         
+E         - NOT_VERIFIED
+E         + CONSISTENT)
+
+tests/test_morning1110_review3.py:228: AssertionError
+----------------------------- Captured stderr call -----------------------------
+usage: __main__.py [-h] --run-id RUN_ID --data-date DATA_DATE [--file FILE]
+                   [--root ROOT] [--now NOW]
+__main__.py: error: the following arguments are required: --run-id, --data-date
+__________ test_p0b03_morning_brief_nasdaq_prose_mismatch_only_not_ok __________
+
+brief_env = <test_morning1110_review2.brief_env.<locals>.Env object at 0x7fee7072f4d0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fee7057b8a0>
+
+    def test_p0b03_morning_brief_nasdaq_prose_mismatch_only_not_ok(brief_env, monkeypatch):
+        e = brief_env
+        _mb_setup(e)
+        _inject_lines(monkeypatch, e.MB, ["- Nasdaq 最新数据日期 2026-11-02（运营备注）。"])
+        text, row = e.run()
+>       assert text.splitlines()[0].startswith(BANNER) and "NOT_VERIFIED" in text.splitlines()[0]
+E       assert (False)
+E        +  where False = <built-in method startswith of str object at 0x7fee704972d0>('# ⚠️ 晨报一致性检查未通过')
+E        +    where <built-in method startswith of str object at 0x7fee704972d0> = "> ⚠️ 需人工核对：Nasdaq 日期声明 2026-11-02 与本次运行原始响应最新日期 ['2026-11-09'] 不一致（需人工核对）：『- Nasdaq 最新数据日期 2026-11-02（运营备注）』".startswith
+
+tests/test_morning1110_review3.py:259: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:08:35,259 [INFO] quant_desk.morning_brief: US bar refresh: {'attempted': False}
+2026-11-10 04:08:35,462 [INFO] quant_desk.morning_brief: Wrote /tmp/pytest-of-box/pytest-339/test_p0b03_morning_brief_nasda0/reports/brief_2026-11-10.md
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.morning_brief:morning_brief.py:137 US bar refresh: {'attempted': False}
+INFO     quant_desk.morning_brief:morning_brief.py:348 Wrote /tmp/pytest-of-box/pytest-339/test_p0b03_morning_brief_nasda0/reports/brief_2026-11-10.md
+_________ test_p0b05_status_three_states_warning_only_is_not_verified __________
+
+    def test_p0b05_status_three_states_warning_only_is_not_verified():
+        import paper.brief_facts as BF
+        rr = {"run_id": RUN_ID, "outcome": {"all_10_ledgers": "WAITING_DATA", "fills": 0, "orders_placed": 0, "operator_hold": "HOLD",
+                                            "blocked_versions": BLOCKED},
+              "nasdaq": {"NVDA": {"latest_data_date": "2026-11-06"}}, "problems": [], "not_verified": []}
+        facts = {"run_id": RUN_ID, "outcome": "WAITING_DATA", "fills": 0, "hold_state": "HOLD", "blocked_versions": BLOCKED,
+                 "closes": {}, "nasdaq_latest": {"NVDA": "2026-11-06"}}
+        ok = BF.verify_brief_text("x\n" + _nq_prose("2026-11-06") + BF.render_facts_block(facts), run_record=rr, statuses={})
+        assert ok["status"] == "CONSISTENT", ok
+        r = BF.verify_brief_text("x\n" + _nq_prose("2026-11-02") + BF.render_facts_block(facts), run_record=rr, statuses={})
+>       assert r["status"] == "NOT_VERIFIED" and r["warnings"] and not r["problems"], r
+E       AssertionError: {'status': 'CONSISTENT', 'problems': [], 'not_verified': [], 'warnings': ["Nasdaq 日期声明 2026-11-02 与本次运行原始响应最新日期 ['2026-11-06'] 不一致（需人工核对）：『- Nasdaq 最新数据日期 2026-11-02』"]}
+E       assert ('CONSISTENT' == 'NOT_VERIFIED'
+E         
+E         - NOT_VERIFIED
+E         + CONSISTENT)
+
+tests/test_morning1110_review3.py:285: AssertionError
+__________________ test_p1t01_correct_facts_wrong_prose_price __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-339/test_p1t01_correct_facts_wrong0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fee70803b50>
+
+    def test_p1t01_correct_facts_wrong_prose_price(tmp_path, monkeypatch):
+        c, saved, body, _ = _status_of(tmp_path, monkeypatch, "- SPY 收盘 2026-11-09 = 760.00（CC_v1=OK）。\n")
+>       assert c["status"] == "INCONSISTENT", c
+E       AssertionError: {'status': 'CONSISTENT', 'problems': [], 'not_verified': [], 'warnings': []}
+E       assert 'CONSISTENT' == 'INCONSISTENT'
+E         
+E         - INCONSISTENT
+E         ? --
+E         + CONSISTENT
+
+tests/test_morning1110_review3.py:309: AssertionError
+----------------------------- Captured stderr call -----------------------------
+usage: __main__.py [-h] --run-id RUN_ID --data-date DATA_DATE [--file FILE]
+                   [--root ROOT] [--now NOW]
+__main__.py: error: the following arguments are required: --run-id, --data-date
+____________ test_p1t02_correct_facts_stale_history_as_latest_close ____________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-339/test_p1t02_correct_facts_stale0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fee70801150>
+
+    def test_p1t02_correct_facts_stale_history_as_latest_close(tmp_path, monkeypatch):
+        c, *_ = _status_of(tmp_path, monkeypatch, "- SPY 最新收盘 735.29。\n")   # 735.29 = 11-06 close; latest OK close is 11-09
+>       assert c["status"] == "INCONSISTENT", c
+E       AssertionError: {'status': 'CONSISTENT', 'problems': [], 'not_verified': [], 'warnings': []}
+E       assert 'CONSISTENT' == 'INCONSISTENT'
+E         
+E         - INCONSISTENT
+E         ? --
+E         + CONSISTENT
+
+tests/test_morning1110_review3.py:315: AssertionError
+----------------------------- Captured stderr call -----------------------------
+usage: __main__.py [-h] --run-id RUN_ID --data-date DATA_DATE [--file FILE]
+                   [--root ROOT] [--now NOW]
+__main__.py: error: the following arguments are required: --run-id, --data-date
+___________ test_p1t02b_waiting_data_history_written_as_latest_close ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-339/test_p1t02b_waiting_data_histo0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fee7063d6d0>
+
+    def test_p1t02b_waiting_data_history_written_as_latest_close(tmp_path, monkeypatch):
+        c, *_ = _status_of(tmp_path, monkeypatch, "- MSFT 最新收盘 2026-11-06 = 530.61。\n")  # MSFT is WAITING_DATA
+>       assert c["status"] == "INCONSISTENT", c
+E       AssertionError: {'status': 'CONSISTENT', 'problems': [], 'not_verified': [], 'warnings': []}
+E       assert 'CONSISTENT' == 'INCONSISTENT'
+E         
+E         - INCONSISTENT
+E         ? --
+E         + CONSISTENT
+
+tests/test_morning1110_review3.py:320: AssertionError
+----------------------------- Captured stderr call -----------------------------
+usage: __main__.py [-h] --run-id RUN_ID --data-date DATA_DATE [--file FILE]
+                   [--root ROOT] [--now NOW]
+__main__.py: error: the following arguments are required: --run-id, --data-date
+_____________________ test_p1t03_correct_facts_wrong_date ______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-339/test_p1t03_correct_facts_wrong0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fee7063df40>
+
+    def test_p1t03_correct_facts_wrong_date(tmp_path, monkeypatch):
+        c, *_ = _status_of(tmp_path, monkeypatch, "- SPY 收盘 2026-11-06 = 752.69（CC_v1=OK）。\n")
+>       assert c["status"] == "INCONSISTENT", c
+E       AssertionError: {'status': 'CONSISTENT', 'problems': [], 'not_verified': [], 'warnings': []}
+E       assert 'CONSISTENT' == 'INCONSISTENT'
+E         
+E         - INCONSISTENT
+E         ? --
+E         + CONSISTENT
+
+tests/test_morning1110_review3.py:326: AssertionError
+----------------------------- Captured stderr call -----------------------------
+usage: __main__.py [-h] --run-id RUN_ID --data-date DATA_DATE [--file FILE]
+                   [--root ROOT] [--now NOW]
+__main__.py: error: the following arguments are required: --run-id, --data-date
+_______________ test_p1t04b_intraday_labelled_but_no_fetch_time ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-339/test_p1t04b_intraday_labelled_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fee706f8910>
+
+    def test_p1t04b_intraday_labelled_but_no_fetch_time(tmp_path, monkeypatch):
+        c, *_ = _status_of(tmp_path, monkeypatch, "- MSFT 盘中 547.31。\n")
+>       assert c["status"] == "INCONSISTENT", c
+E       AssertionError: {'status': 'CONSISTENT', 'problems': [], 'not_verified': [], 'warnings': []}
+E       assert 'CONSISTENT' == 'INCONSISTENT'
+E         
+E         - INCONSISTENT
+E         ? --
+E         + CONSISTENT
+
+tests/test_morning1110_review3.py:336: AssertionError
+----------------------------- Captured stderr call -----------------------------
+usage: __main__.py [-h] --run-id RUN_ID --data-date DATA_DATE [--file FILE]
+                   [--root ROOT] [--now NOW]
+__main__.py: error: the following arguments are required: --run-id, --data-date
+_____________ test_p1t06_unbound_or_dateless_price_is_not_verified _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-339/test_p1t06_unbound_or_dateless0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fee70261cd0>
+
+    def test_p1t06_unbound_or_dateless_price_is_not_verified(tmp_path, monkeypatch):
+        c, *_ = _status_of(tmp_path, monkeypatch, "- NVDA 目标价 999.99。\n")
+>       assert c["status"] == "NOT_VERIFIED" and not c["problems"], c
+E       AssertionError: {'status': 'CONSISTENT', 'problems': [], 'not_verified': [], 'warnings': []}
+E       assert ('CONSISTENT' == 'NOT_VERIFIED'
+E         
+E         - NOT_VERIFIED
+E         + CONSISTENT)
+
+tests/test_morning1110_review3.py:356: AssertionError
+----------------------------- Captured stderr call -----------------------------
+usage: __main__.py [-h] --run-id RUN_ID --data-date DATA_DATE [--file FILE]
+                   [--root ROOT] [--now NOW]
+__main__.py: error: the following arguments are required: --run-id, --data-date
+______ test_p1t07_morning_brief_visible_text_checked_not_only_facts_block ______
+
+brief_env = <test_morning1110_review2.brief_env.<locals>.Env object at 0x7fee703123c0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fee70262a50>
+
+    def test_p1t07_morning_brief_visible_text_checked_not_only_facts_block(brief_env, monkeypatch):
+        e = brief_env
+        _mb_setup(e)
+        _inject_lines(monkeypatch, e.MB, ["- SPY 收盘 2026-11-09 = 999.99（运营备注）。"])
+        text, row = e.run()
+>       assert text.splitlines()[0].startswith(BANNER) and "INCONSISTENT" in text.splitlines()[0]
+E       AssertionError: assert (False)
+E        +  where False = <built-in method startswith of str object at 0x7fee70663e10>('# ⚠️ 晨报一致性检查未通过')
+E        +    where <built-in method startswith of str object at 0x7fee70663e10> = '# Morning Brief — 2026-11-10 (Asia/Shanghai)'.startswith
+
+tests/test_morning1110_review3.py:366: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:08:40,069 [INFO] quant_desk.morning_brief: US bar refresh: {'attempted': False}
+2026-11-10 04:08:40,172 [INFO] quant_desk.morning_brief: Wrote /tmp/pytest-of-box/pytest-339/test_p1t07_morning_brief_visib0/reports/brief_2026-11-10.md
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.morning_brief:morning_brief.py:137 US bar refresh: {'attempted': False}
+INFO     quant_desk.morning_brief:morning_brief.py:348 Wrote /tmp/pytest-of-box/pytest-339/test_p1t07_morning_brief_visib0/reports/brief_2026-11-10.md
+_______________________ test_p1h02_tampered_middle_line ________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-339/test_p1h02_tampered_middle_lin0')
+
+    def test_p1h02_tampered_middle_line(tmp_path):
+        import paper.brief_facts as BF
+        p = _hold_tmp(tmp_path); r = _rows(p); r[1]["note"] = "edited"; _rewrite(p, r)
+>       assert BF.current_hold_state(p) is None
+E       AssertionError: assert 'HOLD' is None
+E        +  where 'HOLD' = <function current_hold_state at 0x7fee702716c0>(PosixPath('/tmp/pytest-of-box/pytest-339/test_p1h02_tampered_middle_lin0/hold_registry.jsonl'))
+E        +    where <function current_hold_state at 0x7fee702716c0> = <module 'paper.brief_facts' from '/tmp/p3_c194df0.UGPo/src/paper/brief_facts.py'>.current_hold_state
+
+tests/test_morning1110_review3.py:394: AssertionError
+________________________ test_p1h03_tampered_last_line _________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-339/test_p1h03_tampered_last_line0')
+
+    def test_p1h03_tampered_last_line(tmp_path):
+        import paper.brief_facts as BF
+        p = _hold_tmp(tmp_path); r = _rows(p); r[-1]["state"] = "NONE"; _rewrite(p, r)
+>       assert BF.current_hold_state(p) is None
+E       AssertionError: assert 'NONE' is None
+E        +  where 'NONE' = <function current_hold_state at 0x7fee702716c0>(PosixPath('/tmp/pytest-of-box/pytest-339/test_p1h03_tampered_last_line0/hold_registry.jsonl'))
+E        +    where <function current_hold_state at 0x7fee702716c0> = <module 'paper.brief_facts' from '/tmp/p3_c194df0.UGPo/src/paper/brief_facts.py'>.current_hold_state
+
+tests/test_morning1110_review3.py:400: AssertionError
+__________________ test_p1h04_deleted_middle_and_first_record __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-339/test_p1h04_deleted_middle_and_0')
+
+    def test_p1h04_deleted_middle_and_first_record(tmp_path):
+        import paper.brief_facts as BF
+        p = _hold_tmp(tmp_path); r = _rows(p); _rewrite(p, [r[0], r[2]])
+>       assert BF.current_hold_state(p) is None
+E       AssertionError: assert 'HOLD' is None
+E        +  where 'HOLD' = <function current_hold_state at 0x7fee702716c0>(PosixPath('/tmp/pytest-of-box/pytest-339/test_p1h04_deleted_middle_and_0/hold_registry.jsonl'))
+E        +    where <function current_hold_state at 0x7fee702716c0> = <module 'paper.brief_facts' from '/tmp/p3_c194df0.UGPo/src/paper/brief_facts.py'>.current_hold_state
+
+tests/test_morning1110_review3.py:406: AssertionError
+____________ test_p1h05_invalid_prev_hash_even_with_valid_own_hash _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-339/test_p1h05_invalid_prev_hash_e0')
+
+    def test_p1h05_invalid_prev_hash_even_with_valid_own_hash(tmp_path):
+        import paper.brief_facts as BF
+        from paper import failstop as FS
+        p = _hold_tmp(tmp_path); r = _rows(p)
+        r[-1]["prev_hash"] = "f" * 64
+        r[-1]["hash"] = FS._sha({k: v for k, v in r[-1].items() if k != "hash"})
+        _rewrite(p, r)
+>       assert BF.current_hold_state(p) is None
+E       AssertionError: assert 'HOLD' is None
+E        +  where 'HOLD' = <function current_hold_state at 0x7fee702716c0>(PosixPath('/tmp/pytest-of-box/pytest-339/test_p1h05_invalid_prev_hash_e0/hold_registry.jsonl'))
+E        +    where <function current_hold_state at 0x7fee702716c0> = <module 'paper.brief_facts' from '/tmp/p3_c194df0.UGPo/src/paper/brief_facts.py'>.current_hold_state
+
+tests/test_morning1110_review3.py:418: AssertionError
+________________ test_p1h06_missing_empty_corrupt_and_unchained ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-339/test_p1h06_missing_empty_corru0')
+
+    def test_p1h06_missing_empty_corrupt_and_unchained(tmp_path):
+        import paper.brief_facts as BF
+        assert BF.current_hold_state(tmp_path / "nope.jsonl") is None
+        e = tmp_path / "empty.jsonl"; e.write_text("")
+        assert BF.current_hold_state(e) is None
+        p = _hold_tmp(tmp_path); p.write_text(p.read_text() + "{not json\n")
+>       assert BF.current_hold_state(p) is None
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_morning1110_review3.py:427: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/paper/brief_facts.py:87: in current_hold_state
+    return json.loads(lines[-1]).get("state") if lines else None
+           ^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/json/__init__.py:346: in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/json/decoder.py:345: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.decoder.JSONDecoder object at 0x7fee8a5f4050>, s = '{not json'
+idx = 0
+
+    def raw_decode(self, s, idx=0):
+        """Decode a JSON document from ``s`` (a ``str`` beginning with
+        a JSON document) and return a 2-tuple of the Python
+        representation and the index in ``s`` where the document ended.
+    
+        This can be used to decode a JSON document from a string that may
+        have extraneous data at the end.
+    
+        """
+        try:
+>           obj, end = self.scan_once(s, idx)
+                       ^^^^^^^^^^^^^^^^^^^^^^
+E           json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)
+
+/usr/lib/python3.13/json/decoder.py:361: JSONDecodeError
+____________ test_p1h07_reuses_authoritative_failstop_chain_verify _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-339/test_p1h07_reuses_authoritativ0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fee7070e410>
+
+    def test_p1h07_reuses_authoritative_failstop_chain_verify(tmp_path, monkeypatch):
+        import paper.brief_facts as BF
+        from paper import failstop as FS
+        p = _hold_tmp(tmp_path)
+        calls = []
+        monkeypatch.setattr(FS, "chain_verify", lambda path: calls.append(path) or {"ok": False, "at_seq": 1})
+>       assert BF.current_hold_state(p) is None and calls
+E       AssertionError: assert ('HOLD' is None)
+E        +  where 'HOLD' = <function current_hold_state at 0x7fee702716c0>(PosixPath('/tmp/pytest-of-box/pytest-339/test_p1h07_reuses_authoritativ0/hold_registry.jsonl'))
+E        +    where <function current_hold_state at 0x7fee702716c0> = <module 'paper.brief_facts' from '/tmp/p3_c194df0.UGPo/src/paper/brief_facts.py'>.current_hold_state
+
+tests/test_morning1110_review3.py:438: AssertionError
+___ test_p1h08_run_record_and_morning_brief_not_verified_on_tamper_readonly ____
+
+brief_env = <test_morning1110_review2.brief_env.<locals>.Env object at 0x7fee7072fb60>
+
+    def test_p1h08_run_record_and_morning_brief_not_verified_on_tamper_readonly(brief_env):
+        e = brief_env
+        _mb_setup(e)
+        hp = e.reports / "phase3k/hold_registry.jsonl"
+        r = _rows(hp); r[1]["note"] = "edited"; _rewrite(hp, r)
+        before, mt = _sha(hp), hp.stat().st_mtime_ns
+        text, row = e.run()
+>       assert text.splitlines()[0].startswith(BANNER) and "HOLD" in text.split("\n## ")[0]
+E       AssertionError: assert (False)
+E        +  where False = <built-in method startswith of str object at 0x7fee706a5c50>('# ⚠️ 晨报一致性检查未通过')
+E        +    where <built-in method startswith of str object at 0x7fee706a5c50> = '# Morning Brief — 2026-11-10 (Asia/Shanghai)'.startswith
+
+tests/test_morning1110_review3.py:448: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:08:40,449 [INFO] quant_desk.morning_brief: US bar refresh: {'attempted': False}
+2026-11-10 04:08:40,554 [INFO] quant_desk.morning_brief: Wrote /tmp/pytest-of-box/pytest-339/test_p1h08_run_record_and_morn0/reports/brief_2026-11-10.md
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.morning_brief:morning_brief.py:137 US bar refresh: {'attempted': False}
+INFO     quant_desk.morning_brief:morning_brief.py:348 Wrote /tmp/pytest-of-box/pytest-339/test_p1h08_run_record_and_morn0/reports/brief_2026-11-10.md
+____________________ test_p1f01_orders_placed_are_not_fills ____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-339/test_p1f01_orders_placed_are_n0')
+
+    def test_p1f01_orders_placed_are_not_fills(tmp_path):
+        rr = _rr(tmp_path, orders_placed=3)
+        oc = rr["outcome"]
+>       assert oc["orders_placed"] == 3
+               ^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'orders_placed'
+
+tests/test_morning1110_review3.py:496: KeyError
+___________________________ test_p1f02_partial_fill ____________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-339/test_p1f02_partial_fill0')
+
+    def test_p1f02_partial_fill(tmp_path):
+        rr = _rr(tmp_path, orders_placed=1, orders=[{"order_id": "o1", "qty": 10, "status": "PARTIALLY_FILLED"}],
+                 fill_events=[{"fill_event_id": "e1", "order_id": "o1", "qty": 4}])
+>       fs = rr["outcome"]["fill_stats"]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'fill_stats'
+
+tests/test_morning1110_review3.py:504: KeyError
+_________________ test_p1f03_consecutive_fills_complete_order __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-339/test_p1f03_consecutive_fills_c0')
+
+    def test_p1f03_consecutive_fills_complete_order(tmp_path):
+        rr = _rr(tmp_path, orders_placed=1, orders=[{"order_id": "o1", "qty": 10, "status": "FILLED"}],
+                 fill_events=[{"fill_event_id": "e1", "order_id": "o1", "qty": 4}, {"fill_event_id": "e2", "order_id": "o1", "qty": 6}])
+>       fs = rr["outcome"]["fill_stats"]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'fill_stats'
+
+tests/test_morning1110_review3.py:512: KeyError
+______________________ test_p1f04_duplicate_fill_event_id ______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-339/test_p1f04_duplicate_fill_even0')
+
+    def test_p1f04_duplicate_fill_event_id(tmp_path):
+        ev = {"fill_event_id": "e1", "order_id": "o1", "qty": 4}
+        rr = _rr(tmp_path, orders_placed=1, orders=[{"order_id": "o1", "qty": 10, "status": "PARTIALLY_FILLED"}], fill_events=[ev, dict(ev)])
+>       fs = rr["outcome"]["fill_stats"]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'fill_stats'
+
+tests/test_morning1110_review3.py:519: KeyError
+____________________ test_p1f05_order_submitted_not_filled _____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-339/test_p1f05_order_submitted_not0')
+
+    def test_p1f05_order_submitted_not_filled(tmp_path):
+        rr = _rr(tmp_path, orders_placed=1, orders=[{"order_id": "o1", "qty": 10, "status": "SUBMITTED"}], fill_events=[])
+>       fs = rr["outcome"]["fill_stats"]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'fill_stats'
+
+tests/test_morning1110_review3.py:528: KeyError
+_______________ test_p1f06_cancelled_and_partial_then_cancelled ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-339/test_p1f06_cancelled_and_parti0')
+
+    def test_p1f06_cancelled_and_partial_then_cancelled(tmp_path):
+        rr = _rr(tmp_path, orders_placed=2, orders=[{"order_id": "o1", "qty": 10, "status": "CANCELLED"},
+                                                    {"order_id": "o2", "qty": 10, "status": "CANCELLED"}],
+                 fill_events=[{"fill_event_id": "e9", "order_id": "o2", "qty": 3}])
+>       fs = rr["outcome"]["fill_stats"]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'fill_stats'
+
+tests/test_morning1110_review3.py:536: KeyError
+______________ test_p1f07_unknown_order_keeps_fills_not_verified _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-339/test_p1f07_unknown_order_keeps0')
+
+    def test_p1f07_unknown_order_keeps_fills_not_verified(tmp_path):
+        rr = _rr(tmp_path, orders_placed=1, orders=[{"order_id": "o1", "qty": 10, "status": "UNKNOWN"}], fill_events=[])
+>       assert "fills" not in rr["outcome"] and rr["outcome"]["fill_stats"]["unknown_orders"] == 1 and rr["not_verified"]
+E       AssertionError: assert ('fills' not in {'all_10_ledgers': 'WAITING_DATA', 'fills': 1, 'blocked_versions': ['A', 'B', 'C', 'NVDA_base', 'SPY_trend'], 'operator_hold_at_run': 'HOLD', ...})
+
+tests/test_morning1110_review3.py:542: AssertionError
+________________ test_p1f08_fill_without_event_id_not_verified _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-339/test_p1f08_fill_without_event_0')
+
+    def test_p1f08_fill_without_event_id_not_verified(tmp_path):
+        rr = _rr(tmp_path, orders_placed=1, orders=[{"order_id": "o1", "qty": 10, "status": "FILLED"}],
+                 fill_events=[{"order_id": "o1", "qty": 10}])
+>       assert "fills" not in rr["outcome"] and rr["not_verified"]
+E       AssertionError: assert ('fills' not in {'all_10_ledgers': 'WAITING_DATA', 'fills': 1, 'blocked_versions': ['A', 'B', 'C', 'NVDA_base', 'SPY_trend'], 'operator_hold_at_run': 'HOLD', ...})
+
+tests/test_morning1110_review3.py:548: AssertionError
+_______________ test_p1f09_zero_activity_run_fills_zero_verified _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-339/test_p1f09_zero_activity_run_f0')
+
+    def test_p1f09_zero_activity_run_fills_zero_verified(tmp_path):
+        rr = _rr(tmp_path, orders_placed=0)
+>       assert rr["outcome"]["fills"] == 0 and rr["outcome"]["orders_placed"] == 0 and not rr["not_verified"]
+                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'orders_placed'
+
+tests/test_morning1110_review3.py:553: KeyError
+_________ test_p1f10_processed_bars_without_fill_records_not_verified __________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-339/test_p1f10_processed_bars_with0')
+
+    def test_p1f10_processed_bars_without_fill_records_not_verified(tmp_path):
+        rr = _rr(tmp_path, orders_placed=0, processed=["2026-11-09"])
+>       assert "fills" not in rr["outcome"] and any("fill" in x.lower() or "成交" in x for x in rr["not_verified"])
+E       AssertionError: assert ('fills' not in {'all_10_ledgers': 'WAITING_DATA', 'fills': 0, 'blocked_versions': ['A', 'B', 'C', 'NVDA_base', 'SPY_trend'], 'operator_hold_at_run': 'HOLD', ...})
+
+tests/test_morning1110_review3.py:558: AssertionError
+_____ test_p1f11_brief_claiming_orders_as_fills_is_inconsistent_save_brief _____
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-339/test_p1f11_brief_claiming_orde0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fee7064ab10>
+
+    def test_p1f11_brief_claiming_orders_as_fills_is_inconsistent_save_brief(tmp_path, monkeypatch):
+        import paper.brief_facts as BF
+        root = _save_root(tmp_path)
+        rd = root / "reports/phase3e/runs" / RUN_ID
+        (rd / "builder_status.json").write_text(json.dumps({"run_id": RUN_ID, "orders_placed": 2,
+                                                            "orders": [{"order_id": "o1", "qty": 1, "status": "SUBMITTED"},
+                                                                       {"order_id": "o2", "qty": 1, "status": "SUBMITTED"}],
+                                                            "fill_events": []}))
+        body = "# 研究晨报\n- SPY 收盘 2026-11-09 = 752.69（CC_v1=OK）。\n" + BF.render_facts_block(_facts(fills=2)) + "\n"
+        rec, saved = _save_inproc(root, body, tmp_path, monkeypatch)
+>       assert rec["consistency"]["status"] == "INCONSISTENT" and any("fills" in p for p in rec["consistency"]["problems"])
+E       AssertionError: assert ('CONSISTENT' == 'INCONSISTENT'
+E         
+E         - INCONSISTENT
+E         ? --
+E         + CONSISTENT)
+
+tests/test_morning1110_review3.py:571: AssertionError
+----------------------------- Captured stderr call -----------------------------
+usage: __main__.py [-h] --run-id RUN_ID --data-date DATA_DATE [--file FILE]
+                   [--root ROOT] [--now NOW]
+__main__.py: error: the following arguments are required: --run-id, --data-date
+__________ test_p1f12_morning_brief_shows_orders_and_fills_separately __________
+
+brief_env = <test_morning1110_review2.brief_env.<locals>.Env object at 0x7fee703123c0>
+
+    def test_p1f12_morning_brief_shows_orders_and_fills_separately(brief_env):
+        e = brief_env
+        _mb_setup(e)
+        rd = e.reports / "phase3e/runs" / RUN_ID
+        (rd / "builder_status.json").write_text(json.dumps({"run_id": RUN_ID, "orders_placed": 0, "orders": [], "fill_events": []}))
+        text, row = e.run()
+        line = [l for l in text.splitlines() if "最新 Builder 运行" in l][0]
+>       assert "orders_placed=0" in line and "fill_events=0" in line
+E       assert ('orders_placed=0' in "- 最新 Builder 运行 scheduled-20261109T224241Z-c72ed7：outcome=WAITING_DATA（运行目录记录 WAITING_DATA），fills=0，HOLD=HOLD，被挡版本=['A', 'B', 'C', 'NVDA_base', 'SPY_trend']")
+
+tests/test_morning1110_review3.py:581: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:08:41,848 [INFO] quant_desk.morning_brief: US bar refresh: {'attempted': False}
+2026-11-10 04:08:41,962 [INFO] quant_desk.morning_brief: Wrote /tmp/pytest-of-box/pytest-339/test_p1f12_morning_brief_shows0/reports/brief_2026-11-10.md
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.morning_brief:morning_brief.py:137 US bar refresh: {'attempted': False}
+INFO     quant_desk.morning_brief:morning_brief.py:348 Wrote /tmp/pytest-of-box/pytest-339/test_p1f12_morning_brief_shows0/reports/brief_2026-11-10.md
+=============================== warnings summary ===============================
+tests/test_morning1110_review3.py: 12 warnings
+  /workspace/quant-desk/.venv/lib/python3.13/site-packages/pandas/core/series.py:848: Pandas4Warning: Series.values returning an ndarray that drops timezone information for DatetimeTZDtype is deprecated. In a future version, this will return the underlying DatetimeArray instead. Use 'Series.dt.tz_convert(None).to_numpy()' to get a NumPy array of UTC values, or 'Series.array' to get the ExtensionArray.
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#whatsnew-310-deprecations-values for more details.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+_ test_p0a04_positive_control_same_brief_consistent_only_when_clock_injected_in_test _
+----------------------------- Captured stderr call -----------------------------
+usage: __main__.py [-h] --run-id RUN_ID --data-date DATA_DATE [--file FILE]
+                   [--root ROOT] [--now NOW]
+__main__.py: error: the following arguments are required: --run-id, --data-date
+______ test_p0b02_positive_control_matching_nasdaq_prose_date_consistent _______
+----------------------------- Captured stderr call -----------------------------
+usage: __main__.py [-h] --run-id RUN_ID --data-date DATA_DATE [--file FILE]
+                   [--root ROOT] [--now NOW]
+__main__.py: error: the following arguments are required: --run-id, --data-date
+______ test_p0b04_morning_brief_positive_control_matching_nasdaq_prose_ok ______
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:08:35,599 [INFO] quant_desk.morning_brief: US bar refresh: {'attempted': False}
+2026-11-10 04:08:35,704 [INFO] quant_desk.morning_brief: Wrote /tmp/pytest-of-box/pytest-339/test_p0b04_morning_brief_posit0/reports/brief_2026-11-10.md
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.morning_brief:morning_brief.py:137 US bar refresh: {'attempted': False}
+INFO     quant_desk.morning_brief:morning_brief.py:348 Wrote /tmp/pytest-of-box/pytest-339/test_p0b04_morning_brief_posit0/reports/brief_2026-11-10.md
+_________________ test_p1t04_correct_facts_unlabelled_intraday _________________
+----------------------------- Captured stderr call -----------------------------
+usage: __main__.py [-h] --run-id RUN_ID --data-date DATA_DATE [--file FILE]
+                   [--root ROOT] [--now NOW]
+__main__.py: error: the following arguments are required: --run-id, --data-date
+__________ test_p1t05_positive_control_fully_correct_prose_and_facts ___________
+----------------------------- Captured stderr call -----------------------------
+usage: __main__.py [-h] --run-id RUN_ID --data-date DATA_DATE [--file FILE]
+                   [--root ROOT] [--now NOW]
+__main__.py: error: the following arguments are required: --run-id, --data-date
+_________ test_p1t08_morning_brief_machine_text_passes_free_text_scan __________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:08:40,230 [INFO] quant_desk.morning_brief: US bar refresh: {'attempted': False}
+2026-11-10 04:08:40,340 [INFO] quant_desk.morning_brief: Wrote /tmp/pytest-of-box/pytest-339/test_p1t08_morning_brief_machi0/reports/brief_2026-11-10.md
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.morning_brief:morning_brief.py:137 US bar refresh: {'attempted': False}
+INFO     quant_desk.morning_brief:morning_brief.py:348 Wrote /tmp/pytest-of-box/pytest-339/test_p1t08_morning_brief_machi0/reports/brief_2026-11-10.md
+_________ test_p1h09_save_brief_registry_not_verified_on_tampered_hold _________
+----------------------------- Captured stderr call -----------------------------
+usage: __main__.py [-h] --run-id RUN_ID --data-date DATA_DATE [--file FILE]
+                   [--root ROOT] [--now NOW]
+__main__.py: error: the following arguments are required: --run-id, --data-date
+=========================== short test summary info ============================
+PASSED tests/test_morning1110_review3.py::test_p0a03_stale_at_real_clock_never_consistent_even_with_past_time_attempts
+PASSED tests/test_morning1110_review3.py::test_p0a04_positive_control_same_brief_consistent_only_when_clock_injected_in_test
+PASSED tests/test_morning1110_review3.py::test_p0a05_failure_keeps_original_body_under_not_verified_banner_subprocess
+PASSED tests/test_morning1110_review3.py::test_p0b02_positive_control_matching_nasdaq_prose_date_consistent
+PASSED tests/test_morning1110_review3.py::test_p0b04_morning_brief_positive_control_matching_nasdaq_prose_ok
+PASSED tests/test_morning1110_review3.py::test_p1t04_correct_facts_unlabelled_intraday
+PASSED tests/test_morning1110_review3.py::test_p1t05_positive_control_fully_correct_prose_and_facts
+PASSED tests/test_morning1110_review3.py::test_p1t08_morning_brief_machine_text_passes_free_text_scan
+PASSED tests/test_morning1110_review3.py::test_p1h01_intact_chain_verified
+PASSED tests/test_morning1110_review3.py::test_p1h09_save_brief_registry_not_verified_on_tampered_hold
+PASSED tests/test_morning1110_review3.py::test_p1f13_order_lifecycle_modules_unchanged_from_round2
+FAILED tests/test_morning1110_review3.py::test_p0a01_cli_rejects_now_argument_nothing_saved
+FAILED tests/test_morning1110_review3.py::test_p0a02_no_time_override_surface_in_source_or_help
+FAILED tests/test_morning1110_review3.py::test_p0b01_nasdaq_prose_date_mismatch_only_is_not_verified_save_brief
+FAILED tests/test_morning1110_review3.py::test_p0b03_morning_brief_nasdaq_prose_mismatch_only_not_ok
+FAILED tests/test_morning1110_review3.py::test_p0b05_status_three_states_warning_only_is_not_verified
+FAILED tests/test_morning1110_review3.py::test_p1t01_correct_facts_wrong_prose_price
+FAILED tests/test_morning1110_review3.py::test_p1t02_correct_facts_stale_history_as_latest_close
+FAILED tests/test_morning1110_review3.py::test_p1t02b_waiting_data_history_written_as_latest_close
+FAILED tests/test_morning1110_review3.py::test_p1t03_correct_facts_wrong_date
+FAILED tests/test_morning1110_review3.py::test_p1t04b_intraday_labelled_but_no_fetch_time
+FAILED tests/test_morning1110_review3.py::test_p1t06_unbound_or_dateless_price_is_not_verified
+FAILED tests/test_morning1110_review3.py::test_p1t07_morning_brief_visible_text_checked_not_only_facts_block
+FAILED tests/test_morning1110_review3.py::test_p1h02_tampered_middle_line - A...
+FAILED tests/test_morning1110_review3.py::test_p1h03_tampered_last_line - Ass...
+FAILED tests/test_morning1110_review3.py::test_p1h04_deleted_middle_and_first_record
+FAILED tests/test_morning1110_review3.py::test_p1h05_invalid_prev_hash_even_with_valid_own_hash
+FAILED tests/test_morning1110_review3.py::test_p1h06_missing_empty_corrupt_and_unchained
+FAILED tests/test_morning1110_review3.py::test_p1h07_reuses_authoritative_failstop_chain_verify
+FAILED tests/test_morning1110_review3.py::test_p1h08_run_record_and_morning_brief_not_verified_on_tamper_readonly
+FAILED tests/test_morning1110_review3.py::test_p1f01_orders_placed_are_not_fills
+FAILED tests/test_morning1110_review3.py::test_p1f02_partial_fill - KeyError:...
+FAILED tests/test_morning1110_review3.py::test_p1f03_consecutive_fills_complete_order
+FAILED tests/test_morning1110_review3.py::test_p1f04_duplicate_fill_event_id
+FAILED tests/test_morning1110_review3.py::test_p1f05_order_submitted_not_filled
+FAILED tests/test_morning1110_review3.py::test_p1f06_cancelled_and_partial_then_cancelled
+FAILED tests/test_morning1110_review3.py::test_p1f07_unknown_order_keeps_fills_not_verified
+FAILED tests/test_morning1110_review3.py::test_p1f08_fill_without_event_id_not_verified
+FAILED tests/test_morning1110_review3.py::test_p1f09_zero_activity_run_fills_zero_verified
+FAILED tests/test_morning1110_review3.py::test_p1f10_processed_bars_without_fill_records_not_verified
+FAILED tests/test_morning1110_review3.py::test_p1f11_brief_claiming_orders_as_fills_is_inconsistent_save_brief
+FAILED tests/test_morning1110_review3.py::test_p1f12_morning_brief_shows_orders_and_fills_separately
+================= 31 failed, 11 passed, 12 warnings in 10.47s ==================
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T04:08:42.115Z
+### 时长(秒): 10.74
+### 退出码: 1

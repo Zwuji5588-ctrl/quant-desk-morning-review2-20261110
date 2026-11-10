@@ -1,0 +1,30 @@
+### WP3-3 第三阶段 18 个变异 × 验收分支 HEAD ad868a3
+### 命令: /workspace/quant-desk/.venv/bin/python scripts/phase3_acceptance_mutation.py
+### 工作目录: /workspace/quant-desk-phase3
+### 环境: PYTHONDONTWRITEBYTECODE=1 
+### 开始(UTC): 2026-11-10T04:18:43.961Z
+### ---- 原始输出（未过滤）----
+BASE 未变异基线 [] => 存活 (rc=0, 21.5s): 142 passed, 7 deselected, 12 warnings in 20.95s
+P01 整数价格识别关闭（DEF-T1） [src/paper/brief_facts.py] => 杀死 (rc=1, 21.7s): 2 failed, 140 passed, 7 deselected, 12 warnings in 21.19s  [test_a01_integer_close_with_date_not_consistent, test_a02_integer_crypto_close_not_consistent]
+P02 无符号行整数价格识别关闭（DEF-T1） [src/paper/brief_facts.py] => 存活 (rc=0, 21.5s): 142 passed, 7 deselected, 12 warnings in 20.97s
+P03 符号匹配恢复区分大小写（DEF-T2） [src/paper/brief_facts.py] => 杀死 (rc=1, 21.9s): 1 failed, 141 passed, 7 deselected, 12 warnings in 21.37s  [test_a07_controls_still_consistent]
+P04 交易对后缀不识别（DEF-T2） [src/paper/brief_facts.py] => 存活 (rc=0, 21.7s): 142 passed, 7 deselected, 12 warnings in 21.20s
+P05 不做全角归一化（DEF-T3） [src/paper/brief_facts.py] => 存活 (rc=0, 22.0s): 142 passed, 7 deselected, 12 warnings in 21.53s
+P06 价格词恢复为只认收盘（DEF-T4） [src/paper/brief_facts.py] => 杀死 (rc=1, 22.3s): 1 failed, 141 passed, 7 deselected, 12 warnings in 21.87s  [test_a06_unrecognised_asset_with_price_word_not_verified]
+P07 整数价格不排除统计量 [src/paper/brief_facts.py] => 存活 (rc=0, 22.5s): 142 passed, 7 deselected, 12 warnings in 22.04s
+P08 整数价格不排除计数单位 [src/paper/brief_facts.py] => 存活 (rc=0, 22.2s): 142 passed, 7 deselected, 12 warnings in 21.75s
+P09 成交数量非正数不报错（DEF-F3） [src/paper/brief_facts.py] => 杀死 (rc=1, 21.9s): 1 failed, 141 passed, 7 deselected, 12 warnings in 21.35s  [test_f03_non_positive_fill_qty_is_conflict]
+P10 超额成交不报错（DEF-F2） [src/paper/brief_facts.py] => 杀死 (rc=1, 22.0s): 1 failed, 141 passed, 7 deselected, 12 warnings in 21.52s  [test_f02_overfill_is_conflict]
+P11 FILLED 但成交不足不报错（DEF-F1） [src/paper/brief_facts.py] => 杀死 (rc=1, 21.7s): 1 failed, 141 passed, 7 deselected, 12 warnings in 21.16s  [test_f01_filled_status_without_fill_events_is_conflict]
+P12 状态与成交事件不一致不报（DEF-F1） [src/paper/brief_facts.py] => 杀死 (rc=1, 22.8s): 1 failed, 141 passed, 7 deselected, 12 warnings in 22.37s  [test_f06_status_lags_fill_events_not_verified]
+P13 order_id 重复不报（DEF-F4） [src/paper/brief_facts.py] => 杀死 (rc=1, 22.3s): 1 failed, 141 passed, 7 deselected, 12 warnings in 21.88s  [test_f04_duplicate_order_id_is_conflict]
+P14 缺 order_id 不报（DEF-F4） [src/paper/brief_facts.py] => 杀死 (rc=1, 22.4s): 1 failed, 141 passed, 7 deselected, 12 warnings in 21.95s  [test_f05_order_without_id_not_verified]
+P15 冲突只在可判定时成立的条件失效（缺 fill_event_id 也判冲突） [src/paper/brief_facts.py] => 存活 (rc=0, 21.9s): 142 passed, 7 deselected, 12 warnings in 21.37s
+P16 冲突从不判定（只记未验证） [src/paper/brief_facts.py] => 杀死 (rc=1, 21.9s): 2 failed, 140 passed, 7 deselected, 12 warnings in 21.29s  [test_f01_filled_status_without_fill_events_is_conflict, test_f02_overfill_is_conflict]
+P17 晨报不显示成交数量（DEF-F5） [src/jobs/morning_brief.py] => 杀死 (rc=1, 21.8s): 1 failed, 141 passed, 7 deselected, 12 warnings in 21.11s  [test_f08_brief_reports_fill_quantity_separately]
+P18 save_brief 从 --root 加载核验代码（DEF-A1） [scripts/save_brief.py] => 杀死 (rc=1, 22.4s): 1 failed, 141 passed, 7 deselected, 12 warnings in 21.96s  [test_r01_save_brief_checker_code_not_taken_from_root]
+SUMMARY mutants=18 killed=12 survived=6 ['P02', 'P04', 'P05', 'P07', 'P08', 'P15'] not_applied=0 [] base_ok=True
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T04:20:14.480Z
+### 时长(秒): 90.52
+### 退出码: 0

@@ -1,0 +1,23 @@
+### WP3-3 DSR 0.95 / HOLD / 闸门防护 × 验收分支 | archive=ad868a3e4f19cbecc813fd941d29cb9616fffc2b overlays=[] tmp=/tmp/p3_ad868a3.AFj7
+### 命令: /workspace/quant-desk/.venv/bin/python -m pytest tests -rA -q -k dsr or DSR or hold_guard or guard_file or gate_registry -p no:cacheprovider
+### 工作目录: /tmp/p3_ad868a3.AFj7
+### 环境: PYTHONDONTWRITEBYTECODE=1 GIT_DIR=/workspace/quant-desk/.git
+### 开始(UTC): 2026-11-10T04:17:16.825Z
+### ---- 原始输出（未过滤）----
+.........                                                                [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_dsr_pbo.py::test_per_period_sharpe_known
+PASSED tests/test_dsr_pbo.py::test_expected_max_sharpe_increases_with_trials
+PASSED tests/test_dsr_pbo.py::test_dsr_known_example_high_skill
+PASSED tests/test_dsr_pbo.py::test_dsr_null_strategy_not_pass
+PASSED tests/test_dsr_pbo.py::test_psr_formula_matches_manual
+PASSED tests/test_dsr_pbo.py::test_pbo_cscv_smoke_and_random
+PASSED tests/test_dsr_pbo.py::test_legacy_run_core_refuses
+PASSED tests/test_morning1110_data_gates.py::test_h02_dsr_threshold_not_lowered
+PASSED tests/test_morning1110_review2.py::test_n06_dsr_gate_unchanged
+9 passed, 383 deselected in 1.70s
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T04:17:18.748Z
+### 时长(秒): 1.92
+### 退出码: 0

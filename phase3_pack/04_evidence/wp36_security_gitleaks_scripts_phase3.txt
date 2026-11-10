@@ -1,0 +1,12 @@
+### WP3-6 gitleaks：scripts/phase3_* + save_brief.py 副本（含未提交的 restore/recheck 脚本）| tmp=/tmp/tmp.fPF6Jxw2c6
+### 命令: /tmp/gitleaks/gitleaks dir --no-banner .
+### 工作目录: /tmp/tmp.fPF6Jxw2c6
+### 环境: PYTHONDONTWRITEBYTECODE=1 
+### 开始(UTC): 2026-11-10T04:34:55.969Z
+### ---- 原始输出（未过滤）----
+4:34AM INF scanned ~59358 bytes (59.36 KB) in 8.02ms
+4:34AM INF no leaks found
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T04:34:56.310Z
+### 时长(秒): 0.34
+### 退出码: 0

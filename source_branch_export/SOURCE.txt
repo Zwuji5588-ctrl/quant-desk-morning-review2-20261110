@@ -1,0 +1,4 @@
+source_branch=sprint/morning-20261110-phase3-acceptance
+source_tip=3b715fe7f9f3c1939c38b0c9a75fef2151188fd9
+base=3a079d763d615437fdaaafcdf9956a1feaa3f8ef
+exported_with=git archive <tip> <changed files> (A/M vs base)

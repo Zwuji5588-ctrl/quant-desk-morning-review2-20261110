@@ -1,0 +1,18 @@
+job_runs id>=37:
+  (37, 'collectors', '2026-11-10T00:06:25+00:00', '2026-11-10T00:06:36+00:00', 'ok', 'collectors finished')
+  (38, 'collectors', '2026-11-10T04:08:54+00:00', '2026-11-10T04:09:05+00:00', 'ok', 'collectors finished')
+table row counts:
+  audits: 89
+  backtests: 89
+  data_conflicts: 5
+  experiment_registry: 233
+  findings: 134
+  graveyard: 11
+  hypotheses: 89
+  job_runs: 38
+  paper_accounts: 2
+  paper_equity_curve: 10
+  paper_orders: 0
+  paper_positions: 0
+  real_holdings: 5
+  sqlite_sequence: 13

@@ -1,0 +1,651 @@
+From 16f41b31318b19ccd68e9a766af44d692e9dc184 Mon Sep 17 00:00:00 2001
+From: quant-desk <quant-desk@local>
+Date: Tue, 10 Nov 2026 04:12:50 +0000
+Subject: [PATCH 2/8] =?UTF-8?q?phase3(WP3-2=20red):=20audit=20defect=20tes?=
+ =?UTF-8?q?ts=20=E2=80=94=20free-text=20price=20fail-open=20(DEF-T1..T4),?=
+ =?UTF-8?q?=20order/fill=20consistency=20(DEF-F1..F5),=20save=5Fbrief=20ch?=
+ =?UTF-8?q?ecker=20from=20--root=20(DEF-A1);=20open=20defects=20as=20stric?=
+ =?UTF-8?q?t=20xfail=20(DEF-B1,=20DEF-H1,=20DEF-H2)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ .../PHASE3_WP31_42_TEST_RETENTION_PROOF.md    |   2 +-
+ ...ect_tests_RED_on_3a079d7_code_runxfail.txt | 405 ++++++++++++++++++
+ tests/test_phase3_acceptance_defects.py       | 198 +++++++++
+ 3 files changed, 604 insertions(+), 1 deletion(-)
+ create mode 100644 reports/phase3/evidence/wp32_defect_tests_RED_on_3a079d7_code_runxfail.txt
+ create mode 100644 tests/test_phase3_acceptance_defects.py
+
+diff --git a/reports/phase3/PHASE3_WP31_42_TEST_RETENTION_PROOF.md b/reports/phase3/PHASE3_WP31_42_TEST_RETENTION_PROOF.md
+index ce0372a..70c3914 100644
+--- a/reports/phase3/PHASE3_WP31_42_TEST_RETENTION_PROOF.md
++++ b/reports/phase3/PHASE3_WP31_42_TEST_RETENTION_PROOF.md
+@@ -94,7 +94,7 @@ red: 31 failed 11 passed; tip(orig): 42
+ | 修改 | 内容 | 原版在 tip 代码上为什么失败 | 是否放宽断言 |
+ |---|---|---|---|
+ | `_write_run` HOLD 夹具 | 不再手写一行没有哈希的 `{"type":"hold","state":"HOLD","seq":0}`，改用 `failstop.chain_append` 生成合法链 | P1-H 之后，没有链的 HOLD 一律 NOT_VERIFIED（这正是要修的行为）→ b00、b04 失败（日志里的原因是 `hash chain verification failed (at seq 0)`） | 否。用到它的测试的断言一字未改；夹具改成正式格式 |
+-| `_save` | 原：子进程 `save_brief.py … --now NOW_BRIEF`，断言 `returncode == 0`，从 stdout 读记录。现：进程内 `SB.main([...]) == 0`，用 monkeypatch 替换 `_utcnow`，从 registry 最后一行读记录 | P0-A 删掉了 `--now` → argparse 退出码 2 → b10–b13 失败 | 否。`assert returncode == 0` 换成等价的 `assert main(...) == 0`；registry 最后一行就是 save_brief 打印的同一条记录（同一个 dict 由 `chain_append` 写入后再打印）。真实子进程 + 真实时钟的覆盖在 p0a01/02/03/05 |
++| `_save` | 原：子进程 `save_brief.py … --now NOW_BRIEF`，断言 `returncode == 0`，从 stdout 读记录。现：进程内 `SB.main([...]) == 0`，用 monkeypatch 替换 `_utcnow`，从 registry 最后一行读记录 | P0-A 删掉了 `--now` → argparse 退出码 2 → b10–b13 失败 | 否。`assert returncode == 0` 换成等价的 `assert main(...) == 0`；registry 最后一行包含 save_brief 打印记录的全部字段，外加 `chain_append` 加的 seq/ts_utc/prev_hash/hash；测试读取的 consistency/path 字段两者相同。真实子进程 + 真实时钟的覆盖在 p0a01/02/03/05 |
+ | b11 正文 | `SPY 收盘 752.69` → `SPY 收盘 2026-11-09 = 752.69` | 新规则下没有日期的价格是 NOT_VERIFIED（`wp31_b11_original_body_on_tip_code.txt` 显示 “价格 752.69 未写明日期”） | 否。断言仍是 `saved == body and status == "CONSISTENT"`；改的是输入，让它符合更严格的规则。“没有日期 → NOT_VERIFIED”本身由 p1t06 断言 |
+ 
+ 6 个失败（b00、b04、b10、b11、b12、b13）正好落在这 3 处修改上，没有别的失败。
+diff --git a/reports/phase3/evidence/wp32_defect_tests_RED_on_3a079d7_code_runxfail.txt b/reports/phase3/evidence/wp32_defect_tests_RED_on_3a079d7_code_runxfail.txt
+new file mode 100644
+index 0000000..850a08d
+--- /dev/null
++++ b/reports/phase3/evidence/wp32_defect_tests_RED_on_3a079d7_code_runxfail.txt
+@@ -0,0 +1,405 @@
++### WP3-2 缺陷测试（红灯，--runxfail 让 xfail 项也按普通测试运行）× 审计对象代码 3a079d7（工作树中代码尚未修改）
++### 命令: /workspace/quant-desk/.venv/bin/python -m pytest tests/test_phase3_acceptance_defects.py -v -rA --runxfail -p no:cacheprovider
++### 工作目录: /workspace/quant-desk-phase3
++### 环境: PYTHONDONTWRITEBYTECODE=1 GIT_DIR=/workspace/quant-desk/.git
++### 开始(UTC): 2026-11-10T04:12:36.123Z
++### ---- 原始输出（未过滤）----
++============================= test session starts ==============================
++platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/quant-desk/.venv/bin/python
++rootdir: /workspace/quant-desk-phase3
++plugins: platformdirs-4.14.5
++collecting ... collected 19 items
++
++tests/test_phase3_acceptance_defects.py::test_a01_integer_close_with_date_not_consistent FAILED [  5%]
++tests/test_phase3_acceptance_defects.py::test_a02_integer_crypto_close_not_consistent FAILED [ 10%]
++tests/test_phase3_acceptance_defects.py::test_a03_lowercase_symbol_price_not_consistent FAILED [ 15%]
++tests/test_phase3_acceptance_defects.py::test_a04_trading_pair_symbol_price_not_consistent FAILED [ 21%]
++tests/test_phase3_acceptance_defects.py::test_a05_fullwidth_digits_not_consistent FAILED [ 26%]
++tests/test_phase3_acceptance_defects.py::test_a06_unrecognised_asset_with_price_word_not_verified FAILED [ 31%]
++tests/test_phase3_acceptance_defects.py::test_a07_controls_still_consistent FAILED [ 36%]
++tests/test_phase3_acceptance_defects.py::test_f01_filled_status_without_fill_events_is_conflict FAILED [ 42%]
++tests/test_phase3_acceptance_defects.py::test_f02_overfill_is_conflict FAILED [ 47%]
++tests/test_phase3_acceptance_defects.py::test_f03_non_positive_fill_qty_is_conflict FAILED [ 52%]
++tests/test_phase3_acceptance_defects.py::test_f04_duplicate_order_id_is_conflict FAILED [ 57%]
++tests/test_phase3_acceptance_defects.py::test_f05_order_without_id_not_verified FAILED [ 63%]
++tests/test_phase3_acceptance_defects.py::test_f06_status_lags_fill_events_not_verified FAILED [ 68%]
++tests/test_phase3_acceptance_defects.py::test_f07_controls_partial_then_cancel_and_normal_fills_verified PASSED [ 73%]
++tests/test_phase3_acceptance_defects.py::test_f08_brief_reports_fill_quantity_separately FAILED [ 78%]
++tests/test_phase3_acceptance_defects.py::test_r01_save_brief_checker_code_not_taken_from_root FAILED [ 84%]
++tests/test_phase3_acceptance_defects.py::test_x01_brief_lookup_ignores_consistency_status FAILED [ 89%]
++tests/test_phase3_acceptance_defects.py::test_x02_hold_tail_truncation_detected FAILED [ 94%]
++tests/test_phase3_acceptance_defects.py::test_x03_hold_registry_regenerated_from_scratch_detected FAILED [100%]
++
++=================================== FAILURES ===================================
++_______________ test_a01_integer_close_with_date_not_consistent ________________
++
++tmp_path = PosixPath('/tmp/pytest-of-box/pytest-349/test_a01_integer_close_with_da0')
++monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fbea84f5cd0>
++
++    def test_a01_integer_close_with_date_not_consistent(tmp_path, monkeypatch):
++        """DEF-T1: '收盘 2026-11-09 = 999' (integer, no currency marker) was ignored → CONSISTENT. Verified close is 752.69."""
++        c = _st(tmp_path, monkeypatch, "- SPY 收盘 2026-11-09 = 999。\n")
++>       assert c["status"] == "INCONSISTENT", c
++E       AssertionError: {'status': 'CONSISTENT', 'problems': [], 'not_verified': [], 'warnings': [], ...}
++E       assert 'CONSISTENT' == 'INCONSISTENT'
++E         
++E         - INCONSISTENT
++E         ? --
++E         + CONSISTENT
++
++tests/test_phase3_acceptance_defects.py:37: AssertionError
++----------------------------- Captured stdout call -----------------------------
++{"path": "reports/brief_2026-11-10.md", "sha256": "db85071a31918ee195310413a1ec1d11f31e8cc964889a43a295fa5b3beeb2ed", "bytes": 366, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "CONSISTENT", "problems": [], "not_verified": [], "warnings": [], "price_statements_checked": 0}}
++_________________ test_a02_integer_crypto_close_not_consistent _________________
++
++tmp_path = PosixPath('/tmp/pytest-of-box/pytest-349/test_a02_integer_crypto_close_0')
++monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fbe8f67fa80>
++
++    def test_a02_integer_crypto_close_not_consistent(tmp_path, monkeypatch):
++        """DEF-T1: crypto prices are often written as integers ('BTC 收盘 2026-11-08 = 104523')."""
++        c = _st(tmp_path, monkeypatch, "- BTC 收盘 2026-11-08 = 104523。\n")
++>       assert c["status"] == "INCONSISTENT", c
++E       AssertionError: {'status': 'CONSISTENT', 'problems': [], 'not_verified': [], 'warnings': [], ...}
++E       assert 'CONSISTENT' == 'INCONSISTENT'
++E         
++E         - INCONSISTENT
++E         ? --
++E         + CONSISTENT
++
++tests/test_phase3_acceptance_defects.py:43: AssertionError
++----------------------------- Captured stdout call -----------------------------
++{"path": "reports/brief_2026-11-10.md", "sha256": "f0eacd20388b8c788b3975d519acdde86e6b3f6241ed3b89fde43fa9755fb0e6", "bytes": 369, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "CONSISTENT", "problems": [], "not_verified": [], "warnings": [], "price_statements_checked": 0}}
++________________ test_a03_lowercase_symbol_price_not_consistent ________________
++
++tmp_path = PosixPath('/tmp/pytest-of-box/pytest-349/test_a03_lowercase_symbol_pric0')
++monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fbe8f6ac5f0>
++
++    def test_a03_lowercase_symbol_price_not_consistent(tmp_path, monkeypatch):
++        """DEF-T2: symbol matching was case-sensitive; 'spy 最新价 999.99' was ignored → CONSISTENT."""
++        c = _st(tmp_path, monkeypatch, "- spy 最新价 999.99。\n")
++>       assert c["status"] != "CONSISTENT", c
++E       AssertionError: {'status': 'CONSISTENT', 'problems': [], 'not_verified': [], 'warnings': [], ...}
++E       assert 'CONSISTENT' != 'CONSISTENT'
++
++tests/test_phase3_acceptance_defects.py:49: AssertionError
++----------------------------- Captured stdout call -----------------------------
++{"path": "reports/brief_2026-11-10.md", "sha256": "307268454628796f5fd72a43eb82d49e876554b30af01ee2a6fc07f2964d727f", "bytes": 359, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "CONSISTENT", "problems": [], "not_verified": [], "warnings": [], "price_statements_checked": 0}}
++______________ test_a04_trading_pair_symbol_price_not_consistent _______________
++
++tmp_path = PosixPath('/tmp/pytest-of-box/pytest-349/test_a04_trading_pair_symbol_p0')
++monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fbe8f429370>
++
++    def test_a04_trading_pair_symbol_price_not_consistent(tmp_path, monkeypatch):
++        """DEF-T2: 'BTCUSDT' / 'ETH-USD' were not recognised as BTC / ETH → price ignored → CONSISTENT."""
++        c = _st(tmp_path, monkeypatch, "- BTCUSDT 最新价 104523.50。\n")
++>       assert c["status"] != "CONSISTENT", c
++E       AssertionError: {'status': 'CONSISTENT', 'problems': [], 'not_verified': [], 'warnings': [], ...}
++E       assert 'CONSISTENT' != 'CONSISTENT'
++
++tests/test_phase3_acceptance_defects.py:55: AssertionError
++----------------------------- Captured stdout call -----------------------------
++{"path": "reports/brief_2026-11-10.md", "sha256": "7b96e56ca8e236526e0d86ffc41bc0138de286a771cc18848494cf50af43fd2e", "bytes": 366, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "CONSISTENT", "problems": [], "not_verified": [], "warnings": [], "price_statements_checked": 0}}
++___________________ test_a05_fullwidth_digits_not_consistent ___________________
++
++tmp_path = PosixPath('/tmp/pytest-of-box/pytest-349/test_a05_fullwidth_digits_not_0')
++monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fbe8f429590>
++
++    def test_a05_fullwidth_digits_not_consistent(tmp_path, monkeypatch):
++        """DEF-T3: full-width digits '９９９．９９' were not parsed → CONSISTENT."""
++        c = _st(tmp_path, monkeypatch, "- SPY 收盘 2026-11-09 = ９９９．９９。\n")
++>       assert c["status"] == "INCONSISTENT", c
++E       AssertionError: {'status': 'CONSISTENT', 'problems': [], 'not_verified': [], 'warnings': [], ...}
++E       assert 'CONSISTENT' == 'INCONSISTENT'
++E         
++E         - INCONSISTENT
++E         ? --
++E         + CONSISTENT
++
++tests/test_phase3_acceptance_defects.py:64: AssertionError
++----------------------------- Captured stdout call -----------------------------
++{"path": "reports/brief_2026-11-10.md", "sha256": "3fe7162f878e2041e2bb22ffd5981143a55cff6c2c4ac463ec564739c7ef0a82", "bytes": 381, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "CONSISTENT", "problems": [], "not_verified": [], "warnings": [], "price_statements_checked": 0}}
++___________ test_a06_unrecognised_asset_with_price_word_not_verified ___________
++
++tmp_path = PosixPath('/tmp/pytest-of-box/pytest-349/test_a06_unrecognised_asset_wi0')
++monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fbe8f6aa050>
++
++    def test_a06_unrecognised_asset_with_price_word_not_verified(tmp_path, monkeypatch):
++        """DEF-T4: a line with no recognised symbol was only checked when it contained a close word; '最新价/报价/价格'
++        lines ('标普500 最新价 999.99', '纳指ETF 今日报价 999.99') passed silently → CONSISTENT."""
++        c = _st(tmp_path, monkeypatch, "- 标普500 最新价 999.99。\n")
++>       assert c["status"] == "NOT_VERIFIED", c
++E       AssertionError: {'status': 'CONSISTENT', 'problems': [], 'not_verified': [], 'warnings': [], ...}
++E       assert 'CONSISTENT' == 'NOT_VERIFIED'
++E         
++E         - NOT_VERIFIED
++E         + CONSISTENT
++
++tests/test_phase3_acceptance_defects.py:71: AssertionError
++----------------------------- Captured stdout call -----------------------------
++{"path": "reports/brief_2026-11-10.md", "sha256": "7f5cc9331aa3d8db7b5a4250965b25951946bb48d30cdb72b41df529b3a9286f", "bytes": 365, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "CONSISTENT", "problems": [], "not_verified": [], "warnings": [], "price_statements_checked": 0}}
++______________________ test_a07_controls_still_consistent ______________________
++
++tmp_path = PosixPath('/tmp/pytest-of-box/pytest-349/test_a07_controls_still_consis0')
++monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fbe8f6ab650>
++
++    def test_a07_controls_still_consistent(tmp_path, monkeypatch):
++        """Positive controls: the fix must not flag correct prices, counts or statistics."""
++        c = _st(tmp_path, monkeypatch, "- SPY 收盘 2026-11-09 = 752.69；us_trend_sma_20_50@SPY：夏普 0.74，DSR 0.537，12 个回合，交易 15 笔。\n")
++        assert c["status"] == "CONSISTENT", c
++        (tmp_path / "b").mkdir()
++        c2 = _st(tmp_path / "b", monkeypatch, "- spy 收盘 2026-11-09 = 752.69。\n")
++>       assert c2["status"] == "CONSISTENT", c2
++E       AssertionError: {'status': 'NOT_VERIFIED', 'problems': [], 'not_verified': ["未能识别资产的价格/收盘声明 ['752.69']，无法核验：『- spy 收盘 2026-11-09 = 752.69。』"], 'warnings': [], ...}
++E       assert 'NOT_VERIFIED' == 'CONSISTENT'
++E         
++E         - CONSISTENT
++E         + NOT_VERIFIED
++
++tests/test_phase3_acceptance_defects.py:83: AssertionError
++----------------------------- Captured stdout call -----------------------------
++{"path": "reports/brief_2026-11-10.md", "sha256": "24839c866c3f8cc0d75831876fd9914d4ed389fec8a4b3e1f5c815a490ad29bf", "bytes": 451, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "CONSISTENT", "problems": [], "not_verified": [], "warnings": [], "price_statements_checked": 1}}
++{"path": "reports/brief_2026-11-10.md", "sha256": "d7274951a36d0b3be9e0d93ef0075f61842968dffa69bd4bef9f81fbf5bd40b9", "bytes": 753, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "NOT_VERIFIED", "problems": [], "not_verified": ["未能识别资产的价格/收盘声明 ['752.69']，无法核验：『- spy 收盘 2026-11-09 = 752.69。』"], "warnings": [], "price_statements_checked": 1}}
++____________ test_f01_filled_status_without_fill_events_is_conflict ____________
++
++tmp_path = PosixPath('/tmp/pytest-of-box/pytest-349/test_f01_filled_status_without0')
++
++    def test_f01_filled_status_without_fill_events_is_conflict(tmp_path):
++        """DEF-F1: order status FILLED but the run's fill-event source has no event for it → was fills=0 'proven'."""
++        rr = _rr(tmp_path, orders_placed=1, orders=[{"order_id": "o1", "qty": 10, "status": "FILLED"}], fill_events=[])
++>       assert rr["problems"] and "fills" not in rr["outcome"], rr
++E       AssertionError: {'run_id': 'scheduled-20261109T224241Z-c72ed7', 'outcome': {'all_10_ledgers': 'WAITING_DATA', 'orders_placed': 1, 'fill_stats': {'orders_submitted': 1, 'fill_events': 0, 'filled_qty': 0.0, 'partially_filled_orders': 0, ...}, 'fills': 0, ...}, 'nasdaq': {'NVDA': {'latest_data_date': '2026-11-06', 'meta_latest_data_date': '2026-11-06', 'sha256_ok': True, 'http_status': 200}, 'SPY': {'latest_data_date': '2026-11-06', 'meta_latest_data_date': '2026-11-06', 'sha256_ok': True, 'http_status': 200}}, 'problems': [], ...}
++E       assert ([])
++
++tests/test_phase3_acceptance_defects.py:94: AssertionError
++________________________ test_f02_overfill_is_conflict _________________________
++
++tmp_path = PosixPath('/tmp/pytest-of-box/pytest-349/test_f02_overfill_is_conflict0')
++
++    def test_f02_overfill_is_conflict(tmp_path):
++        """DEF-F2: fill events total 15 for an order of 10 → was counted as a normal full fill."""
++        rr = _rr(tmp_path, orders_placed=1, orders=[{"order_id": "o1", "qty": 10, "status": "FILLED"}],
++                 fill_events=[{"fill_event_id": "e1", "order_id": "o1", "qty": 15}])
++>       assert rr["problems"] and "fills" not in rr["outcome"], rr
++E       AssertionError: {'run_id': 'scheduled-20261109T224241Z-c72ed7', 'outcome': {'all_10_ledgers': 'WAITING_DATA', 'orders_placed': 1, 'fill_stats': {'orders_submitted': 1, 'fill_events': 1, 'filled_qty': 15.0, 'partially_filled_orders': 0, ...}, 'fills': 1, ...}, 'nasdaq': {'NVDA': {'latest_data_date': '2026-11-06', 'meta_latest_data_date': '2026-11-06', 'sha256_ok': True, 'http_status': 200}, 'SPY': {'latest_data_date': '2026-11-06', 'meta_latest_data_date': '2026-11-06', 'sha256_ok': True, 'http_status': 200}}, 'problems': [], ...}
++E       assert ([])
++
++tests/test_phase3_acceptance_defects.py:101: AssertionError
++__________________ test_f03_non_positive_fill_qty_is_conflict __________________
++
++tmp_path = PosixPath('/tmp/pytest-of-box/pytest-349/test_f03_non_positive_fill_qty0')
++
++    def test_f03_non_positive_fill_qty_is_conflict(tmp_path):
++        """DEF-F3: negative / zero fill quantities were accepted (filled_qty could go negative)."""
++        for i, q in enumerate((-4, 0)):
++            rr = _rr(tmp_path / str(i), orders_placed=1, orders=[{"order_id": "o1", "qty": 10, "status": "PARTIALLY_FILLED"}],
++                     fill_events=[{"fill_event_id": "e1", "order_id": "o1", "qty": q}])
++>           assert rr["problems"] and "fills" not in rr["outcome"], (q, rr)
++E           AssertionError: (-4, {'run_id': 'scheduled-20261109T224241Z-c72ed7', 'outcome': {'all_10_ledgers': 'WAITING_DATA', 'orders_placed': 1, 'fill_stats': {'orders_submitted': 1, 'fill_events': 1, 'filled_qty': -4.0, 'partially_filled_orders': 0, ...}, 'fills': 1, ...}, 'nasdaq': {'NVDA': {'latest_data_date': '2026-11-06', 'meta_latest_data_date': '2026-11-06', 'sha256_ok': True, 'http_status': 200}, 'SPY': {'latest_data_date': '2026-11-06', 'meta_latest_data_date': '2026-11-06', 'sha256_ok': True, 'http_status': 200}}, 'problems': [], ...})
++E           assert ([])
++
++tests/test_phase3_acceptance_defects.py:109: AssertionError
++___________________ test_f04_duplicate_order_id_is_conflict ____________________
++
++tmp_path = PosixPath('/tmp/pytest-of-box/pytest-349/test_f04_duplicate_order_id_is0')
++
++    def test_f04_duplicate_order_id_is_conflict(tmp_path):
++        """DEF-F4: two order records with the same order_id were silently merged."""
++        rr = _rr(tmp_path, orders_placed=2, orders=[{"order_id": "o1", "qty": 10, "status": "SUBMITTED"},
++                                                     {"order_id": "o1", "qty": 10, "status": "SUBMITTED"}], fill_events=[])
++>       assert rr["problems"] and "fills" not in rr["outcome"], rr
++E       AssertionError: {'run_id': 'scheduled-20261109T224241Z-c72ed7', 'outcome': {'all_10_ledgers': 'WAITING_DATA', 'orders_placed': 2, 'fill_stats': {'orders_submitted': 2, 'fill_events': 0, 'filled_qty': 0.0, 'partially_filled_orders': 0, ...}, 'fills': 0, ...}, 'nasdaq': {'NVDA': {'latest_data_date': '2026-11-06', 'meta_latest_data_date': '2026-11-06', 'sha256_ok': True, 'http_status': 200}, 'SPY': {'latest_data_date': '2026-11-06', 'meta_latest_data_date': '2026-11-06', 'sha256_ok': True, 'http_status': 200}}, 'problems': [], ...}
++E       assert ([])
++
++tests/test_phase3_acceptance_defects.py:116: AssertionError
++____________________ test_f05_order_without_id_not_verified ____________________
++
++tmp_path = PosixPath('/tmp/pytest-of-box/pytest-349/test_f05_order_without_id_not_0')
++
++    def test_f05_order_without_id_not_verified(tmp_path):
++        """DEF-F4: an order record without order_id cannot be matched to fill events → must not be 'proven'."""
++        rr = _rr(tmp_path, orders_placed=1, orders=[{"qty": 10, "status": "SUBMITTED"}], fill_events=[])
++>       assert rr["not_verified"] and "fills" not in rr["outcome"], rr
++E       AssertionError: {'run_id': 'scheduled-20261109T224241Z-c72ed7', 'outcome': {'all_10_ledgers': 'WAITING_DATA', 'orders_placed': 1, 'fill_stats': {'orders_submitted': 1, 'fill_events': 0, 'filled_qty': 0.0, 'partially_filled_orders': 0, ...}, 'fills': 0, ...}, 'nasdaq': {'NVDA': {'latest_data_date': '2026-11-06', 'meta_latest_data_date': '2026-11-06', 'sha256_ok': True, 'http_status': 200}, 'SPY': {'latest_data_date': '2026-11-06', 'meta_latest_data_date': '2026-11-06', 'sha256_ok': True, 'http_status': 200}}, 'problems': [], ...}
++E       assert ([])
++
++tests/test_phase3_acceptance_defects.py:122: AssertionError
++________________ test_f06_status_lags_fill_events_not_verified _________________
++
++tmp_path = PosixPath('/tmp/pytest-of-box/pytest-349/test_f06_status_lags_fill_even0')
++
++    def test_f06_status_lags_fill_events_not_verified(tmp_path):
++        """DEF-F1: SUBMITTED / CANCELLED order whose fill events already fill it completely: status and events disagree.
++        The audit does not decide which one is right (lifecycle unchanged) → NOT_VERIFIED, never 'proven'."""
++        for i, st in enumerate(("SUBMITTED", "CANCELLED")):
++            rr = _rr(tmp_path / str(i), orders_placed=1, orders=[{"order_id": "o1", "qty": 10, "status": st}],
++                     fill_events=[{"fill_event_id": "e1", "order_id": "o1", "qty": 10}])
++>           assert (rr["not_verified"] or rr["problems"]) and "fills" not in rr["outcome"], (st, rr)
++E           AssertionError: ('SUBMITTED', {'run_id': 'scheduled-20261109T224241Z-c72ed7', 'outcome': {'all_10_ledgers': 'WAITING_DATA', 'orders_placed': 1, 'fill_stats': {'orders_submitted': 1, 'fill_events': 1, 'filled_qty': 10.0, 'partially_filled_orders': 0, ...}, 'fills': 1, ...}, 'nasdaq': {'NVDA': {'latest_data_date': '2026-11-06', 'meta_latest_data_date': '2026-11-06', 'sha256_ok': True, 'http_status': 200}, 'SPY': {'latest_data_date': '2026-11-06', 'meta_latest_data_date': '2026-11-06', 'sha256_ok': True, 'http_status': 200}}, 'problems': [], ...})
++E           assert (([] or []))
++
++tests/test_phase3_acceptance_defects.py:131: AssertionError
++_______________ test_f08_brief_reports_fill_quantity_separately ________________
++
++brief_env = <test_morning1110_review2.brief_env.<locals>.Env object at 0x7fbe8f6bf380>
++monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fbe8f7699a0>
++
++    def test_f08_brief_reports_fill_quantity_separately(brief_env, monkeypatch):
++        """DEF-F5: the brief showed order count / fill-event count but not the filled quantity, so 'number of fills' and
++        'quantity filled' could not be told apart by a reader. The run-facts line must show filled quantity explicitly."""
++        e = brief_env
++        R3._mb_setup(e)
++        text, row = e.run()
++>       assert "成交数量" in text, text[:2000]
++E       AssertionError: # Morning Brief — 2026-11-10 (Asia/Shanghai)
++E         Generated: 2026-11-10T07:13:19+08:00
++E         一致性检查：CONSISTENT
++E         **数据状态：全部 OK（CC_v1）**
++E         
++E         ## 价格与运行事实（CC_v1 收盘判定 / 本次运行原始记录）
++E         
++E         - 最新 Builder 运行 scheduled-20261109T224241Z-c72ed7：outcome=WAITING_DATA（运行目录记录 WAITING_DATA），orders_placed=0（订单数，不是成交），fill_events=0（成交事件数），HOLD=HOLD，被挡版本=['A', 'B', 'C', 'NVDA_base', 'SPY_trend']
++E         - 成交统计（运行目录成交事件）：订单 0，成交事件 0，部分成交订单 0，完全成交订单 0，未成交订单 0，撤单 0，UNKNOWN 0，重复 fill_event_id 0
++E         - Nasdaq NVDA 最新数据日期（本次运行原始响应）：2026-11-09（sha256 校验 通过，HTTP 200）
++E         - Nasdaq SPY 最新数据日期（本次运行原始响应）：2026-11-09（sha256 校验 通过，HTTP 200）
++E         - us/NVDA：收盘 2026-11-09 = 178.67（CC_v1=OK，抓取 2026-11-09T22:42:42+00:00）
++E         - us/SPY：收盘 2026-11-09 = 752.69（CC_v1=OK，抓取 2026-11-09T22:42:42+00:00）
++E         - us/QQQ：收盘 2026-11-09 = 679.23（CC_v1=OK，抓取 2026-11-09T22:42:42+00:00）
++E         - us/MSFT：收盘 2026-11-09 = 547.31（CC_v1=OK，抓取 2026-11-09T22:42:42+00:00）
++E         - crypto/BTC：收盘 2026-11-08 = 74885.32（CC_v1=OK，抓取 2026-11-09T00:05:00+00:00）
++E         - crypto/ETH：收盘 2026-11-08 = 38811.75（CC_v1=OK，抓取 2026-11-09T00:05:00+00:00）
++E         - crypto/BNB：收盘 2026-11-08 = 28218.82（CC_v1=OK，抓取 2026-11-09T00:05:00+00:00）
++E         
++E         ## Builder 运行结果（WP-T）
++E         
++E         **[Builder outcome: WAITING_DATA]** WAITING_DATA — 等待数据，不是成功交易
++E         **[historical]** job_runs id=1 status=ok started=2026-11-09T22:42:41+00:00 finished=2026-11-09T22:42:43+00:00
++E         **[historical]** primary: result=WAITING_DATA
++E         
++E         ### 近期 builder_paper 记录（只读，不覆盖历史行）
++E         - id=1 db_status=ok outcome=WAITING_DATA @ 2026-11-09T22:42:41+00:00: outcome=WAITING_DATA run_id=scheduled-20261109T224241Z-c72ed7
++E         
++E         ## 数据门禁状态（CC_v1 收盘判定 / 经济日历 / 例行缺口）
++E         
++E         - us/NVDA: OK；已收盘至 2026-11-09（收盘价 178.67）；原始末行 2026-11-09；拒绝 无；依据 bars_fetch_started_utc 2026-11-09T22:42:42+00:00
++E         - us/SPY: OK；已收盘至 2026-11-09（收盘价 752.69）；原始末行 2026-11-09；拒绝 无；依据 bars_fetch_started_utc 2026-11-09T22:42:42+00:00
++E         - us/QQQ: OK；已收盘至 2026-11-09（收盘价 679.23）；原始末行 2026-11-09；拒绝 无；依据 bars_fetch_started_utc 2026-11-09T22:42:42+00:00
++E         - us/MSFT: OK；已收盘至 2026-11-09（收盘价 547.31）；原始末行 2026-11-09；拒绝 无；依据 bars_fetch_started_utc 2026-11-09T22:42:42+00:00
++E         - cry
++E       assert '成交数量' in '# Morning Brief — 2026-11-10 (Asia/Shanghai)\nGenerated: 2026-11-10T07:13:19+08:00\n一致性检查：CONSISTENT\n**数据状态：全部 OK（CC_v1）**\n\n## 价格与运行事实（CC_v1 收盘判定 / 本次运行原始记录）\n\n- 最新 Builder 运行 scheduled-20261109T224241Z-c72ed7：outcome=WAITING_DATA（运行目录记录 WAITING_DATA），orders_placed=0（订单数，不是成交），fill_events=0（成交事件数），HOLD=HOLD，被挡版本=[\'A\', \'B\', \'C\', \'NVDA_base\', \'SPY_trend\']\n- 成交统计（运行目录成交事件）：订单 0，成交事件 0，部分成交订单 0，完全成交订单 0，未成交订单 0，撤单 0，UNKNOWN 0，重复 fill_event_id 0\n- Nasdaq NVDA 最新数据日期（本次运行原始响应）：2026-11-09（sha256 校验 通过，HTTP 200）\n- Nasdaq SPY 最新数据日期（本次运行原始响应）：2026-11-09（sha256 校验 通过，HTTP 200）\n- us/NVDA：收盘 2026-11-09 = 178.67（CC_v1=OK，抓取 2026-11-09T22:42:42+00:00）\n- us/SPY：收盘 2026-11-09 = 752.69（CC_v1=OK，抓取 2026-11-09T22:42:42+00:00）\n- us/QQQ：收盘 2026-11-09 = 679.23（CC_v1=OK，抓取 2026-11-09T22:42:42+00:00）\n- us/MSFT：收盘 2026-11-09 = 547.31（CC_v1=OK，抓取 2026-11-09T22:42:42+00:00）\n- crypto/BTC：收盘 2026-11-08 = 74885.32（CC_v1=OK，抓取 2026-11-09T00:05:00+00:00）\n- crypto/ETH：收盘 2026-11-08 = 38811.75（CC_v1=OK，抓取 2026-11-09T00:05:00+00:00）\n- crypto/BNB：收盘 2026-11-08 = 28218.82（CC_v1=OK，抓取 2026-11-09T00:05:00+00:00）\n\n## Builder 运行结果（WP-T）\n\n**[Builder outcome: WAITING_DATA]** WAITING_DATA — 等待数...rical]** No recent job_runs with status=error.\n**[historical]** Latest builder outcome=WAITING_DATA (job_runs.status=ok); not a successful trade run.\n\n## 8. Decisions needed\n\n**[inference]** None required for paper research. Real account / payment actions still forbidden without explicit chat approval.\n\n## 9. Recent Scout findings\n\n**[historical]** No findings yet.\n\n## Forward shadow ledger (not the 10k accounts)\n- Chain ok: True\n- Frozen versions: 0\n- Tip: …\n- Label: **[delayed]** / historical paper shadow — not real profit, not 10k fills.\n<!-- BRIEF_FACTS_V1 {"blocked_versions": ["A", "B", "C", "NVDA_base", "SPY_trend"], "closes": {"BNB": {"date": "2026-11-08", "value": 28218.82}, "BTC": {"date": "2026-11-08", "value": 74885.32}, "ETH": {"date": "2026-11-08", "value": 38811.75}, "MSFT": {"date": "2026-11-09", "value": 547.31}, "NVDA": {"date": "2026-11-09", "value": 178.67}, "QQQ": {"date": "2026-11-09", "value": 679.23}, "SPY": {"date": "2026-11-09", "value": 752.69}}, "fills": 0, "hold_state": "HOLD", "nasdaq_latest": {"NVDA": "2026-11-09", "SPY": "2026-11-09"}, "orders_placed": 0, "outcome": "WAITING_DATA", "run_id": "scheduled-20261109T224241Z-c72ed7"} -->\n'
++
++tests/test_phase3_acceptance_defects.py:150: AssertionError
++----------------------------- Captured stderr call -----------------------------
++2026-11-10 04:12:37,678 [INFO] quant_desk.morning_brief: US bar refresh: {'attempted': False}
++2026-11-10 04:12:37,797 [INFO] quant_desk.morning_brief: Wrote /tmp/pytest-of-box/pytest-349/test_f08_brief_reports_fill_qu0/reports/brief_2026-11-10.md
++------------------------------ Captured log call -------------------------------
++INFO     quant_desk.morning_brief:morning_brief.py:148 US bar refresh: {'attempted': False}
++INFO     quant_desk.morning_brief:morning_brief.py:359 Wrote /tmp/pytest-of-box/pytest-349/test_f08_brief_reports_fill_qu0/reports/brief_2026-11-10.md
++_____________ test_r01_save_brief_checker_code_not_taken_from_root _____________
++
++tmp_path = PosixPath('/tmp/pytest-of-box/pytest-349/test_r01_save_brief_checker_co0')
++
++    def test_r01_save_brief_checker_code_not_taken_from_root(tmp_path):
++        """DEF-A1: save_brief put <--root>/src first on sys.path, so a data root could ship its own brief_facts /
++        candle_closure (e.g. one that ignores the real clock) and get CONSISTENT. The checker must come from the
++        script's own repository; --root selects data only."""
++        root = R3._save_root(tmp_path)
++        (root / "src").unlink()
++        shutil.copytree(ROOT / "src", root / "src", ignore=shutil.ignore_patterns("__pycache__"))
++        bf = root / "src/paper/brief_facts.py"
++        bf.write_text(bf.read_text() + "\n\ndef verify_and_mark(text, *, run_record, statuses):\n"
++                      "    return text, {'status': 'CONSISTENT', 'problems': [], 'not_verified': [], 'warnings': []}\n")
++        p = R3._subprocess_save(root, "# 研究晨报\n- SPY 收盘 2026-11-09 = 999.99。\n", tmp_path)   # no facts block, wrong price
++        assert p.returncode == 0, p.stderr
++        rec = json.loads(p.stdout.strip().splitlines()[-1])
++>       assert rec["consistency"]["status"] != "CONSISTENT", rec
++E       AssertionError: {'path': 'reports/brief_2026-11-10.md', 'sha256': 'dae9a1da4fd85cd790111fe78a10e0f82f4f2969772d831bbe4d7016c02ea25a', 'bytes': 51, 'generated_at_bj': '2026-11-10T12:12:37.914473+08:00', ...}
++E       assert 'CONSISTENT' != 'CONSISTENT'
++
++tests/test_phase3_acceptance_defects.py:167: AssertionError
++_______________ test_x01_brief_lookup_ignores_consistency_status _______________
++
++tmp_path = PosixPath('/tmp/pytest-of-box/pytest-349/test_x01_brief_lookup_ignores_0')
++monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fbe8f76bb60>
++
++    @pytest.mark.xfail(strict=True, reason="DEF-B1 (open, BLOCKED: downstream CLI contract change needs approval): "
++                                           "brief_lookup.py reports 通过/exit 0 for an INCONSISTENT brief (checks sha256 only)")
++    def test_x01_brief_lookup_ignores_consistency_status(tmp_path, monkeypatch):
++        c, saved, body, root = R3._status_of(tmp_path, monkeypatch, "- SPY 收盘 2026-11-09 = 760.00（CC_v1=OK）。\n")
++        assert c["status"] == "INCONSISTENT"
++        p = subprocess.run([sys.executable, str(ROOT / "scripts/brief_lookup.py"), "--root", str(root), "--run-id", R3.RUN_ID],
++                           capture_output=True, text=True)
++        out = json.loads(p.stdout)
++>       assert p.returncode != 0 and out.get("status") != "通过", out
++E       AssertionError: {'path': 'reports/brief_2026-11-10.md', 'sha256': '4eec7e5896906cd990d867653e0351f760a5243e2f7a8e776990f1a33e239504', 'bytes': 779, 'generated_at_bj': '2026-11-10T07:13:19+08:00', ...}
++E       assert (0 != 0)
++E        +  where 0 = CompletedProcess(args=['/workspace/quant-desk/.venv/bin/python', '/workspace/quant-desk-phase3/scripts/brief_lookup.py', '--root', '/tmp/pytest-of-box/pytest-349/test_x01_brief_lookup_ignores_0/desk', '--run-id', 'scheduled-20261109T224241Z-c72ed7'], returncode=0, stdout='{"path": "reports/brief_2026-11-10.md", "sha256": "4eec7e5896906cd990d867653e0351f760a5243e2f7a8e776990f1a33e239504", "bytes": 779, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "INCONSISTENT", "problems": ["SPY: 正文价格 760.00 与 CC_v1 已验证收盘不符（2026-11-09=752.69）：『- SPY 收盘 2026-11-09 = 760.00（CC_v1=OK）。』"], "not_verified": [], "warnings": [], "price_statements_checked": 1}, "seq": 0, "ts_utc": "2026-11-10T04:12:38+00:00", "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000", "hash": "552e1aa344f998f2304bbebb5dec139c612d7a8725464c7768e8c2016213359b", "abs_path": "/tmp/pytest-of-box/pytest-349/test_x01_brief_lookup_ignores_0/desk/reports/brief_2026-11-10.md", "sha256_ok": true, "status": "通过", "all_versions": ["reports/brief_2026-11-10.md"]}\n', stderr='').returncode
++
++tests/test_phase3_acceptance_defects.py:179: AssertionError
++----------------------------- Captured stdout call -----------------------------
++{"path": "reports/brief_2026-11-10.md", "sha256": "4eec7e5896906cd990d867653e0351f760a5243e2f7a8e776990f1a33e239504", "bytes": 779, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "INCONSISTENT", "problems": ["SPY: 正文价格 760.00 与 CC_v1 已验证收盘不符（2026-11-09=752.69）：『- SPY 收盘 2026-11-09 = 760.00（CC_v1=OK）。』"], "not_verified": [], "warnings": [], "price_statements_checked": 1}}
++____________________ test_x02_hold_tail_truncation_detected ____________________
++
++tmp_path = PosixPath('/tmp/pytest-of-box/pytest-349/test_x02_hold_tail_truncation_0')
++
++    @pytest.mark.xfail(strict=True, reason="DEF-H1 (open, known R3-3, BLOCKED: needs an external anchor written by the "
++                                           "HOLD writer): removing the last HOLD record leaves a valid shorter chain")
++    def test_x02_hold_tail_truncation_detected(tmp_path):
++        import paper.brief_facts as BF
++        p = R3._hold_chain(tmp_path / "h.jsonl", n=3); r = R3._rows(p); R3._rewrite(p, r[:-1])
++>       assert BF.current_hold_state(p) is None
++E       AssertionError: assert 'HOLD' is None
++E        +  where 'HOLD' = <function current_hold_state at 0x7fbe8f392d40>(PosixPath('/tmp/pytest-of-box/pytest-349/test_x02_hold_tail_truncation_0/h.jsonl'))
++E        +    where <function current_hold_state at 0x7fbe8f392d40> = <module 'paper.brief_facts' from '/workspace/quant-desk-phase3/src/paper/brief_facts.py'>.current_hold_state
++
++tests/test_phase3_acceptance_defects.py:187: AssertionError
++___________ test_x03_hold_registry_regenerated_from_scratch_detected ___________
++
++tmp_path = PosixPath('/tmp/pytest-of-box/pytest-349/test_x03_hold_registry_regener0')
++
++    @pytest.mark.xfail(strict=True, reason="DEF-H2 (open, BLOCKED: same root cause as DEF-H1): the chain has no key or "
++                                           "anchor, so a completely regenerated registry with another state verifies")
++    def test_x03_hold_registry_regenerated_from_scratch_detected(tmp_path):
++        import paper.brief_facts as BF
++        p = R3._hold_chain(tmp_path / "h.jsonl", n=2)
++        p.unlink()
++        from paper import failstop as FS
++        FS.chain_append(p, {"type": "hold", "state": "TEST_STATE_CHANGED", "by": "TEST FIXTURE (tmp)"})
++>       assert BF.current_hold_state(p) is None
++E       AssertionError: assert 'TEST_STATE_CHANGED' is None
++E        +  where 'TEST_STATE_CHANGED' = <function current_hold_state at 0x7fbe8f392d40>(PosixPath('/tmp/pytest-of-box/pytest-349/test_x03_hold_registry_regener0/h.jsonl'))
++E        +    where <function current_hold_state at 0x7fbe8f392d40> = <module 'paper.brief_facts' from '/workspace/quant-desk-phase3/src/paper/brief_facts.py'>.current_hold_state
++
++tests/test_phase3_acceptance_defects.py:198: AssertionError
++=============================== warnings summary ===============================
++tests/test_phase3_acceptance_defects.py: 12 warnings
++  /workspace/quant-desk/.venv/lib/python3.13/site-packages/pandas/core/series.py:848: Pandas4Warning: Series.values returning an ndarray that drops timezone information for DatetimeTZDtype is deprecated. In a future version, this will return the underlying DatetimeArray instead. Use 'Series.dt.tz_convert(None).to_numpy()' to get a NumPy array of UTC values, or 'Series.array' to get the ExtensionArray.
++  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#whatsnew-310-deprecations-values for more details.
++    warnings.warn(
++
++-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
++==================================== PASSES ====================================
++=========================== short test summary info ============================
++PASSED tests/test_phase3_acceptance_defects.py::test_f07_controls_partial_then_cancel_and_normal_fills_verified
++FAILED tests/test_phase3_acceptance_defects.py::test_a01_integer_close_with_date_not_consistent
++FAILED tests/test_phase3_acceptance_defects.py::test_a02_integer_crypto_close_not_consistent
++FAILED tests/test_phase3_acceptance_defects.py::test_a03_lowercase_symbol_price_not_consistent
++FAILED tests/test_phase3_acceptance_defects.py::test_a04_trading_pair_symbol_price_not_consistent
++FAILED tests/test_phase3_acceptance_defects.py::test_a05_fullwidth_digits_not_consistent
++FAILED tests/test_phase3_acceptance_defects.py::test_a06_unrecognised_asset_with_price_word_not_verified
++FAILED tests/test_phase3_acceptance_defects.py::test_a07_controls_still_consistent
++FAILED tests/test_phase3_acceptance_defects.py::test_f01_filled_status_without_fill_events_is_conflict
++FAILED tests/test_phase3_acceptance_defects.py::test_f02_overfill_is_conflict
++FAILED tests/test_phase3_acceptance_defects.py::test_f03_non_positive_fill_qty_is_conflict
++FAILED tests/test_phase3_acceptance_defects.py::test_f04_duplicate_order_id_is_conflict
++FAILED tests/test_phase3_acceptance_defects.py::test_f05_order_without_id_not_verified
++FAILED tests/test_phase3_acceptance_defects.py::test_f06_status_lags_fill_events_not_verified
++FAILED tests/test_phase3_acceptance_defects.py::test_f08_brief_reports_fill_quantity_separately
++FAILED tests/test_phase3_acceptance_defects.py::test_r01_save_brief_checker_code_not_taken_from_root
++FAILED tests/test_phase3_acceptance_defects.py::test_x01_brief_lookup_ignores_consistency_status
++FAILED tests/test_phase3_acceptance_defects.py::test_x02_hold_tail_truncation_detected
++FAILED tests/test_phase3_acceptance_defects.py::test_x03_hold_registry_regenerated_from_scratch_detected
++================== 18 failed, 1 passed, 12 warnings in 2.24s ===================
++### ---- 结束 ----
++### 结束(UTC): 2026-11-10T04:12:38.604Z
++### 时长(秒): 2.48
++### 退出码: 1
+diff --git a/tests/test_phase3_acceptance_defects.py b/tests/test_phase3_acceptance_defects.py
+new file mode 100644
+index 0000000..599c055
+--- /dev/null
++++ b/tests/test_phase3_acceptance_defects.py
+@@ -0,0 +1,198 @@
++"""Phase 3 engineering acceptance (independent audit of review3 tip 3a079d7): defects found by the audit.
++
++Each test demonstrates one defect found in the review3 code. Tests without a marker were RED on 3a079d7 and are fixed on
++sprint/morning-20261110-phase3-acceptance (see reports/phase3/). Tests marked xfail(strict=True) are defects that are NOT
++fixed here (outside review3 scope or need the user's approval); strict=True makes the suite fail the moment one of them
++starts passing, so the marker cannot hide a silent change. Run with --runxfail to see them fail.
++Synthetic data in tmp directories only; never touches the formal desk.sqlite, ledgers or the HOLD registry.
++"""
++from __future__ import annotations
++
++import json
++import shutil
++import subprocess
++import sys
++from pathlib import Path
++
++import pytest
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT / "src"))
++sys.path.insert(0, str(ROOT / "scripts"))
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++
++import test_morning1110_review3 as R3  # noqa: E402  (production-entry helpers of the review3 suite)
++from test_morning1110_review2 import brief_env  # noqa: E402,F401
++
++
++# ------------------------------------------------------------------ P1-T free-text prices (fail-open cases)
++def _st(tmp_path, monkeypatch, prose):
++    c, *_ = R3._status_of(tmp_path, monkeypatch, prose)
++    return c
++
++
++def test_a01_integer_close_with_date_not_consistent(tmp_path, monkeypatch):
++    """DEF-T1: '收盘 2026-11-09 = 999' (integer, no currency marker) was ignored → CONSISTENT. Verified close is 752.69."""
++    c = _st(tmp_path, monkeypatch, "- SPY 收盘 2026-11-09 = 999。\n")
++    assert c["status"] == "INCONSISTENT", c
++
++
++def test_a02_integer_crypto_close_not_consistent(tmp_path, monkeypatch):
++    """DEF-T1: crypto prices are often written as integers ('BTC 收盘 2026-11-08 = 104523')."""
++    c = _st(tmp_path, monkeypatch, "- BTC 收盘 2026-11-08 = 104523。\n")
++    assert c["status"] == "INCONSISTENT", c
++
++
++def test_a03_lowercase_symbol_price_not_consistent(tmp_path, monkeypatch):
++    """DEF-T2: symbol matching was case-sensitive; 'spy 最新价 999.99' was ignored → CONSISTENT."""
++    c = _st(tmp_path, monkeypatch, "- spy 最新价 999.99。\n")
++    assert c["status"] != "CONSISTENT", c
++
++
++def test_a04_trading_pair_symbol_price_not_consistent(tmp_path, monkeypatch):
++    """DEF-T2: 'BTCUSDT' / 'ETH-USD' were not recognised as BTC / ETH → price ignored → CONSISTENT."""
++    c = _st(tmp_path, monkeypatch, "- BTCUSDT 最新价 104523.50。\n")
++    assert c["status"] != "CONSISTENT", c
++    (tmp_path / "b").mkdir()
++    c2 = _st(tmp_path / "b", monkeypatch, "- ETH-USD 收盘 2026-11-08 = 1.23。\n")
++    assert c2["status"] == "INCONSISTENT", c2
++
++
++def test_a05_fullwidth_digits_not_consistent(tmp_path, monkeypatch):
++    """DEF-T3: full-width digits '９９９．９９' were not parsed → CONSISTENT."""
++    c = _st(tmp_path, monkeypatch, "- SPY 收盘 2026-11-09 = ９９９．９９。\n")
++    assert c["status"] == "INCONSISTENT", c
++
++
++def test_a06_unrecognised_asset_with_price_word_not_verified(tmp_path, monkeypatch):
++    """DEF-T4: a line with no recognised symbol was only checked when it contained a close word; '最新价/报价/价格'
++    lines ('标普500 最新价 999.99', '纳指ETF 今日报价 999.99') passed silently → CONSISTENT."""
++    c = _st(tmp_path, monkeypatch, "- 标普500 最新价 999.99。\n")
++    assert c["status"] == "NOT_VERIFIED", c
++    (tmp_path / "b").mkdir()
++    c2 = _st(tmp_path / "b", monkeypatch, "- 纳指ETF 今日报价 999.99。\n")
++    assert c2["status"] == "NOT_VERIFIED", c2
++
++
++def test_a07_controls_still_consistent(tmp_path, monkeypatch):
++    """Positive controls: the fix must not flag correct prices, counts or statistics."""
++    c = _st(tmp_path, monkeypatch, "- SPY 收盘 2026-11-09 = 752.69；us_trend_sma_20_50@SPY：夏普 0.74，DSR 0.537，12 个回合，交易 15 笔。\n")
++    assert c["status"] == "CONSISTENT", c
++    (tmp_path / "b").mkdir()
++    c2 = _st(tmp_path / "b", monkeypatch, "- spy 收盘 2026-11-09 = 752.69。\n")
++    assert c2["status"] == "CONSISTENT", c2
++
++
++# ------------------------------------------------------------------ P1-F order / fill consistency
++def _rr(tmp_path, **kw):
++    return R3._rr(tmp_path, **kw)
++
++
++def test_f01_filled_status_without_fill_events_is_conflict(tmp_path):
++    """DEF-F1: order status FILLED but the run's fill-event source has no event for it → was fills=0 'proven'."""
++    rr = _rr(tmp_path, orders_placed=1, orders=[{"order_id": "o1", "qty": 10, "status": "FILLED"}], fill_events=[])
++    assert rr["problems"] and "fills" not in rr["outcome"], rr
++
++
++def test_f02_overfill_is_conflict(tmp_path):
++    """DEF-F2: fill events total 15 for an order of 10 → was counted as a normal full fill."""
++    rr = _rr(tmp_path, orders_placed=1, orders=[{"order_id": "o1", "qty": 10, "status": "FILLED"}],
++             fill_events=[{"fill_event_id": "e1", "order_id": "o1", "qty": 15}])
++    assert rr["problems"] and "fills" not in rr["outcome"], rr
++
++
++def test_f03_non_positive_fill_qty_is_conflict(tmp_path):
++    """DEF-F3: negative / zero fill quantities were accepted (filled_qty could go negative)."""
++    for i, q in enumerate((-4, 0)):
++        rr = _rr(tmp_path / str(i), orders_placed=1, orders=[{"order_id": "o1", "qty": 10, "status": "PARTIALLY_FILLED"}],
++                 fill_events=[{"fill_event_id": "e1", "order_id": "o1", "qty": q}])
++        assert rr["problems"] and "fills" not in rr["outcome"], (q, rr)
++
++
++def test_f04_duplicate_order_id_is_conflict(tmp_path):
++    """DEF-F4: two order records with the same order_id were silently merged."""
++    rr = _rr(tmp_path, orders_placed=2, orders=[{"order_id": "o1", "qty": 10, "status": "SUBMITTED"},
++                                                 {"order_id": "o1", "qty": 10, "status": "SUBMITTED"}], fill_events=[])
++    assert rr["problems"] and "fills" not in rr["outcome"], rr
++
++
++def test_f05_order_without_id_not_verified(tmp_path):
++    """DEF-F4: an order record without order_id cannot be matched to fill events → must not be 'proven'."""
++    rr = _rr(tmp_path, orders_placed=1, orders=[{"qty": 10, "status": "SUBMITTED"}], fill_events=[])
++    assert rr["not_verified"] and "fills" not in rr["outcome"], rr
++
++
++def test_f06_status_lags_fill_events_not_verified(tmp_path):
++    """DEF-F1: SUBMITTED / CANCELLED order whose fill events already fill it completely: status and events disagree.
++    The audit does not decide which one is right (lifecycle unchanged) → NOT_VERIFIED, never 'proven'."""
++    for i, st in enumerate(("SUBMITTED", "CANCELLED")):
++        rr = _rr(tmp_path / str(i), orders_placed=1, orders=[{"order_id": "o1", "qty": 10, "status": st}],
++                 fill_events=[{"fill_event_id": "e1", "order_id": "o1", "qty": 10}])
++        assert (rr["not_verified"] or rr["problems"]) and "fills" not in rr["outcome"], (st, rr)
++
++
++def test_f07_controls_partial_then_cancel_and_normal_fills_verified(tmp_path):
++    """Positive controls: partial fill then cancel of the remainder, and a normal full fill, stay verified."""
++    rr = _rr(tmp_path / "a", orders_placed=2, orders=[{"order_id": "o1", "qty": 10, "status": "CANCELLED"},
++                                                       {"order_id": "o2", "qty": 5, "status": "FILLED"}],
++             fill_events=[{"fill_event_id": "e1", "order_id": "o1", "qty": 4}, {"fill_event_id": "e2", "order_id": "o2", "qty": 5}])
++    assert not rr["problems"] and not rr["not_verified"] and rr["outcome"]["fills"] == 2, rr
++    fs = rr["outcome"]["fill_stats"]
++    assert fs["filled_qty"] == 9 and fs["cancelled_orders"] == 1 and fs["fully_filled_orders"] == 1 and fs["partially_filled_orders"] == 1
++
++
++def test_f08_brief_reports_fill_quantity_separately(brief_env, monkeypatch):
++    """DEF-F5: the brief showed order count / fill-event count but not the filled quantity, so 'number of fills' and
++    'quantity filled' could not be told apart by a reader. The run-facts line must show filled quantity explicitly."""
++    e = brief_env
++    R3._mb_setup(e)
++    text, row = e.run()
++    assert "成交数量" in text, text[:2000]
++
++
++# ------------------------------------------------------------------ P0-A save_brief loads checker code from --root
++def test_r01_save_brief_checker_code_not_taken_from_root(tmp_path):
++    """DEF-A1: save_brief put <--root>/src first on sys.path, so a data root could ship its own brief_facts /
++    candle_closure (e.g. one that ignores the real clock) and get CONSISTENT. The checker must come from the
++    script's own repository; --root selects data only."""
++    root = R3._save_root(tmp_path)
++    (root / "src").unlink()
++    shutil.copytree(ROOT / "src", root / "src", ignore=shutil.ignore_patterns("__pycache__"))
++    bf = root / "src/paper/brief_facts.py"
++    bf.write_text(bf.read_text() + "\n\ndef verify_and_mark(text, *, run_record, statuses):\n"
++                  "    return text, {'status': 'CONSISTENT', 'problems': [], 'not_verified': [], 'warnings': []}\n")
++    p = R3._subprocess_save(root, "# 研究晨报\n- SPY 收盘 2026-11-09 = 999.99。\n", tmp_path)   # no facts block, wrong price
++    assert p.returncode == 0, p.stderr
++    rec = json.loads(p.stdout.strip().splitlines()[-1])
++    assert rec["consistency"]["status"] != "CONSISTENT", rec
++
++
++# ------------------------------------------------------------------ NOT fixed here (strict xfail = documented, cannot hide)
++@pytest.mark.xfail(strict=True, reason="DEF-B1 (open, BLOCKED: downstream CLI contract change needs approval): "
++                                       "brief_lookup.py reports 通过/exit 0 for an INCONSISTENT brief (checks sha256 only)")
++def test_x01_brief_lookup_ignores_consistency_status(tmp_path, monkeypatch):
++    c, saved, body, root = R3._status_of(tmp_path, monkeypatch, "- SPY 收盘 2026-11-09 = 760.00（CC_v1=OK）。\n")
++    assert c["status"] == "INCONSISTENT"
++    p = subprocess.run([sys.executable, str(ROOT / "scripts/brief_lookup.py"), "--root", str(root), "--run-id", R3.RUN_ID],
++                       capture_output=True, text=True)
++    out = json.loads(p.stdout)
++    assert p.returncode != 0 and out.get("status") != "通过", out
++
++
++@pytest.mark.xfail(strict=True, reason="DEF-H1 (open, known R3-3, BLOCKED: needs an external anchor written by the "
++                                       "HOLD writer): removing the last HOLD record leaves a valid shorter chain")
++def test_x02_hold_tail_truncation_detected(tmp_path):
++    import paper.brief_facts as BF
++    p = R3._hold_chain(tmp_path / "h.jsonl", n=3); r = R3._rows(p); R3._rewrite(p, r[:-1])
++    assert BF.current_hold_state(p) is None
++
++
++@pytest.mark.xfail(strict=True, reason="DEF-H2 (open, BLOCKED: same root cause as DEF-H1): the chain has no key or "
++                                       "anchor, so a completely regenerated registry with another state verifies")
++def test_x03_hold_registry_regenerated_from_scratch_detected(tmp_path):
++    import paper.brief_facts as BF
++    p = R3._hold_chain(tmp_path / "h.jsonl", n=2)
++    p.unlink()
++    from paper import failstop as FS
++    FS.chain_append(p, {"type": "hold", "state": "TEST_STATE_CHANGED", "by": "TEST FIXTURE (tmp)"})
++    assert BF.current_hold_state(p) is None
+-- 
+2.47.3
+

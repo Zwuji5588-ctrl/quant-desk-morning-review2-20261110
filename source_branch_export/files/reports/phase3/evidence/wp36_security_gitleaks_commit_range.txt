@@ -1,0 +1,13 @@
+### WP3-6 gitleaks：验收分支提交区间 3a079d7..HEAD（只读）
+### 命令: /tmp/gitleaks/gitleaks git --no-banner --log-opts=3a079d7..HEAD -v .
+### 工作目录: /workspace/quant-desk-phase3
+### 环境: PYTHONDONTWRITEBYTECODE=1 
+### 开始(UTC): 2026-11-10T04:34:48.046Z
+### ---- 原始输出（未过滤）----
+4:34AM INF 6 commits scanned.
+4:34AM INF scanned ~768806 bytes (768.81 KB) in 172ms
+4:34AM INF no leaks found
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T04:34:48.453Z
+### 时长(秒): 0.41
+### 退出码: 0

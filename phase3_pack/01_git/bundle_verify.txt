@@ -1,0 +1,7 @@
+/workspace/phase3_pack/stage/phase3_pack/01_git/phase3_incremental_3a079d7..tip.bundle is okay
+The bundle contains this ref:
+3b715fe7f9f3c1939c38b0c9a75fef2151188fd9 refs/heads/sprint/morning-20261110-phase3-acceptance
+The bundle requires this ref:
+3a079d763d615437fdaaafcdf9956a1feaa3f8ef 
+The bundle uses this hash algorithm: sha1
+3b715fe7f9f3c1939c38b0c9a75fef2151188fd9 refs/heads/sprint/morning-20261110-phase3-acceptance

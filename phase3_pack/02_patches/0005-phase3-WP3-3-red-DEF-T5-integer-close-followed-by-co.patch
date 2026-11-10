@@ -1,0 +1,31 @@
+From 9e2c15bfa20a3397bcac0a14d888f6d5fa59951e Mon Sep 17 00:00:00 2001
+From: quant-desk <quant-desk@local>
+Date: Tue, 10 Nov 2026 04:25:02 +0000
+Subject: [PATCH 5/8] phase3(WP3-3 red): DEF-T5 integer close followed by comma
+ excluded (test a12)
+
+---
+ tests/test_phase3_acceptance_defects.py | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/tests/test_phase3_acceptance_defects.py b/tests/test_phase3_acceptance_defects.py
+index e9a326d..667627f 100644
+--- a/tests/test_phase3_acceptance_defects.py
++++ b/tests/test_phase3_acceptance_defects.py
+@@ -107,6 +107,13 @@ def test_a11_integer_statistics_and_counts_after_equals_are_not_prices(tmp_path,
+     assert c["status"] == "CONSISTENT", c
+ 
+ 
++def test_a12_integer_close_followed_by_punctuation_not_consistent(tmp_path, monkeypatch):
++    """Found while closing P07: an integer followed by a comma / full-width comma ('= 999，') was excluded as if it were
++    a thousands separator → CONSISTENT. Only ',ddd' / '.d' continue a number."""
++    c = _st(tmp_path, monkeypatch, "- SPY 收盘 2026-11-09 = 999，随后回落。\n")
++    assert c["status"] == "INCONSISTENT", c
++
++
+ # ------------------------------------------------------------------ P1-F order / fill consistency
+ def _rr(tmp_path, **kw):
+     return R3._rr(tmp_path, **kw)
+-- 
+2.47.3
+

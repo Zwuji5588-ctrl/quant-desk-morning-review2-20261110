@@ -1,0 +1,288 @@
+From ad868a3e4f19cbecc813fd941d29cb9616fffc2b Mon Sep 17 00:00:00 2001
+From: quant-desk <quant-desk@local>
+Date: Tue, 10 Nov 2026 04:15:03 +0000
+Subject: [PATCH 3/8] phase3(WP3-2 fix): close DEF-T1..T4
+ (integer/case/pair/full-width/price-word free-text prices), DEF-F1..F5 (order
+ vs fill-event consistency, filled qty in brief), DEF-A1 (save_brief checker
+ code from own repo); replay --out; phase3 mutation runner
+
+---
+ scripts/morning1110_review3_brief_replay.py |  3 +-
+ scripts/phase3_acceptance_mutation.py       | 71 +++++++++++++++++++++
+ scripts/save_brief.py                       |  8 ++-
+ src/jobs/morning_brief.py                   |  2 +-
+ src/paper/brief_facts.py                    | 65 +++++++++++++++++--
+ 5 files changed, 141 insertions(+), 8 deletions(-)
+ create mode 100644 scripts/phase3_acceptance_mutation.py
+
+diff --git a/scripts/morning1110_review3_brief_replay.py b/scripts/morning1110_review3_brief_replay.py
+index d8ecc91..83db216 100644
+--- a/scripts/morning1110_review3_brief_replay.py
++++ b/scripts/morning1110_review3_brief_replay.py
+@@ -74,7 +74,8 @@ def main() -> int:
+            "statuses": {k: {kk: v.get(kk) for kk in ("verdict", "data_complete_through", "last_closed_close", "issues", "rejected", "fetch_basis")}
+                         for k, v in st.items()},
+            "run_record": rr, "result": res, "banner_preview": BF.banner_lines(res)}
+-    dst = BR / "reports/morning_20261110/evidence/review3/real_brief_replay.json"
++    # phase 3: optional output path so that a re-run never overwrites the original review3 evidence file
++    dst = Path(sys.argv[1]) if len(sys.argv) > 1 else BR / "reports/morning_20261110/evidence/review3/real_brief_replay.json"
+     dst.parent.mkdir(parents=True, exist_ok=True)
+     dst.write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str))
+     print(json.dumps({"status": res["status"], "n_problems": len(res["problems"]), "n_not_verified": len(res["not_verified"]),
+diff --git a/scripts/phase3_acceptance_mutation.py b/scripts/phase3_acceptance_mutation.py
+new file mode 100644
+index 0000000..3b68a41
+--- /dev/null
++++ b/scripts/phase3_acceptance_mutation.py
+@@ -0,0 +1,71 @@
++#!/usr/bin/env python3
++"""Phase 3 acceptance — mutation tests for the phase-3 fixes (DEF-T1..T4, DEF-F1..F5, DEF-A1), same runner as review 3. Each mutant = one or more exact text
++replacements in a throw-away copy of `git archive HEAD`; the morning1110 test files then run there (tests that need
++.git are deselected: g01, h01, p1f13). KILLED = at least one test fails. A replacement that does not match exactly
++once is reported as NOT APPLIED (never silently counted). Never touches the worktree or the formal desk."""
++from __future__ import annotations
++
++import concurrent.futures as cf
++import subprocess, sys, tempfile, time
++from pathlib import Path
++
++BR = Path(__file__).resolve().parents[1]
++PY = "/workspace/quant-desk/.venv/bin/python"
++TESTS = ["tests/test_phase3_acceptance_defects.py", "tests/test_morning1110_review3.py", "tests/test_morning1110_review3_mutation_gaps.py",
++         "tests/test_morning1110_review2.py", "tests/test_morning1110_review2_mutation_gaps.py", "tests/test_morning1110_data_gates.py"]
++DESEL = "not g01 and not h01 and not p1f13 and not x01 and not x02 and not x03"  # x0*: strict-xfail open defects
++SB, BF, MB, BC = "scripts/save_brief.py", "src/paper/brief_facts.py", "src/jobs/morning_brief.py", "src/paper/brief_consistency.py"
++
++M = [
++ ("P01", "整数价格识别关闭（DEF-T1）", BF, [('            nums += _int_prices(clean, [m.span(1) for m in _NUM_RE.finditer(clean)])\n', '')]),
++ ("P02", "无符号行整数价格识别关闭（DEF-T1）", BF, [('                ns += [f"{v:g}" for v in _int_prices(cl, [m.span(1) for m in _NUM_RE.finditer(cl)])]\n', '')]),
++ ("P03", "符号匹配恢复区分大小写（DEF-T2）", BF, [('                      re.I)  # DEF-T2', '                      0)  # DEF-T2')]),
++ ("P04", "交易对后缀不识别（DEF-T2）", BF, [('_SYM_SUFFIX = r"(?:[-/]?(?:USDT|USDC|BUSD|USD))?"', '_SYM_SUFFIX = r""')]),
++ ("P05", "不做全角归一化（DEF-T3）", BF, [('    body = unicodedata.normalize("NFKC", body or "")', '    body = body or ""')]),
++ ("P06", "价格词恢复为只认收盘（DEF-T4）", BF, [('收盘|收于|收\\s*[:：=]?\\s*\\$?\\d|[Cc]lose|最新价|现价|报价|价格|股价|币价|(?<![A-Za-z_])[Pp]rice(?![A-Za-z_])', '收盘|收\\s*[:：=]?\\s*\\$?\\d|[Cc]lose')]),
++ ("P07", "整数价格不排除统计量", BF, [('        if any(x <= a < y for x, y in taken) or _METRIC_BEFORE.search(clean[max(0, a - 12):a]):', '        if any(x <= a < y for x, y in taken):')]),
++ ("P08", "整数价格不排除计数单位", BF, [('|个|笔|次|天|日|年|月|股|手|只|回合|', '|')]),
++ ("P09", "成交数量非正数不报错（DEF-F3）", BF, [('            out["invalid_qty_fill_events"] += 1\n', '            pass\n')]),
++ ("P10", "超额成交不报错（DEF-F2）", BF, [('            out["overfilled_orders"] += 1  # DEF-F2', '            pass  # DEF-F2')]),
++ ("P11", "FILLED 但成交不足不报错（DEF-F1）", BF, [('            out["filled_status_short_orders"] += 1  # DEF-F1', '            pass  # DEF-F1')]),
++ ("P12", "状态与成交事件不一致不报（DEF-F1）", BF, [('            out["status_vs_fills_unclear_orders"] += 1  # DEF-F1', '            pass  # DEF-F1')]),
++ ("P13", "order_id 重复不报（DEF-F4）", BF, [('            out["duplicate_order_ids"] += 1  # DEF-F4', '            pass  # DEF-F4')]),
++ ("P14", "缺 order_id 不报（DEF-F4）", BF, [('            out["orders_without_id"] += 1  # DEF-F4', '            pass  # DEF-F4')]),
++ ("P15", "冲突只在可判定时成立的条件失效（缺 fill_event_id 也判冲突）", BF, [('    judge = has_event_source and not st["fills_without_event_id"]', '    judge = True')]),
++ ("P16", "冲突从不判定（只记未验证）", BF, [('    judge = has_event_source and not st["fills_without_event_id"]', '    judge = False')]),
++ ("P17", "晨报不显示成交数量（DEF-F5）", MB, [('f"成交数量 {fs[\'filled_qty\']:g}，部分成交订单', 'f"部分成交订单')]),
++ ("P18", "save_brief 从 --root 加载核验代码（DEF-A1）", SB, [('    own_src = str(Path(__file__).resolve().parents[1] / "src")', '    own_src = str(root / "src")')]),
++]
++
++
++def run(m) -> str:
++    mid, desc, f, reps = m
++    t0 = time.time()
++    with tempfile.TemporaryDirectory(prefix=f"mut3_{mid}_") as d:
++        subprocess.run(f"git -C {BR} archive HEAD | tar -x -C {d}", shell=True, check=True)
++        if mid != "BASE":
++            p = Path(d) / f; s = p.read_text()
++            for a, b in reps:
++                n = s.count(a)
++                if n != 1:
++                    return f"{mid} {desc} [{f}] => 变异未应用（匹配 {n} 次）: {a[:60]!r}"
++                s = s.replace(a, b)
++            p.write_text(s)
++        r = subprocess.run([PY, "-m", "pytest", *TESTS, "-q", "-p", "no:cacheprovider", "-k", DESEL, "--tb=no", "-rfE"],
++                           cwd=d, capture_output=True, text=True)
++        tail = [l for l in r.stdout.splitlines() if " passed" in l or " failed" in l or " error" in l]
++        res = tail[-1] if tail else r.stdout[-300:]
++        fails = [l.split("::")[-1].split(" ")[0] for l in r.stdout.splitlines() if l.startswith("FAILED") or l.startswith("ERROR")]
++        verdict = "存活" if r.returncode == 0 else "杀死"
++        return (f"{mid} {desc} [{f}] => {verdict} (rc={r.returncode}, {time.time() - t0:.1f}s): {res}"
++                + (f"  [{', '.join(fails[:8])}{' …' if len(fails) > 8 else ''}]" if fails else ""))
++
++
++if __name__ == "__main__":
++    allm = [("BASE", "未变异基线", "", [])] + M
++    with cf.ThreadPoolExecutor(max_workers=6) as ex:
++        out = list(ex.map(run, allm))
++    print("\n".join(out))
++    killed = sum(" => 杀死" in o for o in out[1:]); surv = [o.split(" ")[0] for o in out[1:] if " => 存活" in o]
++    na = [o.split(" ")[0] for o in out[1:] if "变异未应用" in o]
++    print(f"SUMMARY mutants={len(M)} killed={killed} survived={len(surv)} {surv} not_applied={len(na)} {na} base_ok={' => 存活' in out[0]}")
+diff --git a/scripts/save_brief.py b/scripts/save_brief.py
+index 63e953b..4e18807 100644
+--- a/scripts/save_brief.py
++++ b/scripts/save_brief.py
+@@ -52,8 +52,12 @@ def _consistency(root: Path, run_id: str, body: bytes, now_utc: datetime) -> tup
+ def main(argv=None) -> int:
+     A = _parser().parse_args(argv)
+     root = Path(A.root)
+-    if str(root / "src") not in sys.path:
+-        sys.path.insert(0, str(root / "src"))
++    # phase 3 acceptance (DEF-A1): checker code always comes from this script's own repository; --root selects data only
++    # (a data root must not be able to ship its own brief_facts / candle_closure, e.g. one that ignores the real clock).
++    own_src = str(Path(__file__).resolve().parents[1] / "src")
++    if own_src in sys.path:
++        sys.path.remove(own_src)
++    sys.path.insert(0, own_src)
+     from paper import failstop as FS
+     body = Path(A.file).read_bytes() if A.file else sys.stdin.buffer.read()
+     if not body.strip():
+diff --git a/src/jobs/morning_brief.py b/src/jobs/morning_brief.py
+index 468999e..233acbb 100755
+--- a/src/jobs/morning_brief.py
++++ b/src/jobs/morning_brief.py
+@@ -125,7 +125,7 @@ def _brief_facts_lines(ctx: dict) -> list[str]:
+     fs = (rr.get("outcome") or {}).get("fill_stats")
+     if fs:
+         L.append(f"- 成交统计（运行目录成交事件）：订单 {fs['orders_submitted']}，成交事件 {fs['fill_events']}，"
+-                 f"部分成交订单 {fs['partially_filled_orders']}，完全成交订单 {fs['fully_filled_orders']}，"
++                 f"成交数量 {fs['filled_qty']:g}，部分成交订单 {fs['partially_filled_orders']}，完全成交订单 {fs['fully_filled_orders']}，"
+                  f"未成交订单 {fs['unfilled_orders']}，撤单 {fs['cancelled_orders']}，UNKNOWN {fs['unknown_orders']}，"
+                  f"重复 fill_event_id {fs['duplicate_fill_event_ids']}")
+     for sym, v in sorted((rr.get("nasdaq") or {}).items()):
+diff --git a/src/paper/brief_facts.py b/src/paper/brief_facts.py
+index 3d49fc8..3de54f6 100644
+--- a/src/paper/brief_facts.py
++++ b/src/paper/brief_facts.py
+@@ -29,6 +29,7 @@ from __future__ import annotations
+ import hashlib
+ import json
+ import re
++import unicodedata
+ from datetime import date, datetime, timezone
+ from pathlib import Path
+ 
+@@ -195,7 +196,10 @@ def fill_stats(orders: list, fill_events: list) -> dict:
+     out = {"orders_submitted": len(orders), "fill_events": 0, "filled_qty": 0.0, "partially_filled_orders": 0,
+            "fully_filled_orders": 0, "unfilled_orders": 0, "cancelled_orders": 0, "unknown_orders": 0,
+            "duplicate_fill_event_ids": 0, "conflicting_fill_event_ids": [], "fills_without_event_id": 0,
+-           "fills_for_unknown_order": 0}
++           "fills_for_unknown_order": 0,
++           # phase 3 acceptance (DEF-F1..F4): consistency between order records and fill events
++           "invalid_qty_fill_events": 0, "overfilled_orders": 0, "filled_status_short_orders": 0,
++           "status_vs_fills_unclear_orders": 0, "duplicate_order_ids": 0, "orders_without_id": 0, "orders_invalid_qty": 0}
+     seen: dict = {}
+     per_order: dict = {}
+     for f in fill_events:
+@@ -213,13 +217,27 @@ def fill_stats(orders: list, fill_events: list) -> dict:
+         seen[fid] = key
+         out["fill_events"] += 1
+         q = float(f.get("qty") or 0)
++        if not (0 < q < float("inf")):  # DEF-F3: zero / negative / NaN / inf quantities are not fills
++            out["invalid_qty_fill_events"] += 1
+         out["filled_qty"] += q
+         per_order[f.get("order_id")] = per_order.get(f.get("order_id"), 0.0) + q
+     ids = set()
+     for o in orders:
+         oid, st = o.get("order_id"), str(o.get("status") or "").upper()
++        if oid is None or not str(oid).strip():
++            out["orders_without_id"] += 1  # DEF-F4
++        elif oid in ids:
++            out["duplicate_order_ids"] += 1  # DEF-F4
+         ids.add(oid)
+         filled, want = per_order.get(oid, 0.0), float(o.get("qty") or 0)
++        if not (0 < want < float("inf")):
++            out["orders_invalid_qty"] += 1
++        elif filled > want + 1e-9:
++            out["overfilled_orders"] += 1  # DEF-F2
++        elif st in _ORDER_DONE and filled + 1e-9 < want:
++            out["filled_status_short_orders"] += 1  # DEF-F1: FILLED but fill events do not add up
++        elif st not in _ORDER_DONE and st not in _ORDER_UNKNOWN and filled + 1e-9 >= want:
++            out["status_vs_fills_unclear_orders"] += 1  # DEF-F1: events fill it completely, status says otherwise
+         if st in _ORDER_UNKNOWN:
+             out["unknown_orders"] += 1
+         if st in _ORDER_CANCELLED:
+@@ -277,6 +295,24 @@ def _orders_and_fills(run_dir: Path, oc: dict, rec: dict) -> None:
+     if st["conflicting_fill_event_ids"]:
+         rec["problems"].append(f"fill_event_id 重复但内容不同：{st['conflicting_fill_event_ids']}")
+         why.append("fill_event_id 冲突")
++    # phase 3 acceptance (DEF-F1..F4). Conflicts are only asserted when the fill-event source is complete enough to
++    # judge (an event source exists and every event has a fill_event_id); otherwise they stay NOT_VERIFIED.
++    judge = has_event_source and not st["fills_without_event_id"]
++    for k, msg in (("invalid_qty_fill_events", "条成交事件数量不是正数"), ("duplicate_order_ids", "个 order_id 重复")):
++        if st[k]:
++            rec["problems"].append(f"{st[k]} {msg}")
++            why.append(f"{st[k]} {msg}")
++    for k, msg in (("overfilled_orders", "笔订单的成交数量超过订单数量"),
++                   ("filled_status_short_orders", "笔订单状态为 FILLED 但成交事件数量不足")):
++        if st[k]:
++            (rec["problems"] if judge else why).append(f"{st[k]} {msg}")
++            if judge:
++                why.append(f"{st[k]} {msg}")
++    for k, msg in (("orders_without_id", "笔订单记录缺少 order_id，无法与成交事件对应"),
++                   ("orders_invalid_qty", "笔订单数量缺失或不是正数"),
++                   ("status_vs_fills_unclear_orders", "笔订单的状态（未成交/撤单）与成交事件（已全部成交）不一致")):
++        if st[k]:
++            why.append(f"{st[k]} {msg}")
+     if orders_placed and orders is None:
+         why.append(f"orders_placed={orders_placed} 但运行目录没有订单记录：成交数无法由成交事件证明（orders_placed 不是成交数）")
+     if orders is not None and orders_placed is not None and len(orders) != orders_placed:
+@@ -349,7 +385,13 @@ _DATE_RE = re.compile(r"(?<!\d)\d{4}-\d{2}-\d{2}(?!\d)")
+ _TIME_RE = re.compile(r"(?<![\d.])\d{1,2}:\d{2}(?::\d{2})?(?![\d])")
+ _NUM_RE = re.compile(r"(?<![A-Za-z0-9_.\-])\$?(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+|\d+(?=\s*(?:美元|USD|USDT)))"
+                      r"(?![A-Za-z0-9_]|\.\d|\s*(?:%|％|M\b|K\b|B\b|万|亿|倍|bp|x\b|e-?\d))")
+-_CLOSE_WORD = re.compile(r"收盘|收\s*[:：=]?\s*\$?\d|[Cc]lose")
++# phase 3 acceptance (DEF-T4): price words other than 收盘 also mark a price statement
++_CLOSE_WORD = re.compile(r"收盘|收于|收\s*[:：=]?\s*\$?\d|[Cc]lose|最新价|现价|报价|价格|股价|币价|(?<![A-Za-z_])[Pp]rice(?![A-Za-z_])")
++# phase 3 acceptance (DEF-T1): integer prices without a currency marker right after a price word or "="
++_INT_PRICE_RE = re.compile(r"(?:收盘价?|收于|收|[Cc]lose|价格?|报价|=)\s*[:=]?\s*\$?(\d{2,})"
++                           r"(?![\d.,]|\s*(?:%|个|笔|次|天|日|年|月|股|手|只|回合|bp|倍|万|亿|美元|USD|USDT|[KMBx]\b))")
++# phase 3 acceptance (DEF-T2): trading-pair spellings BTCUSDT / ETH-USD / BNB/USDT name the base asset
++_SYM_SUFFIX = r"(?:[-/]?(?:USDT|USDC|BUSD|USD))?"
+ _METRIC_BEFORE = re.compile(r"(夏普|DSR|[Ss]harpe|回撤|胜率|相对差约?|收益率|波动率|PSR|PF)\s*[:：=]?\s*$")
+ _LATEST_WORD = re.compile(r"最新|今日|今天|latest|最近")
+ _HIST_WORD = re.compile(r"历史参考|非最新")
+@@ -359,11 +401,12 @@ def _sym_pattern(statuses: dict) -> re.Pattern | None:
+     names = sorted(set(statuses) | {a for a, t in _SYM_ALIASES.items() if t in statuses}, key=len, reverse=True)
+     if not names:
+         return None
+-    return re.compile(r"(?<![A-Za-z0-9_])(" + "|".join(re.escape(n) for n in names) + r")(?![A-Za-z0-9_])")
++    return re.compile(r"(?<![A-Za-z0-9_])(" + "|".join(re.escape(n) for n in names) + r")" + _SYM_SUFFIX + r"(?![A-Za-z0-9_])",
++                      re.I)  # DEF-T2: case-insensitive (spy / Spy)
+ 
+ 
+ def _segments(line: str, pat: re.Pattern):
+-    hits = [(m.start(), m.end(), _SYM_ALIASES.get(m.group(1), m.group(1))) for m in pat.finditer(line)]
++    hits = [(m.start(), m.end(), _SYM_ALIASES.get(m.group(1), m.group(1).upper())) for m in pat.finditer(line)]
+     for i, (a, b, sym) in enumerate(hits):
+         start = 0 if i == 0 else a
+         end = hits[i + 1][0] if i + 1 < len(hits) else len(line)
+@@ -374,9 +417,21 @@ def _near(a: float, b: float | None) -> bool:
+     return b is not None and abs(a - b) <= max(0.006, abs(b) * 1e-7)
+ 
+ 
++def _int_prices(clean: str, taken: list) -> list[float]:
++    """DEF-T1: integer prices without a currency marker that follow a price word or '=' (statistics excluded)."""
++    out = []
++    for m in _INT_PRICE_RE.finditer(clean):
++        a = m.start(1)
++        if any(x <= a < y for x, y in taken) or _METRIC_BEFORE.search(clean[max(0, a - 12):a]):
++            continue
++        out.append(float(m.group(1)))
++    return out
++
++
+ def check_free_text_prices(body: str, statuses: dict) -> tuple[list[str], list[str], int]:
+     """Returns (problems, not_verified, n_statements) for every recognisable price statement in the visible text."""
+     problems: list[str] = []; nv: list[str] = []; n = 0
++    body = unicodedata.normalize("NFKC", body or "")  # DEF-T3: full-width digits / symbols / punctuation
+     pat = _sym_pattern(statuses)
+     if pat is None:
+         return problems, nv, n
+@@ -386,6 +441,7 @@ def check_free_text_prices(body: str, statuses: dict) -> tuple[list[str], list[s
+             if _CLOSE_WORD.search(raw_line):
+                 cl = _TIME_RE.sub(" ", _DATE_RE.sub(" ", _TS_RE.sub(" ", raw_line)))
+                 ns = [m.group(1) for m in _NUM_RE.finditer(cl)]
++                ns += [f"{v:g}" for v in _int_prices(cl, [m.span(1) for m in _NUM_RE.finditer(cl)])]
+                 if ns:
+                     n += len(ns)
+                     nv.append(f"未能识别资产的价格/收盘声明 {ns[:3]}，无法核验：『{raw_line.strip()[:110]}』")
+@@ -399,6 +455,7 @@ def check_free_text_prices(body: str, statuses: dict) -> tuple[list[str], list[s
+             # statistics labelled as such right before the number (夏普 0.92, DSR 0.684, 相对差 0.0) are not prices
+             nums = [float(m.group(1).replace(",", "")) for m in _NUM_RE.finditer(clean)
+                     if not _METRIC_BEFORE.search(clean[max(0, m.start() - 12):m.start()])]
++            nums += _int_prices(clean, [m.span(1) for m in _NUM_RE.finditer(clean)])
+             if not nums:
+                 continue
+             q = f"『{seg.strip()[:110]}』"
+-- 
+2.47.3
+

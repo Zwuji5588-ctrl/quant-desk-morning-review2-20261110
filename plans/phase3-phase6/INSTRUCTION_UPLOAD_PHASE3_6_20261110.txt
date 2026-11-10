@@ -1,0 +1,22 @@
+第三至第六阶段交付包上传 GitHub 私有仓库 —— 任务指令副本（2026-11-10 北京时间约 12:48）
+
+【用户原话要点（pt43u）】
+请将第三至第六阶段的完整交付包上传到我已经授权的 GitHub 私有仓库：Zwuji5588-ctrl/quant-desk-morning-review2-20261110
+一、上传方式：不要只上传 ZIP。将交付包完整解压，把可审计文件按原有目录结构上传，使 ChatGPT 能直接通过 GitHub 读取源代码、测试、报告和证据。建立三个独立远程分支：
+ 1. archive/phase3-acceptance-20261110 —— 第三阶段验收包；基线分支 sprint/morning-20261110-phase3-acceptance；目标 tip 3b715fe7f9f3c1939c38b0c9a75fef2151188fd9
+ 2. archive/phase4-forward-sim-prep-20261110 —— 第四阶段；来源 sprint/phase4-forward-sim-prep，tip 6ca4125
+ 3. archive/phase5-phase6-deliverables-20261110 —— 第五、六阶段；来源 sprint/phase5-strategy-review tip 2d4c19d、sprint/phase6-live-readiness tip 14b86f6；两者代码和报告各自独立、不混淆提交历史；可同一归档分支分目录存放，须清楚标注来源。
+ 总计划文件单独放在 plans/phase3-phase6/。
+二、必须上传：全部源代码和补丁；全部测试文件；测试原始日志；独立审计报告；缺陷清单和修复记录；Git 提交信息和来源分支；RUNBOOK、风险矩阵、字段规范；可公开归档的策略数据和复核结果；SHA256 清单；原始 ZIP 的 SHA256；解压后逐文件 SHA256 核验结果；文件清单及缺失文件说明。
+三、安全：继续使用私有仓库；不上传 real_holdings、正式数据库、SQLite 及 WAL/SHM；不上传私钥、助记词、API Secret、验证码、账户凭证；不上传真实账户敏感快照；不修改正式分支；不合并；不删除或覆盖已有归档；上传前后运行敏感信息扫描。
+四、核验：逐个核对上传文件数量和 SHA256；检查远程分支 HEAD 与来源提交对应关系；工作区干净；确认私有权限；提供三个远程分支名称、完整 tip SHA、文件数量、manifest 路径和 SHA256 核验报告；无法/不适合上传的文件单独列出，不得静默遗漏。
+五、禁止：本任务只是归档，不是修复、验收或上线授权。不得修改代码适应上传，不得改变测试结果，不得合入正式分支，不得解除 HOLD，不得启动正式 Builder 或前瞻模拟，不得真实交易。完成后停止，等待 ChatGPT 独立审阅。
+
+【执行约束（上级代理转述，t43u）】
+- 仅使用本机已登录 Zwuji5588-ctrl 的 gh CLI；上传前后核验仓库为 private；不删除/覆盖 archive/morning-review2-20261110 或任何既有内容；不强推。
+- 来源：第三阶段包 /workspace/phase3_pack/phase3_acceptance_pack.zip（sha256 c04e9a6d16d197bdbede48a6d07ee2ca94c55b9b1538181684f06995a284dd55）；第四至六阶段包 /workspace/phase3_6/pack/phase3_6_pack_20261110.zip（sha256 def42389ac8cccf46c70c27ba1668e4873afda3bb82e4313040f41dc1edaa9ea）；总计划 /workspace/phase3_6/PHASE3_6_MASTER_PLAN.md。
+- 不推送 sprint 分支本身的 git 历史（本地历史未改写，仍含 real_holdings/snapshot.json 和嵌套归档）。归档分支为孤儿分支，只含文件（解压包 + 各来源分支相对基点新增/修改的文件、提交日志、format-patch、diffstat；增量 bundle 仅在扫描其对象后纳入）。
+- MANIFEST 记录 归档提交 -> 来源分支 -> 来源完整 tip SHA，并说明远程 HEAD 与来源 tip 不同的原因及如何通过增量 bundle（list-heads）和补丁核验来源 tip。
+- 上传前后（上传后在全新克隆上）运行 gitleaks + 路径 + 正则（含中文关键词）扫描；不确定的一律排除并列明原因。不修改代码/测试结果；不触碰原始包/ZIP。
+- 推送后在全新克隆上核验：逐文件数量和 SHA256 vs manifest；远程 HEAD 与来源映射；工作区干净；gh api 确认 private。每个分支一份报告 + 总报告 GITHUB_PHASE3_6_UPLOAD_REPORT.md（本地 /workspace/phase3_6/github_upload/，并提交到分支）。
+- 绝对禁止：合并、修改正式分支/仓库、推送 quant-desk 仓库、改 HOLD、正式 Builder、前瞻模拟、真实交易；费用 $0。

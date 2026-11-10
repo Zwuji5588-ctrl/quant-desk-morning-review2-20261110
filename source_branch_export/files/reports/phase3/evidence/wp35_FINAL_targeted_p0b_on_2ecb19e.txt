@@ -1,0 +1,64 @@
+### WP3-5 最终专项 P0-B 状态传播 × 2ecb19ea12d2ad77198819921d728d98089dd9ed | archive=2ecb19ea12d2ad77198819921d728d98089dd9ed overlays=[] tmp=/tmp/p3_2ecb19e.dfjU
+### 命令: /workspace/quant-desk/.venv/bin/python -m pytest tests/test_morning1110_review3.py tests/test_morning1110_review3_mutation_gaps.py tests/test_phase3_acceptance_defects.py -v -rA -k p0b or m01 or x01 -p no:cacheprovider
+### 工作目录: /tmp/p3_2ecb19e.dfjU
+### 环境: PYTHONDONTWRITEBYTECODE=1 GIT_DIR=/workspace/quant-desk/.git
+### 开始(UTC): 2026-11-10T04:25:58.584Z
+### ---- 原始输出（未过滤）----
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/quant-desk/.venv/bin/python
+rootdir: /tmp/p3_2ecb19e.dfjU
+plugins: platformdirs-4.14.5
+collecting ... collected 73 items / 66 deselected / 7 selected
+
+tests/test_morning1110_review3.py::test_p0b01_nasdaq_prose_date_mismatch_only_is_not_verified_save_brief PASSED [ 14%]
+tests/test_morning1110_review3.py::test_p0b02_positive_control_matching_nasdaq_prose_date_consistent PASSED [ 28%]
+tests/test_morning1110_review3.py::test_p0b03_morning_brief_nasdaq_prose_mismatch_only_not_ok PASSED [ 42%]
+tests/test_morning1110_review3.py::test_p0b04_morning_brief_positive_control_matching_nasdaq_prose_ok PASSED [ 57%]
+tests/test_morning1110_review3.py::test_p0b05_status_three_states_warning_only_is_not_verified PASSED [ 71%]
+tests/test_morning1110_review3_mutation_gaps.py::test_m01_nasdaq_prose_date_without_any_raw_response_is_not_verified PASSED [ 85%]
+tests/test_phase3_acceptance_defects.py::test_x01_brief_lookup_ignores_consistency_status XFAIL [100%]
+
+=============================== warnings summary ===============================
+tests/test_morning1110_review3.py: 12 warnings
+  /workspace/quant-desk/.venv/lib/python3.13/site-packages/pandas/core/series.py:848: Pandas4Warning: Series.values returning an ndarray that drops timezone information for DatetimeTZDtype is deprecated. In a future version, this will return the underlying DatetimeArray instead. Use 'Series.dt.tz_convert(None).to_numpy()' to get a NumPy array of UTC values, or 'Series.array' to get the ExtensionArray.
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#whatsnew-310-deprecations-values for more details.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+____ test_p0b01_nasdaq_prose_date_mismatch_only_is_not_verified_save_brief _____
+----------------------------- Captured stdout call -----------------------------
+{"path": "reports/brief_2026-11-10.md", "sha256": "537b6723847b3995f32ceab371a5599b6c756929cdd8215c0b95271aaf2ece86", "bytes": 868, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "NOT_VERIFIED", "problems": [], "not_verified": [], "warnings": ["Nasdaq 日期声明 2026-11-02 与本次运行原始响应最新日期 ['2026-11-06'] 不一致（需人工核对）：『- Nasdaq 最新数据日期 2026-11-02』"], "price_statements_checked": 1}}
+______ test_p0b02_positive_control_matching_nasdaq_prose_date_consistent _______
+----------------------------- Captured stdout call -----------------------------
+{"path": "reports/brief_2026-11-10.md", "sha256": "4cb90ef7e15f341bcb05077a93193160a5cecb3893d1b7975911a4f0bd63770d", "bytes": 425, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "CONSISTENT", "problems": [], "not_verified": [], "warnings": [], "price_statements_checked": 1}}
+__________ test_p0b03_morning_brief_nasdaq_prose_mismatch_only_not_ok __________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:25:59,561 [INFO] quant_desk.morning_brief: US bar refresh: {'attempted': False}
+2026-11-10 04:25:59,678 [INFO] quant_desk.morning_brief: Wrote /tmp/pytest-of-box/pytest-466/test_p0b03_morning_brief_nasda0/reports/brief_2026-11-10.md
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.morning_brief:morning_brief.py:148 US bar refresh: {'attempted': False}
+INFO     quant_desk.morning_brief:morning_brief.py:359 Wrote /tmp/pytest-of-box/pytest-466/test_p0b03_morning_brief_nasda0/reports/brief_2026-11-10.md
+______ test_p0b04_morning_brief_positive_control_matching_nasdaq_prose_ok ______
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:25:59,719 [INFO] quant_desk.morning_brief: US bar refresh: {'attempted': False}
+2026-11-10 04:25:59,834 [INFO] quant_desk.morning_brief: Wrote /tmp/pytest-of-box/pytest-466/test_p0b04_morning_brief_posit0/reports/brief_2026-11-10.md
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.morning_brief:morning_brief.py:148 US bar refresh: {'attempted': False}
+INFO     quant_desk.morning_brief:morning_brief.py:359 Wrote /tmp/pytest-of-box/pytest-466/test_p0b04_morning_brief_posit0/reports/brief_2026-11-10.md
+_____ test_m01_nasdaq_prose_date_without_any_raw_response_is_not_verified ______
+----------------------------- Captured stdout call -----------------------------
+{"path": "reports/brief_2026-11-10.md", "sha256": "7c7a1051aad5b57bf1b483dbbd7fb5e17f25e42fa8c44bcc57264180c82c84ee", "bytes": 825, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "NOT_VERIFIED", "problems": [], "not_verified": [], "warnings": ["Nasdaq 日期声明 2026-11-06 无法核对：本次运行没有可用的 Nasdaq 原始响应（需人工核对）：『- Nasdaq 最新数据日期 2026-11-06』"], "price_statements_checked": 1}}
+=========================== short test summary info ============================
+PASSED tests/test_morning1110_review3.py::test_p0b01_nasdaq_prose_date_mismatch_only_is_not_verified_save_brief
+PASSED tests/test_morning1110_review3.py::test_p0b02_positive_control_matching_nasdaq_prose_date_consistent
+PASSED tests/test_morning1110_review3.py::test_p0b03_morning_brief_nasdaq_prose_mismatch_only_not_ok
+PASSED tests/test_morning1110_review3.py::test_p0b04_morning_brief_positive_control_matching_nasdaq_prose_ok
+PASSED tests/test_morning1110_review3.py::test_p0b05_status_three_states_warning_only_is_not_verified
+PASSED tests/test_morning1110_review3_mutation_gaps.py::test_m01_nasdaq_prose_date_without_any_raw_response_is_not_verified
+XFAIL tests/test_phase3_acceptance_defects.py::test_x01_brief_lookup_ignores_consistency_status - DEF-B1 (open, BLOCKED: downstream CLI contract change needs approval): brief_lookup.py reports 通过/exit 0 for an INCONSISTENT brief (checks sha256 only)
+=========== 6 passed, 66 deselected, 1 xfailed, 12 warnings in 1.37s ===========
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T04:26:00.170Z
+### 时长(秒): 1.59
+### 退出码: 0

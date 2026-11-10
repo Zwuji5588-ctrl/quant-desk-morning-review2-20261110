@@ -1,0 +1,42 @@
+### WP3-5 最终专项 P0-A 时钟 × 2ecb19ea12d2ad77198819921d728d98089dd9ed | archive=2ecb19ea12d2ad77198819921d728d98089dd9ed overlays=[] tmp=/tmp/p3_2ecb19e.ItIb
+### 命令: /workspace/quant-desk/.venv/bin/python -m pytest tests/test_morning1110_review3.py tests/test_morning1110_review3_mutation_gaps.py tests/test_phase3_acceptance_defects.py -v -rA -k p0a or r01 -p no:cacheprovider
+### 工作目录: /tmp/p3_2ecb19e.ItIb
+### 环境: PYTHONDONTWRITEBYTECODE=1 GIT_DIR=/workspace/quant-desk/.git
+### 开始(UTC): 2026-11-10T04:25:55.824Z
+### ---- 原始输出（未过滤）----
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/quant-desk/.venv/bin/python
+rootdir: /tmp/p3_2ecb19e.ItIb
+plugins: platformdirs-4.14.5
+collecting ... collected 73 items / 67 deselected / 6 selected
+
+tests/test_morning1110_review3.py::test_p0a01_cli_rejects_now_argument_nothing_saved PASSED [ 16%]
+tests/test_morning1110_review3.py::test_p0a02_no_time_override_surface_in_source_or_help PASSED [ 33%]
+tests/test_morning1110_review3.py::test_p0a03_stale_at_real_clock_never_consistent_even_with_past_time_attempts PASSED [ 50%]
+tests/test_morning1110_review3.py::test_p0a04_positive_control_same_brief_consistent_only_when_clock_injected_in_test PASSED [ 66%]
+tests/test_morning1110_review3.py::test_p0a05_failure_keeps_original_body_under_not_verified_banner_subprocess PASSED [ 83%]
+tests/test_phase3_acceptance_defects.py::test_r01_save_brief_checker_code_not_taken_from_root PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/test_morning1110_review3.py: 12 warnings
+  /workspace/quant-desk/.venv/lib/python3.13/site-packages/pandas/core/series.py:848: Pandas4Warning: Series.values returning an ndarray that drops timezone information for DatetimeTZDtype is deprecated. In a future version, this will return the underlying DatetimeArray instead. Use 'Series.dt.tz_convert(None).to_numpy()' to get a NumPy array of UTC values, or 'Series.array' to get the ExtensionArray.
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#whatsnew-310-deprecations-values for more details.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+_ test_p0a04_positive_control_same_brief_consistent_only_when_clock_injected_in_test _
+----------------------------- Captured stdout call -----------------------------
+{"path": "reports/brief_2026-10-31.md", "sha256": "8922b71c0d1526195e01816f641aeb095e1ee7ac6b8384ed9987ebef360465c4", "bytes": 383, "generated_at_bj": "2026-10-31T09:00:00+08:00", "generated_at_utc": "2026-10-31T01:00:00+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "CONSISTENT", "problems": [], "not_verified": [], "warnings": [], "price_statements_checked": 1}}
+=========================== short test summary info ============================
+PASSED tests/test_morning1110_review3.py::test_p0a01_cli_rejects_now_argument_nothing_saved
+PASSED tests/test_morning1110_review3.py::test_p0a02_no_time_override_surface_in_source_or_help
+PASSED tests/test_morning1110_review3.py::test_p0a03_stale_at_real_clock_never_consistent_even_with_past_time_attempts
+PASSED tests/test_morning1110_review3.py::test_p0a04_positive_control_same_brief_consistent_only_when_clock_injected_in_test
+PASSED tests/test_morning1110_review3.py::test_p0a05_failure_keeps_original_body_under_not_verified_banner_subprocess
+PASSED tests/test_phase3_acceptance_defects.py::test_r01_save_brief_checker_code_not_taken_from_root
+================ 6 passed, 67 deselected, 12 warnings in 2.31s =================
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T04:25:58.363Z
+### 时长(秒): 2.54
+### 退出码: 0

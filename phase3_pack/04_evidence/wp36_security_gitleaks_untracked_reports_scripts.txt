@@ -1,0 +1,13 @@
+### WP3-6 gitleaks：工作树 reports/phase3 + scripts/phase3_*（含未提交文件）
+### 命令: /tmp/gitleaks/gitleaks dir --no-banner reports/phase3
+### 工作目录: /workspace/quant-desk-phase3
+### 环境: PYTHONDONTWRITEBYTECODE=1 
+### 开始(UTC): 2026-11-10T04:34:48.458Z
+### ---- 原始输出（未过滤）----
+4:34AM INF scanned ~1440646 bytes (1.44 MB) in 82.1ms
+4:34AM INF no leaks found
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T04:34:48.874Z
+### 时长(秒): 0.42
+### 退出码: 0
+### 更正：标题写了“+ scripts/phase3_*”，实际只扫描了 reports/phase3（见命令行）；scripts 另见 wp36_security_gitleaks_scripts_phase3.txt

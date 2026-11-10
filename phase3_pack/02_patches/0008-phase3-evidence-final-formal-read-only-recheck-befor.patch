@@ -1,0 +1,122 @@
+From 3b715fe7f9f3c1939c38b0c9a75fef2151188fd9 Mon Sep 17 00:00:00 2001
+From: quant-desk <quant-desk@local>
+Date: Tue, 10 Nov 2026 04:37:08 +0000
+Subject: [PATCH 8/8] phase3(evidence): final formal read-only recheck before
+ packing; regenerated log index
+
+---
+ reports/phase3/PHASE3_TEST_LOG_INDEX.md       | 13 ++--
+ .../wp37_formal_readonly_recheck_final.txt    | 60 +++++++++++++++++++
+ 2 files changed, 69 insertions(+), 4 deletions(-)
+ create mode 100644 reports/phase3/evidence/wp37_formal_readonly_recheck_final.txt
+
+diff --git a/reports/phase3/PHASE3_TEST_LOG_INDEX.md b/reports/phase3/PHASE3_TEST_LOG_INDEX.md
+index 9b1b1c2..ba6dd92 100644
+--- a/reports/phase3/PHASE3_TEST_LOG_INDEX.md
++++ b/reports/phase3/PHASE3_TEST_LOG_INDEX.md
+@@ -25,7 +25,7 @@
+ | `wp33_mutation_phase3_18_round2_on_692a287.txt` | 04:22:48.593 / 12:22:48 | 04:24:17.840 / 12:24:17 | 89.25 | 0 | mutants18 killed17 survived1 ['P07'] not_applied0 [] base_okTrue |
+ | `wp33_mutation_review3_36_on_acceptance_HEAD.txt` | 04:16:15.357 / 12:16:15 | 04:18:43.956 / 12:18:43 | 148.60 | 0 | mutants36 killed35 survived1 ['Q21'] not_applied0 [] base_okTrue |
+ | `wp33_mutation_review3_36_on_acceptance_HEAD_attempt1_FAILED_env_error.txt` | 04:15:20.999 / 12:15:20 | 04:15:21.057 / 12:15:21 | 0.06 | 1 |  |
+-| `wp33_real_brief_replay_run_acceptance_HEAD.txt` | 04:17:52.334 / 12:17:52 | 04:17:54.098 / 12:17:54 | 1.76 | 0 | {"status": "INCONSISTENT", "n_problems": 6, "n_not_verified": 14, "n_warnings": 2, "price_statements_checked": |
++| `wp33_real_brief_replay_run_acceptance_HEAD.txt` | 04:17:52.334 / 12:17:52 | 04:17:54.098 / 12:17:54 | 1.76 | 0 | {"status": "INCONSISTENT", "n_problems": 6, "n_not_verified": 14, "n_warnings": 2, "price_statements_checked": 17, "formal_unchanged": true} |
+ | `wp33_regression_review2_round1_acceptance_HEAD.txt` | 04:17:00.158 / 12:17:00 | 04:17:16.574 / 12:17:16 | 16.42 | 0 | 82 passed, 12 warnings in 16.18s |
+ | `wp33_targeted_p0a_acceptance_HEAD.txt` | 04:16:45.046 / 12:16:45 | 04:16:50.165 / 12:16:50 | 5.12 | 0 | 6 passed, 61 deselected, 12 warnings in 4.84s |
+ | `wp33_targeted_p0b_acceptance_HEAD.txt` | 04:16:50.412 / 12:16:50 | 04:16:52.156 / 12:16:52 | 1.74 | 0 | 6 passed, 60 deselected, 1 xfailed, 12 warnings in 1.49s |
+@@ -33,12 +33,13 @@
+ | `wp33_targeted_p1h_acceptance_HEAD.txt` | 04:16:56.802 / 12:16:56 | 04:16:57.956 / 12:16:57 | 1.15 | 0 | 9 passed, 56 deselected, 2 xfailed, 12 warnings in 0.94s |
+ | `wp33_targeted_p1t_acceptance_HEAD.txt` | 04:16:52.395 / 12:16:52 | 04:16:56.567 / 12:16:56 | 4.17 | 0 | 24 passed, 43 deselected, 12 warnings in 3.94s |
+ | `wp34_independent_restore_review3_pack.txt` | 04:31:10.339 / 12:31:10 | 04:31:44.973 / 12:31:44 | 34.63 | 0 | 373 passed, 8 warnings in 33.14s |
++| `wp35_FINAL_defect_tests_all25_on_3a079d7_code_runxfail.txt` | 04:33:53.850 / 12:33:53 | 04:33:57.127 / 12:33:57 | 3.28 | 1 | 22 failed, 3 passed, 12 warnings in 3.05s |
+ | `wp35_FINAL_dsr_hold_guard_on_2ecb19e.txt` | 04:26:23.893 / 12:26:23 | 04:26:24.661 / 12:26:24 | 0.77 | 0 | 7 passed, 72 deselected, 4 warnings in 0.55s |
+ | `wp35_FINAL_full_suite_on_2ecb19e.txt` | 04:25:19.555 / 12:25:19 | 04:25:55.573 / 12:25:55 | 36.02 | 0 | 395 passed, 3 xfailed, 8 warnings in 35.74s |
+ | `wp35_FINAL_mutation_phase3_18_round3_on_2ecb19e.txt` | 04:28:50.644 / 12:28:50 | 04:30:17.457 / 12:30:17 | 86.81 | 0 | mutants18 killed18 survived0 [] not_applied0 [] base_okTrue |
+ | `wp35_FINAL_mutation_review3_36_on_2ecb19e.txt` | 04:26:30.927 / 12:26:30 | 04:28:50.638 / 12:28:50 | 139.71 | 0 | mutants36 killed35 survived1 ['Q21'] not_applied0 [] base_okTrue |
+ | `wp35_FINAL_original42_3f9b466_on_2ecb19e.txt` | 04:26:24.870 / 12:26:24 | 04:26:28.967 / 12:26:28 | 4.10 | 0 | 42 passed, 12 warnings in 3.87s |
+-| `wp35_FINAL_real_brief_replay_run_on_2ecb19e.txt` | 04:26:29.184 / 12:26:29 | 04:26:30.897 / 12:26:30 | 1.71 | 0 | {"status": "INCONSISTENT", "n_problems": 6, "n_not_verified": 14, "n_warnings": 2, "price_statements_checked": |
++| `wp35_FINAL_real_brief_replay_run_on_2ecb19e.txt` | 04:26:29.184 / 12:26:29 | 04:26:30.897 / 12:26:30 | 1.71 | 0 | {"status": "INCONSISTENT", "n_problems": 6, "n_not_verified": 14, "n_warnings": 2, "price_statements_checked": 17, "formal_unchanged": true} |
+ | `wp35_FINAL_regression_review2_round1_on_2ecb19e.txt` | 04:26:09.176 / 12:26:09 | 04:26:23.679 / 12:26:23 | 14.50 | 0 | 82 passed, 12 warnings in 14.27s |
+ | `wp35_FINAL_targeted_p0a_on_2ecb19e.txt` | 04:25:55.824 / 12:25:55 | 04:25:58.363 / 12:25:58 | 2.54 | 0 | 6 passed, 67 deselected, 12 warnings in 2.31s |
+ | `wp35_FINAL_targeted_p0b_on_2ecb19e.txt` | 04:25:58.584 / 12:25:58 | 04:26:00.170 / 12:26:00 | 1.59 | 0 | 6 passed, 66 deselected, 1 xfailed, 12 warnings in 1.37s |
+@@ -47,6 +48,10 @@
+ | `wp35_FINAL_targeted_p1t_on_2ecb19e.txt` | 04:26:00.403 / 12:26:00 | 04:26:05.591 / 12:26:05 | 5.19 | 0 | 29 passed, 44 deselected, 12 warnings in 4.95s |
+ | `wp35_FINAL_targeted_p1t_precise_on_2ecb19e.txt` | 04:31:00.698 / 12:31:00 | 04:31:04.422 / 12:31:04 | 3.72 | 0 | 24 passed, 45 deselected, 12 warnings in 3.50s |
+ | `wp36_security_bandit_changed_files.txt` | 04:25:29.671 / 12:25:29 | 04:25:29.928 / 12:25:29 | 0.26 | 1 | 218	    assert p.returncode ! 0 and out.get("status") ! "通过", out |
+-| `wp37_formal_readonly_recheck_1.txt` | 04:31:59.455 / 12:31:59 | 04:31:59.841 / 12:31:59 | 0.39 | 0 |  |
++| `wp36_security_gitleaks_commit_range.txt` | 04:34:48.046 / 12:34:48 | 04:34:48.453 / 12:34:48 | 0.41 | 0 | 4:34AM INF no leaks found |
++| `wp36_security_gitleaks_scripts_phase3.txt` | 04:34:55.969 / 12:34:55 | 04:34:56.310 / 12:34:56 | 0.34 | 0 | 4:34AM INF no leaks found |
++| `wp36_security_gitleaks_untracked_reports_scripts.txt` | 04:34:48.458 / 12:34:48 | 04:34:48.874 / 12:34:48 | 0.42 | 0 | 4:34AM INF no leaks found |
++| `wp37_formal_readonly_recheck_1.txt` | 04:31:59.455 / 12:31:59 | 04:31:59.841 / 12:31:59 | 0.39 | 0 | HEAD7c3e4b7f86b3a1ddeea3d8718d5bb06b7f5cd853 branchmaster master7c3e4b7f86b3a1ddeea3d8718d5bb06b7f5cd853  期望 7c3e4b7f86b3a1ddeea3d8718d5bb06 |
++| `wp37_formal_readonly_recheck_final.txt` | 04:36:57.862 / 12:36:57 | 04:36:58.218 / 12:36:58 | 0.36 | 0 | HEAD7c3e4b7f86b3a1ddeea3d8718d5bb06b7f5cd853 branchmaster master7c3e4b7f86b3a1ddeea3d8718d5bb06b7f5cd853  期望 7c3e4b7f86b3a1ddeea3d8718d5bb06 |
+ 
+-注：`wp36_security_bandit_changed_files.txt` 的退出码 1 表示“有发现”（bandit 的约定）。结果：1 个 High（phase3_acceptance_mutation.py 里内部常量拼的 git archive 管道用了 `shell=True`，是从第三轮的变异脚本照搬的，没有外部输入，只用于测试），其余都是 Low（subprocess、assert、try/except）。gitleaks 结果见 `wp36_security_gitleaks_*.txt`。
++注：没有结束时间 / 退出码的那一行是被中止的作废运行（见 PRE_POST §5）。`wp36_security_bandit_changed_files.txt` 的退出码 1 表示“有发现”（bandit 的约定）。结果：1 个 High（phase3_acceptance_mutation.py 里内部常量拼的 git archive 管道用了 `shell=True`，是从第三轮的变异脚本照搬的，没有外部输入，只用于测试），其余都是 Low（subprocess、assert、try/except）。gitleaks 结果见 `wp36_security_gitleaks_*.txt`。
+diff --git a/reports/phase3/evidence/wp37_formal_readonly_recheck_final.txt b/reports/phase3/evidence/wp37_formal_readonly_recheck_final.txt
+new file mode 100644
+index 0000000..acc155f
+--- /dev/null
++++ b/reports/phase3/evidence/wp37_formal_readonly_recheck_final.txt
+@@ -0,0 +1,60 @@
++### WP3-7 正式系统只读复核（最终，文档提交 69ed866 之后、打包之前）
++### 命令: bash /workspace/quant-desk-phase3/scripts/phase3_formal_recheck_readonly.sh
++### 工作目录: /workspace/quant-desk
++### 环境: PYTHONDONTWRITEBYTECODE=1 
++### 开始(UTC): 2026-11-10T04:36:57.862Z
++### ---- 原始输出（未过滤）----
++# 正式基线只读复核（第三阶段验收）  时间(UTC): 2026-11-10T04:36:57Z
++## 1. HEAD / 分支
++HEAD=7c3e4b7f86b3a1ddeea3d8718d5bb06b7f5cd853 branch=master master=7c3e4b7f86b3a1ddeea3d8718d5bb06b7f5cd853  期望 7c3e4b7f86b3a1ddeea3d8718d5bb06b7f5cd853 MATCH
++round2 分支 sprint/morning-20261110-data-gates=c194df06db9febd04367423198268ed0d2e8270a（期望 c194df06db9febd04367423198268ed0d2e8270a）
++review3 分支 sprint/morning-20261110-review3-hardening=3a079d763d615437fdaaafcdf9956a1feaa3f8ef
++review3 分支（被审计，须保持 3a079d7）=3a079d763d615437fdaaafcdf9956a1feaa3f8ef
++phase3 验收分支 sprint/morning-20261110-phase3-acceptance=69ed8666078d2c39565436e2f60e0eda8038fc18
++reflog 最新 3 条:
++7c3e4b7 HEAD@{2026-11-06 01:52:18 +0000}: commit: docs(handoff): FINAL_INDEPENDENT_HANDOFF_REPORT
++1034ba8 HEAD@{2026-11-06 01:03:13 +0000}: commit: Phase 3 handoff: final export bundles including docs and handoff reports
++7f3bc39 HEAD@{2026-11-06 01:02:28 +0000}: commit: Phase 3 handoff WP-E2E: isolated copy acceptance report
++## 2. HOLD
++4a2a2ddb2e388b51a1c4b7e48bfc960053553f66abb58e794f07ce98f3a67c19  reports/phase3k/hold_registry.jsonl
++基线 sha: 4a2a2ddb2e388b51a1c4b7e48bfc960053553f66abb58e794f07ce98f3a67c19
++行数: 1  records: [('hold', 'HOLD', 0)]  state==RELEASED 记录数: 0
++failstop.chain_verify(只读): {'ok': True, 'records': 1, 'tip_hash': 'f94c9f4549f93a9d6a506f48dbcbfa17cbfa54a9f65afabf3947874feb4057c2'}
++brief_facts.hold_state_checked(只读，review3 代码): ('HOLD', None)
++## 3. 32 个账本 + 补充账本
++清单行数: 32
++OK 数: 32
++32 账本: 全部 OK
++补充账本: 全部 OK
++## 4. 8 笔历史 pending
++reports/phase3c/challengers/fwd_us_mr_z_20_1.5_NVDA_filtA_v1/chain.jsonl pending_lines=1
++reports/phase3c/challengers/fwd_us_mr_z_20_1.5_NVDA_filtB_v1/chain.jsonl pending_lines=1
++reports/phase3c/challengers/fwd_us_mr_z_20_1.5_NVDA_filtC_v1/chain.jsonl pending_lines=1
++reports/phase3d/risk1/fwd_us_mr_z_20_1.5_NVDA_filtA_risk1_v1/chain.jsonl pending_lines=1
++reports/phase3d/risk1/fwd_us_mr_z_20_1.5_NVDA_filtB_risk1_v1/chain.jsonl pending_lines=1
++reports/phase3d/risk1/fwd_us_mr_z_20_1.5_NVDA_filtC_risk1_v1/chain.jsonl pending_lines=1
++reports/phase3d/risk1/fwd_us_mr_z_20_1.5_NVDA_risk1_v1/chain.jsonl pending_lines=1
++reports/phase3d/risk1/fwd_us_trend_sma_20_50_SPY_risk1_v1/chain.jsonl pending_lines=1
++合计 8（期望 8；按 bar_close_state.state.pending=buy/sell 行计数，与第二轮口径相同）
++## 5. 模拟账户 / 订单 / 持仓（sqlite mode=ro）
++account (7, 'us', 'USD', 10000.0, 10000.0, 10000.0, 10000.0, 'active', '2026-11-03T21:08:43+00:00', 'Phase-1 seed; paper only')
++account (8, 'crypto', 'USD', 10000.0, 10000.0, 10000.0, 10000.0, 'active', '2026-11-03T21:08:43+00:00', 'Phase-1 seed; paper only')
++paper_orders 行数: 0
++paper_positions 行数: 0
++job_runs 最新3条: [(38, 'collectors', '2026-11-10T04:08:54+00:00', 'ok'), (37, 'collectors', '2026-11-10T00:06:25+00:00', 'ok'), (36, 'builder_paper', '2026-11-09T22:42:41+00:00', 'ok')]
++builder_paper 最新: (36, '2026-11-09T22:42:41+00:00', 'ok')
++## 6. desk.sqlite 哈希
++ce27d1dfd45f728a1e14e5b4bb84e6802a0b5187da050b3d924464bbcded46ce  db/desk.sqlite
++2026-11-10 04:09:05.079650554 +0000 db/desk.sqlite
++第二轮复核值: 4349b2c7c8b1b31f8ed4da54220fc8c7416e2d6e3c4f501371922c741436b849
++## 7. ER_v1 防护拦截日志
++2026-11-05 07:52:06.270461140 +0000 881 bytes
++## 8. 正式工作区 git status 与第二轮中途快照比对
++39a40,41
++> ?? findings/findings_20261110T000642+0000.jsonl
++> ?? findings/findings_20261110T040911+0000.jsonl
++(差异如上)
++### ---- 结束 ----
++### 结束(UTC): 2026-11-10T04:36:58.218Z
++### 时长(秒): 0.36
++### 退出码: 0
+-- 
+2.47.3
+

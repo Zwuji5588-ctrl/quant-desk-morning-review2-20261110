@@ -1,0 +1,229 @@
+### WP3-1 tip 版第三轮测试（44+4）跑 tip 代码 | archive=3a079d763d615437fdaaafcdf9956a1feaa3f8ef overlays=[] tmp=/tmp/p3_3a079d7.HrG5
+### 命令: /workspace/quant-desk/.venv/bin/python -m pytest tests/test_morning1110_review3.py tests/test_morning1110_review3_mutation_gaps.py -v -rA -p no:cacheprovider
+### 工作目录: /tmp/p3_3a079d7.HrG5
+### 环境: PYTHONDONTWRITEBYTECODE=1 GIT_DIR=/workspace/quant-desk/.git
+### 开始(UTC): 2026-11-10T04:08:57.090Z
+### ---- 原始输出（未过滤）----
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/quant-desk/.venv/bin/python
+rootdir: /tmp/p3_3a079d7.HrG5
+plugins: platformdirs-4.14.5
+collecting ... collected 48 items
+
+tests/test_morning1110_review3.py::test_p0a01_cli_rejects_now_argument_nothing_saved PASSED [  2%]
+tests/test_morning1110_review3.py::test_p0a02_no_time_override_surface_in_source_or_help PASSED [  4%]
+tests/test_morning1110_review3.py::test_p0a03_stale_at_real_clock_never_consistent_even_with_past_time_attempts PASSED [  6%]
+tests/test_morning1110_review3.py::test_p0a04_positive_control_same_brief_consistent_only_when_clock_injected_in_test PASSED [  8%]
+tests/test_morning1110_review3.py::test_p0a05_failure_keeps_original_body_under_not_verified_banner_subprocess PASSED [ 10%]
+tests/test_morning1110_review3.py::test_p0b01_nasdaq_prose_date_mismatch_only_is_not_verified_save_brief PASSED [ 12%]
+tests/test_morning1110_review3.py::test_p0b02_positive_control_matching_nasdaq_prose_date_consistent PASSED [ 14%]
+tests/test_morning1110_review3.py::test_p0b03_morning_brief_nasdaq_prose_mismatch_only_not_ok PASSED [ 16%]
+tests/test_morning1110_review3.py::test_p0b04_morning_brief_positive_control_matching_nasdaq_prose_ok PASSED [ 18%]
+tests/test_morning1110_review3.py::test_p0b05_status_three_states_warning_only_is_not_verified PASSED [ 20%]
+tests/test_morning1110_review3.py::test_p1t01_correct_facts_wrong_prose_price PASSED [ 22%]
+tests/test_morning1110_review3.py::test_p1t02_correct_facts_stale_history_as_latest_close PASSED [ 25%]
+tests/test_morning1110_review3.py::test_p1t02b_waiting_data_history_written_as_latest_close PASSED [ 27%]
+tests/test_morning1110_review3.py::test_p1t03_correct_facts_wrong_date PASSED [ 29%]
+tests/test_morning1110_review3.py::test_p1t04_correct_facts_unlabelled_intraday PASSED [ 31%]
+tests/test_morning1110_review3.py::test_p1t04b_intraday_labelled_but_no_fetch_time PASSED [ 33%]
+tests/test_morning1110_review3.py::test_p1t05_positive_control_fully_correct_prose_and_facts PASSED [ 35%]
+tests/test_morning1110_review3.py::test_p1t06_unbound_or_dateless_price_is_not_verified PASSED [ 37%]
+tests/test_morning1110_review3.py::test_p1t09_close_statement_for_unrecognised_asset_not_verified PASSED [ 39%]
+tests/test_morning1110_review3.py::test_p1t10_labelled_statistics_are_not_prices_but_prices_still_checked PASSED [ 41%]
+tests/test_morning1110_review3.py::test_p1t07_morning_brief_visible_text_checked_not_only_facts_block PASSED [ 43%]
+tests/test_morning1110_review3.py::test_p1t08_morning_brief_machine_text_passes_free_text_scan PASSED [ 45%]
+tests/test_morning1110_review3.py::test_p1h01_intact_chain_verified PASSED [ 47%]
+tests/test_morning1110_review3.py::test_p1h02_tampered_middle_line PASSED [ 50%]
+tests/test_morning1110_review3.py::test_p1h03_tampered_last_line PASSED  [ 52%]
+tests/test_morning1110_review3.py::test_p1h04_deleted_middle_and_first_record PASSED [ 54%]
+tests/test_morning1110_review3.py::test_p1h05_invalid_prev_hash_even_with_valid_own_hash PASSED [ 56%]
+tests/test_morning1110_review3.py::test_p1h06_missing_empty_corrupt_and_unchained PASSED [ 58%]
+tests/test_morning1110_review3.py::test_p1h07_reuses_authoritative_failstop_chain_verify PASSED [ 60%]
+tests/test_morning1110_review3.py::test_p1h08_run_record_and_morning_brief_not_verified_on_tamper_readonly PASSED [ 62%]
+tests/test_morning1110_review3.py::test_p1h09_save_brief_registry_not_verified_on_tampered_hold PASSED [ 64%]
+tests/test_morning1110_review3.py::test_p1f01_orders_placed_are_not_fills PASSED [ 66%]
+tests/test_morning1110_review3.py::test_p1f02_partial_fill PASSED        [ 68%]
+tests/test_morning1110_review3.py::test_p1f03_consecutive_fills_complete_order PASSED [ 70%]
+tests/test_morning1110_review3.py::test_p1f04_duplicate_fill_event_id PASSED [ 72%]
+tests/test_morning1110_review3.py::test_p1f05_order_submitted_not_filled PASSED [ 75%]
+tests/test_morning1110_review3.py::test_p1f06_cancelled_and_partial_then_cancelled PASSED [ 77%]
+tests/test_morning1110_review3.py::test_p1f07_unknown_order_keeps_fills_not_verified PASSED [ 79%]
+tests/test_morning1110_review3.py::test_p1f08_fill_without_event_id_not_verified PASSED [ 81%]
+tests/test_morning1110_review3.py::test_p1f09_zero_activity_run_fills_zero_verified PASSED [ 83%]
+tests/test_morning1110_review3.py::test_p1f10_processed_bars_without_fill_records_not_verified PASSED [ 85%]
+tests/test_morning1110_review3.py::test_p1f11_brief_claiming_orders_as_fills_is_inconsistent_save_brief PASSED [ 87%]
+tests/test_morning1110_review3.py::test_p1f12_morning_brief_shows_orders_and_fills_separately PASSED [ 89%]
+tests/test_morning1110_review3.py::test_p1f13_order_lifecycle_modules_unchanged_from_round2 PASSED [ 91%]
+tests/test_morning1110_review3_mutation_gaps.py::test_m01_nasdaq_prose_date_without_any_raw_response_is_not_verified PASSED [ 93%]
+tests/test_morning1110_review3_mutation_gaps.py::test_m02_orders_recorded_but_no_fill_event_source_not_verified PASSED [ 95%]
+tests/test_morning1110_review3_mutation_gaps.py::test_m03_morning_brief_orders_submitted_unfilled_shows_zero_fills_ok PASSED [ 97%]
+tests/test_morning1110_review3_mutation_gaps.py::test_m04_morning_brief_orders_placed_mismatch_with_run_artifacts_inconsistent PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/test_morning1110_review3.py: 12 warnings
+  /workspace/quant-desk/.venv/lib/python3.13/site-packages/pandas/core/series.py:848: Pandas4Warning: Series.values returning an ndarray that drops timezone information for DatetimeTZDtype is deprecated. In a future version, this will return the underlying DatetimeArray instead. Use 'Series.dt.tz_convert(None).to_numpy()' to get a NumPy array of UTC values, or 'Series.array' to get the ExtensionArray.
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#whatsnew-310-deprecations-values for more details.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+_ test_p0a04_positive_control_same_brief_consistent_only_when_clock_injected_in_test _
+----------------------------- Captured stdout call -----------------------------
+{"path": "reports/brief_2026-10-31.md", "sha256": "8922b71c0d1526195e01816f641aeb095e1ee7ac6b8384ed9987ebef360465c4", "bytes": 383, "generated_at_bj": "2026-10-31T09:00:00+08:00", "generated_at_utc": "2026-10-31T01:00:00+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "CONSISTENT", "problems": [], "not_verified": [], "warnings": [], "price_statements_checked": 1}}
+____ test_p0b01_nasdaq_prose_date_mismatch_only_is_not_verified_save_brief _____
+----------------------------- Captured stdout call -----------------------------
+{"path": "reports/brief_2026-11-10.md", "sha256": "537b6723847b3995f32ceab371a5599b6c756929cdd8215c0b95271aaf2ece86", "bytes": 868, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "NOT_VERIFIED", "problems": [], "not_verified": [], "warnings": ["Nasdaq 日期声明 2026-11-02 与本次运行原始响应最新日期 ['2026-11-06'] 不一致（需人工核对）：『- Nasdaq 最新数据日期 2026-11-02』"], "price_statements_checked": 1}}
+______ test_p0b02_positive_control_matching_nasdaq_prose_date_consistent _______
+----------------------------- Captured stdout call -----------------------------
+{"path": "reports/brief_2026-11-10.md", "sha256": "4cb90ef7e15f341bcb05077a93193160a5cecb3893d1b7975911a4f0bd63770d", "bytes": 425, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "CONSISTENT", "problems": [], "not_verified": [], "warnings": [], "price_statements_checked": 1}}
+__________ test_p0b03_morning_brief_nasdaq_prose_mismatch_only_not_ok __________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:08:59,471 [INFO] quant_desk.morning_brief: US bar refresh: {'attempted': False}
+2026-11-10 04:08:59,588 [INFO] quant_desk.morning_brief: Wrote /tmp/pytest-of-box/pytest-342/test_p0b03_morning_brief_nasda0/reports/brief_2026-11-10.md
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.morning_brief:morning_brief.py:148 US bar refresh: {'attempted': False}
+INFO     quant_desk.morning_brief:morning_brief.py:359 Wrote /tmp/pytest-of-box/pytest-342/test_p0b03_morning_brief_nasda0/reports/brief_2026-11-10.md
+______ test_p0b04_morning_brief_positive_control_matching_nasdaq_prose_ok ______
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:08:59,633 [INFO] quant_desk.morning_brief: US bar refresh: {'attempted': False}
+2026-11-10 04:08:59,749 [INFO] quant_desk.morning_brief: Wrote /tmp/pytest-of-box/pytest-342/test_p0b04_morning_brief_posit0/reports/brief_2026-11-10.md
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.morning_brief:morning_brief.py:148 US bar refresh: {'attempted': False}
+INFO     quant_desk.morning_brief:morning_brief.py:359 Wrote /tmp/pytest-of-box/pytest-342/test_p0b04_morning_brief_posit0/reports/brief_2026-11-10.md
+__________________ test_p1t01_correct_facts_wrong_prose_price __________________
+----------------------------- Captured stdout call -----------------------------
+{"path": "reports/brief_2026-11-10.md", "sha256": "4eec7e5896906cd990d867653e0351f760a5243e2f7a8e776990f1a33e239504", "bytes": 779, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "INCONSISTENT", "problems": ["SPY: 正文价格 760.00 与 CC_v1 已验证收盘不符（2026-11-09=752.69）：『- SPY 收盘 2026-11-09 = 760.00（CC_v1=OK）。』"], "not_verified": [], "warnings": [], "price_statements_checked": 1}}
+____________ test_p1t02_correct_facts_stale_history_as_latest_close ____________
+----------------------------- Captured stdout call -----------------------------
+{"path": "reports/brief_2026-11-10.md", "sha256": "098f8a6483a18834dcbdbbcbdd4fae6d6d9b660d941849da4b5567da575838f0", "bytes": 769, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "INCONSISTENT", "problems": ["SPY: 735.29 是 2026-11-06 的旧收盘价，正文写成最新价格（已验证最新为 2026-11-09=752.69）：『- SPY 最新收盘 735.29。』"], "not_verified": [], "warnings": [], "price_statements_checked": 1}}
+___________ test_p1t02b_waiting_data_history_written_as_latest_close ___________
+----------------------------- Captured stdout call -----------------------------
+{"path": "reports/brief_2026-11-10.md", "sha256": "06ee6215f8edf9b31b7d44097336515a7ea4a9a85dce902397a82a57efc2c4fd", "bytes": 820, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "INCONSISTENT", "problems": ["MSFT: 530.61（2026-11-06）是 WAITING_DATA 下的历史参考值，正文未标注“历史参考/非最新”而写成价格/收盘：『- MSFT 最新收盘 2026-11-06 = 530.61。』"], "not_verified": [], "warnings": [], "price_statements_checked": 1}}
+_____________________ test_p1t03_correct_facts_wrong_date ______________________
+----------------------------- Captured stdout call -----------------------------
+{"path": "reports/brief_2026-11-10.md", "sha256": "94fc6fe16bc985bbe00d1ef2476de3c94b3f51832d7101db2ef58897c83882b9", "bytes": 792, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "INCONSISTENT", "problems": ["SPY: 价格 752.69 对应已验证K线日期 2026-11-09，正文日期 ['2026-11-06'] 错误：『- SPY 收盘 2026-11-06 = 752.69（CC_v1=OK）。』"], "not_verified": [], "warnings": [], "price_statements_checked": 1}}
+_________________ test_p1t04_correct_facts_unlabelled_intraday _________________
+----------------------------- Captured stdout call -----------------------------
+{"path": "reports/brief_2026-11-10.md", "sha256": "4521774fb3a2e8bf97d43cfc466c2e013e4a63337b87e14009159257eabb8e8b", "bytes": 1022, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "INCONSISTENT", "problems": ["MSFT 2026-11-09: 值 547.31 是抓取时（2026-11-09T20:06:52+00:00）尚未收盘的K线，晨报未标注“盘中”及抓取时间：『- MSFT 547.31（抓取时间 2026-11-09T20:06:52+00:00）。』", "MSFT 2026-11-09: 值 547.31 是抓取时尚未收盘的K线，正文未标注“盘中”：『- MSFT 547.31（抓取时间 2026-11-09T20:06:52+00:00）。』"], "not_verified": [], "warnings": [], "price_statements_checked": 1}}
+_______________ test_p1t04b_intraday_labelled_but_no_fetch_time ________________
+----------------------------- Captured stdout call -----------------------------
+{"path": "reports/brief_2026-11-10.md", "sha256": "37276188ddb7b2691dc3f2590f5d2b0194b039af8ab2b852f67d09ec65d52b81", "bytes": 729, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "INCONSISTENT", "problems": ["MSFT 2026-11-09: 盘中值 547.31 未写明抓取时间 2026-11-09T20:06:52+00:00：『- MSFT 盘中 547.31。』"], "not_verified": [], "warnings": [], "price_statements_checked": 1}}
+__________ test_p1t05_positive_control_fully_correct_prose_and_facts ___________
+----------------------------- Captured stdout call -----------------------------
+{"path": "reports/brief_2026-11-10.md", "sha256": "2c4fc962e8a6bad1212a0b23198e166282d07030142fa1b936d34ba3b0cb5e4e", "bytes": 666, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "CONSISTENT", "problems": [], "not_verified": [], "warnings": [], "price_statements_checked": 4}}
+_____________ test_p1t06_unbound_or_dateless_price_is_not_verified _____________
+----------------------------- Captured stdout call -----------------------------
+{"path": "reports/brief_2026-11-10.md", "sha256": "a97249a95802189afdc8eac58471da2c53162f4d6fe9dc3bf72844bc037e21c4", "bytes": 732, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "NOT_VERIFIED", "problems": [], "not_verified": ["NVDA: 价格声明 999.99 无法绑定到 CC_v1 已验证事实：『- NVDA 目标价 999.99。』"], "warnings": [], "price_statements_checked": 1}}
+{"path": "reports/brief_2026-11-10.md", "sha256": "99a5941e4af9efc663ca47861b605b9b28fe4d5730cac8cf51adf160426d7082", "bytes": 743, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "NOT_VERIFIED", "problems": [], "not_verified": ["SPY: 价格 752.69 未写明日期，无法绑定到已验证的 2026-11-09 收盘：『- SPY 收盘 752.69。』"], "warnings": [], "price_statements_checked": 1}}
+________ test_p1t09_close_statement_for_unrecognised_asset_not_verified ________
+----------------------------- Captured stdout call -----------------------------
+{"path": "reports/brief_2026-11-10.md", "sha256": "eac2915a646830c764891236d01b4b91ec569b00cff43836dd7ee80b342222df", "bytes": 765, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "NOT_VERIFIED", "problems": [], "not_verified": ["未能识别资产的价格/收盘声明 ['752.69']，无法核验：『- 标普500 收盘 2026-11-09 = 752.69。』"], "warnings": [], "price_statements_checked": 1}}
+____ test_p1t10_labelled_statistics_are_not_prices_but_prices_still_checked ____
+----------------------------- Captured stdout call -----------------------------
+{"path": "reports/brief_2026-11-10.md", "sha256": "fc5b3576d1d2686f7ab9974ec63f2cb26dee061667e39d47496470fbc50ac105", "bytes": 401, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "CONSISTENT", "problems": [], "not_verified": [], "warnings": [], "price_statements_checked": 0}}
+{"path": "reports/brief_2026-11-10.md", "sha256": "c0a9b8c559ff015f7d567112cb3c752488b01ee18dbd5592eceea06035259c8e", "bytes": 783, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "INCONSISTENT", "problems": ["SPY: 正文价格 999.99 与 CC_v1 已验证收盘不符（2026-11-09=752.69）：『- SPY：夏普 0.74，收盘 2026-11-09 = 999.99。』"], "not_verified": [], "warnings": [], "price_statements_checked": 1}}
+______ test_p1t07_morning_brief_visible_text_checked_not_only_facts_block ______
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:09:00,812 [INFO] quant_desk.morning_brief: US bar refresh: {'attempted': False}
+2026-11-10 04:09:00,927 [INFO] quant_desk.morning_brief: Wrote /tmp/pytest-of-box/pytest-342/test_p1t07_morning_brief_visib0/reports/brief_2026-11-10.md
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.morning_brief:morning_brief.py:148 US bar refresh: {'attempted': False}
+INFO     quant_desk.morning_brief:morning_brief.py:359 Wrote /tmp/pytest-of-box/pytest-342/test_p1t07_morning_brief_visib0/reports/brief_2026-11-10.md
+_________ test_p1t08_morning_brief_machine_text_passes_free_text_scan __________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:09:00,971 [INFO] quant_desk.morning_brief: US bar refresh: {'attempted': False}
+2026-11-10 04:09:01,092 [INFO] quant_desk.morning_brief: Wrote /tmp/pytest-of-box/pytest-342/test_p1t08_morning_brief_machi0/reports/brief_2026-11-10.md
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.morning_brief:morning_brief.py:148 US bar refresh: {'attempted': False}
+INFO     quant_desk.morning_brief:morning_brief.py:359 Wrote /tmp/pytest-of-box/pytest-342/test_p1t08_morning_brief_machi0/reports/brief_2026-11-10.md
+___ test_p1h08_run_record_and_morning_brief_not_verified_on_tamper_readonly ____
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:09:01,150 [INFO] quant_desk.morning_brief: US bar refresh: {'attempted': False}
+2026-11-10 04:09:01,277 [INFO] quant_desk.morning_brief: Wrote /tmp/pytest-of-box/pytest-342/test_p1h08_run_record_and_morn0/reports/brief_2026-11-10.md
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.morning_brief:morning_brief.py:148 US bar refresh: {'attempted': False}
+INFO     quant_desk.morning_brief:morning_brief.py:359 Wrote /tmp/pytest-of-box/pytest-342/test_p1h08_run_record_and_morn0/reports/brief_2026-11-10.md
+_________ test_p1h09_save_brief_registry_not_verified_on_tampered_hold _________
+----------------------------- Captured stdout call -----------------------------
+{"path": "reports/brief_2026-11-10.md", "sha256": "4b3aedc42f7c2ab7556f6fccb8c44f642c7a562111ebce0f477b8ab6f1501a3d", "bytes": 771, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "INCONSISTENT", "problems": ["hold: brief=HOLD run=None"], "not_verified": ["HOLD 状态 NOT VERIFIED：HOLD registry hash chain verification failed (at seq 2)"], "warnings": [], "price_statements_checked": 1}}
+_____ test_p1f11_brief_claiming_orders_as_fills_is_inconsistent_save_brief _____
+----------------------------- Captured stdout call -----------------------------
+{"path": "reports/brief_2026-11-10.md", "sha256": "f54e0c4f8f6a5a866ef9870a355497e151348fd3727c8c8388e5010d0da23c54", "bytes": 674, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "INCONSISTENT", "problems": ["fills: brief=2 run fill_events=0"], "not_verified": [], "warnings": [], "price_statements_checked": 1}}
+__________ test_p1f12_morning_brief_shows_orders_and_fills_separately __________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:09:01,544 [INFO] quant_desk.morning_brief: US bar refresh: {'attempted': False}
+2026-11-10 04:09:01,665 [INFO] quant_desk.morning_brief: Wrote /tmp/pytest-of-box/pytest-342/test_p1f12_morning_brief_shows0/reports/brief_2026-11-10.md
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.morning_brief:morning_brief.py:148 US bar refresh: {'attempted': False}
+INFO     quant_desk.morning_brief:morning_brief.py:359 Wrote /tmp/pytest-of-box/pytest-342/test_p1f12_morning_brief_shows0/reports/brief_2026-11-10.md
+_____ test_m01_nasdaq_prose_date_without_any_raw_response_is_not_verified ______
+----------------------------- Captured stdout call -----------------------------
+{"path": "reports/brief_2026-11-10.md", "sha256": "7c7a1051aad5b57bf1b483dbbd7fb5e17f25e42fa8c44bcc57264180c82c84ee", "bytes": 825, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "NOT_VERIFIED", "problems": [], "not_verified": [], "warnings": ["Nasdaq 日期声明 2026-11-06 无法核对：本次运行没有可用的 Nasdaq 原始响应（需人工核对）：『- Nasdaq 最新数据日期 2026-11-06』"], "price_statements_checked": 1}}
+_____ test_m03_morning_brief_orders_submitted_unfilled_shows_zero_fills_ok _____
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:09:01,803 [INFO] quant_desk.morning_brief: US bar refresh: {'attempted': False}
+2026-11-10 04:09:01,923 [INFO] quant_desk.morning_brief: Wrote /tmp/pytest-of-box/pytest-342/test_m03_morning_brief_orders_0/reports/brief_2026-11-10.md
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.morning_brief:morning_brief.py:148 US bar refresh: {'attempted': False}
+INFO     quant_desk.morning_brief:morning_brief.py:359 Wrote /tmp/pytest-of-box/pytest-342/test_m03_morning_brief_orders_0/reports/brief_2026-11-10.md
+_ test_m04_morning_brief_orders_placed_mismatch_with_run_artifacts_inconsistent _
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:09:01,970 [INFO] quant_desk.morning_brief: US bar refresh: {'attempted': False}
+2026-11-10 04:09:02,086 [INFO] quant_desk.morning_brief: Wrote /tmp/pytest-of-box/pytest-342/test_m04_morning_brief_orders_0/reports/brief_2026-11-10.md
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.morning_brief:morning_brief.py:148 US bar refresh: {'attempted': False}
+INFO     quant_desk.morning_brief:morning_brief.py:359 Wrote /tmp/pytest-of-box/pytest-342/test_m04_morning_brief_orders_0/reports/brief_2026-11-10.md
+=========================== short test summary info ============================
+PASSED tests/test_morning1110_review3.py::test_p0a01_cli_rejects_now_argument_nothing_saved
+PASSED tests/test_morning1110_review3.py::test_p0a02_no_time_override_surface_in_source_or_help
+PASSED tests/test_morning1110_review3.py::test_p0a03_stale_at_real_clock_never_consistent_even_with_past_time_attempts
+PASSED tests/test_morning1110_review3.py::test_p0a04_positive_control_same_brief_consistent_only_when_clock_injected_in_test
+PASSED tests/test_morning1110_review3.py::test_p0a05_failure_keeps_original_body_under_not_verified_banner_subprocess
+PASSED tests/test_morning1110_review3.py::test_p0b01_nasdaq_prose_date_mismatch_only_is_not_verified_save_brief
+PASSED tests/test_morning1110_review3.py::test_p0b02_positive_control_matching_nasdaq_prose_date_consistent
+PASSED tests/test_morning1110_review3.py::test_p0b03_morning_brief_nasdaq_prose_mismatch_only_not_ok
+PASSED tests/test_morning1110_review3.py::test_p0b04_morning_brief_positive_control_matching_nasdaq_prose_ok
+PASSED tests/test_morning1110_review3.py::test_p0b05_status_three_states_warning_only_is_not_verified
+PASSED tests/test_morning1110_review3.py::test_p1t01_correct_facts_wrong_prose_price
+PASSED tests/test_morning1110_review3.py::test_p1t02_correct_facts_stale_history_as_latest_close
+PASSED tests/test_morning1110_review3.py::test_p1t02b_waiting_data_history_written_as_latest_close
+PASSED tests/test_morning1110_review3.py::test_p1t03_correct_facts_wrong_date
+PASSED tests/test_morning1110_review3.py::test_p1t04_correct_facts_unlabelled_intraday
+PASSED tests/test_morning1110_review3.py::test_p1t04b_intraday_labelled_but_no_fetch_time
+PASSED tests/test_morning1110_review3.py::test_p1t05_positive_control_fully_correct_prose_and_facts
+PASSED tests/test_morning1110_review3.py::test_p1t06_unbound_or_dateless_price_is_not_verified
+PASSED tests/test_morning1110_review3.py::test_p1t09_close_statement_for_unrecognised_asset_not_verified
+PASSED tests/test_morning1110_review3.py::test_p1t10_labelled_statistics_are_not_prices_but_prices_still_checked
+PASSED tests/test_morning1110_review3.py::test_p1t07_morning_brief_visible_text_checked_not_only_facts_block
+PASSED tests/test_morning1110_review3.py::test_p1t08_morning_brief_machine_text_passes_free_text_scan
+PASSED tests/test_morning1110_review3.py::test_p1h01_intact_chain_verified
+PASSED tests/test_morning1110_review3.py::test_p1h02_tampered_middle_line
+PASSED tests/test_morning1110_review3.py::test_p1h03_tampered_last_line
+PASSED tests/test_morning1110_review3.py::test_p1h04_deleted_middle_and_first_record
+PASSED tests/test_morning1110_review3.py::test_p1h05_invalid_prev_hash_even_with_valid_own_hash
+PASSED tests/test_morning1110_review3.py::test_p1h06_missing_empty_corrupt_and_unchained
+PASSED tests/test_morning1110_review3.py::test_p1h07_reuses_authoritative_failstop_chain_verify
+PASSED tests/test_morning1110_review3.py::test_p1h08_run_record_and_morning_brief_not_verified_on_tamper_readonly
+PASSED tests/test_morning1110_review3.py::test_p1h09_save_brief_registry_not_verified_on_tampered_hold
+PASSED tests/test_morning1110_review3.py::test_p1f01_orders_placed_are_not_fills
+PASSED tests/test_morning1110_review3.py::test_p1f02_partial_fill
+PASSED tests/test_morning1110_review3.py::test_p1f03_consecutive_fills_complete_order
+PASSED tests/test_morning1110_review3.py::test_p1f04_duplicate_fill_event_id
+PASSED tests/test_morning1110_review3.py::test_p1f05_order_submitted_not_filled
+PASSED tests/test_morning1110_review3.py::test_p1f06_cancelled_and_partial_then_cancelled
+PASSED tests/test_morning1110_review3.py::test_p1f07_unknown_order_keeps_fills_not_verified
+PASSED tests/test_morning1110_review3.py::test_p1f08_fill_without_event_id_not_verified
+PASSED tests/test_morning1110_review3.py::test_p1f09_zero_activity_run_fills_zero_verified
+PASSED tests/test_morning1110_review3.py::test_p1f10_processed_bars_without_fill_records_not_verified
+PASSED tests/test_morning1110_review3.py::test_p1f11_brief_claiming_orders_as_fills_is_inconsistent_save_brief
+PASSED tests/test_morning1110_review3.py::test_p1f12_morning_brief_shows_orders_and_fills_separately
+PASSED tests/test_morning1110_review3.py::test_p1f13_order_lifecycle_modules_unchanged_from_round2
+PASSED tests/test_morning1110_review3_mutation_gaps.py::test_m01_nasdaq_prose_date_without_any_raw_response_is_not_verified
+PASSED tests/test_morning1110_review3_mutation_gaps.py::test_m02_orders_recorded_but_no_fill_event_source_not_verified
+PASSED tests/test_morning1110_review3_mutation_gaps.py::test_m03_morning_brief_orders_submitted_unfilled_shows_zero_fills_ok
+PASSED tests/test_morning1110_review3_mutation_gaps.py::test_m04_morning_brief_orders_placed_mismatch_with_run_artifacts_inconsistent
+======================= 48 passed, 12 warnings in 4.87s ========================
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T04:09:02.224Z
+### 时长(秒): 5.13
+### 退出码: 0

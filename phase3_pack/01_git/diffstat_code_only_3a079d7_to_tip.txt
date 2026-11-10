@@ -1,0 +1,12 @@
+ scripts/morning1110_review3_brief_replay.py |   3 +-
+ scripts/phase3_acceptance_mutation.py       |  71 +++++++++
+ scripts/phase3_archive_pytest.sh            |  14 ++
+ scripts/phase3_formal_recheck_readonly.sh   |  47 ++++++
+ scripts/phase3_independent_restore.sh       |  42 +++++
+ scripts/phase3_run_logged.sh                |   9 ++
+ scripts/phase3_test_retention_ast.py        | 111 +++++++++++++
+ scripts/save_brief.py                       |   8 +-
+ src/jobs/morning_brief.py                   |   2 +-
+ src/paper/brief_facts.py                    |  65 +++++++-
+ tests/test_phase3_acceptance_defects.py     | 237 ++++++++++++++++++++++++++++
+ 11 files changed, 601 insertions(+), 8 deletions(-)

@@ -1,0 +1,14 @@
+* 3b715fe phase3(evidence): final formal read-only recheck before packing; regenerated log index
+* 69ed866 phase3(docs): acceptance report, patch review matrix, pre/post comparison, 42-test retention, log index, defects & risks, restore report, formal read-only recheck; restore + recheck scripts
+* 2ecb19e phase3(WP3-3 fix): DEF-T5 — only ',ddd' / '.d' continue an integer price (comma / full-width comma ends it)
+* 9e2c15b phase3(WP3-3 red): DEF-T5 integer close followed by comma excluded (test a12)
+* 692a287 phase3(WP3-3): tests closing phase-3 mutation survivors P02/P04/P05/P07/P08/P15; evidence logs (full suite, targeted, mutation round 1, replay)
+* ad868a3 phase3(WP3-2 fix): close DEF-T1..T4 (integer/case/pair/full-width/price-word free-text prices), DEF-F1..F5 (order vs fill-event consistency, filled qty in brief), DEF-A1 (save_brief checker code from own repo); replay --out; phase3 mutation runner
+* 16f41b3 phase3(WP3-2 red): audit defect tests — free-text price fail-open (DEF-T1..T4), order/fill consistency (DEF-F1..F5), save_brief checker from --root (DEF-A1); open defects as strict xfail (DEF-B1, DEF-H1, DEF-H2)
+* 5846dc3 phase3(WP3-1): 42-test retention proof — AST per-function comparison, original tests on fixed code, round-2 test edits audit
+* 3a079d7 docs(review3): third-review hardening, test evidence and remaining-risks reports + raw evidence logs
+* 14f573a test(morning1110-review3): close mutation survivors Q09/Q30/Q33/Q34 (Q21 equivalent); round-1 mutation results
+* b703d39 test(morning1110-review3): mutation runner (36 mutants) + empty gap-test module for round 1
+* a927cea fix(morning1110-review3): P0 save_brief real clock only (no --now/env), warnings→NOT_VERIFIED; P1 free-text price binding, HOLD via failstop.chain_verify, orders vs fill events; review3 real-brief replay
+* 3f9b466 test(morning1110-review3): test-first P0/P1 hardening — save_brief clock, warnings→status, free-text prices, HOLD chain, orders vs fills (red)
+* c194df0 docs(morning1110-review2): 3 second-review reports (zh), test/mutation/replay evidence, formal-state verification

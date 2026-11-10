@@ -1,0 +1,37 @@
+### WP3-3 DEF-T5 绿灯：a11/a12 × 2ecb19ea12d2ad77198819921d728d98089dd9ed | archive=2ecb19ea12d2ad77198819921d728d98089dd9ed overlays=[] tmp=/tmp/p3_2ecb19e.eGmg
+### 命令: /workspace/quant-desk/.venv/bin/python -m pytest tests/test_phase3_acceptance_defects.py -v -rA -k a11 or a12 -p no:cacheprovider
+### 工作目录: /tmp/p3_2ecb19e.eGmg
+### 环境: PYTHONDONTWRITEBYTECODE=1 GIT_DIR=/workspace/quant-desk/.git
+### 开始(UTC): 2026-11-10T04:25:04.829Z
+### ---- 原始输出（未过滤）----
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/quant-desk/.venv/bin/python
+rootdir: /tmp/p3_2ecb19e.eGmg
+plugins: platformdirs-4.14.5
+collecting ... collected 25 items / 23 deselected / 2 selected
+
+tests/test_phase3_acceptance_defects.py::test_a11_integer_statistics_and_counts_after_equals_are_not_prices PASSED [ 50%]
+tests/test_phase3_acceptance_defects.py::test_a12_integer_close_followed_by_punctuation_not_consistent PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/test_phase3_acceptance_defects.py: 12 warnings
+  /workspace/quant-desk/.venv/lib/python3.13/site-packages/pandas/core/series.py:848: Pandas4Warning: Series.values returning an ndarray that drops timezone information for DatetimeTZDtype is deprecated. In a future version, this will return the underlying DatetimeArray instead. Use 'Series.dt.tz_convert(None).to_numpy()' to get a NumPy array of UTC values, or 'Series.array' to get the ExtensionArray.
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#whatsnew-310-deprecations-values for more details.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+______ test_a11_integer_statistics_and_counts_after_equals_are_not_prices ______
+----------------------------- Captured stdout call -----------------------------
+{"path": "reports/brief_2026-11-10.md", "sha256": "3a44bfbc821cf445c9cddfeb1d1e163896da457251d1b2d41b0e0746b9f43db6", "bytes": 393, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "CONSISTENT", "problems": [], "not_verified": [], "warnings": [], "price_statements_checked": 0}}
+________ test_a12_integer_close_followed_by_punctuation_not_consistent _________
+----------------------------- Captured stdout call -----------------------------
+{"path": "reports/brief_2026-11-10.md", "sha256": "9b489dfba31a54fe8495788c1d7685989b575e847f7ea4fe276def00fe2830b9", "bytes": 773, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "INCONSISTENT", "problems": ["SPY: 正文价格 999.00 与 CC_v1 已验证收盘不符（2026-11-09=752.69）：『- SPY 收盘 2026-11-09 = 999,随后回落。』"], "not_verified": [], "warnings": [], "price_statements_checked": 1}}
+=========================== short test summary info ============================
+PASSED tests/test_phase3_acceptance_defects.py::test_a11_integer_statistics_and_counts_after_equals_are_not_prices
+PASSED tests/test_phase3_acceptance_defects.py::test_a12_integer_close_followed_by_punctuation_not_consistent
+================ 2 passed, 23 deselected, 12 warnings in 0.79s =================
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T04:25:05.829Z
+### 时长(秒): 1.00
+### 退出码: 0

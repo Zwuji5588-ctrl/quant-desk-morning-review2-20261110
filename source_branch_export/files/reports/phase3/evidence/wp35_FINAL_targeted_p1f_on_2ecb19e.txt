@@ -1,0 +1,108 @@
+### WP3-5 最终专项 P1-F 订单/成交 × 2ecb19ea12d2ad77198819921d728d98089dd9ed | archive=2ecb19ea12d2ad77198819921d728d98089dd9ed overlays=[] tmp=/tmp/p3_2ecb19e.90UZ
+### 命令: /workspace/quant-desk/.venv/bin/python -m pytest tests/test_morning1110_review3.py tests/test_morning1110_review3_mutation_gaps.py tests/test_phase3_acceptance_defects.py -v -rA -k p1f or f0 or m02 or m03 or m04 -p no:cacheprovider
+### 工作目录: /tmp/p3_2ecb19e.90UZ
+### 环境: PYTHONDONTWRITEBYTECODE=1 GIT_DIR=/workspace/quant-desk/.git
+### 开始(UTC): 2026-11-10T04:26:07.243Z
+### ---- 原始输出（未过滤）----
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/quant-desk/.venv/bin/python
+rootdir: /tmp/p3_2ecb19e.90UZ
+plugins: platformdirs-4.14.5
+collecting ... collected 73 items / 48 deselected / 25 selected
+
+tests/test_morning1110_review3.py::test_p1f01_orders_placed_are_not_fills PASSED [  4%]
+tests/test_morning1110_review3.py::test_p1f02_partial_fill PASSED        [  8%]
+tests/test_morning1110_review3.py::test_p1f03_consecutive_fills_complete_order PASSED [ 12%]
+tests/test_morning1110_review3.py::test_p1f04_duplicate_fill_event_id PASSED [ 16%]
+tests/test_morning1110_review3.py::test_p1f05_order_submitted_not_filled PASSED [ 20%]
+tests/test_morning1110_review3.py::test_p1f06_cancelled_and_partial_then_cancelled PASSED [ 24%]
+tests/test_morning1110_review3.py::test_p1f07_unknown_order_keeps_fills_not_verified PASSED [ 28%]
+tests/test_morning1110_review3.py::test_p1f08_fill_without_event_id_not_verified PASSED [ 32%]
+tests/test_morning1110_review3.py::test_p1f09_zero_activity_run_fills_zero_verified PASSED [ 36%]
+tests/test_morning1110_review3.py::test_p1f10_processed_bars_without_fill_records_not_verified PASSED [ 40%]
+tests/test_morning1110_review3.py::test_p1f11_brief_claiming_orders_as_fills_is_inconsistent_save_brief PASSED [ 44%]
+tests/test_morning1110_review3.py::test_p1f12_morning_brief_shows_orders_and_fills_separately PASSED [ 48%]
+tests/test_morning1110_review3.py::test_p1f13_order_lifecycle_modules_unchanged_from_round2 PASSED [ 52%]
+tests/test_morning1110_review3_mutation_gaps.py::test_m02_orders_recorded_but_no_fill_event_source_not_verified PASSED [ 56%]
+tests/test_morning1110_review3_mutation_gaps.py::test_m03_morning_brief_orders_submitted_unfilled_shows_zero_fills_ok PASSED [ 60%]
+tests/test_morning1110_review3_mutation_gaps.py::test_m04_morning_brief_orders_placed_mismatch_with_run_artifacts_inconsistent PASSED [ 64%]
+tests/test_phase3_acceptance_defects.py::test_f01_filled_status_without_fill_events_is_conflict PASSED [ 68%]
+tests/test_phase3_acceptance_defects.py::test_f02_overfill_is_conflict PASSED [ 72%]
+tests/test_phase3_acceptance_defects.py::test_f03_non_positive_fill_qty_is_conflict PASSED [ 76%]
+tests/test_phase3_acceptance_defects.py::test_f04_duplicate_order_id_is_conflict PASSED [ 80%]
+tests/test_phase3_acceptance_defects.py::test_f05_order_without_id_not_verified PASSED [ 84%]
+tests/test_phase3_acceptance_defects.py::test_f06_status_lags_fill_events_not_verified PASSED [ 88%]
+tests/test_phase3_acceptance_defects.py::test_f07_controls_partial_then_cancel_and_normal_fills_verified PASSED [ 92%]
+tests/test_phase3_acceptance_defects.py::test_f09_events_without_id_do_not_produce_a_false_conflict PASSED [ 96%]
+tests/test_phase3_acceptance_defects.py::test_f08_brief_reports_fill_quantity_separately PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/test_morning1110_review3.py: 12 warnings
+  /workspace/quant-desk/.venv/lib/python3.13/site-packages/pandas/core/series.py:848: Pandas4Warning: Series.values returning an ndarray that drops timezone information for DatetimeTZDtype is deprecated. In a future version, this will return the underlying DatetimeArray instead. Use 'Series.dt.tz_convert(None).to_numpy()' to get a NumPy array of UTC values, or 'Series.array' to get the ExtensionArray.
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#whatsnew-310-deprecations-values for more details.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+_____ test_p1f11_brief_claiming_orders_as_fills_is_inconsistent_save_brief _____
+----------------------------- Captured stdout call -----------------------------
+{"path": "reports/brief_2026-11-10.md", "sha256": "f54e0c4f8f6a5a866ef9870a355497e151348fd3727c8c8388e5010d0da23c54", "bytes": 674, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "INCONSISTENT", "problems": ["fills: brief=2 run fill_events=0"], "not_verified": [], "warnings": [], "price_statements_checked": 1}}
+__________ test_p1f12_morning_brief_shows_orders_and_fills_separately __________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:26:08,190 [INFO] quant_desk.morning_brief: US bar refresh: {'attempted': False}
+2026-11-10 04:26:08,304 [INFO] quant_desk.morning_brief: Wrote /tmp/pytest-of-box/pytest-469/test_p1f12_morning_brief_shows0/reports/brief_2026-11-10.md
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.morning_brief:morning_brief.py:148 US bar refresh: {'attempted': False}
+INFO     quant_desk.morning_brief:morning_brief.py:359 Wrote /tmp/pytest-of-box/pytest-469/test_p1f12_morning_brief_shows0/reports/brief_2026-11-10.md
+_____ test_m03_morning_brief_orders_submitted_unfilled_shows_zero_fills_ok _____
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:26:08,358 [INFO] quant_desk.morning_brief: US bar refresh: {'attempted': False}
+2026-11-10 04:26:08,479 [INFO] quant_desk.morning_brief: Wrote /tmp/pytest-of-box/pytest-469/test_m03_morning_brief_orders_0/reports/brief_2026-11-10.md
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.morning_brief:morning_brief.py:148 US bar refresh: {'attempted': False}
+INFO     quant_desk.morning_brief:morning_brief.py:359 Wrote /tmp/pytest-of-box/pytest-469/test_m03_morning_brief_orders_0/reports/brief_2026-11-10.md
+_ test_m04_morning_brief_orders_placed_mismatch_with_run_artifacts_inconsistent _
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:26:08,525 [INFO] quant_desk.morning_brief: US bar refresh: {'attempted': False}
+2026-11-10 04:26:08,634 [INFO] quant_desk.morning_brief: Wrote /tmp/pytest-of-box/pytest-469/test_m04_morning_brief_orders_0/reports/brief_2026-11-10.md
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.morning_brief:morning_brief.py:148 US bar refresh: {'attempted': False}
+INFO     quant_desk.morning_brief:morning_brief.py:359 Wrote /tmp/pytest-of-box/pytest-469/test_m04_morning_brief_orders_0/reports/brief_2026-11-10.md
+_______________ test_f08_brief_reports_fill_quantity_separately ________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 04:26:08,714 [INFO] quant_desk.morning_brief: US bar refresh: {'attempted': False}
+2026-11-10 04:26:08,823 [INFO] quant_desk.morning_brief: Wrote /tmp/pytest-of-box/pytest-469/test_f08_brief_reports_fill_qu0/reports/brief_2026-11-10.md
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.morning_brief:morning_brief.py:148 US bar refresh: {'attempted': False}
+INFO     quant_desk.morning_brief:morning_brief.py:359 Wrote /tmp/pytest-of-box/pytest-469/test_f08_brief_reports_fill_qu0/reports/brief_2026-11-10.md
+=========================== short test summary info ============================
+PASSED tests/test_morning1110_review3.py::test_p1f01_orders_placed_are_not_fills
+PASSED tests/test_morning1110_review3.py::test_p1f02_partial_fill
+PASSED tests/test_morning1110_review3.py::test_p1f03_consecutive_fills_complete_order
+PASSED tests/test_morning1110_review3.py::test_p1f04_duplicate_fill_event_id
+PASSED tests/test_morning1110_review3.py::test_p1f05_order_submitted_not_filled
+PASSED tests/test_morning1110_review3.py::test_p1f06_cancelled_and_partial_then_cancelled
+PASSED tests/test_morning1110_review3.py::test_p1f07_unknown_order_keeps_fills_not_verified
+PASSED tests/test_morning1110_review3.py::test_p1f08_fill_without_event_id_not_verified
+PASSED tests/test_morning1110_review3.py::test_p1f09_zero_activity_run_fills_zero_verified
+PASSED tests/test_morning1110_review3.py::test_p1f10_processed_bars_without_fill_records_not_verified
+PASSED tests/test_morning1110_review3.py::test_p1f11_brief_claiming_orders_as_fills_is_inconsistent_save_brief
+PASSED tests/test_morning1110_review3.py::test_p1f12_morning_brief_shows_orders_and_fills_separately
+PASSED tests/test_morning1110_review3.py::test_p1f13_order_lifecycle_modules_unchanged_from_round2
+PASSED tests/test_morning1110_review3_mutation_gaps.py::test_m02_orders_recorded_but_no_fill_event_source_not_verified
+PASSED tests/test_morning1110_review3_mutation_gaps.py::test_m03_morning_brief_orders_submitted_unfilled_shows_zero_fills_ok
+PASSED tests/test_morning1110_review3_mutation_gaps.py::test_m04_morning_brief_orders_placed_mismatch_with_run_artifacts_inconsistent
+PASSED tests/test_phase3_acceptance_defects.py::test_f01_filled_status_without_fill_events_is_conflict
+PASSED tests/test_phase3_acceptance_defects.py::test_f02_overfill_is_conflict
+PASSED tests/test_phase3_acceptance_defects.py::test_f03_non_positive_fill_qty_is_conflict
+PASSED tests/test_phase3_acceptance_defects.py::test_f04_duplicate_order_id_is_conflict
+PASSED tests/test_phase3_acceptance_defects.py::test_f05_order_without_id_not_verified
+PASSED tests/test_phase3_acceptance_defects.py::test_f06_status_lags_fill_events_not_verified
+PASSED tests/test_phase3_acceptance_defects.py::test_f07_controls_partial_then_cancel_and_normal_fills_verified
+PASSED tests/test_phase3_acceptance_defects.py::test_f09_events_without_id_do_not_produce_a_false_conflict
+PASSED tests/test_phase3_acceptance_defects.py::test_f08_brief_reports_fill_quantity_separately
+================ 25 passed, 48 deselected, 12 warnings in 1.50s ================
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T04:26:08.964Z
+### 时长(秒): 1.72
+### 退出码: 0

@@ -1,0 +1,60 @@
+### WP3-7 正式系统只读复核（第 1 次，报告前）
+### 命令: bash /workspace/phase3_work/formal_recheck_phase3.sh
+### 工作目录: /workspace/quant-desk
+### 环境: PYTHONDONTWRITEBYTECODE=1 
+### 开始(UTC): 2026-11-10T04:31:59.455Z
+### ---- 原始输出（未过滤）----
+# 正式基线只读复核（第三阶段验收）  时间(UTC): 2026-11-10T04:31:59Z
+## 1. HEAD / 分支
+HEAD=7c3e4b7f86b3a1ddeea3d8718d5bb06b7f5cd853 branch=master master=7c3e4b7f86b3a1ddeea3d8718d5bb06b7f5cd853  期望 7c3e4b7f86b3a1ddeea3d8718d5bb06b7f5cd853 MATCH
+round2 分支 sprint/morning-20261110-data-gates=c194df06db9febd04367423198268ed0d2e8270a（期望 c194df06db9febd04367423198268ed0d2e8270a）
+review3 分支 sprint/morning-20261110-review3-hardening=3a079d763d615437fdaaafcdf9956a1feaa3f8ef
+review3 分支（被审计，须保持 3a079d7）=3a079d763d615437fdaaafcdf9956a1feaa3f8ef
+phase3 验收分支 sprint/morning-20261110-phase3-acceptance=2ecb19ea12d2ad77198819921d728d98089dd9ed
+reflog 最新 3 条:
+7c3e4b7 HEAD@{2026-11-06 01:52:18 +0000}: commit: docs(handoff): FINAL_INDEPENDENT_HANDOFF_REPORT
+1034ba8 HEAD@{2026-11-06 01:03:13 +0000}: commit: Phase 3 handoff: final export bundles including docs and handoff reports
+7f3bc39 HEAD@{2026-11-06 01:02:28 +0000}: commit: Phase 3 handoff WP-E2E: isolated copy acceptance report
+## 2. HOLD
+4a2a2ddb2e388b51a1c4b7e48bfc960053553f66abb58e794f07ce98f3a67c19  reports/phase3k/hold_registry.jsonl
+基线 sha: 4a2a2ddb2e388b51a1c4b7e48bfc960053553f66abb58e794f07ce98f3a67c19
+行数: 1  records: [('hold', 'HOLD', 0)]  state==RELEASED 记录数: 0
+failstop.chain_verify(只读): {'ok': True, 'records': 1, 'tip_hash': 'f94c9f4549f93a9d6a506f48dbcbfa17cbfa54a9f65afabf3947874feb4057c2'}
+brief_facts.hold_state_checked(只读，review3 代码): ('HOLD', None)
+## 3. 32 个账本 + 补充账本
+清单行数: 32
+OK 数: 32
+32 账本: 全部 OK
+补充账本: 全部 OK
+## 4. 8 笔历史 pending
+reports/phase3c/challengers/fwd_us_mr_z_20_1.5_NVDA_filtA_v1/chain.jsonl pending_lines=1
+reports/phase3c/challengers/fwd_us_mr_z_20_1.5_NVDA_filtB_v1/chain.jsonl pending_lines=1
+reports/phase3c/challengers/fwd_us_mr_z_20_1.5_NVDA_filtC_v1/chain.jsonl pending_lines=1
+reports/phase3d/risk1/fwd_us_mr_z_20_1.5_NVDA_filtA_risk1_v1/chain.jsonl pending_lines=1
+reports/phase3d/risk1/fwd_us_mr_z_20_1.5_NVDA_filtB_risk1_v1/chain.jsonl pending_lines=1
+reports/phase3d/risk1/fwd_us_mr_z_20_1.5_NVDA_filtC_risk1_v1/chain.jsonl pending_lines=1
+reports/phase3d/risk1/fwd_us_mr_z_20_1.5_NVDA_risk1_v1/chain.jsonl pending_lines=1
+reports/phase3d/risk1/fwd_us_trend_sma_20_50_SPY_risk1_v1/chain.jsonl pending_lines=1
+合计 8（期望 8；按 bar_close_state.state.pending=buy/sell 行计数，与第二轮口径相同）
+## 5. 模拟账户 / 订单 / 持仓（sqlite mode=ro）
+account (7, 'us', 'USD', 10000.0, 10000.0, 10000.0, 10000.0, 'active', '2026-11-03T21:08:43+00:00', 'Phase-1 seed; paper only')
+account (8, 'crypto', 'USD', 10000.0, 10000.0, 10000.0, 10000.0, 'active', '2026-11-03T21:08:43+00:00', 'Phase-1 seed; paper only')
+paper_orders 行数: 0
+paper_positions 行数: 0
+job_runs 最新3条: [(38, 'collectors', '2026-11-10T04:08:54+00:00', 'ok'), (37, 'collectors', '2026-11-10T00:06:25+00:00', 'ok'), (36, 'builder_paper', '2026-11-09T22:42:41+00:00', 'ok')]
+builder_paper 最新: (36, '2026-11-09T22:42:41+00:00', 'ok')
+## 6. desk.sqlite 哈希
+ce27d1dfd45f728a1e14e5b4bb84e6802a0b5187da050b3d924464bbcded46ce  db/desk.sqlite
+2026-11-10 04:09:05.079650554 +0000 db/desk.sqlite
+第二轮复核值: 4349b2c7c8b1b31f8ed4da54220fc8c7416e2d6e3c4f501371922c741436b849
+## 7. ER_v1 防护拦截日志
+2026-11-05 07:52:06.270461140 +0000 881 bytes
+## 8. 正式工作区 git status 与第二轮中途快照比对
+39a40,41
+> ?? findings/findings_20261110T000642+0000.jsonl
+> ?? findings/findings_20261110T040911+0000.jsonl
+(差异如上)
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T04:31:59.841Z
+### 时长(秒): 0.39
+### 退出码: 0

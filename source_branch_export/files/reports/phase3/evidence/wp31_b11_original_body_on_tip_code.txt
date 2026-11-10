@@ -1,0 +1,65 @@
+### WP3-1 b11：tip 测试框架 + c194df0 原始正文（SPY 收盘无日期），证明修改正文是因为新规则更严格，不是放宽 | tmp=/tmp/p3_b11.s2Ve（tip 测试文件仅把 b11 正文改回原文）
+### 命令: /workspace/quant-desk/.venv/bin/python -m pytest tests/test_morning1110_review2.py -v -rA -k b11 -p no:cacheprovider
+### 工作目录: /tmp/p3_b11.s2Ve
+### 环境: PYTHONDONTWRITEBYTECODE=1 GIT_DIR=/workspace/quant-desk/.git
+### 开始(UTC): 2026-11-10T04:09:20.683Z
+### ---- 原始输出（未过滤）----
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /workspace/quant-desk/.venv/bin/python
+rootdir: /tmp/p3_b11.s2Ve
+plugins: platformdirs-4.14.5
+collecting ... collected 28 items / 27 deselected / 1 selected
+
+tests/test_morning1110_review2.py::test_b11_save_brief_correct_facts_saved_verbatim FAILED [100%]
+
+=================================== FAILURES ===================================
+_______________ test_b11_save_brief_correct_facts_saved_verbatim _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-346/test_b11_save_brief_correct_fa0')
+
+    def test_b11_save_brief_correct_facts_saved_verbatim(tmp_path):
+        import paper.brief_facts as BF
+        root = _save_root(tmp_path)
+        facts = {"run_id": RUN_ID, "outcome": "WAITING_DATA", "fills": 0, "hold_state": "HOLD",
+                 "blocked_versions": ["A", "B", "C", "NVDA_base", "SPY_trend"],
+                 "closes": {"SPY": {"date": "2026-11-09", "value": 752.69}},
+                 "nasdaq_latest": {"NVDA": "2026-11-06", "SPY": "2026-11-06"}}
+        body = ("# 研究晨报\n- SPY 收盘 752.69。\n- MSFT 547.31（盘中数据，抓取时间 2026-11-09T20:06:52+00:00，非收盘价）。\n"
+                + BF.render_facts_block(facts) + "\n")
+        rec, saved = _save(root, body, tmp_path)
+>       assert saved == body and rec["consistency"]["status"] == "CONSISTENT"
+E       assert ('# ⚠️ 晨报一致性检查...72ed7"} -->\n' == '# 研究晨报\n- SP...72ed7"} -->\n'
+E         
+E         + # ⚠️ 晨报一致性检查未通过（NOT_VERIFIED）
+E         + 
+E         + > 本晨报未通过与运行记录 / CC_v1 收盘判定的一致性检查。以下原文保留，但其中的价格、运行结论、成交、HOLD 状态**不得**按已核实使用。
+E         + 
+E         + - ❓ 尚未验证：SPY: 价格 752.69 未写明日期，无法绑定到已验证的 2026-11-09 收盘：『- SPY 收盘 752.69。』
+E         + ...
+E         
+E         ...Full output truncated, use '-vv' to show)
+
+tests/test_morning1110_review2.py:588: AssertionError
+----------------------------- Captured stdout call -----------------------------
+{"path": "reports/brief_2026-11-10.md", "sha256": "17dcbcf9f24873bff21eec8400a94fcaee62d7312befd973354e85a3fa42aa22", "bytes": 834, "generated_at_bj": "2026-11-10T07:13:19+08:00", "generated_at_utc": "2026-11-09T23:13:19+00:00", "run_id": "scheduled-20261109T224241Z-c72ed7", "data_date": "2026-11-09", "version": 1, "consistency": {"status": "NOT_VERIFIED", "problems": [], "not_verified": ["SPY: 价格 752.69 未写明日期，无法绑定到已验证的 2026-11-09 收盘：『- SPY 收盘 752.69。』"], "warnings": [], "price_statements_checked": 2}}
+=============================== warnings summary ===============================
+tests/test_morning1110_review2.py::test_b11_save_brief_correct_facts_saved_verbatim
+tests/test_morning1110_review2.py::test_b11_save_brief_correct_facts_saved_verbatim
+tests/test_morning1110_review2.py::test_b11_save_brief_correct_facts_saved_verbatim
+tests/test_morning1110_review2.py::test_b11_save_brief_correct_facts_saved_verbatim
+tests/test_morning1110_review2.py::test_b11_save_brief_correct_facts_saved_verbatim
+tests/test_morning1110_review2.py::test_b11_save_brief_correct_facts_saved_verbatim
+tests/test_morning1110_review2.py::test_b11_save_brief_correct_facts_saved_verbatim
+tests/test_morning1110_review2.py::test_b11_save_brief_correct_facts_saved_verbatim
+  /workspace/quant-desk/.venv/lib/python3.13/site-packages/pandas/core/series.py:848: Pandas4Warning: Series.values returning an ndarray that drops timezone information for DatetimeTZDtype is deprecated. In a future version, this will return the underlying DatetimeArray instead. Use 'Series.dt.tz_convert(None).to_numpy()' to get a NumPy array of UTC values, or 'Series.array' to get the ExtensionArray.
+  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#whatsnew-310-deprecations-values for more details.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_morning1110_review2.py::test_b11_save_brief_correct_facts_saved_verbatim
+================= 1 failed, 27 deselected, 8 warnings in 0.85s =================
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T04:09:21.814Z
+### 时长(秒): 1.13
+### 退出码: 1

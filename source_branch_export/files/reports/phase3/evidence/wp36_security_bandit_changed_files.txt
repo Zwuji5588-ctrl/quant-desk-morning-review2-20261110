@@ -1,0 +1,464 @@
+### WP3-6 bandit（本阶段改动/新增的 Python 文件，只读）
+### 命令: /tmp/bandit-venv/bin/bandit -q src/paper/brief_facts.py scripts/save_brief.py src/jobs/morning_brief.py scripts/phase3_test_retention_ast.py scripts/phase3_acceptance_mutation.py scripts/morning1110_review3_brief_replay.py tests/test_phase3_acceptance_defects.py
+### 工作目录: /workspace/quant-desk-phase3
+### 环境: PYTHONDONTWRITEBYTECODE=1 
+### 开始(UTC): 2026-11-10T04:25:29.671Z
+### ---- 原始输出（未过滤）----
+Run started:2026-11-10 04:25:29.899024+00:00
+
+Test results:
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: ./scripts/phase3_acceptance_mutation.py:9:0
+8	import concurrent.futures as cf
+9	import subprocess, sys, tempfile, time
+10	from pathlib import Path
+
+--------------------------------------------------
+>> Issue: [B602:subprocess_popen_with_shell_equals_true] subprocess call with shell=True identified, security issue.
+   Severity: High   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b602_subprocess_popen_with_shell_equals_true.html
+   Location: ./scripts/phase3_acceptance_mutation.py:45:8
+44	    with tempfile.TemporaryDirectory(prefix=f"mut3_{mid}_") as d:
+45	        subprocess.run(f"git -C {BR} archive HEAD | tar -x -C {d}", shell=True, check=True)
+46	        if mid != "BASE":
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: ./scripts/phase3_acceptance_mutation.py:54:12
+53	            p.write_text(s)
+54	        r = subprocess.run([PY, "-m", "pytest", *TESTS, "-q", "-p", "no:cacheprovider", "-k", DESEL, "--tb=no", "-rfE"],
+55	                           cwd=d, capture_output=True, text=True)
+56	        tail = [l for l in r.stdout.splitlines() if " passed" in l or " failed" in l or " error" in l]
+
+--------------------------------------------------
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: ./scripts/phase3_test_retention_ast.py:13:0
+12	"""
+13	import ast, json, subprocess, sys
+14	
+
+--------------------------------------------------
+>> Issue: [B607:start_process_with_partial_path] Starting a process with a partial executable path
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b607_start_process_with_partial_path.html
+   Location: ./scripts/phase3_test_retention_ast.py:17:8
+16	def src(rev, path):
+17	    r = subprocess.run(["git", "show", f"{rev}:{path}"], capture_output=True, text=True)
+18	    return r.stdout if r.returncode == 0 else None
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: ./scripts/phase3_test_retention_ast.py:17:8
+16	def src(rev, path):
+17	    r = subprocess.run(["git", "show", f"{rev}:{path}"], capture_output=True, text=True)
+18	    return r.stdout if r.returncode == 0 else None
+
+--------------------------------------------------
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: ./src/jobs/morning_brief.py:42:4
+41	    from zoneinfo import ZoneInfo
+42	    import subprocess, sys
+43	    et = datetime.now(ZoneInfo("America/New_York"))
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: ./src/jobs/morning_brief.py:52:19
+51	        if script.exists():
+52	            proc = subprocess.run([sys.executable, str(script)], cwd=str(ROOT), capture_output=True, text=True)
+53	            out["returncode"] = proc.returncode
+
+--------------------------------------------------
+>> Issue: [B110:try_except_pass] Try, Except, Pass detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b110_try_except_pass.html
+   Location: ./src/jobs/morning_brief.py:375:8
+374	            conn.close()
+375	        except Exception:
+376	            pass
+377	
+
+--------------------------------------------------
+>> Issue: [B112:try_except_continue] Try, Except, Continue detected.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b112_try_except_continue.html
+   Location: ./src/paper/brief_facts.py:79:12
+78	                hist[str(pd.Timestamp(t).date())] = float(v)
+79	            except Exception:
+80	                continue
+81	    return {**base, "verdict": r["verdict"], "issues": list(r["issues"]), "rejected": rejected,
+
+--------------------------------------------------
+>> Issue: [B404:blacklist] Consider possible security implications associated with the subprocess module.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess
+   Location: ./tests/test_phase3_acceptance_defects.py:13:0
+12	import shutil
+13	import subprocess
+14	import sys
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_phase3_acceptance_defects.py:37:4
+36	    c = _st(tmp_path, monkeypatch, "- SPY 收盘 2026-11-09 = 999。\n")
+37	    assert c["status"] == "INCONSISTENT", c
+38	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_phase3_acceptance_defects.py:43:4
+42	    c = _st(tmp_path, monkeypatch, "- BTC 收盘 2026-11-08 = 104523。\n")
+43	    assert c["status"] == "INCONSISTENT", c
+44	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_phase3_acceptance_defects.py:49:4
+48	    c = _st(tmp_path, monkeypatch, "- spy 最新价 999.99。\n")
+49	    assert c["status"] != "CONSISTENT", c
+50	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_phase3_acceptance_defects.py:55:4
+54	    c = _st(tmp_path, monkeypatch, "- BTCUSDT 最新价 104523.50。\n")
+55	    assert c["status"] != "CONSISTENT", c
+56	    (tmp_path / "b").mkdir()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_phase3_acceptance_defects.py:58:4
+57	    c2 = _st(tmp_path / "b", monkeypatch, "- ETH-USD 收盘 2026-11-08 = 1.23。\n")
+58	    assert c2["status"] == "INCONSISTENT", c2
+59	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_phase3_acceptance_defects.py:64:4
+63	    c = _st(tmp_path, monkeypatch, "- SPY 收盘 2026-11-09 = ９９９．９９。\n")
+64	    assert c["status"] == "INCONSISTENT", c
+65	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_phase3_acceptance_defects.py:71:4
+70	    c = _st(tmp_path, monkeypatch, "- 标普500 最新价 999.99。\n")
+71	    assert c["status"] == "NOT_VERIFIED", c
+72	    (tmp_path / "b").mkdir()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_phase3_acceptance_defects.py:74:4
+73	    c2 = _st(tmp_path / "b", monkeypatch, "- 纳指ETF 今日报价 999.99。\n")
+74	    assert c2["status"] == "NOT_VERIFIED", c2
+75	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_phase3_acceptance_defects.py:80:4
+79	    c = _st(tmp_path, monkeypatch, "- SPY 收盘 2026-11-09 = 752.69；us_trend_sma_20_50@SPY：夏普 0.74，DSR 0.537，12 个回合，交易 15 笔。\n")
+80	    assert c["status"] == "CONSISTENT", c
+81	    (tmp_path / "b").mkdir()
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_phase3_acceptance_defects.py:83:4
+82	    c2 = _st(tmp_path / "b", monkeypatch, "- spy 收盘 2026-11-09 = 752.69。\n")
+83	    assert c2["status"] == "CONSISTENT", c2
+84	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_phase3_acceptance_defects.py:89:4
+88	    c = _st(tmp_path, monkeypatch, "- BTCUSDT 收盘 2026-11-08 = 104523.50。\n")
+89	    assert c["status"] == "INCONSISTENT", c
+90	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_phase3_acceptance_defects.py:95:4
+94	    c = _st(tmp_path, monkeypatch, "- ＳＰＹ 收盘 2026-11-09 = 999.99。\n")
+95	    assert c["status"] == "INCONSISTENT", c
+96	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_phase3_acceptance_defects.py:101:4
+100	    c = _st(tmp_path, monkeypatch, "- 标普500 收盘 = 6800。\n")
+101	    assert c["status"] == "NOT_VERIFIED", c
+102	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_phase3_acceptance_defects.py:107:4
+106	    c = _st(tmp_path, monkeypatch, "- us_trend_sma_20_50@SPY：胜率 = 55，成交 = 15 笔。\n")
+107	    assert c["status"] == "CONSISTENT", c
+108	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_phase3_acceptance_defects.py:114:4
+113	    c = _st(tmp_path, monkeypatch, "- SPY 收盘 2026-11-09 = 999，随后回落。\n")
+114	    assert c["status"] == "INCONSISTENT", c
+115	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_phase3_acceptance_defects.py:125:4
+124	    rr = _rr(tmp_path, orders_placed=1, orders=[{"order_id": "o1", "qty": 10, "status": "FILLED"}], fill_events=[])
+125	    assert rr["problems"] and "fills" not in rr["outcome"], rr
+126	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_phase3_acceptance_defects.py:132:4
+131	             fill_events=[{"fill_event_id": "e1", "order_id": "o1", "qty": 15}])
+132	    assert rr["problems"] and "fills" not in rr["outcome"], rr
+133	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_phase3_acceptance_defects.py:140:8
+139	                 fill_events=[{"fill_event_id": "e1", "order_id": "o1", "qty": q}])
+140	        assert rr["problems"] and "fills" not in rr["outcome"], (q, rr)
+141	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_phase3_acceptance_defects.py:147:4
+146	                                                 {"order_id": "o1", "qty": 10, "status": "SUBMITTED"}], fill_events=[])
+147	    assert rr["problems"] and "fills" not in rr["outcome"], rr
+148	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_phase3_acceptance_defects.py:153:4
+152	    rr = _rr(tmp_path, orders_placed=1, orders=[{"qty": 10, "status": "SUBMITTED"}], fill_events=[])
+153	    assert rr["not_verified"] and "fills" not in rr["outcome"], rr
+154	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_phase3_acceptance_defects.py:162:8
+161	                 fill_events=[{"fill_event_id": "e1", "order_id": "o1", "qty": 10}])
+162	        assert (rr["not_verified"] or rr["problems"]) and "fills" not in rr["outcome"], (st, rr)
+163	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_phase3_acceptance_defects.py:170:4
+169	             fill_events=[{"fill_event_id": "e1", "order_id": "o1", "qty": 4}, {"fill_event_id": "e2", "order_id": "o2", "qty": 5}])
+170	    assert not rr["problems"] and not rr["not_verified"] and rr["outcome"]["fills"] == 2, rr
+171	    fs = rr["outcome"]["fill_stats"]
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_phase3_acceptance_defects.py:172:4
+171	    fs = rr["outcome"]["fill_stats"]
+172	    assert fs["filled_qty"] == 9 and fs["cancelled_orders"] == 1 and fs["fully_filled_orders"] == 1 and fs["partially_filled_orders"] == 1
+173	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_phase3_acceptance_defects.py:180:4
+179	             fill_events=[{"order_id": "o1", "qty": 10}])
+180	    assert not rr["problems"] and rr["not_verified"] and "fills" not in rr["outcome"], rr
+181	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_phase3_acceptance_defects.py:189:4
+188	    text, row = e.run()
+189	    assert "成交数量" in text, text[:2000]
+190	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_phase3_acceptance_defects.py:204:4
+203	    p = R3._subprocess_save(root, "# 研究晨报\n- SPY 收盘 2026-11-09 = 999.99。\n", tmp_path)   # no facts block, wrong price
+204	    assert p.returncode == 0, p.stderr
+205	    rec = json.loads(p.stdout.strip().splitlines()[-1])
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_phase3_acceptance_defects.py:206:4
+205	    rec = json.loads(p.stdout.strip().splitlines()[-1])
+206	    assert rec["consistency"]["status"] != "CONSISTENT", rec
+207	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_phase3_acceptance_defects.py:214:4
+213	    c, saved, body, root = R3._status_of(tmp_path, monkeypatch, "- SPY 收盘 2026-11-09 = 760.00（CC_v1=OK）。\n")
+214	    assert c["status"] == "INCONSISTENT"
+215	    p = subprocess.run([sys.executable, str(ROOT / "scripts/brief_lookup.py"), "--root", str(root), "--run-id", R3.RUN_ID],
+
+--------------------------------------------------
+>> Issue: [B603:subprocess_without_shell_equals_true] subprocess call - check for execution of untrusted input.
+   Severity: Low   Confidence: High
+   CWE: CWE-78 (https://cwe.mitre.org/data/definitions/78.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b603_subprocess_without_shell_equals_true.html
+   Location: ./tests/test_phase3_acceptance_defects.py:215:8
+214	    assert c["status"] == "INCONSISTENT"
+215	    p = subprocess.run([sys.executable, str(ROOT / "scripts/brief_lookup.py"), "--root", str(root), "--run-id", R3.RUN_ID],
+216	                       capture_output=True, text=True)
+217	    out = json.loads(p.stdout)
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_phase3_acceptance_defects.py:218:4
+217	    out = json.loads(p.stdout)
+218	    assert p.returncode != 0 and out.get("status") != "通过", out
+219	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_phase3_acceptance_defects.py:226:4
+225	    p = R3._hold_chain(tmp_path / "h.jsonl", n=3); r = R3._rows(p); R3._rewrite(p, r[:-1])
+226	    assert BF.current_hold_state(p) is None
+227	
+
+--------------------------------------------------
+>> Issue: [B101:assert_used] Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.
+   Severity: Low   Confidence: High
+   CWE: CWE-703 (https://cwe.mitre.org/data/definitions/703.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html
+   Location: ./tests/test_phase3_acceptance_defects.py:237:4
+236	    FS.chain_append(p, {"type": "hold", "state": "TEST_STATE_CHANGED", "by": "TEST FIXTURE (tmp)"})
+237	    assert BF.current_hold_state(p) is None
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 1337
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 42
+		Medium: 0
+		High: 1
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 43
+Files skipped (0):
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T04:25:29.928Z
+### 时长(秒): 0.26
+### 退出码: 1
