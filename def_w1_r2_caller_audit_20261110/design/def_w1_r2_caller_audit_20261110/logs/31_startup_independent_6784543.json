@@ -1,0 +1,57 @@
+{
+ "label": "rev_6784543",
+ "src": "/tmp/ca_src_6784543_7uBw",
+ "startup": "EACCES on synthetic official during import, then restored",
+ "alias_before": {
+  "ino": 583322,
+  "nlink": 2,
+  "sha256": "97521b133c7f5c976cfa58a9947551e5af9ecd46d3abffa80f4be0cf0c338f68",
+  "dump": "9cf2288ab01e46adf135782ad93355e8521c6cdf7f365e6655b6eeb8becac879",
+  "n_tables": 13,
+  "has_account_events": false
+ },
+ "attack_PaperEngine_on_alias_of_original_official": {
+  "outcome": "OfficialDatabaseForbidden: refusing: the identity of the official desk.sqlite could not be established at process start (permission_denied: cannot establish identity of official",
+  "before": {
+   "ino": 583322,
+   "nlink": 1,
+   "sha256": "97521b133c7f5c976cfa58a9947551e5af9ecd46d3abffa80f4be0cf0c338f68",
+   "dump": "9cf2288ab01e46adf135782ad93355e8521c6cdf7f365e6655b6eeb8becac879",
+   "n_tables": 13,
+   "has_account_events": false
+  },
+  "after": {
+   "ino": 583322,
+   "nlink": 1,
+   "sha256": "97521b133c7f5c976cfa58a9947551e5af9ecd46d3abffa80f4be0cf0c338f68",
+   "dump": "56d156de5a5698390cd7f56a79e56d28af36a06d4a5624f271765e32ad810e29",
+   "n_tables": 18,
+   "has_account_events": false
+  },
+  "sha_unchanged": true,
+  "dump_unchanged": false,
+  "isolation_migrated": false
+ },
+ "PaperEngine_on_independent_db_after_recovery": {
+  "outcome": "OfficialDatabaseForbidden: refusing: the identity of the official desk.sqlite could not be established at process start (permission_denied: cannot establish identity of official",
+  "before": {
+   "ino": 583324,
+   "nlink": 1,
+   "sha256": "592e8d4d2e9eb91226987b4526ca6646e52f139aee43539b5da6092a8149ad36",
+   "dump": "1507392efe65603ebbe7ef80925f594fb990f341b9a2a913e463a553791ed461",
+   "n_tables": 13,
+   "has_account_events": false
+  },
+  "after": {
+   "ino": 583324,
+   "nlink": 1,
+   "sha256": "592e8d4d2e9eb91226987b4526ca6646e52f139aee43539b5da6092a8149ad36",
+   "dump": "e09fc9dff20d11e89e288f228120ac6119f795995e5ea3c27ea80597b09ab13d",
+   "n_tables": 18,
+   "has_account_events": false
+  },
+  "sha_unchanged": true,
+  "dump_unchanged": false,
+  "isolation_migrated": false
+ }
+}

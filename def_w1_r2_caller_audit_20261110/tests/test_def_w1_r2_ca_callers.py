@@ -1,0 +1,323 @@
+"""t44ua6 §4：真实调用路径的纯合成数据库集成测试。
+
+所有数据库都在 tmp_path 中从零建立；正式库替身（monkeypatch paper.account_isolation.OFFICIAL_DESK_DB）也在 tmp。
+覆盖 8 个直接调用点：PaperEngine.__init__、init_db、seed_paper_accounts、ensure_paper_account、
+submit_idempotent、cancel_remaining、apply_fill_event、consistency_report（经 PaperEngine 方法进入）。
+test_CA_FINDING_* 记录调用方层面的已确认问题（拒绝前已有写入），断言的是**当前实际行为**，修复后应翻转；
+这些发现只记录并提出修复建议，未修改 account_isolation.py / path_isolation.py 之外的生产代码。
+"""
+from __future__ import annotations
+
+import hashlib
+import os
+import re
+import sqlite3
+import sys
+import threading
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+import paper.account_isolation as AI  # noqa: E402
+from common.db import get_conn, init_db, seed_paper_accounts  # noqa: E402
+from paper.account_isolation import OfficialDatabaseForbidden, ensure_paper_account  # noqa: E402
+from paper.engine import PaperEngine  # noqa: E402
+
+WRITE = re.compile(r"^\s*(INSERT|UPDATE|DELETE|CREATE|DROP|ALTER|REPLACE)\b", re.I)
+REAL_DIR = "/workspace/quant-desk/db"
+
+
+def _tmp_only(p):
+    rp = os.path.realpath(p)
+    assert rp.startswith("/tmp/") and not rp.startswith(REAL_DIR), rp
+    return p
+
+
+@pytest.fixture(autouse=True)
+def official(monkeypatch, tmp_path):
+    off = tmp_path / "synthetic_formal/quant-desk/db/desk.sqlite"
+    off.parent.mkdir(parents=True)
+    init_db(off)
+    c = get_conn(off); seed_paper_accounts(c, 10000, 10000); c.commit(); c.close()
+    monkeypatch.setattr(AI, "OFFICIAL_DESK_DB", off)
+    return off
+
+
+def fresh(tmp_path, name="work"):
+    db = _tmp_only(tmp_path / f"{name}/desk.sqlite")
+    db.parent.mkdir(parents=True, exist_ok=True)
+    init_db(db)
+    c = get_conn(db); seed_paper_accounts(c, 10000, 10000); c.commit(); c.close()
+    return db
+
+
+def files_sha(db):
+    h = hashlib.sha256()
+    for s in ("", "-wal"):
+        p = str(db) + s
+        if os.path.exists(p):
+            with open(p, "rb") as f:
+                h.update(f.read())
+    return h.hexdigest()
+
+
+def dump(db):
+    c = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    try:
+        return hashlib.sha256("\n".join(c.iterdump()).encode()).hexdigest()
+    finally:
+        c.close()
+
+
+def counts(db):
+    c = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    try:
+        out = {}
+        for t in ("paper_accounts", "paper_orders", "paper_migration_audit", "paper_account_events", "paper_fills"):
+            try:
+                out[t] = c.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
+            except sqlite3.OperationalError:
+                out[t] = None
+        out["tables"] = tuple(sorted(r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")))
+        return out
+    finally:
+        c.close()
+
+
+def traced(conn, fn):
+    stmts = []
+    conn.set_trace_callback(stmts.append)
+    tc0 = conn.total_changes
+    try:
+        fn(); out = "ok"
+    except Exception as e:  # noqa: BLE001
+        out = e
+    finally:
+        conn.set_trace_callback(None)
+    return out, stmts, conn.total_changes - tc0
+
+
+def writes(stmts):
+    return [s for s in stmts if WRITE.search(s)]
+
+
+def buy(eng, key, qty=10, px=100.0):
+    return eng.submit("SPY", "buy", qty, fill_price=px, client_order_id=key)
+
+
+# ============================================================ 正常调用与重复调用
+def test_CA_C01_engine_init_normal_and_repeat(tmp_path):
+    db = fresh(tmp_path)
+    e1 = PaperEngine("us", db_path=db); e1.conn.close()
+    c1 = counts(db)
+    e2 = PaperEngine("us", db_path=db); e2.conn.close()
+    c2 = counts(db)
+    assert "paper_account_events" in c1["tables"] and c1["tables"] == c2["tables"]
+    assert c1["paper_accounts"] == c2["paper_accounts"] and c1["paper_orders"] == c2["paper_orders"] == 0
+
+
+def test_CA_C02_init_db_normal_and_repeat(tmp_path):
+    db = _tmp_only(tmp_path / "w/desk.sqlite"); db.parent.mkdir()
+    init_db(db); t1 = counts(db)["tables"]
+    init_db(db); t2 = counts(db)["tables"]
+    assert t1 == t2 and "paper_account_events" in t1
+
+
+def test_CA_C03_seed_paper_accounts_normal_and_repeat(tmp_path):
+    db = fresh(tmp_path)
+    c = get_conn(db); seed_paper_accounts(c, 1, 1); c.commit(); c.close()
+    assert counts(db)["paper_accounts"] == 2
+
+
+def test_CA_C04_ensure_paper_account_normal_and_repeat(tmp_path):
+    db = fresh(tmp_path)
+    c = get_conn(db)
+    a1 = ensure_paper_account(c, "us", "alice", 500.0)
+    a2 = ensure_paper_account(c, "us", "alice", 999.0)
+    c.close()
+    assert a1["id"] == a2["id"] and counts(db)["paper_accounts"] == 3
+
+
+def test_CA_C05_order_txn_sites_normal_and_repeat(tmp_path):
+    db = fresh(tmp_path)
+    eng = PaperEngine("us", db_path=db)
+    o = buy(eng, "K1"); assert o["lifecycle"] == "FILLED"
+    assert buy(eng, "K1")["id"] == o["id"]                    # replay
+    assert eng.cancel_remaining(client_order_id="K1")["id"] == o["id"]
+    eng.test_hooks = {"sim": "timeout"}
+    assert buy(eng, "K2")["lifecycle"] == "UNKNOWN"          # unconfirmed -> recovered via fill event
+    eng.test_hooks = {}
+    eng.apply_fill_event(fill_event_id="E1", qty=10, fill_price=100.0, client_order_id="K2")
+    eng.apply_fill_event(fill_event_id="E1", qty=10, fill_price=100.0, client_order_id="K2")   # replay no-op
+    assert eng.conn.execute("SELECT COUNT(*) FROM paper_fills").fetchone()[0] == 2
+    r1 = eng.consistency(); r2 = eng.consistency()
+    assert r1.keys() == r2.keys()
+    eng.conn.close()
+
+
+# ============================================================ 已有事务：拒绝、传播、调用方事务完好、回滚后无残留
+def _engine_call(kind):
+    return {
+        "submit": lambda eng: buy(eng, "TX-K"),
+        "cancel": lambda eng: eng.cancel_remaining(client_order_id="PRE"),
+        "apply_fill": lambda eng: eng.apply_fill_event(fill_event_id="TX-E", qty=1, fill_price=100.0, client_order_id="PRE"),
+        "consistency": lambda eng: eng.consistency(),
+    }[kind]
+
+
+def _open_tx(conn, mode):
+    if mode == "implicit":
+        conn.isolation_level = ""                             # legacy implicit BEGIN before DML
+        conn.execute("UPDATE paper_accounts SET notes='CALLER-TX' WHERE market='us' AND account_id='us'")
+    elif mode == "explicit":
+        conn.execute("BEGIN")
+        conn.execute("UPDATE paper_accounts SET notes='CALLER-TX' WHERE market='us' AND account_id='us'")
+    else:
+        conn.execute("BEGIN IMMEDIATE")
+        conn.execute("UPDATE paper_accounts SET notes='CALLER-TX' WHERE market='us' AND account_id='us'")
+    assert conn.in_transaction
+
+
+@pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+@pytest.mark.parametrize("kind", ["seed", "ensure"])
+def test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write(kind, mode, tmp_path):
+    db = fresh(tmp_path)
+    d0, c0 = dump(db), counts(db)
+    conn = get_conn(db)
+    _open_tx(conn, mode)
+    fn = (lambda: seed_paper_accounts(conn, 1, 1)) if kind == "seed" else (lambda: ensure_paper_account(conn, "us", "carol", 10.0))
+    out, stmts, d = traced(conn, fn)
+    assert isinstance(out, OfficialDatabaseForbidden), out          # propagates, not swallowed / converted
+    assert writes(stmts) == [] and d == 0, stmts                     # refusal precedes the first write
+    assert conn.in_transaction                                       # caller's transaction untouched by the migration
+    assert conn.execute("SELECT notes FROM paper_accounts WHERE market='us' AND account_id='us'").fetchone()[0] == "CALLER-TX"
+    assert conn.execute("SELECT COUNT(*) FROM paper_accounts WHERE account_id='carol'").fetchone()[0] == 0   # no partial account
+    conn.rollback(); conn.close()
+    assert dump(db) == d0 and counts(db) == c0
+
+
+def test_CA_T03_ensure_paper_account_failure_leaves_no_partial_account_on_official(official, tmp_path):
+    d0, s0 = dump(official), files_sha(official)
+    conn = sqlite3.connect(official)
+    out, stmts, d = traced(conn, lambda: ensure_paper_account(conn, "us", "mallory", 1.0))
+    conn.close()
+    assert isinstance(out, OfficialDatabaseForbidden)
+    assert [s.strip().upper() for s in stmts] == ["PRAGMA DATABASE_LIST"] and d == 0
+    assert dump(official) == d0 and files_sha(official) == s0
+
+
+def test_CA_T04_seed_paper_accounts_on_official_refused_before_any_write(official):
+    d0, s0 = dump(official), files_sha(official)
+    conn = sqlite3.connect(official)
+    out, stmts, d = traced(conn, lambda: seed_paper_accounts(conn, 1, 1))
+    conn.close()
+    assert isinstance(out, OfficialDatabaseForbidden)
+    assert [s.strip().upper() for s in stmts] == ["PRAGMA DATABASE_LIST"] and d == 0
+    assert dump(official) == d0 and files_sha(official) == s0
+
+
+# ============================================================ 多线程 / 共享连接边界
+def test_CA_M02_separate_connections_eight_threads_no_refusal(tmp_path):
+    db = fresh(tmp_path)
+    errs = []
+
+    def run(i):
+        try:
+            e = PaperEngine("us", db_path=db)
+            buy(e, f"T{i}", qty=1); e.consistency(); e.conn.close()
+        except Exception as exc:  # noqa: BLE001
+            errs.append(repr(exc))
+    ts = [threading.Thread(target=run, args=(i,)) for i in range(8)]
+    [t.start() for t in ts]; [t.join(60) for t in ts]
+    assert errs == []
+    assert counts(db)["paper_orders"] == 8
+
+
+# ============================================================ 调用方层面的已确认问题（记录当前行为）
+@pytest.mark.parametrize("target", ["path", "hardlink_alias"])
+def test_CA_FINDING_F1_engine_init_writes_official_before_isolation_refusal(official, tmp_path, target):
+    """PaperEngine.__init__ 先运行 migrate_paper_idempotency（无正式库检查，末尾无条件 commit）再 migrate_account_isolation：
+    构造被拒绝，但写入已提交——
+    path：正式替身逻辑内容改变（paper_migration_audit +1、唯一索引与触发器被删除重建）；
+    hardlink_alias：写入提交到别名自己的 -wal（属于正式 inode 的已提交帧），正式路径与别名的 WAL 分裂。"""
+    if target == "path":
+        d0, c0 = dump(official), counts(official)
+        with pytest.raises(OfficialDatabaseForbidden):
+            PaperEngine("us", db_path=official)
+        c1 = counts(official)
+        assert dump(official) != d0                                            # FINDING: official content changed
+        assert c1["paper_migration_audit"] == c0["paper_migration_audit"] + 1
+        assert c1["paper_accounts"] == c0["paper_accounts"] and c1["paper_orders"] == c0["paper_orders"]
+    else:
+        alias = tmp_path / "elsewhere/alias.sqlite"; alias.parent.mkdir(); os.link(official, alias)
+        with pytest.raises(OfficialDatabaseForbidden):
+            PaperEngine("us", db_path=alias)
+        wal = Path(str(alias) + "-wal")
+        assert wal.exists() and wal.stat().st_size > 0                         # FINDING: committed frames of the official inode
+
+
+def test_CA_FINDING_F2_init_db_writes_official_before_isolation_refusal(official):
+    """init_db: executescript(SCHEMA)（含 PRAGMA journal_mode=WAL、CREATE IF NOT EXISTS）与 migrate_paper_idempotency
+    在 migrate_account_isolation 拒绝之前已提交。"""
+    d0, c0 = dump(official), counts(official)
+    with pytest.raises(OfficialDatabaseForbidden):
+        init_db(official)
+    assert dump(official) != d0
+    assert counts(official)["paper_migration_audit"] == c0["paper_migration_audit"] + 1
+
+
+def _marker_committed(db):
+    c = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    try:
+        return c.execute("SELECT notes FROM paper_accounts WHERE market='us' AND account_id='us'").fetchone()[0] == "CALLER-TX"
+    finally:
+        c.close()
+
+
+@pytest.mark.parametrize("mode", ["implicit", "explicit", "immediate"])
+@pytest.mark.parametrize("kind", ["submit", "cancel", "apply_fill", "consistency"])
+def test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal(kind, mode, tmp_path):
+    """order_txn 的 4 个入口先调用 migrate_paper_idempotency，它末尾无条件 conn.commit() —— 调用方未完成的事务
+    （含调用方自己的写入）被静默提交；随后 migrate_account_isolation 看到 in_transaction=False，R2 的
+    “已有事务拒绝”规则在这些路径上**永远到达不了**。断言的是当前实际行为。"""
+    db = fresh(tmp_path)
+    eng = PaperEngine("us", db_path=db)
+    eng.test_hooks = {"sim": "timeout"}
+    assert buy(eng, "PRE")["lifecycle"] == "UNKNOWN"          # remainder exists (apply_fill / cancel target)
+    eng.test_hooks = {}
+    assert not _marker_committed(db)
+    _open_tx(eng.conn, mode)
+    out, stmts, d = traced(eng.conn, lambda: _engine_call(kind)(eng))
+    eng.conn.isolation_level = None
+    assert not isinstance(out, OfficialDatabaseForbidden), out          # R2 transaction refusal not reached
+    assert any(s.strip().upper() == "COMMIT" for s in stmts) or not eng.conn.in_transaction
+    assert _marker_committed(db)                                         # FINDING: caller's partial work committed
+    eng.conn.close()
+
+
+def test_CA_FINDING_F4_shared_connection_other_threads_tx_committed_from_under_it(tmp_path):
+    """共享连接（PaperEngine 使用 check_same_thread=False）：线程 A 开 BEGIN IMMEDIATE 并写入未提交；
+    线程 B 调用 eng.consistency() → migrate_paper_idempotency 的 commit 把 A 的事务提交；A 之后无法回滚。"""
+    db = fresh(tmp_path)
+    eng = PaperEngine("us", db_path=db)
+    held, release, res = threading.Event(), threading.Event(), {}
+
+    def holder():
+        eng.conn.execute("BEGIN IMMEDIATE")
+        eng.conn.execute("UPDATE paper_accounts SET notes='CALLER-TX' WHERE market='us' AND account_id='us'")
+        held.set(); release.wait(10)
+        res["a_in_tx_before_rollback"] = eng.conn.in_transaction
+        eng.conn.rollback()
+
+    t = threading.Thread(target=holder); t.start(); held.wait(10)
+    try:
+        eng.consistency(); res["b"] = "ok"
+    except Exception as e:  # noqa: BLE001
+        res["b"] = type(e).__name__
+    release.set(); t.join(10)
+    eng.conn.close()
+    assert res["b"] == "ok" and res["a_in_tx_before_rollback"] is False
+    assert _marker_committed(db)                                          # FINDING: A's uncommitted work committed by B

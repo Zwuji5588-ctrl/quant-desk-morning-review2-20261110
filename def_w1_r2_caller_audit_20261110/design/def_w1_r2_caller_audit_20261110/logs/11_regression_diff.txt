@@ -1,0 +1,7 @@
+base: 883 results {'PASSED': 878, 'XFAIL': 3, 'FAILED': 2}
+fix : 939 results {'PASSED': 934, 'XFAIL': 3, 'FAILED': 2}
+tests in base but not in fix (deleted/renamed): 0
+new tests only in fix: 56  outcomes {'PASSED': 56}
+new per file: {'tests/test_def_w1_r2_ca_availability.py': 12, 'tests/test_def_w1_r2_ca_callers.py': 30, 'tests/test_def_w1_r2_ca_e4_contract.py': 3, 'tests/test_def_w1_r2_ca_startup.py': 11}
+same test, different outcome: 0
+xfail/xpass set identical: True  (3 vs 3)

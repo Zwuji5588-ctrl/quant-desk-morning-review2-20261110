@@ -1,0 +1,17 @@
+# t44ua6 formal BEFORE (metadata + non-DB file hashes; desk.sqlite/-wal/-shm never opened; no content-hash snapshot)  time_utc=2026-11-10T10:52:14Z
+HEAD 7c3e4b7f86b3a1ddeea3d8718d5bb06b7f5cd853 branch master
+20 modified files: ALL OK
+32 ledgers: ALL OK
+registries (hold/gate/ER): ALL OK
+porcelain identical (96)
+db stat identical to R2 baseline
+db/ listing identical to R2 baseline
+HOLD last state: HOLD
+remote refs: 11
+cdab7efeb3ba2b102af856fc424b272a804f7ef1	refs/heads/archive/def-w1-r2-hardening-20261110
+sprint/def-h3-fail-closed-20261110 aa5a98c expect aa5a98c
+sprint/def-h3-test-contract-20261110 61b014b expect 61b014b
+sprint/gate-baseline-v2-prep-20261110 5c8b7eb expect 5c8b7eb
+sprint/def-w1-hardlink-protection-20261110 544b8bf expect 544b8bf
+sprint/def-w1-r2-hardening-20261110 50950c4 expect 50950c4
+dc00bb1: ancestor of 50950c4 (R2 branch tip); 50950c4 adds only post-upload verification docs (4 files under design/def_w1_r2_20261110); src/tests identical; archive cdab7ef = snapshot of dc00bb1

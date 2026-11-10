@@ -1,0 +1,99 @@
+{
+ "label": "rev_dc00bb1",
+ "threads": 16,
+ "rounds": 3,
+ "submits_per_thread": 10,
+ "total_migrate_calls": 576,
+ "total_refusals": 0,
+ "total_false_refusals": 0,
+ "total_other_errors": 0,
+ "migrate_latency_ms_all": {
+  "p50": 1.659,
+  "p90": 36.244,
+  "p99": 379.472,
+  "max": 832.513
+ },
+ "histogram_ms": {
+  "<1": 0,
+  "1-5": 442,
+  "5-20": 49,
+  "20-100": 56,
+  "100-700": 27,
+  ">=700": 2
+ },
+ "rounds_detail": [
+  {
+   "round": 0,
+   "threads_completed": 16,
+   "errors": [],
+   "orders_committed": 160,
+   "expected_orders": 160,
+   "wall_s": 1.18,
+   "migrate_calls": 192,
+   "refusals": 0,
+   "false_refusals": 0,
+   "other_errors": 0,
+   "migrate_latency_ms": {
+    "min": 1.155,
+    "p50": 1.593,
+    "p90": 20.81,
+    "p99": 274.117,
+    "max": 632.239,
+    "mean": 12.113
+   },
+   "submit_latency_ms": {
+    "p50": 5.466,
+    "max": 636.761
+   }
+  },
+  {
+   "round": 1,
+   "threads_completed": 16,
+   "errors": [],
+   "orders_committed": 160,
+   "expected_orders": 160,
+   "wall_s": 1.187,
+   "migrate_calls": 192,
+   "refusals": 0,
+   "false_refusals": 0,
+   "other_errors": 0,
+   "migrate_latency_ms": {
+    "min": 1.166,
+    "p50": 1.64,
+    "p90": 38.067,
+    "p99": 648.11,
+    "max": 732.487,
+    "mean": 22.885
+   },
+   "submit_latency_ms": {
+    "p50": 5.925,
+    "max": 745.068
+   }
+  },
+  {
+   "round": 2,
+   "threads_completed": 16,
+   "errors": [],
+   "orders_committed": 160,
+   "expected_orders": 160,
+   "wall_s": 1.18,
+   "migrate_calls": 192,
+   "refusals": 0,
+   "false_refusals": 0,
+   "other_errors": 0,
+   "migrate_latency_ms": {
+    "min": 1.193,
+    "p50": 1.823,
+    "p90": 50.327,
+    "p99": 553.994,
+    "max": 832.513,
+    "mean": 21.729
+   },
+   "submit_latency_ms": {
+    "p50": 9.949,
+    "max": 838.241
+   }
+  }
+ ],
+ "note": "synthetic only; says nothing about production readiness"
+}

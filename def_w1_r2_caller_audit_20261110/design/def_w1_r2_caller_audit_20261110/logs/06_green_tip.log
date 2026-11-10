@@ -1,0 +1,505 @@
+### t44ua6 GREEN (758576fe6c8e423bf0748600858b22d5c2d16877) | archive=758576fe6c8e423bf0748600858b22d5c2d16877 overlays=[] tmp=/tmp/p3_758576f.sJaA
+### 命令: /workspace/quant-desk/.venv/bin/python -m pytest -rA -q tests/test_def_w1_r2_ca_startup.py tests/test_def_w1_r2_ca_callers.py tests/test_def_w1_r2_ca_availability.py tests/test_def_w1_r2_ca_e4_contract.py tests/test_def_w1_r2_hardening.py tests/test_def_w1_r2_snapshot_metadata.py tests/test_path_isolation.py tests/test_wpr_wpo_synthetic_db.py tests/test_def_w1_hardlink_protection.py tests/test_wpo_account_isolation.py tests/test_wpr_multiacct_partial_stress.py --deselect tests/test_wpr_multiacct_partial_stress.py::test_wpr_official_path_refused --deselect tests/test_wpo_account_isolation.py::test_wpo_official_db_refused -p no:cacheprovider -p no:cacheprovider
+### 工作目录: /tmp/p3_758576f.sJaA
+### 环境: PYTHONDONTWRITEBYTECODE=1 GIT_DIR=/workspace/quant-desk/.git
+### 开始(UTC): 2026-11-10T11:06:36.882Z
+### ---- 原始输出（未过滤）----
+........................................................................ [ 34%]
+........................................................................ [ 69%]
+..............................................................           [100%]
+==================================== PASSES ====================================
+________________ test_CA_C05_order_txn_sites_normal_and_repeat _________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:06:38,797 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=10.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=10.0 px=100.060000
+__________ test_CA_M02_separate_connections_eight_threads_no_refusal ___________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:06:39,290 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=100.060000
+2026-11-10 11:06:39,306 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=100.060000
+2026-11-10 11:06:39,322 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=100.060000
+2026-11-10 11:06:39,342 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=100.060000
+2026-11-10 11:06:39,367 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=100.060000
+2026-11-10 11:06:39,390 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=100.060000
+2026-11-10 11:06:39,413 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=100.060000
+2026-11-10 11:06:39,442 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=100.060000
+_ test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[submit-implicit] _
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:06:39,654 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=10.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=10.0 px=100.060000
+_ test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[submit-explicit] _
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:06:39,710 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=10.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=10.0 px=100.060000
+_ test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[submit-immediate] _
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:06:39,802 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=10.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=10.0 px=100.060000
+__________________________ test_CA_AV1_fd_dir_missing __________________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:06:40,466 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=100.060000
+________ test_CA_AV4_fd_table_stabilising_on_attempt_40_is_not_refused _________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:06:41,967 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=100.060000
+_________________ test_CA_AV5_database_hardlink_backup_refused _________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:06:42,006 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=100.060000
+______________________ test_wpo_repro_shared_pool_is_gone ______________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:06:44,228 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=10.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=10.0 px=100.060000
+____________________ test_wpo_sell_and_reject_stay_on_book _____________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:06:44,271 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=10.0 px=100.060000
+2026-11-10 11:06:44,276 [INFO] quant_desk.paper_engine: FILL us sell SPY qty=10.0 px=100.939400
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=10.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us sell SPY qty=10.0 px=100.939400
+__________________ test_wpo_same_symbol_independent_positions __________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:06:44,535 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=10.0 px=100.060000
+2026-11-10 11:06:44,542 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=3.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=10.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=3.0 px=100.060000
+____________________ test_wpo_replay_does_not_double_debit _____________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:06:44,580 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=10.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=10.0 px=100.060000
+_____________________ test_wpo_kill_switch_is_per_account ______________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:06:44,629 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=10.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=10.0 px=100.060000
+____________________ test_wpo_ledger_chains_are_independent ____________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:06:44,751 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=10.0 px=100.060000
+2026-11-10 11:06:44,756 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=10.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=10.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=10.0 px=100.060000
+____________________ test_wpo_rollback_does_not_contaminate ____________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:06:44,805 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=10.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=10.0 px=100.060000
+__________________ test_wpo_concurrent_threads_no_cross_book ___________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:06:44,912 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:44,920 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:44,927 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:44,934 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:44,939 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:44,945 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:44,950 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:44,956 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:44,963 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:44,968 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:44,975 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:44,982 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:44,990 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:45,001 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:45,035 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:45,041 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:45,048 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:45,054 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:45,060 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:45,067 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:45,074 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:45,082 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:45,090 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:45,098 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=10.006000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=10.006000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=10.006000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=10.006000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=10.006000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=10.006000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=10.006000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=10.006000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=10.006000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=10.006000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=10.006000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=10.006000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=10.006000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=10.006000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=10.006000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=10.006000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=10.006000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=10.006000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=10.006000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=10.006000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=10.006000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=10.006000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=10.006000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=10.006000
+________________________ test_wpo_concurrent_processes _________________________
+----------------------------- Captured stdout call -----------------------------
+ok bob
+ok alice
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:06:45,232 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:45,255 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:45,274 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:45,280 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:45,285 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:45,290 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:45,295 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:45,299 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:45,308 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:45,336 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:45,343 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:45,350 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:45,359 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:45,369 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:45,379 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+2026-11-10 11:06:45,386 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=10.006000
+_____________ test_wpo_os_kill_after_insert_rolls_back_owner_only ______________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:06:45,624 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=3.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=3.0 px=100.060000
+_______________ test_wpo_intentional_shared_update_is_detectable _______________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:06:45,859 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=10.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=10.0 px=100.060000
+________________ test_wpr_concurrent_partial_fills_two_accounts ________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:06:45,910 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=2.0 px=100.060000
+2026-11-10 11:06:45,918 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=2.0 px=50.030000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=2.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy QQQ qty=2.0 px=50.030000
+__________________ test_wpr_alice_unknown_does_not_block_bob ___________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:06:46,047 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=4.0 px=100.060000
+2026-11-10 11:06:46,066 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=4.0 px=50.030000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=4.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy QQQ qty=4.0 px=50.030000
+______________________ test_wpr_cancel_vs_apply_fill_race ______________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:06:46,134 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=4.0 px=100.060000
+2026-11-10 11:06:46,230 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=4.0 px=100.060000
+2026-11-10 11:06:46,365 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=4.0 px=100.060000
+2026-11-10 11:06:46,461 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=4.0 px=100.060000
+2026-11-10 11:06:46,547 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=4.0 px=100.060000
+2026-11-10 11:06:46,636 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=4.0 px=100.060000
+2026-11-10 11:06:46,752 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=4.0 px=100.060000
+2026-11-10 11:06:46,835 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=4.0 px=100.060000
+2026-11-10 11:06:46,917 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=4.0 px=100.060000
+2026-11-10 11:06:47,001 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=4.0 px=100.060000
+2026-11-10 11:06:47,089 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=4.0 px=100.060000
+2026-11-10 11:06:47,169 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=4.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=4.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=4.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=4.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=4.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=4.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=4.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=4.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=4.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=4.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=4.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=4.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=4.0 px=100.060000
+_________________ test_wpr_same_client_order_id_fully_isolated _________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:06:47,242 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=4.0 px=100.060000
+2026-11-10 11:06:47,250 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=2.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=4.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=2.0 px=100.060000
+_____________________ test_wpr_sigkill_alice_bob_continues _____________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:06:47,331 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=2.0 px=40.024000
+2026-11-10 11:06:47,452 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=2.0 px=40.024000
+2026-11-10 11:06:47,523 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=4.0 px=40.024000
+2026-11-10 11:06:47,562 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=10.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy QQQ qty=2.0 px=40.024000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy QQQ qty=2.0 px=40.024000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy QQQ qty=4.0 px=40.024000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=10.0 px=100.060000
+__________________ test_wpr_consistency_tip_is_account_scoped __________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:06:47,625 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=2.0 px=100.060000
+2026-11-10 11:06:47,632 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=3.0 px=40.024000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=2.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy QQQ qty=3.0 px=40.024000
+________________ test_wpr_consistency_tip_damage_on_one_account ________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:06:47,697 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=2.0 px=100.060000
+2026-11-10 11:06:47,704 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=2.0 px=40.024000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=2.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy QQQ qty=2.0 px=40.024000
+__________ test_wpr_consistency_tip_new_event_does_not_clobber_other ___________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:06:47,772 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=100.060000
+2026-11-10 11:06:47,780 [INFO] quant_desk.paper_engine: FILL us buy QQQ qty=1.0 px=40.024000
+2026-11-10 11:06:47,786 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy QQQ qty=1.0 px=40.024000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=100.060000
+____________________ test_wpr_reserved_lifecycle_happy_path ____________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:06:47,838 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=5.0 px=100.060000
+2026-11-10 11:06:47,851 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=10.0 px=100.060000
+2026-11-10 11:06:47,864 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=2.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=5.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=10.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=2.0 px=100.060000
+__________________ test_wpr_reserved_double_release_detected ___________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:06:47,954 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=4.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=4.0 px=100.060000
+_________________ test_wpr_reserved_forgotten_release_detected _________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:06:48,001 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=4.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=4.0 px=100.060000
+______________ test_wpr_reserved_cross_account_pollution_detected ______________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:06:48,051 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=5.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=5.0 px=100.060000
+=========================== short test summary info ============================
+PASSED tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[eacces-permission_denied-]
+PASSED tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[eio-io_error-]
+PASSED tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[eloop-identity_uncertain-]
+PASSED tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[enotdir-identity_uncertain-]
+PASSED tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[not_regular-identity_uncertain-]
+PASSED tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[missing_dir_present-official_missing_directory_present-]
+PASSED tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[sidecar_eloop-identity_uncertain--wal]
+PASSED tests/test_def_w1_r2_ca_startup.py::test_CA_S2_startup_failure_attack_alias_of_original_inode_refused
+PASSED tests/test_def_w1_r2_ca_startup.py::test_CA_S3_normal_start_records_identity_and_does_not_latch
+PASSED tests/test_def_w1_r2_ca_startup.py::test_CA_S4_not_installed_file_and_directory_absent_keeps_semantics
+PASSED tests/test_def_w1_r2_ca_startup.py::test_CA_S5_latch_api_is_add_only
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_C01_engine_init_normal_and_repeat
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_C02_init_db_normal_and_repeat
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_C03_seed_paper_accounts_normal_and_repeat
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_C04_ensure_paper_account_normal_and_repeat
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_C05_order_txn_sites_normal_and_repeat
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[seed-implicit]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[seed-explicit]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[seed-immediate]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[ensure-implicit]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[ensure-explicit]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[ensure-immediate]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_T03_ensure_paper_account_failure_leaves_no_partial_account_on_official
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_T04_seed_paper_accounts_on_official_refused_before_any_write
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_M02_separate_connections_eight_threads_no_refusal
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F1_engine_init_writes_official_before_isolation_refusal[path]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F1_engine_init_writes_official_before_isolation_refusal[hardlink_alias]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F2_init_db_writes_official_before_isolation_refusal
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[submit-implicit]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[submit-explicit]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[submit-immediate]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[cancel-implicit]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[cancel-explicit]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[cancel-immediate]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[apply_fill-implicit]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[apply_fill-explicit]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[apply_fill-immediate]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[consistency-implicit]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[consistency-explicit]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[consistency-immediate]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F4_shared_connection_other_threads_tx_committed_from_under_it
+PASSED tests/test_def_w1_r2_ca_availability.py::test_CA_AV1_fd_dir_missing
+PASSED tests/test_def_w1_r2_ca_availability.py::test_CA_AV2_fd_dir_permission_denied
+PASSED tests/test_def_w1_r2_ca_availability.py::test_CA_AV3_fd_table_keeps_changing_refuses_after_40_attempts_with_bounded_latency
+PASSED tests/test_def_w1_r2_ca_availability.py::test_CA_AV4_fd_table_stabilising_on_attempt_40_is_not_refused
+PASSED tests/test_def_w1_r2_ca_availability.py::test_CA_AV5_database_hardlink_backup_refused
+PASSED tests/test_def_w1_r2_ca_availability.py::test_CA_AV6_wal_hardlink_refused
+PASSED tests/test_def_w1_r2_ca_availability.py::test_CA_AV7_caller_transaction_refused_where_reachable
+PASSED tests/test_def_w1_r2_ca_availability.py::test_CA_AV8_official_missing_directory_present_refuses_everything
+PASSED tests/test_def_w1_r2_ca_availability.py::test_CA_AV9_every_order_entry_point_stops_on_refusal[submit]
+PASSED tests/test_def_w1_r2_ca_availability.py::test_CA_AV9_every_order_entry_point_stops_on_refusal[cancel]
+PASSED tests/test_def_w1_r2_ca_availability.py::test_CA_AV9_every_order_entry_point_stops_on_refusal[apply_fill]
+PASSED tests/test_def_w1_r2_ca_availability.py::test_CA_AV9_every_order_entry_point_stops_on_refusal[consistency]
+PASSED tests/test_def_w1_r2_ca_e4_contract.py::test_CA_E4N1_official_file_missing_directory_present_refused
+PASSED tests/test_def_w1_r2_ca_e4_contract.py::test_CA_E4N2_official_directory_unverifiable_refused
+PASSED tests/test_def_w1_r2_ca_e4_contract.py::test_CA_E4N3_official_file_and_directory_absent_independent_db_migrates
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_A1_canonical_deleted_alias_still_open_refused
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_A2_canonical_and_directory_gone_pinned_identity_refused
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_A3_alias_path_swapped_after_canonical_gone_refused_by_fd_scan
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_A4_is_official_desk_db_fails_closed_when_canonical_missing_but_dir_present
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_B1_canonical_renamed_and_replaced_alias_refused
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_B2_canonical_replaced_and_old_name_deleted_pinned_refused
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_B3_replaced_canonical_fresh_independent_db_itself_is_protected
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_C1_F_wal_alias_while_official_wal_exists
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_C2_official_wal_deleted_alias_remains_refused
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_C3_official_wal_replaced_alias_remains_refused
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_C4_independent_main_with_hardlinked_wal_of_unknown_origin_refused
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_C5_F_shm_alias_while_official_shm_exists
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_C6_official_shm_deleted_alias_remains_refused
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_C7_official_shm_replaced_alias_remains_refused
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_C8_main_alias_of_wal_mode_official_with_sidecars_refused
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_D1_proc_fd_dir_unavailable_fails_closed
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_D2_proc_listdir_permission_error_fails_closed
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_D3_single_fd_identity_unreadable_fails_closed
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_D4_fd_table_changing_during_scan_fails_closed
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_D5_unexpected_fd_entry_fails_closed
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_D6_closed_fd_between_listing_and_stat_is_not_a_failure
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_D7_E5_policy_holds_even_when_fd_scan_unavailable
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_E1_caller_implicit_transaction_refused
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_E2_caller_explicit_begin_refused
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_E3_caller_begin_immediate_refused
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_E4_without_caller_transaction_migration_takes_own_write_lock
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_N1_independent_db_with_extra_hardlink_refused
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_N2_identity_layer_alone_refuses_official_hardlink
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_N3_identity_layer_alone_refuses_official_wal_alias
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_N4_attach_refused_with_nlink_and_fd_layers_disabled
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_N5_attached_hardlink_of_unknown_origin_refused
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_N6_official_missing_and_directory_unverifiable_fails_closed
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_N7_sidecar_identity_unreadable_fails_closed
+PASSED tests/test_def_w1_r2_hardening.py::test_R2_S1_no_bypass_switch_and_refusal_first
+PASSED tests/test_def_w1_r2_snapshot_metadata.py::test_R2_SNAP1_snapshot_uses_no_content_access_on_any_file
+PASSED tests/test_def_w1_r2_snapshot_metadata.py::test_R2_SNAP2_snapshot_returns_metadata_only_fields
+PASSED tests/test_def_w1_r2_snapshot_metadata.py::test_R2_SNAP3_content_change_with_restored_mtime_still_detected
+PASSED tests/test_def_w1_r2_snapshot_metadata.py::test_R2_SNAP4_replacement_and_removal_detected
+PASSED tests/test_def_w1_r2_snapshot_metadata.py::test_R2_SNAP5_hardlink_to_armed_db_is_blocked_by_identity
+PASSED tests/test_def_w1_r2_snapshot_metadata.py::test_R2_SNAP6_source_contains_no_content_access
+PASSED tests/test_def_w1_r2_snapshot_metadata.py::test_R2_SNAP7_caller_inventory_is_known_and_uses_only_diff_or_metadata
+PASSED tests/test_path_isolation.py::test_make_test_root_not_official
+PASSED tests/test_path_isolation.py::test_refuse_official_db_and_ledger
+PASSED tests/test_path_isolation.py::test_refuse_symlink_to_official
+PASSED tests/test_path_isolation.py::test_refuse_path_traversal_to_official
+PASSED tests/test_path_isolation.py::test_missing_test_root_refused
+PASSED tests/test_path_isolation.py::test_missing_env_require_isolation
+PASSED tests/test_path_isolation.py::test_allow_path_inside_test_root
+PASSED tests/test_path_isolation.py::test_sanitize_index_does_not_touch_official
+PASSED tests/test_path_isolation.py::test_refuse_official_manifest_path
+PASSED tests/test_path_isolation.py::test_contains_traversal
+PASSED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P1_official_path_refused[ro_uri_like_original]
+PASSED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P1_official_path_refused[rw]
+PASSED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P2_alias_paths_cannot_bypass[dotdot]
+PASSED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P2_alias_paths_cannot_bypass[dot_segment]
+PASSED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P2_alias_paths_cannot_bypass[double_slash]
+PASSED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P2_alias_paths_cannot_bypass[relative_cwd]
+PASSED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P2_alias_paths_cannot_bypass[uri_with_params]
+PASSED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P2b_attach_under_memory_main_does_not_write
+PASSED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_F01_hardlink_alias_is_refused
+PASSED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P3_symlink_cannot_bypass[file_symlink]
+PASSED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P3_symlink_cannot_bypass[dir_symlink]
+PASSED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P3_symlink_cannot_bypass[chained_symlink]
+PASSED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P3b_is_official_desk_db_itself_resolves_aliases
+PASSED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P4_synthetic_tmp_db_is_recognised_and_migratable
+PASSED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P5_refusal_before_any_write
+PASSED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_P6_content_hash_identical_before_after
+PASSED tests/test_wpr_wpo_synthetic_db.py::test_wprwpo_S1_real_constant_still_points_at_formal_path
+PASSED tests/test_def_w1_hardlink_protection.py::test_A1_direct_path_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_A2_ro_uri_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_A3_rw_uri_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_A4_is_official_desk_db_on_canonical_path
+PASSED tests/test_def_w1_hardlink_protection.py::test_B1_dotdot_path_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_B2_dot_slash_path_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_B3_double_slash_path_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_B4_relative_path_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_B5_uri_with_extra_parameters_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_B6_file_symlink_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_B7_directory_symlink_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_B8_multi_level_symlink_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_C1_CORE_hardlink_alias_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_C1b_inspect_reports_hardlink_as_official
+PASSED tests/test_def_w1_hardlink_protection.py::test_C2_multiple_hardlinks_all_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_C3_hardlink_from_other_directory_via_relative_path
+PASSED tests/test_def_w1_hardlink_protection.py::test_C4_same_inode_different_name_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_C5_different_inode_same_filename_is_not_official
+PASSED tests/test_def_w1_hardlink_protection.py::test_C6a_TOCTOU_path_swapped_after_open_still_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_C6b_TOCTOU_path_replaced_by_official_after_first_check
+PASSED tests/test_def_w1_hardlink_protection.py::test_C7_hardlink_refused_even_if_canonical_path_is_shadowed
+PASSED tests/test_def_w1_hardlink_protection.py::test_D1_attach_official_under_memory_main_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_D1b_attach_hardlink_under_independent_main_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_D2_file_uri_hardlink_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_D3_mode_ro_hardlink_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_D4_mode_rw_hardlink_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_D5_wal_mode_official_with_sidecars_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_D5b_wal_mode_hardlink_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_D6_wal_sidecar_hardlinked_to_official_wal_refused
+PASSED tests/test_def_w1_hardlink_protection.py::test_D7_temp_and_memory_rows_are_ignored
+PASSED tests/test_def_w1_hardlink_protection.py::test_E1_independent_tmp_db_still_migrates
+PASSED tests/test_def_w1_hardlink_protection.py::test_E2_independent_db_in_wal_mode_still_migrates
+PASSED tests/test_def_w1_hardlink_protection.py::test_E3_symlink_to_independent_db_still_migrates
+PASSED tests/test_def_w1_hardlink_protection.py::test_E4_official_absent_independent_db_migrates
+PASSED tests/test_def_w1_hardlink_protection.py::test_E5_documented_fail_closed_when_process_holds_official_open
+PASSED tests/test_def_w1_hardlink_protection.py::test_G1_official_stat_failure_fails_closed
+PASSED tests/test_def_w1_hardlink_protection.py::test_G2_connection_file_stat_failure_fails_closed
+PASSED tests/test_def_w1_hardlink_protection.py::test_G3_unlinked_connection_file_fails_closed
+PASSED tests/test_def_w1_hardlink_protection.py::test_G4_database_list_failure_fails_closed
+PASSED tests/test_def_w1_hardlink_protection.py::test_G5_is_official_desk_db_fails_closed_on_stat_error
+PASSED tests/test_def_w1_hardlink_protection.py::test_G6_same_inode_number_on_different_device_is_not_official
+PASSED tests/test_def_w1_hardlink_protection.py::test_G7_same_device_different_inode_is_not_official
+PASSED tests/test_def_w1_hardlink_protection.py::test_H1_no_bypass_switch_in_protection_code
+PASSED tests/test_def_w1_hardlink_protection.py::test_H2_refusal_is_first_statement_and_not_wrapped_in_try
+PASSED tests/test_def_w1_hardlink_protection.py::test_H3_recheck_under_write_lock_before_first_write
+PASSED tests/test_def_w1_hardlink_protection.py::test_D1c_attach_refused_without_fd_scan_layer
+PASSED tests/test_def_w1_hardlink_protection.py::test_C1c_hardlink_refused_without_fd_scan_layer
+PASSED tests/test_def_w1_hardlink_protection.py::test_G8_is_official_desk_db_fails_closed_when_official_identity_uncertain
+PASSED tests/test_wpo_account_isolation.py::test_wpo_repro_shared_pool_is_gone
+PASSED tests/test_wpo_account_isolation.py::test_wpo_sell_and_reject_stay_on_book
+PASSED tests/test_wpo_account_isolation.py::test_wpo_cancel_releases_reserve_only_on_that_account
+PASSED tests/test_wpo_account_isolation.py::test_wpo_unknown_keeps_reserve_on_owner_only
+PASSED tests/test_wpo_account_isolation.py::test_wpo_insufficient_cash_does_not_borrow
+PASSED tests/test_wpo_account_isolation.py::test_wpo_missing_account_refused
+PASSED tests/test_wpo_account_isolation.py::test_wpo_same_symbol_independent_positions
+PASSED tests/test_wpo_account_isolation.py::test_wpo_replay_does_not_double_debit
+PASSED tests/test_wpo_account_isolation.py::test_wpo_kill_switch_is_per_account
+PASSED tests/test_wpo_account_isolation.py::test_wpo_db_constraints_reject_empty_and_unknown_account
+PASSED tests/test_wpo_account_isolation.py::test_wpo_schema_unique_is_market_plus_account
+PASSED tests/test_wpo_account_isolation.py::test_wpo_ledger_chains_are_independent
+PASSED tests/test_wpo_account_isolation.py::test_wpo_rollback_does_not_contaminate
+PASSED tests/test_wpo_account_isolation.py::test_wpo_commit_then_hook_does_not_double
+PASSED tests/test_wpo_account_isolation.py::test_wpo_concurrent_threads_no_cross_book
+PASSED tests/test_wpo_account_isolation.py::test_wpo_concurrent_processes
+PASSED tests/test_wpo_account_isolation.py::test_wpo_os_kill_after_insert_rolls_back_owner_only
+PASSED tests/test_wpo_account_isolation.py::test_wpo_os_kill_after_commit_no_double
+PASSED tests/test_wpo_account_isolation.py::test_wpo_migration_from_legacy_schema
+PASSED tests/test_wpo_account_isolation.py::test_wpo_migration_stops_when_unattributable
+PASSED tests/test_wpo_account_isolation.py::test_wpo_ensure_does_not_transfer
+PASSED tests/test_wpo_account_isolation.py::test_wpo_intentional_shared_update_is_detectable
+PASSED tests/test_wpr_multiacct_partial_stress.py::test_wpr_concurrent_partial_fills_two_accounts
+PASSED tests/test_wpr_multiacct_partial_stress.py::test_wpr_alice_unknown_does_not_block_bob
+PASSED tests/test_wpr_multiacct_partial_stress.py::test_wpr_cancel_vs_apply_fill_race
+PASSED tests/test_wpr_multiacct_partial_stress.py::test_wpr_same_client_order_id_fully_isolated
+PASSED tests/test_wpr_multiacct_partial_stress.py::test_wpr_sigkill_alice_bob_continues
+PASSED tests/test_wpr_multiacct_partial_stress.py::test_wpr_consistency_tip_is_account_scoped
+PASSED tests/test_wpr_multiacct_partial_stress.py::test_wpr_consistency_tip_damage_on_one_account
+PASSED tests/test_wpr_multiacct_partial_stress.py::test_wpr_consistency_tip_new_event_does_not_clobber_other
+PASSED tests/test_wpr_multiacct_partial_stress.py::test_wpr_reserved_lifecycle_happy_path
+PASSED tests/test_wpr_multiacct_partial_stress.py::test_wpr_reserved_double_release_detected
+PASSED tests/test_wpr_multiacct_partial_stress.py::test_wpr_reserved_forgotten_release_detected
+PASSED tests/test_wpr_multiacct_partial_stress.py::test_wpr_reserved_cross_account_pollution_detected
+206 passed, 2 deselected in 11.23s
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T11:06:48.313Z
+### 时长(秒): 11.43
+### 退出码: 0

@@ -1,0 +1,352 @@
+{
+ "rev": "d721001566b341ab2bbfd44da2a1cbfaf60ae632",
+ "results": [
+  {
+   "id": "L01",
+   "category": "latch",
+   "mutation": "pin_official_identity swallows the failure again (no record)",
+   "killed": true,
+   "summary": "7 failed, 153 passed, 1 deselected in 8.84s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[eacces-permission_denied-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[eio-io_error-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[eloop-identity_uncertain-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[enotdir-identity_uncertain-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[not_regular-identity_uncertain-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[sidecar_eloop-identity_uncertain--wal]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S2_startup_failure_attack_alias_of_original_inode_refused"
+   ]
+  },
+  {
+   "id": "L02",
+   "category": "latch",
+   "mutation": "refuse_official_db does not consult the latch",
+   "killed": true,
+   "summary": "8 failed, 152 passed, 1 deselected in 8.66s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[eacces-permission_denied-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[eio-io_error-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[eloop-identity_uncertain-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[enotdir-identity_uncertain-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[missing_dir_present-official_missing_directory_present-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[not_regular-identity_uncertain-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[sidecar_eloop-identity_uncertain--wal]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S2_startup_failure_attack_alias_of_original_inode_refused"
+   ]
+  },
+  {
+   "id": "L03",
+   "category": "latch",
+   "mutation": "is_official_desk_db ignores the latch",
+   "killed": true,
+   "summary": "7 failed, 153 passed, 1 deselected in 8.46s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[eacces-permission_denied-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[eio-io_error-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[eloop-identity_uncertain-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[enotdir-identity_uncertain-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[missing_dir_present-official_missing_directory_present-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[not_regular-identity_uncertain-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[sidecar_eloop-identity_uncertain--wal]"
+   ]
+  },
+  {
+   "id": "L04",
+   "category": "latch",
+   "mutation": "latch not persisted outside the module (fresh re-import starts clean)",
+   "killed": true,
+   "summary": "7 failed, 153 passed, 1 deselected in 8.55s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[eacces-permission_denied-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[eio-io_error-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[eloop-identity_uncertain-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[enotdir-identity_uncertain-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[missing_dir_present-official_missing_directory_present-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[not_regular-identity_uncertain-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[sidecar_eloop-identity_uncertain--wal]"
+   ]
+  },
+  {
+   "id": "L05",
+   "category": "latch",
+   "mutation": "successful re-pin clears the latch",
+   "killed": true,
+   "summary": "7 failed, 153 passed, 1 deselected in 8.64s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[eacces-permission_denied-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[eio-io_error-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[eloop-identity_uncertain-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[enotdir-identity_uncertain-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[missing_dir_present-official_missing_directory_present-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[not_regular-identity_uncertain-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[sidecar_eloop-identity_uncertain--wal]"
+   ]
+  },
+  {
+   "id": "L06",
+   "category": "latch",
+   "mutation": "PermissionError classified as identity_uncertain",
+   "killed": true,
+   "summary": "1 failed, 159 passed, 1 deselected in 8.62s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[eacces-permission_denied-]"
+   ]
+  },
+  {
+   "id": "L07",
+   "category": "latch",
+   "mutation": "EIO classified as identity_uncertain",
+   "killed": true,
+   "summary": "1 failed, 159 passed, 1 deselected in 8.58s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[eio-io_error-]"
+   ]
+  },
+  {
+   "id": "L08",
+   "category": "latch",
+   "mutation": "non-regular official accepted",
+   "killed": true,
+   "summary": "1 failed, 159 passed, 1 deselected in 8.30s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[not_regular-identity_uncertain-]"
+   ]
+  },
+  {
+   "id": "L09",
+   "category": "latch",
+   "mutation": "official missing while directory exists is not recorded",
+   "killed": true,
+   "summary": "1 failed, 159 passed, 1 deselected in 8.51s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[missing_dir_present-official_missing_directory_present-]"
+   ]
+  },
+  {
+   "id": "L10",
+   "category": "latch",
+   "mutation": "genuine not-installed (dir ENOENT) latched",
+   "killed": true,
+   "summary": "1 failed, 159 passed, 1 deselected in 8.84s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S4_not_installed_file_and_directory_absent_keeps_semantics"
+   ]
+  },
+  {
+   "id": "L11",
+   "category": "latch",
+   "mutation": "sidecar startup failures not recorded",
+   "killed": true,
+   "summary": "1 failed, 159 passed, 1 deselected in 8.75s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[sidecar_eloop-identity_uncertain--wal]"
+   ]
+  },
+  {
+   "id": "L12",
+   "category": "latch",
+   "mutation": "latch attributes assignable",
+   "killed": true,
+   "summary": "1 failed, 159 passed, 1 deselected in 8.48s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S5_latch_api_is_add_only"
+   ]
+  },
+  {
+   "id": "L13",
+   "category": "latch",
+   "mutation": "latch gains a public clear()",
+   "killed": true,
+   "summary": "1 failed, 159 passed, 1 deselected in 8.44s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S5_latch_api_is_add_only"
+   ]
+  },
+  {
+   "id": "L14",
+   "category": "latch",
+   "mutation": "latch consulted only after PRAGMA database_list",
+   "killed": true,
+   "summary": "8 failed, 152 passed, 1 deselected in 8.42s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[eacces-permission_denied-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[eio-io_error-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[eloop-identity_uncertain-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[enotdir-identity_uncertain-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[missing_dir_present-official_missing_directory_present-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[not_regular-identity_uncertain-]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[sidecar_eloop-identity_uncertain--wal]",
+    "tests/test_def_w1_r2_ca_startup.py::test_CA_S2_startup_failure_attack_alias_of_original_inode_refused"
+   ]
+  },
+  {
+   "id": "T01",
+   "category": "transaction",
+   "mutation": "migrate: in_transaction refusal removed",
+   "killed": true,
+   "summary": "10 failed, 150 passed, 1 deselected in 8.44s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_ca_availability.py::test_CA_AV7_caller_transaction_refused_where_reachable",
+    "tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[ensure-explicit]",
+    "tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[ensure-immediate]",
+    "tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[ensure-implicit]",
+    "tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[seed-explicit]",
+    "tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[seed-immediate]",
+    "tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[seed-implicit]",
+    "tests/test_def_w1_r2_hardening.py::test_R2_E1_caller_implicit_transaction_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_E2_caller_explicit_begin_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_E3_caller_begin_immediate_refused"
+   ]
+  },
+  {
+   "id": "T02",
+   "category": "transaction",
+   "mutation": "migrate: rolls back the caller's transaction and proceeds",
+   "killed": true,
+   "summary": "10 failed, 150 passed, 1 deselected in 8.91s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_ca_availability.py::test_CA_AV7_caller_transaction_refused_where_reachable",
+    "tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[ensure-explicit]",
+    "tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[ensure-immediate]",
+    "tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[ensure-implicit]",
+    "tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[seed-explicit]",
+    "tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[seed-immediate]",
+    "tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[seed-implicit]",
+    "tests/test_def_w1_r2_hardening.py::test_R2_E1_caller_implicit_transaction_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_E2_caller_explicit_begin_refused",
+    "tests/test_def_w1_r2_hardening.py::test_R2_E3_caller_begin_immediate_refused"
+   ]
+  },
+  {
+   "id": "T03",
+   "category": "transaction",
+   "mutation": "ensure_paper_account swallows the migration refusal",
+   "killed": true,
+   "summary": "4 failed, 156 passed, 1 deselected in 9.07s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_ca_availability.py::test_CA_AV7_caller_transaction_refused_where_reachable",
+    "tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[ensure-explicit]",
+    "tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[ensure-immediate]",
+    "tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[ensure-implicit]"
+   ]
+  },
+  {
+   "id": "P01",
+   "category": "propagation",
+   "mutation": "PaperEngine.__init__ swallows the refusal",
+   "killed": true,
+   "summary": "6 failed, 154 passed, 1 deselected in 8.84s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_ca_availability.py::test_CA_AV1_fd_dir_missing",
+    "tests/test_def_w1_r2_ca_availability.py::test_CA_AV2_fd_dir_permission_denied",
+    "tests/test_def_w1_r2_ca_availability.py::test_CA_AV5_database_hardlink_backup_refused",
+    "tests/test_def_w1_r2_ca_availability.py::test_CA_AV8_official_missing_directory_present_refuses_everything",
+    "tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F1_engine_init_writes_official_before_isolation_refusal[hardlink_alias]",
+    "tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F1_engine_init_writes_official_before_isolation_refusal[path]"
+   ]
+  },
+  {
+   "id": "P02",
+   "category": "propagation",
+   "mutation": "PaperEngine.__init__ no longer calls the migration",
+   "killed": true,
+   "summary": "6 failed, 154 passed, 1 deselected in 8.19s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_ca_availability.py::test_CA_AV1_fd_dir_missing",
+    "tests/test_def_w1_r2_ca_availability.py::test_CA_AV2_fd_dir_permission_denied",
+    "tests/test_def_w1_r2_ca_availability.py::test_CA_AV5_database_hardlink_backup_refused",
+    "tests/test_def_w1_r2_ca_availability.py::test_CA_AV8_official_missing_directory_present_refuses_everything",
+    "tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F1_engine_init_writes_official_before_isolation_refusal[hardlink_alias]",
+    "tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F1_engine_init_writes_official_before_isolation_refusal[path]"
+   ]
+  },
+  {
+   "id": "P03",
+   "category": "propagation",
+   "mutation": "init_db swallows the refusal (except ImportError -> Exception)",
+   "killed": true,
+   "summary": "2 failed, 158 passed, 1 deselected in 8.52s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_ca_availability.py::test_CA_AV8_official_missing_directory_present_refuses_everything",
+    "tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F2_init_db_writes_official_before_isolation_refusal"
+   ]
+  },
+  {
+   "id": "P04",
+   "category": "propagation",
+   "mutation": "seed_paper_accounts swallows the refusal",
+   "killed": true,
+   "summary": "4 failed, 156 passed, 1 deselected in 8.42s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[seed-explicit]",
+    "tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[seed-immediate]",
+    "tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[seed-implicit]",
+    "tests/test_def_w1_r2_ca_callers.py::test_CA_T04_seed_paper_accounts_on_official_refused_before_any_write"
+   ]
+  },
+  {
+   "id": "P05",
+   "category": "propagation",
+   "mutation": "submit_idempotent swallows the refusal",
+   "killed": true,
+   "summary": "7 failed, 153 passed, 1 deselected in 9.06s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_ca_availability.py::test_CA_AV1_fd_dir_missing",
+    "tests/test_def_w1_r2_ca_availability.py::test_CA_AV2_fd_dir_permission_denied",
+    "tests/test_def_w1_r2_ca_availability.py::test_CA_AV3_fd_table_keeps_changing_refuses_after_40_attempts_with_bounded_latency",
+    "tests/test_def_w1_r2_ca_availability.py::test_CA_AV5_database_hardlink_backup_refused",
+    "tests/test_def_w1_r2_ca_availability.py::test_CA_AV6_wal_hardlink_refused",
+    "tests/test_def_w1_r2_ca_availability.py::test_CA_AV8_official_missing_directory_present_refuses_everything",
+    "tests/test_def_w1_r2_ca_availability.py::test_CA_AV9_every_order_entry_point_stops_on_refusal[submit]"
+   ]
+  },
+  {
+   "id": "P06",
+   "category": "propagation",
+   "mutation": "cancel_remaining swallows the refusal",
+   "killed": true,
+   "summary": "1 failed, 159 passed, 1 deselected in 8.43s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_ca_availability.py::test_CA_AV9_every_order_entry_point_stops_on_refusal[cancel]"
+   ]
+  },
+  {
+   "id": "P07",
+   "category": "propagation",
+   "mutation": "apply_fill_event swallows the refusal",
+   "killed": true,
+   "summary": "1 failed, 159 passed, 1 deselected in 8.50s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_ca_availability.py::test_CA_AV9_every_order_entry_point_stops_on_refusal[apply_fill]"
+   ]
+  },
+  {
+   "id": "P08",
+   "category": "propagation",
+   "mutation": "consistency_report swallows the refusal",
+   "killed": true,
+   "summary": "1 failed, 159 passed, 1 deselected in 8.64s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_ca_availability.py::test_CA_AV9_every_order_entry_point_stops_on_refusal[consistency]"
+   ]
+  },
+  {
+   "id": "P09",
+   "category": "propagation",
+   "mutation": "submit_idempotent converts the refusal into a generic RuntimeError",
+   "killed": true,
+   "summary": "7 failed, 153 passed, 1 deselected in 8.83s",
+   "killing_tests": [
+    "tests/test_def_w1_r2_ca_availability.py::test_CA_AV1_fd_dir_missing",
+    "tests/test_def_w1_r2_ca_availability.py::test_CA_AV2_fd_dir_permission_denied",
+    "tests/test_def_w1_r2_ca_availability.py::test_CA_AV3_fd_table_keeps_changing_refuses_after_40_attempts_with_bounded_latency",
+    "tests/test_def_w1_r2_ca_availability.py::test_CA_AV5_database_hardlink_backup_refused",
+    "tests/test_def_w1_r2_ca_availability.py::test_CA_AV6_wal_hardlink_refused",
+    "tests/test_def_w1_r2_ca_availability.py::test_CA_AV8_official_missing_directory_present_refuses_everything",
+    "tests/test_def_w1_r2_ca_availability.py::test_CA_AV9_every_order_entry_point_stops_on_refusal[submit]"
+   ]
+  }
+ ],
+ "killed": 26,
+ "total": 26
+}

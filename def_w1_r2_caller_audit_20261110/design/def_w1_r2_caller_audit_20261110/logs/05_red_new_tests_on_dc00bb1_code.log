@@ -1,0 +1,320 @@
+### t44ua6 RED: new tests (98aaace961bb286936aa74b8a2533caefa2fbc31) overlaid on dc00bb1 production code | archive=dc00bb1 overlays=[98aaace961bb286936aa74b8a2533caefa2fbc31:tests/ca_startup_harness.py 98aaace961bb286936aa74b8a2533caefa2fbc31:tests/test_def_w1_r2_ca_startup.py 98aaace961bb286936aa74b8a2533caefa2fbc31:tests/test_def_w1_r2_ca_callers.py 98aaace961bb286936aa74b8a2533caefa2fbc31:tests/test_def_w1_r2_ca_availability.py 98aaace961bb286936aa74b8a2533caefa2fbc31:tests/test_def_w1_r2_ca_e4_contract.py ] tmp=/tmp/p3_dc00bb1.TmUu
+### 命令: /workspace/quant-desk/.venv/bin/python -m pytest -rA -q tests/test_def_w1_r2_ca_startup.py tests/test_def_w1_r2_ca_callers.py tests/test_def_w1_r2_ca_availability.py tests/test_def_w1_r2_ca_e4_contract.py -p no:cacheprovider -p no:cacheprovider
+### 工作目录: /tmp/p3_dc00bb1.TmUu
+### 环境: PYTHONDONTWRITEBYTECODE=1 GIT_DIR=/workspace/quant-desk/.git
+### 开始(UTC): 2026-11-10T11:00:15.632Z
+### ---- 原始输出（未过滤）----
+FFFFFFFF..F.........................................                     [100%]
+=================================== FAILURES ===================================
+_ test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[eacces-permission_denied-] _
+
+scenario = 'eacces', kind = 'permission_denied', suffix = ''
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-859/test_CA_S1_startup_identity_fa0')
+
+    @pytest.mark.parametrize("scenario,kind,suffix", [
+        ("eacces", "permission_denied", ""),
+        ("eio", "io_error", ""),
+        ("eloop", "identity_uncertain", ""),
+        ("enotdir", "identity_uncertain", ""),
+        ("not_regular", "identity_uncertain", ""),
+        ("missing_dir_present", "official_missing_directory_present", ""),
+        ("sidecar_eloop", "identity_uncertain", "-wal"),
+    ])
+    def test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed(scenario, kind, suffix, tmp_path):
+        d = run(scenario, tmp_path)
+        assert d["official_healthy_after_recovery"] is True
+        kinds = [(f[0], f[1]) for f in d["startup_failures"]]
+>       assert (kind, suffix) in kinds, d["startup_failures"]
+E       AssertionError: []
+E       assert ('permission_denied', '') in []
+
+tests/test_def_w1_r2_ca_startup.py:55: AssertionError
+_ test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[eio-io_error-] _
+
+scenario = 'eio', kind = 'io_error', suffix = ''
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-859/test_CA_S1_startup_identity_fa1')
+
+    @pytest.mark.parametrize("scenario,kind,suffix", [
+        ("eacces", "permission_denied", ""),
+        ("eio", "io_error", ""),
+        ("eloop", "identity_uncertain", ""),
+        ("enotdir", "identity_uncertain", ""),
+        ("not_regular", "identity_uncertain", ""),
+        ("missing_dir_present", "official_missing_directory_present", ""),
+        ("sidecar_eloop", "identity_uncertain", "-wal"),
+    ])
+    def test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed(scenario, kind, suffix, tmp_path):
+        d = run(scenario, tmp_path)
+        assert d["official_healthy_after_recovery"] is True
+        kinds = [(f[0], f[1]) for f in d["startup_failures"]]
+>       assert (kind, suffix) in kinds, d["startup_failures"]
+E       AssertionError: []
+E       assert ('io_error', '') in []
+
+tests/test_def_w1_r2_ca_startup.py:55: AssertionError
+_ test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[eloop-identity_uncertain-] _
+
+scenario = 'eloop', kind = 'identity_uncertain', suffix = ''
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-859/test_CA_S1_startup_identity_fa2')
+
+    @pytest.mark.parametrize("scenario,kind,suffix", [
+        ("eacces", "permission_denied", ""),
+        ("eio", "io_error", ""),
+        ("eloop", "identity_uncertain", ""),
+        ("enotdir", "identity_uncertain", ""),
+        ("not_regular", "identity_uncertain", ""),
+        ("missing_dir_present", "official_missing_directory_present", ""),
+        ("sidecar_eloop", "identity_uncertain", "-wal"),
+    ])
+    def test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed(scenario, kind, suffix, tmp_path):
+        d = run(scenario, tmp_path)
+        assert d["official_healthy_after_recovery"] is True
+        kinds = [(f[0], f[1]) for f in d["startup_failures"]]
+>       assert (kind, suffix) in kinds, d["startup_failures"]
+E       AssertionError: []
+E       assert ('identity_uncertain', '') in []
+
+tests/test_def_w1_r2_ca_startup.py:55: AssertionError
+_ test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[enotdir-identity_uncertain-] _
+
+scenario = 'enotdir', kind = 'identity_uncertain', suffix = ''
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-859/test_CA_S1_startup_identity_fa3')
+
+    @pytest.mark.parametrize("scenario,kind,suffix", [
+        ("eacces", "permission_denied", ""),
+        ("eio", "io_error", ""),
+        ("eloop", "identity_uncertain", ""),
+        ("enotdir", "identity_uncertain", ""),
+        ("not_regular", "identity_uncertain", ""),
+        ("missing_dir_present", "official_missing_directory_present", ""),
+        ("sidecar_eloop", "identity_uncertain", "-wal"),
+    ])
+    def test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed(scenario, kind, suffix, tmp_path):
+        d = run(scenario, tmp_path)
+        assert d["official_healthy_after_recovery"] is True
+        kinds = [(f[0], f[1]) for f in d["startup_failures"]]
+>       assert (kind, suffix) in kinds, d["startup_failures"]
+E       AssertionError: []
+E       assert ('identity_uncertain', '') in []
+
+tests/test_def_w1_r2_ca_startup.py:55: AssertionError
+_ test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[not_regular-identity_uncertain-] _
+
+scenario = 'not_regular', kind = 'identity_uncertain', suffix = ''
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-859/test_CA_S1_startup_identity_fa4')
+
+    @pytest.mark.parametrize("scenario,kind,suffix", [
+        ("eacces", "permission_denied", ""),
+        ("eio", "io_error", ""),
+        ("eloop", "identity_uncertain", ""),
+        ("enotdir", "identity_uncertain", ""),
+        ("not_regular", "identity_uncertain", ""),
+        ("missing_dir_present", "official_missing_directory_present", ""),
+        ("sidecar_eloop", "identity_uncertain", "-wal"),
+    ])
+    def test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed(scenario, kind, suffix, tmp_path):
+        d = run(scenario, tmp_path)
+        assert d["official_healthy_after_recovery"] is True
+        kinds = [(f[0], f[1]) for f in d["startup_failures"]]
+>       assert (kind, suffix) in kinds, d["startup_failures"]
+E       AssertionError: []
+E       assert ('identity_uncertain', '') in []
+
+tests/test_def_w1_r2_ca_startup.py:55: AssertionError
+_ test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[missing_dir_present-official_missing_directory_present-] _
+
+scenario = 'missing_dir_present', kind = 'official_missing_directory_present'
+suffix = ''
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-859/test_CA_S1_startup_identity_fa5')
+
+    @pytest.mark.parametrize("scenario,kind,suffix", [
+        ("eacces", "permission_denied", ""),
+        ("eio", "io_error", ""),
+        ("eloop", "identity_uncertain", ""),
+        ("enotdir", "identity_uncertain", ""),
+        ("not_regular", "identity_uncertain", ""),
+        ("missing_dir_present", "official_missing_directory_present", ""),
+        ("sidecar_eloop", "identity_uncertain", "-wal"),
+    ])
+    def test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed(scenario, kind, suffix, tmp_path):
+        d = run(scenario, tmp_path)
+        assert d["official_healthy_after_recovery"] is True
+        kinds = [(f[0], f[1]) for f in d["startup_failures"]]
+>       assert (kind, suffix) in kinds, d["startup_failures"]
+E       AssertionError: []
+E       assert ('official_missing_directory_present', '') in []
+
+tests/test_def_w1_r2_ca_startup.py:55: AssertionError
+_ test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[sidecar_eloop-identity_uncertain--wal] _
+
+scenario = 'sidecar_eloop', kind = 'identity_uncertain', suffix = '-wal'
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-859/test_CA_S1_startup_identity_fa6')
+
+    @pytest.mark.parametrize("scenario,kind,suffix", [
+        ("eacces", "permission_denied", ""),
+        ("eio", "io_error", ""),
+        ("eloop", "identity_uncertain", ""),
+        ("enotdir", "identity_uncertain", ""),
+        ("not_regular", "identity_uncertain", ""),
+        ("missing_dir_present", "official_missing_directory_present", ""),
+        ("sidecar_eloop", "identity_uncertain", "-wal"),
+    ])
+    def test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed(scenario, kind, suffix, tmp_path):
+        d = run(scenario, tmp_path)
+        assert d["official_healthy_after_recovery"] is True
+        kinds = [(f[0], f[1]) for f in d["startup_failures"]]
+>       assert (kind, suffix) in kinds, d["startup_failures"]
+E       AssertionError: []
+E       assert ('identity_uncertain', '-wal') in []
+
+tests/test_def_w1_r2_ca_startup.py:55: AssertionError
+______ test_CA_S2_startup_failure_attack_alias_of_original_inode_refused _______
+
+tmp_path = PosixPath('/tmp/pytest-of-box/pytest-859/test_CA_S2_startup_failure_att0')
+
+    def test_CA_S2_startup_failure_attack_alias_of_original_inode_refused(tmp_path):
+        """修复前：启动 stat 失败被吞掉 → 恢复后旧 inode 的别名（nlink=1）被迁移（写入原正式 inode）。"""
+        d = run("eacces", tmp_path)
+        assert d["alias_nlink"] == 1 and d["alias_is_original_inode"] is True
+>       assert_refused_before_any_sql(d, "attack_alias_of_original_after_recovery")
+
+tests/test_def_w1_r2_ca_startup.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+d = {'scenario': 'eacces', 'official_healthy_after_recovery': True, 'startup_failures': [], 'alias_nlink': 1, ...}
+label = 'attack_alias_of_original_after_recovery'
+
+    def assert_refused_before_any_sql(d, label):
+        a = d[label]
+>       assert a["outcome"].startswith("OfficialDatabaseForbidden"), (label, a)
+E       AssertionError: ('attack_alias_of_original_after_recovery', {'outcome': 'MIGRATED', 'sql': ['PRAGMA database_list', 'PRAGMA database_l...E type='table' AND name='paper_accounts'", 'PRAGMA table_info(paper_accounts)'], 'n_sql': 32, 'total_changes': 1, ...})
+E       assert False
+E        +  where False = <built-in method startswith of str object at 0x7fc21145b7b0>('OfficialDatabaseForbidden')
+E        +    where <built-in method startswith of str object at 0x7fc21145b7b0> = 'MIGRATED'.startswith
+
+tests/test_def_w1_r2_ca_startup.py:37: AssertionError
+_______________________ test_CA_S5_latch_api_is_add_only _______________________
+
+    def test_CA_S5_latch_api_is_add_only():
+        import inspect
+        sys.path.insert(0, str(ROOT / "src"))
+        import paper.account_isolation as AI
+>       assert callable(getattr(AI, "startup_identity_failures", None))
+E       AssertionError: assert False
+E        +  where False = callable(None)
+E        +    where None = getattr(<module 'paper.account_isolation' from '/tmp/p3_dc00bb1.TmUu/src/paper/account_isolation.py'>, 'startup_identity_failures', None)
+
+tests/test_def_w1_r2_ca_startup.py:89: AssertionError
+==================================== PASSES ====================================
+________________ test_CA_C05_order_txn_sites_normal_and_repeat _________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:00:17,636 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=10.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=10.0 px=100.060000
+__________ test_CA_M02_separate_connections_eight_threads_no_refusal ___________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:00:18,142 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=100.060000
+2026-11-10 11:00:18,159 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=100.060000
+2026-11-10 11:00:18,170 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=100.060000
+2026-11-10 11:00:18,194 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=100.060000
+2026-11-10 11:00:18,234 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=100.060000
+2026-11-10 11:00:18,258 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=100.060000
+2026-11-10 11:00:18,289 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=100.060000
+2026-11-10 11:00:18,309 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=100.060000
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=100.060000
+_ test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[submit-implicit] _
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:00:18,461 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=10.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=10.0 px=100.060000
+_ test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[submit-explicit] _
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:00:18,546 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=10.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=10.0 px=100.060000
+_ test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[submit-immediate] _
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:00:18,600 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=10.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=10.0 px=100.060000
+__________________________ test_CA_AV1_fd_dir_missing __________________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:00:19,123 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=100.060000
+________ test_CA_AV4_fd_table_stabilising_on_attempt_40_is_not_refused _________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:00:20,633 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=100.060000
+_________________ test_CA_AV5_database_hardlink_backup_refused _________________
+----------------------------- Captured stderr call -----------------------------
+2026-11-10 11:00:20,680 [INFO] quant_desk.paper_engine: FILL us buy SPY qty=1.0 px=100.060000
+------------------------------ Captured log call -------------------------------
+INFO     quant_desk.paper_engine:order_txn.py:815 FILL us buy SPY qty=1.0 px=100.060000
+=========================== short test summary info ============================
+PASSED tests/test_def_w1_r2_ca_startup.py::test_CA_S3_normal_start_records_identity_and_does_not_latch
+PASSED tests/test_def_w1_r2_ca_startup.py::test_CA_S4_not_installed_file_and_directory_absent_keeps_semantics
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_C01_engine_init_normal_and_repeat
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_C02_init_db_normal_and_repeat
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_C03_seed_paper_accounts_normal_and_repeat
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_C04_ensure_paper_account_normal_and_repeat
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_C05_order_txn_sites_normal_and_repeat
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[seed-implicit]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[seed-explicit]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[seed-immediate]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[ensure-implicit]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[ensure-explicit]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_T01_conn_level_callers_in_caller_tx_refused_before_any_write[ensure-immediate]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_T03_ensure_paper_account_failure_leaves_no_partial_account_on_official
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_T04_seed_paper_accounts_on_official_refused_before_any_write
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_M02_separate_connections_eight_threads_no_refusal
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F1_engine_init_writes_official_before_isolation_refusal[path]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F1_engine_init_writes_official_before_isolation_refusal[hardlink_alias]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F2_init_db_writes_official_before_isolation_refusal
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[submit-implicit]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[submit-explicit]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[submit-immediate]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[cancel-implicit]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[cancel-explicit]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[cancel-immediate]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[apply_fill-implicit]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[apply_fill-explicit]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[apply_fill-immediate]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[consistency-implicit]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[consistency-explicit]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F3_order_txn_sites_commit_caller_tx_and_bypass_tx_refusal[consistency-immediate]
+PASSED tests/test_def_w1_r2_ca_callers.py::test_CA_FINDING_F4_shared_connection_other_threads_tx_committed_from_under_it
+PASSED tests/test_def_w1_r2_ca_availability.py::test_CA_AV1_fd_dir_missing
+PASSED tests/test_def_w1_r2_ca_availability.py::test_CA_AV2_fd_dir_permission_denied
+PASSED tests/test_def_w1_r2_ca_availability.py::test_CA_AV3_fd_table_keeps_changing_refuses_after_40_attempts_with_bounded_latency
+PASSED tests/test_def_w1_r2_ca_availability.py::test_CA_AV4_fd_table_stabilising_on_attempt_40_is_not_refused
+PASSED tests/test_def_w1_r2_ca_availability.py::test_CA_AV5_database_hardlink_backup_refused
+PASSED tests/test_def_w1_r2_ca_availability.py::test_CA_AV6_wal_hardlink_refused
+PASSED tests/test_def_w1_r2_ca_availability.py::test_CA_AV7_caller_transaction_refused_where_reachable
+PASSED tests/test_def_w1_r2_ca_availability.py::test_CA_AV8_official_missing_directory_present_refuses_everything
+PASSED tests/test_def_w1_r2_ca_e4_contract.py::test_CA_E4N1_official_file_missing_directory_present_refused
+PASSED tests/test_def_w1_r2_ca_e4_contract.py::test_CA_E4N2_official_directory_unverifiable_refused
+PASSED tests/test_def_w1_r2_ca_e4_contract.py::test_CA_E4N3_official_file_and_directory_absent_independent_db_migrates
+FAILED tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[eacces-permission_denied-]
+FAILED tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[eio-io_error-]
+FAILED tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[eloop-identity_uncertain-]
+FAILED tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[enotdir-identity_uncertain-]
+FAILED tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[not_regular-identity_uncertain-]
+FAILED tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[missing_dir_present-official_missing_directory_present-]
+FAILED tests/test_def_w1_r2_ca_startup.py::test_CA_S1_startup_identity_failure_latches_and_every_later_migration_fails_closed[sidecar_eloop-identity_uncertain--wal]
+FAILED tests/test_def_w1_r2_ca_startup.py::test_CA_S2_startup_failure_attack_alias_of_original_inode_refused
+FAILED tests/test_def_w1_r2_ca_startup.py::test_CA_S5_latch_api_is_add_only
+9 failed, 43 passed in 5.08s
+### ---- 结束 ----
+### 结束(UTC): 2026-11-10T11:00:20.888Z
+### 时长(秒): 5.26
+### 退出码: 1

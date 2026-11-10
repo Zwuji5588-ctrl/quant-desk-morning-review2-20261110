@@ -1,0 +1,169 @@
+diff --git a/src/paper/account_isolation.py b/src/paper/account_isolation.py
+index bc8f75f..62f35d2 100644
+--- a/src/paper/account_isolation.py
++++ b/src/paper/account_isolation.py
+@@ -14,6 +14,8 @@ import errno
+ import json
+ import os
+ import sqlite3
++import stat
++import sys
+ import time
+ from pathlib import Path
+ from typing import Any, Optional
+@@ -97,6 +99,77 @@ _FD_SCAN_ATTEMPTS = 40          # bounded retries for a stable fd table (other t
+ _FD_SCAN_BACKOFF_S = (0.0005, 0.02)  # first sleep, cap (exponential); worst case ~0.7 s before failing closed
+ _OBSERVED_OFFICIAL: dict[tuple[str, str], set[tuple[int, int]]] = {}
+ 
++# t44ua6: startup identity failures are latched for the whole process (add-only).
++# pin_official_identity() runs at module import (process start). If the identity of the official database (or a
++# sidecar) cannot be established there, the process could otherwise never prove that a later connection is not an
++# alias of the official inode it failed to record. The failure is therefore recorded in a process-level, add-only
++# latch and every later refuse_official_db() / migrate_account_isolation() call fails closed - also after the file
++# becomes readable again, after pin_official_identity() is called again, after importlib.reload() and after a fresh
++# re-import (the latch lives on the ``sys`` module, outside this module's namespace). There is no API, parameter or
++# environment variable that clears it; only a new process starts clean. (In-process code that deliberately
++# rewrites private interpreter state is outside the threat model - it could equally replace this module.)
++# Kinds: permission_denied (EACCES/EPERM), io_error (EIO), identity_uncertain (any other OSError, not a regular
++# file), official_missing_directory_present (file ENOENT while its directory exists or cannot be checked).
++# Genuine "not installed" (official file AND directory absent) is not a failure.
++_STARTUP_LATCH_ATTR = "_qd_paper_account_isolation_startup_identity_latch"
++
++
++class _StartupIdentityLatch:
++    """Add-only record of startup identity failures. No clear/reset/remove; attributes cannot be reassigned."""
++
++    __slots__ = ("_events",)
++
++    def __init__(self) -> None:
++        object.__setattr__(self, "_events", ())
++
++    def __setattr__(self, name, value):
++        raise AttributeError("startup identity latch is add-only")
++
++    def __delattr__(self, name):
++        raise AttributeError("startup identity latch is add-only")
++
++    def record(self, kind: str, suffix: str, detail: str) -> None:
++        object.__setattr__(self, "_events", self._events + ((kind, suffix, detail),))
++
++    @property
++    def events(self) -> tuple:
++        return self._events
++
++
++def _process_latch():
++    latch = getattr(sys, _STARTUP_LATCH_ATTR, None)
++    if latch is None or not (callable(getattr(latch, "record", None)) and isinstance(getattr(latch, "events", None), tuple)):
++        latch = _StartupIdentityLatch()
++        setattr(sys, _STARTUP_LATCH_ATTR, latch)
++    return latch
++
++
++_STARTUP_LATCH = _process_latch()
++
++
++def startup_identity_failures() -> tuple:
++    """Read-only view of the latched startup identity failures of this process: ((kind, suffix, detail), ...)."""
++    return tuple(_STARTUP_LATCH.events)
++
++
++def _classify_identity_error(exc: OSError) -> str:
++    if isinstance(exc, PermissionError) or exc.errno in (errno.EACCES, errno.EPERM):
++        return "permission_denied"
++    if exc.errno == errno.EIO:
++        return "io_error"
++    return "identity_uncertain"
++
++
++def _refuse_if_startup_failed() -> None:
++    events = _STARTUP_LATCH.events
++    if events:
++        kind, suffix, detail = events[0]
++        raise OfficialDatabaseForbidden(
++            f"refusing: the identity of the official desk.sqlite{suffix} could not be established at process start "
++            f"({kind}: {detail}); every migration in this process fails closed - restart the process once the "
++            "official database is verifiable"
++        )
++
+ 
+ def _file_identity(path) -> tuple[int, int]:
+     st = os.stat(path)
+@@ -117,13 +190,22 @@ def _official_identities() -> dict[str, Optional[tuple[int, int]]]:
+     out: dict[str, Optional[tuple[int, int]]] = {}
+     for suffix in ("",) + _SIDECARS:
+         try:
+-            ident: Optional[tuple[int, int]] = _file_identity(base + suffix)
++            st = os.stat(base + suffix)
+         except FileNotFoundError:
+-            ident = None
++            st = None
+         except OSError as exc:
+-            raise OfficialDatabaseForbidden(
++            err = OfficialDatabaseForbidden(
+                 f"cannot establish identity of official desk.sqlite{suffix} ({exc!r}); failing closed"
+-            ) from exc
++            )
++            err.identity_kind, err.identity_suffix = _classify_identity_error(exc), suffix
++            raise err from exc
++        if st is not None and not stat.S_ISREG(st.st_mode):
++            err = OfficialDatabaseForbidden(
++                f"official desk.sqlite{suffix} is not a regular file (mode {stat.filemode(st.st_mode)}); failing closed"
++            )
++            err.identity_kind, err.identity_suffix = "identity_uncertain", suffix
++            raise err
++        ident: Optional[tuple[int, int]] = None if st is None else (st.st_dev, st.st_ino)
+         out[suffix] = ident
+         if ident is not None:
+             _OBSERVED_OFFICIAL.setdefault((base, suffix), set()).add(ident)
+@@ -134,11 +216,27 @@ def pin_official_identity() -> None:
+     """Record the current identity of the official database (and sidecars) for this process.
+ 
+     Called at import (process start). Only ever adds protection; it cannot remove or relax anything.
++    t44ua6: a failure is no longer swallowed - it is recorded in the process-level add-only latch (see above), after
++    which every migration in this process fails closed. Calling this again can only add records, never clear them.
+     """
+     try:
+-        _official_identities()
+-    except OfficialDatabaseForbidden:
+-        pass
++        official = _official_identities()
++    except OfficialDatabaseForbidden as exc:
++        _STARTUP_LATCH.record(getattr(exc, "identity_kind", "identity_uncertain"),
++                              getattr(exc, "identity_suffix", ""), str(exc))
++        return
++    if official[""] is None:
++        try:
++            parent = os.stat(OFFICIAL_DESK_DB.parent)
++        except FileNotFoundError:
++            return  # genuine "not installed": neither the official file nor its directory exists
++        except OSError as exc:
++            _STARTUP_LATCH.record("official_missing_directory_present", "",
++                                  f"official file missing and its directory cannot be checked ({exc!r})")
++            return
++        _STARTUP_LATCH.record("official_missing_directory_present", "",
++                              f"official file missing while its directory exists ({OFFICIAL_DESK_DB}, "
++                              f"dir mode {stat.filemode(parent.st_mode)})")
+ 
+ 
+ def _protected_identities(official: dict[str, Optional[tuple[int, int]]]) -> dict[str, set[tuple[int, int]]]:
+@@ -242,6 +340,8 @@ def is_official_desk_db(path: Optional[Path]) -> bool:
+     """
+     if path is None:
+         return False
++    if _STARTUP_LATCH.events:
++        return True
+     try:
+         official = _official_identities()
+     except OfficialDatabaseForbidden:
+@@ -267,8 +367,9 @@ def refuse_official_db(conn: sqlite3.Connection) -> None:
+     """Raise OfficialDatabaseForbidden if any database file of ``conn`` is (or may be) the official desk.sqlite.
+ 
+     Executes exactly one SQL statement (PRAGMA database_list); everything else is file-system metadata
+-    (os.stat / os.fstat / listing /proc/self/fd).
++    (os.stat / os.fstat / listing /proc/self/fd). A latched startup identity failure refuses before any SQL.
+     """
++    _refuse_if_startup_failed()
+     official = _official_identities()
+     files = _connection_db_files(conn)
+     protected = _protected_identities(official)
